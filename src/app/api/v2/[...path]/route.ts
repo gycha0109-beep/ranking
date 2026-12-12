@@ -1,0 +1,172 @@
+import { NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+type Context = { params: Promise<{ path: string[] }> }
+type Args = Record<string, unknown>
+type Operation = { name: string; args: Args; publicRead?: boolean; created?: boolean }
+class HttpError extends Error {
+  constructor(readonly status: number, readonly code: string) { super(code) }
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const HANDLE = /^[a-z0-9][a-z0-9_-]{2,29}$/
+const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/
+const MAX_BODY_BYTES = 128 * 1024
+
+function reply(value: unknown, status = 200) {
+  return NextResponse.json(value, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } })
+}
+function invalid(): never { throw new HttpError(422, 'INVALID_INPUT') }
+function text(value: unknown, max: number, pattern?: RegExp) {
+  if (typeof value !== 'string' || value.length > max || (pattern && !pattern.test(value))) invalid()
+  return value
+}
+function uuid(value: unknown) { return text(value, 36, UUID) }
+function checkVisibility(value: unknown) {
+  if (value !== 'public' && value !== 'unlisted' && value !== 'private') invalid()
+  return value
+}
+function integer(value: unknown, min: number, max: number) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) invalid()
+  return value
+}
+function record(value: unknown): Args {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) invalid()
+  return value as Args
+}
+function entries(value: unknown) {
+  if (!Array.isArray(value) || value.length > 30) invalid()
+  return value.map((raw: unknown) => {
+    const e = record(raw)
+    const item = e.item_id == null ? null : uuid(e.item_id)
+    const proposal = e.proposal_id == null ? null : uuid(e.proposal_id)
+    if ((item === null) === (proposal === null)) invalid()
+    return { item_id: item, proposal_id: proposal, label: text(e.label, 200), note: text(e.note ?? '', 2000) }
+  })
+}
+function requestKey(request: Request) {
+  return text(request.headers.get('idempotency-key'), 128, /^[\x21-\x7e]{1,128}$/)
+}
+function revision(request: Request) {
+  const header = request.headers.get('if-match')
+  if (!header) throw new HttpError(428, 'REVISION_REQUIRED')
+  const match = /^(?:"(\d+)"|(\d+))$/.exec(header)
+  if (!match) invalid()
+  return integer(Number(match[1] ?? match[2]), 0, 2147483647)
+}
+function sameOrigin(request: Request) {
+  if (request.headers.get('origin') !== new URL(request.url).origin) throw new HttpError(403, 'ORIGIN_NOT_ALLOWED')
+  if (request.headers.get('sec-fetch-site') === 'cross-site') throw new HttpError(403, 'ORIGIN_NOT_ALLOWED')
+}
+async function jsonBody(request: Request) {
+  if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) throw new HttpError(415, 'JSON_REQUIRED')
+  if (Number(request.headers.get('content-length') ?? '0') > MAX_BODY_BYTES) throw new HttpError(413, 'BODY_TOO_LARGE')
+  const reader = request.body?.getReader()
+  if (!reader) invalid()
+  const chunks: Uint8Array[] = []
+  let size = 0
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.byteLength
+    if (size > MAX_BODY_BYTES) { await reader.cancel(); throw new HttpError(413, 'BODY_TOO_LARGE') }
+    chunks.push(value)
+  }
+  try { return record(JSON.parse(Buffer.concat(chunks).toString('utf8'))) }
+  catch { throw new HttpError(422, 'INVALID_JSON') }
+}
+function pageArgs(request: Request): Args {
+  const query = new URL(request.url).searchParams
+  const limit = integer(Number(query.get('limit') ?? 30), 1, 100)
+  const before = query.get('before')
+  const beforeId = query.get('before_id')
+  if ((before === null) !== (beforeId === null)) invalid()
+  if (before !== null && (before.length > 40 || !Number.isFinite(Date.parse(before)))) invalid()
+  return { p_limit: limit, p_before: before, p_before_id: beforeId === null ? null : uuid(beforeId) }
+}
+
+async function operation(request: Request, path: string[]): Promise<Operation> {
+  const method = request.method
+  if (method === 'GET') {
+    if (path.length === 1 && path[0] === 'posts') return { name: 'v2_list_my_posts', args: pageArgs(request) }
+    if (path.length === 3 && path[0] === 'posts' && path[2] === 'draft') return { name: 'v2_get_my_draft', args: { p_post: uuid(path[1]) } }
+    if (path[0] === 'users' && path[2] === 'posts' && path.length === 3) {
+      return { name: 'v2_list_author_posts', args: { p_handle: text(path[1], 30, HANDLE), ...pageArgs(request) }, publicRead: true }
+    }
+    if (path[0] === 'users' && path[2] === 'posts' && path.length === 4) {
+      return { name: 'v2_get_public_post', args: { p_handle: text(path[1], 30, HANDLE), p_slug: text(path[3], 80, SLUG) }, publicRead: true }
+    }
+    if (path[0] === 'moderation' && path[1] === 'publications' && path.length === 2) {
+      return { name: 'v2_list_pending_publications', args: { p_limit: integer(Number(new URL(request.url).searchParams.get('limit') ?? 30), 1, 100) } }
+    }
+    if (path[0] === 'moderation' && path[1] === 'publications' && path.length === 3) return { name: 'v2_get_review_candidate', args: { p_version: uuid(path[2]) } }
+    throw new HttpError(404, 'NOT_FOUND')
+  }
+  sameOrigin(request)
+  if (method === 'PUT' && path.length === 2 && path[0] === 'me' && path[1] === 'handle') {
+    const b = await jsonBody(request)
+    return { name: 'v2_set_author_handle', args: { p_handle: text(b.handle, 30, HANDLE) } }
+  }
+  if (method === 'POST' && path.length === 2 && path[0] === 'items' && path[1] === 'proposals') {
+    const b = await jsonBody(request)
+    return { name: 'v2_propose_item', args: { p_label: text(b.label, 200), p_type: text(b.type, 80), p_discriminator: text(b.discriminator ?? '', 200) }, created: true }
+  }
+  if (method === 'POST' && path.length === 1 && path[0] === 'posts') {
+    const b = await jsonBody(request)
+    return { name: 'v2_create_post', args: { p_slug: text(b.slug, 80, SLUG), p_request_key: requestKey(request), p_fork_version: null }, created: true }
+  }
+  if (path[0] === 'posts' && path.length === 3) {
+    const post = uuid(path[1])
+    if (method === 'PUT' && path[2] === 'draft') {
+      const b = await jsonBody(request)
+      return { name: 'v2_save_draft', args: { p_post: post, p_revision: revision(request), p_title: text(b.title, 200), p_criteria: text(b.criteria_text, 2000), p_body: text(b.body ?? '', 12000), p_locale: text(b.locale ?? 'ko-KR', 6, /^[a-z]{2,3}(-[A-Z]{2})?$/), p_visibility: checkVisibility(b.visibility), p_entries: entries(b.entries) } }
+    }
+    if (method === 'POST' && path[2] === 'publish') {
+      return { name: 'v2_publish_post', args: { p_post: post, p_revision: revision(request) } }
+    }
+    if (method === 'POST' && path[2] === 'fork') {
+      const b = await jsonBody(request)
+      return { name: 'v2_fork_post', args: { p_source_post: post, p_source_version: uuid(b.version_id), p_slug: text(b.slug, 80, SLUG), p_request_key: requestKey(request) }, created: true }
+    }
+    if (method === 'POST' && path[2] === 'hide') return { name: 'v2_hide_post', args: { p_post: post } }
+  }
+  if (method === 'PUT' && path.length === 3 && path[0] === 'moderation' && path[1] === 'publications') {
+    const b = await jsonBody(request)
+    if (typeof b.approve !== 'boolean') invalid()
+    return { name: 'v2_review_publication', args: { p_version: uuid(path[2]), p_approve: b.approve } }
+  }
+  throw new HttpError(404, 'NOT_FOUND')
+}
+
+function mapDatabaseError(code: string) {
+  if (code === '42501' || code === 'P0003') return new HttpError(403, 'FORBIDDEN')
+  if (code === 'P0002') return new HttpError(404, 'NOT_FOUND')
+  if (code === '23505' || code === '40001') return new HttpError(409, 'CONFLICT')
+  if (['22023', '22P02', '23514', '23502', '23503', '22001'].includes(code)) return new HttpError(422, 'INVALID_INPUT')
+  return new HttpError(500, 'STORAGE_ERROR')
+}
+async function handle(request: Request, context: Context) {
+  if (process.env.RANKINGWIKI_V2_ENABLED !== '1') return reply({ error: 'NOT_FOUND' }, 404)
+  try {
+    const { path } = await context.params
+    const op = await operation(request, path)
+    const db = op.publicRead ? createPublicClient() : await createClient()
+    if (!op.publicRead) {
+      const { data, error } = await db.auth.getUser()
+      if (error || !data.user || data.user.is_anonymous) throw new HttpError(401, 'AUTH_REQUIRED')
+    }
+    const { data, error } = await db.rpc(op.name, op.args)
+    if (error) throw mapDatabaseError(error.code)
+    if (data === null && op.name === 'v2_get_public_post') throw new HttpError(404, 'NOT_FOUND')
+    return reply({ data }, op.created ? 201 : 200)
+  } catch (error) {
+    return error instanceof HttpError ? reply({ error: error.code }, error.status) : reply({ error: 'INTERNAL_ERROR' }, 500)
+  }
+}
+export const GET = handle
+export const POST = handle
+export const PUT = handle
