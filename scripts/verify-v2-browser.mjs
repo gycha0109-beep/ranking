@@ -23,6 +23,7 @@ if(!/^[a-f0-9-]{36}$/.test(moderator))throw Error('invalid fixture user')
 execFileSync('docker',['exec',container,'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-c',"INSERT INTO public.user_roles(user_id,role) VALUES('"+moderator+"','moderator')"],{stdio:'ignore'})
 const browser=await chromium.launch({headless:true,...(process.env.RW_CHROME_PATH?{executablePath:process.env.RW_CHROME_PATH}:{})})
 const seen=[]
+const discoveryOnly=process.argv.includes('--discovery-only')
 const communityOnly=process.argv.includes('--community-only')
 const writerHandle='ui-writer-'+randomUUID().slice(0,8)
 async function check(label,fn){await fn();seen.push(label);console.log('PASS '+label)}
@@ -31,7 +32,7 @@ async function json(page,endpoint){const r=await page.request.get(base+'/api/v2/
 try{
  const visitor=await browser.newContext({viewport:{width:1440,height:900}})
  const p=await visitor.newPage()
- if(!communityOnly) {
+ if(!communityOnly&&!discoveryOnly) {
  await check('public home and actual topic preview',async()=>{await p.goto(base+'/v2');await p.getByRole('heading',{name:'세상의 취향을 발견하세요.'}).waitFor();await p.getByText('RPG game · overall preference',{exact:false}).first().waitFor();assert.equal(await p.locator('.rwv2').count(),1);assert.equal(await p.locator('.rw-legacy-header').isVisible(),false);const b=await json(p,'browse');assert.equal(b.posts.length,4);assert.equal(b.topics.length,2)})
  const data=await json(p,'browse')
  const topic=data.topics.find(x=>x.question.intent==='overall preference')
@@ -44,7 +45,7 @@ try{
  await check('actual login and author handle',async()=>{await login(a,authorEmail,'/v2/mine');await a.getByLabel('작성자 이름').fill(writerHandle);await a.getByRole('button',{name:'설정',exact:true}).click();await a.getByText('@'+writerHandle,{exact:true}).waitFor()})
  const reviewer=await browser.newContext({viewport:{width:1440,height:900}})
  const m=await reviewer.newPage()
- if(!communityOnly) {
+ if(!communityOnly&&!discoveryOnly) {
  await check('editor selects canonical items, reorders and stores draft',async()=>{await a.goto(base+'/v2/create');await a.getByLabel('제목',{exact:true}).fill('UI fixture RPG');await a.getByLabel('평가 기준',{exact:true}).fill('Overall personal preference');await a.getByLabel('항목 이름').fill('Game');await a.getByRole('button',{name:'검색',exact:true}).click();await a.getByRole('button',{name:/Game A ·/}).click();await a.getByLabel('항목 이름').fill('Game');await a.getByRole('button',{name:'검색',exact:true}).click();await a.getByRole('button',{name:/Game B ·/}).click();await a.getByRole('button',{name:'위로',exact:true}).nth(1).click();await a.getByRole('button',{name:'초안 저장',exact:true}).click();await a.waitForURL('**/v2/edit/*');await a.reload();await a.getByLabel('제목',{exact:true}).waitFor();assert.equal(await a.getByLabel('제목',{exact:true}).inputValue(),'UI fixture RPG');assert.ok((await a.locator('.editorrow').first().innerText()).includes('Game B'))})
  const postId=a.url().split('/').at(-1)
  await check('publish requested and private until reviewed',async()=>{await a.getByRole('button',{name:'랭킹 발행하기',exact:true}).click();await a.getByText('발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.',{exact:true}).waitFor();const d=await json(a,'posts/'+postId+'/draft');assert.equal(d.latest_decision,'pending');const b=await json(p,'browse');assert.ok(!b.posts.some(x=>x.id===postId))})
@@ -53,7 +54,8 @@ try{
  await check('public article and personal blog',async()=>{const b=await json(p,'browse');published=b.posts.find(x=>x.id===postId);assert.ok(published);await p.goto(base+'/v2/post/'+published.handle+'/'+published.slug);await p.getByRole('heading',{name:'UI fixture RPG',exact:true}).waitFor();assert.ok((await p.locator('.rankrow').first().innerText()).includes('Game B'));await p.goto(base+'/v2/profile/'+writerHandle);await p.getByRole('link',{name:'UI fixture RPG',exact:true}).waitFor()})
  await check('fork creates independent draft',async()=>{await a.goto(base+'/v2/post/author-a/games');await a.getByRole('button',{name:/내 순위로 다시 만들기/}).click();await a.waitForURL('**/v2/edit/*');await a.getByLabel('제목',{exact:true}).waitFor();assert.equal(await a.getByLabel('제목',{exact:true}).inputValue(),'Favorite RPG games');assert.notEqual(a.url().split('/').at(-1),postId)})
  await check('hide removes published content immediately',async()=>{await a.goto(base+'/v2/edit/'+postId);await a.getByRole('button',{name:'게시글 숨기기',exact:true}).waitFor();a.once('dialog',d=>d.accept());await a.getByRole('button',{name:'게시글 숨기기',exact:true}).click();await a.getByText('숨김 상태입니다.',{exact:true}).waitFor();const b=await json(p,'browse');assert.ok(!b.posts.some(x=>x.id===postId))})
- }else{await login(m,reviewerEmail,'/v2/review')}
+ }else if(!discoveryOnly){await login(m,reviewerEmail,'/v2/review')}
+ if(!discoveryOnly){
  await check('follow and bookmark persist across page reload',async()=>{
    await a.goto(base+'/v2/post/author-a/games')
    await a.getByRole('button',{name:'＋ 팔로우',exact:true}).click()
@@ -90,5 +92,39 @@ try{
    await p.reload()
    await p.getByRole('heading',{name:'댓글 0',exact:true}).waitFor()
  })
+ }
+ if(!communityOnly){
+ await check('item detail, related posts and actual aggregate prefill',async()=>{
+   const b=await json(p,'browse')
+   const topic=b.topics.find(t=>t.question.intent==='overall preference')
+   await p.goto(base+'/v2/topic/'+topic.id)
+   await p.getByRole('link',{name:'Game A',exact:true}).click()
+   await p.waitForURL('**/v2/item/*')
+   await p.getByRole('heading',{name:'Game A',exact:true}).waitFor()
+   await p.getByRole('heading',{name:'통합 순위에서의 위치',exact:true}).waitFor()
+   await p.getByRole('link',{name:'Favorite RPG games',exact:true}).first().click()
+   await p.getByRole('heading',{name:'함께 읽을 랭킹',exact:true}).waitFor()
+   await p.getByRole('link',{name:'RPG stories',exact:true}).first().waitFor()
+   await a.goto(base+'/v2/topic/'+topic.id)
+   await a.getByRole('button',{name:/내 기준으로 순위 만들기/}).click()
+   await a.waitForURL('**/v2/create-topic/*')
+   await a.getByLabel('제목',{exact:true}).waitFor()
+   assert.equal(await a.locator('.editorrow').count(),2)
+   assert.ok((await a.locator('.editorrow').first().innerText()).includes('Game A'))
+   await a.getByRole('button',{name:'위로',exact:true}).nth(1).click()
+   assert.ok((await a.locator('.editorrow').first().innerText()).includes('Game B'))
+   await a.getByRole('button',{name:'초안 저장',exact:true}).click()
+   await a.waitForURL('**/v2/edit/*')
+   await a.reload()
+   await a.getByLabel('제목',{exact:true}).waitFor()
+   assert.ok((await a.locator('.editorrow').first().innerText()).includes('Game B'))
+ })
+ await check('private taste record empty state',async()=>{
+   await a.goto(base+'/v2/taste')
+   await a.getByRole('heading',{name:'아직 취향 기록이 없습니다',exact:true}).waitFor()
+   const r=await p.request.get(base+'/api/v2/me/taste')
+   assert.equal(r.status(),401)
+ })
+ }
  console.log('BROWSER_AUTH_UI_PASS='+seen.length)
 }finally{await browser.close()}

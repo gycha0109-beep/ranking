@@ -94,6 +94,10 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
+    if (path[0] === 'items' && path.length === 2 && path[1] !== 'suggest') return {name:'v2_get_item',args:{p_item:uuid(path[1])},publicRead:true}
+    if (path[0] === 'posts' && path.length === 3 && path[2] === 'related') return {name:'v2_related_posts',args:{p_version:uuid(path[1])},publicRead:true}
+    if (path[0] === 'me' && path[1] === 'taste' && path.length === 2) return {name:'v2_my_taste',args:{}}
+    if (path[0] === 'topics' && path.length === 3 && path[2] === 'prefill') return {name:'v2_topic_prefill',args:{p_topic:uuid(path[1])}}
     if (path[0] === 'community' && path.length === 3) {
       const v = uuid(path[1])
       if (path[2] === 'counts') return {name:'v2_community_counts',args:{p_version:v},publicRead:true}
@@ -212,7 +216,7 @@ async function handle(request: Request, context: Context) {
     }
     const { data, error } = await db.rpc(op.name, op.args)
     if (error) throw mapDatabaseError(error.code)
-    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
+    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
     return reply({ data }, op.created ? 201 : 200)
   } catch (error) {
     return error instanceof HttpError ? reply({ error: error.code }, error.status) : reply({ error: 'INTERNAL_ERROR' }, 500)

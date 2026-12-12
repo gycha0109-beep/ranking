@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $id = 'rankingwiki-v2-replay-' + [guid]::NewGuid().ToString('N').Substring(0,10)
@@ -155,6 +155,10 @@ try {
     RequireExit 'Copy community contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/community-contract.sql
     RequireExit 'Community contract'
+    & docker cp (Join-Path $root 'tests/v2/discovery-contract.sql') "${container}:/tmp/discovery-contract.sql"
+    RequireExit 'Copy discovery contract'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/discovery-contract.sql
+    RequireExit 'Discovery contract'
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
       & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"
@@ -186,7 +190,7 @@ try {
           Start-Sleep -Seconds 1
         }
         if(!$ready){Get-Content $appErr -Tail 10;throw 'Next app not ready'}
-        & node (Join-Path $root 'scripts/verify-v2-browser.mjs')
+        if($DiscoveryUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --discovery-only } else { & node (Join-Path $root 'scripts/verify-v2-browser.mjs') }
         RequireExit 'Browser authentication and UI integration'
       } finally {
         if(!$app.HasExited){& taskkill.exe /PID $app.Id /T /F | Out-Null}
