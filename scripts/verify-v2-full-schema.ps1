@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings)
+param([switch]$WithEmbeddings,[switch]$WithTopics)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $id = 'rankingwiki-v2-replay-' + [guid]::NewGuid().ToString('N').Substring(0,10)
@@ -79,6 +79,17 @@ try {
   RequireExit 'Copy semantic contract'
   & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/semantic-contract.sql
   RequireExit 'Semantic vector storage contract'
+  $cases=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/question-extraction-smoke.json')) | ConvertFrom-Json
+  $results=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/question-extraction-smoke-result.json')) | ConvertFrom-Json
+  $case64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($cases.cases[0] | ConvertTo-Json -Depth 30 -Compress)))
+  $result64=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($results.suggestions[0] | ConvertTo-Json -Depth 30 -Compress)))
+  $settings="select set_config('rw.test.case',convert_from(decode('$case64','base64'),'UTF8'),true);`nselect set_config('rw.test.suggestion',convert_from(decode('$result64','base64'),'UTF8'),true);"
+  $question=Join-Path $work 'question-contract.sql'
+  SaveText $question ($p+"`n"+$settings+"`n"+[IO.File]::ReadAllText((Join-Path $root 'tests/v2/question-contract.sql')))
+  & docker cp $question "${container}:/tmp/question-contract.sql"
+  RequireExit 'Copy question contract'
+  & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/question-contract.sql
+  RequireExit 'Question suggestion contract'
   $counts = & docker exec $container psql -U postgres -d postgres -Atc "select count(*) from private.v2_posts; select count(*) from auth.users; select count(*) from private.v2_feature_gate where enabled;"
   RequireExit 'Rollback verification'
   if(($counts -join '|') -ne '0|0|0'){throw 'Unexpected test state or enabled gate'}
@@ -109,6 +120,37 @@ try {
     RequireExit 'Real model vector search'
     if(($checks -join '|') -ne '2|2|2|0'){throw ('Unexpected real vector state: '+($checks -join '|'))}
     Write-Output 'PASS: actual local model -> DB job -> vector search; duplicate run produces no additional work.'
+  }
+  if($WithTopics) {
+    if($WithEmbeddings){throw 'Run the two committed fixtures separately'}
+    $seed=Join-Path $work 'topic-seed.sql'
+    SaveText $seed ($p+"`n"+[IO.File]::ReadAllText((Join-Path $root 'tests/v2/topic-seed.sql')))
+    & docker cp $seed "${container}:/tmp/topic-seed.sql"
+    RequireExit 'Copy topic seed'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/topic-seed.sql
+    RequireExit 'Topic seed'
+    $worker=Join-Path $root 'scripts/v2-topic-worker.mjs'
+    $first=& node $worker --fixture-container $container
+    RequireExit 'Topic snapshot worker'
+    $first | Write-Output
+    $stats=$first | ConvertFrom-Json
+    if($stats.completed -ne 2 -or $stats.failed -ne 0){throw 'Expected two new topic snapshots'}
+    $second=& node $worker --fixture-container $container
+    RequireExit 'Repeated topic worker'
+    $second | Write-Output
+    if(($second | ConvertFrom-Json).pending -ne 0){throw 'Repeated topic work'}
+    & docker cp (Join-Path $root 'tests/v2/topic-withdraw.sql') "${container}:/tmp/topic-withdraw.sql"
+    RequireExit 'Copy withdrawal test'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/topic-withdraw.sql
+    RequireExit 'Topic withdrawal and stale result rejection'
+    $third=& node $worker --fixture-container $container
+    RequireExit 'Recompute after withdrawal'
+    $third | Write-Output
+    if(($third | ConvertFrom-Json).completed -ne 1){throw 'Expected changed topic only'}
+    $state=& docker exec $container psql -U postgres -d postgres -Atc "select public.v2_get_topic(id)->>'state' from private.v2_topics where question->>'intent'='overall preference';"
+    RequireExit 'Recomputed topic state'
+    if($state -ne 'provisional'){throw 'Expected provisional state after withdrawal'}
+    Write-Output 'PASS: publish, confirmed topic, author selection, actual JS snapshot, stale rejection, withdrawal, recomputation.'
   }
   Write-Output 'PASS: RankingWiki-only historical replay and full-schema storage contract.'
 } finally {

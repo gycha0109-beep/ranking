@@ -92,6 +92,8 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
+    if (path.length === 3 && path[0] === 'moderation' && path[1] === 'questions') return { name: 'v2_get_question_review', args: { p_version: uuid(path[2]) } }
+    if (path.length === 2 && path[0] === 'topics') return { name: 'v2_get_topic', args: { p_topic: uuid(path[1]) }, publicRead: true }
     if (path.length === 1 && path[0] === 'posts') return { name: 'v2_list_my_posts', args: pageArgs(request) }
     if (path.length === 3 && path[0] === 'posts' && path[2] === 'draft') return { name: 'v2_get_my_draft', args: { p_post: uuid(path[1]) } }
     if (path[0] === 'users' && path[2] === 'posts' && path.length === 3) {
@@ -107,6 +109,18 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     throw new HttpError(404, 'NOT_FOUND')
   }
   sameOrigin(request)
+  if (method === 'PUT' && path.length === 3 && path[0] === 'topics' && path[2] === 'contribution') {
+    const b = await jsonBody(request)
+    return { name: 'v2_select_topic_post', args: { p_topic: uuid(path[1]), p_post: b.post_id === null ? null : uuid(b.post_id) } }
+  }
+  if (method === 'POST' && path.length === 4 && path[0] === 'moderation' && path[1] === 'questions' && path[3] === 'revoke') {
+    const b = await jsonBody(request)
+    return { name: 'v2_revoke_question', args: { p_version: uuid(path[2]), p_reason: text(b.reason, 1000) } }
+  }
+  if (method === 'PUT' && path.length === 3 && path[0] === 'moderation' && path[1] === 'questions') {
+    const b = await jsonBody(request)
+    return { name: 'v2_confirm_question', args: { p_version: uuid(path[2]), p_question: record(b.question) } }
+  }
   if (method === 'PUT' && path.length === 2 && path[0] === 'me' && path[1] === 'handle') {
     const b = await jsonBody(request)
     return { name: 'v2_set_author_handle', args: { p_handle: text(b.handle, 30, HANDLE) } }
@@ -161,7 +175,7 @@ async function handle(request: Request, context: Context) {
     }
     const { data, error } = await db.rpc(op.name, op.args)
     if (error) throw mapDatabaseError(error.code)
-    if (data === null && op.name === 'v2_get_public_post') throw new HttpError(404, 'NOT_FOUND')
+    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
     return reply({ data }, op.created ? 201 : 200)
   } catch (error) {
     return error instanceof HttpError ? reply({ error: error.code }, error.status) : reply({ error: 'INTERNAL_ERROR' }, 500)
