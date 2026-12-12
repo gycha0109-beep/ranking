@@ -1,0 +1,65 @@
+{
+  "corpus": "rw-v2-retrieval-smoke-1",
+  "corpus_sha256": "299ecda4cf5698a0071dbf7aa38f0f5548492ebb90ff37575fba3e3ed1fb9f4e",
+  "provenance": "Assistant-authored synthetic development corpus, not independent holdout or production evidence.",
+  "queries": 48,
+  "documents": 72,
+  "lexical": {
+    "recall_at_1": 0.5208333333333334,
+    "recall_at_5": 0.8125,
+    "recall_at_20": 0.8958333333333334,
+    "mrr": 0.6481252917833801,
+    "same_group_hard_negative_first": 0.375
+  },
+  "models": {
+    "e5-small": {
+      "model": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimensions": 384,
+      "load_seconds": 4.012,
+      "encode_seconds": 0.366,
+      "dense": {
+        "recall_at_1": 0.7083333333333334,
+        "recall_at_5": 1.0,
+        "recall_at_20": 1.0,
+        "mrr": 0.828125,
+        "same_group_hard_negative_first": 0.20833333333333334
+      },
+      "hybrid_rrf": {
+        "recall_at_1": 0.6875,
+        "recall_at_5": 0.8541666666666666,
+        "recall_at_20": 1.0,
+        "mrr": 0.7614405270655271,
+        "same_group_hard_negative_first": 0.1875
+      },
+      "status": "ok"
+    },
+    "e5-ko-v2": {
+      "model": "dragonkue/multilingual-e5-small-ko-v2",
+      "revision": "fcfc26bf355882620c48df58be112275bd756f50",
+      "dimensions": 384,
+      "load_seconds": 1.531,
+      "encode_seconds": 0.349,
+      "dense": {
+        "recall_at_1": 0.8333333333333334,
+        "recall_at_5": 1.0,
+        "recall_at_20": 1.0,
+        "mrr": 0.9131944444444445,
+        "same_group_hard_negative_first": 0.125
+      },
+      "hybrid_rrf": {
+        "recall_at_1": 0.6875,
+        "recall_at_5": 0.875,
+        "recall_at_20": 1.0,
+        "mrr": 0.7707465277777777,
+        "same_group_hard_negative_first": 0.1875
+      },
+      "status": "ok"
+    }
+  },
+  "runtime": {
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.6",
+    "device": "cpu"
+  }
+}

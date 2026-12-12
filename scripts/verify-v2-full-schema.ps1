@@ -1,5 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
+param([switch]$WithEmbeddings)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $id = 'rankingwiki-v2-replay-' + [guid]::NewGuid().ToString('N').Substring(0,10)
@@ -72,9 +73,43 @@ try {
   RequireExit 'Copy contract'
   & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/full-contract.sql
   RequireExit 'Full schema storage contract'
+  $semantic=Join-Path $work 'semantic-contract.sql'
+  SaveText $semantic ($p+"`n"+[IO.File]::ReadAllText((Join-Path $root 'tests/v2/semantic-contract.sql')))
+  & docker cp $semantic "${container}:/tmp/semantic-contract.sql"
+  RequireExit 'Copy semantic contract'
+  & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/semantic-contract.sql
+  RequireExit 'Semantic vector storage contract'
   $counts = & docker exec $container psql -U postgres -d postgres -Atc "select count(*) from private.v2_posts; select count(*) from auth.users; select count(*) from private.v2_feature_gate where enabled;"
   RequireExit 'Rollback verification'
   if(($counts -join '|') -ne '0|0|0'){throw 'Unexpected test state or enabled gate'}
+  if($WithEmbeddings) {
+    # Commit only synthetic fixtures in this disposable database, never hosted.
+    $fixtureText=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/semantic-contract.sql'))
+    $marker='SET LOCAL ROLE service_role;'
+    $i=$fixtureText.IndexOf($marker)
+    if($i -lt 0){throw 'Worker seed anchor missing'}
+    $seed=Join-Path $work 'worker-seed.sql'
+    SaveText $seed ($p+"`n"+$fixtureText.Substring(0,$i)+"`nRESET ROLE;`nUPDATE private.v2_embedding_models SET enabled=true WHERE model_key='dragonkue/multilingual-e5-small-ko-v2@fcfc26bf355882620c48df58be112275bd756f50';`nCOMMIT;`n")
+    & docker cp $seed "${container}:/tmp/worker-seed.sql"
+    RequireExit 'Copy worker seed'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/worker-seed.sql
+    RequireExit 'Seed worker fixture'
+    $worker=Join-Path $root 'scripts/v2-embedding-worker.py'
+    $first=& python $worker --fixture-container $container --limit 10
+    RequireExit 'Real embedding worker'
+    $first | Write-Output
+    $stats=$first | ConvertFrom-Json
+    if($stats.completed -ne 2 -or $stats.failed -ne 0){throw 'Expected exactly two real embeddings'}
+    $second=& python $worker --fixture-container $container --limit 10
+    RequireExit 'Worker idempotence'
+    $second | Write-Output
+    $stats=$second | ConvertFrom-Json
+    if($stats.queued -ne 0 -or $stats.completed -ne 0 -or $stats.failed -ne 0){throw 'Worker repeated completed jobs'}
+    $checks=& docker exec $container psql -U postgres -d postgres -Atc "select count(*) from private.v2_version_embeddings; select count(*) from private.v2_semantic_jobs where state='done'; select count(*) from private.v2_version_embeddings e cross join lateral public.v2_find_semantic_candidates(e.version_id,e.model_key) c where c.similarity between 0.0 and 1.00001; select count(*) from private.v2_semantic_suggestions;"
+    RequireExit 'Real model vector search'
+    if(($checks -join '|') -ne '2|2|2|0'){throw ('Unexpected real vector state: '+($checks -join '|'))}
+    Write-Output 'PASS: actual local model -> DB job -> vector search; duplicate run produces no additional work.'
+  }
   Write-Output 'PASS: RankingWiki-only historical replay and full-schema storage contract.'
 } finally {
   Set-Location $previous

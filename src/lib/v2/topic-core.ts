@@ -72,7 +72,7 @@ function jaccard(a:Set<string>,b:Set<string>) {
   const n = [...a].filter(x=>b.has(x)).length
   return n / (a.size+b.size-n || 1)
 }
-export function discoverTopics(question: Question,title: string,items: readonly string[],topics: readonly Topic[], limit=100) {
+export function discoverTopics(question: Question,title: string,items: readonly string[],topics: readonly Topic[], limit=100, semanticCandidateIds: readonly string[] = []) {
   const key = contractKey(question)
   const text = grams(title+' '+question.subject+' '+question.intent)
   const itemSet = new Set(items)
@@ -83,6 +83,11 @@ export function discoverTopics(question: Question,title: string,items: readonly 
   for (const channel of ['lexical','overlap'] as const) {
     candidates.filter(c=>c[channel]>0).sort((a,b)=>b[channel]-a[channel]||cmp(a.t.id,b.t.id)).forEach((c,i)=>scores.set(c.t.id,(scores.get(c.t.id)??0)+1/(60+i+1)))
   }
+  // Ordered, model-scoped candidate IDs supplied by the trusted search worker.
+  // A retrieval hit never changes the verified-question comparison.
+  const knownIds = new Set(topics.map(t => t.id))
+  const semantic = [...new Set(semanticCandidateIds)].filter(id => knownIds.has(id)).slice(0,100)
+  semantic.forEach((id,i) => scores.set(id,(scores.get(id)??0)+1/(60+i+1)))
   const matches = candidates.filter(c=>c.decision.relation==='accepted').sort((a,b)=>cmp(a.t.id,b.t.id))
   const related = candidates.filter(c=>c.decision.relation!=='accepted' && (c.decision.relation!=='unrelated'||scores.has(c.t.id)))
     .sort((a,b)=>(scores.get(b.t.id)??0)-(scores.get(a.t.id)??0)||cmp(a.t.id,b.t.id))

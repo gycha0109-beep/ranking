@@ -157,3 +157,13 @@ test('empty old topic is archived and has no public relations or rank',()=>{
   assert.deepEqual(result.relatedTopicIds,[])
   assert.deepEqual(result.snapshot.items,[])
 })
+test('vector candidates affect discovery only, never aggregate approval',()=>{
+  const q={...base,subject:'role-playing titles',verified:false}
+  const result=discoverTopics(q,'unrelated wording',[],[topic],100,['unknown','rpg','rpg'])
+  assert.equal(result.action,'hold')
+  assert.deepEqual(result.related.map(x=>[x.id,x.relation]),[['rpg','candidate']])
+  const conflict={...base,intent:'난이도'}
+  const separate=discoverTopics(conflict,topic.title,['x','y'],[topic],100,['rpg'])
+  assert.equal(separate.action,'create')
+  assert.equal(separate.related[0].relation,'related')
+})
