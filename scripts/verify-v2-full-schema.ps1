@@ -159,6 +159,10 @@ try {
     RequireExit 'Copy discovery contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/discovery-contract.sql
     RequireExit 'Discovery contract'
+    & docker cp (Join-Path $root 'tests/v2/declaration-taste-contract.sql') "${container}:/tmp/declaration-taste-contract.sql"
+    RequireExit 'Copy declaration and taste contract'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/declaration-taste-contract.sql
+    RequireExit 'Declaration and taste contract'
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
       & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"

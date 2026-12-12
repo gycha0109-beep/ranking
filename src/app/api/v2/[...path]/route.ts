@@ -94,6 +94,9 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
+    if (path.length===1 && path[0]==='declaration-available') return {name:'v2_declaration_available',args:{},publicRead:true}
+    if (path.length===2 && path[0]==='me' && path[1]==='taste-consent') return {name:'v2_taste_consent',args:{}}
+    if (path.length===2 && path[0]==='taste-compare') return {name:'v2_compare_taste',args:{p_handle:text(path[1],30,HANDLE)}}
     if (path[0] === 'items' && path.length === 2 && path[1] !== 'suggest') return {name:'v2_get_item',args:{p_item:uuid(path[1])},publicRead:true}
     if (path[0] === 'posts' && path.length === 3 && path[2] === 'related') return {name:'v2_related_posts',args:{p_version:uuid(path[1])},publicRead:true}
     if (path[0] === 'me' && path[1] === 'taste' && path.length === 2) return {name:'v2_my_taste',args:{}}
@@ -130,6 +133,15 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     throw new HttpError(404, 'NOT_FOUND')
   }
   sameOrigin(request)
+  if(method==='PUT' && path.length===2 && path[0]==='me' && path[1]==='taste-consent'){
+    const b=await jsonBody(request)
+    if(typeof b.enabled!=='boolean') invalid()
+    return {name:'v2_set_taste_consent',args:{p_enabled:b.enabled}}
+  }
+  if(method==='PUT' && path.length===3 && path[0]==='posts' && path[2]==='declare-question'){
+    const b=await jsonBody(request)
+    return {name:'v2_declare_question',args:{p_version:uuid(path[1]),p_question:record(b.question)}}
+  }
   if (method === 'PUT' && path[0] === 'community' && path.length === 3 && ['like','save'].includes(path[2])) {
     const b=await jsonBody(request)
     if(typeof b.enabled !== 'boolean') invalid()
