@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $id = 'rankingwiki-v2-replay-' + [guid]::NewGuid().ToString('N').Substring(0,10)
@@ -171,6 +171,17 @@ try {
     RequireExit 'Copy free-text search contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/free-text-search-contract.sql
     RequireExit 'Free-text search contract'
+    if($WithPipeline) {
+      if($WithUI){throw 'Run pipeline without browser fixture'}
+      & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "UPDATE private.v2_embedding_models SET enabled=true WHERE model_key='dragonkue/multilingual-e5-small-ko-v2@fcfc26bf355882620c48df58be112275bd756f50';"
+      RequireExit 'Enable model in disposable fixture'
+      $cycle=Join-Path $root 'scripts/v2-worker-cycle.py'
+      $cycleOut=& python $cycle --fixture-container $container --limit 10
+      RequireExit 'First worker cycle'
+      $cycleOut | Write-Output
+      $stats=$cycleOut | ConvertFrom-Json
+      if($stats.state -ne 'ok' -or $stats.embedding.completed -ne 4 -or $stats.topics.completed -ne 0){throw 'Unexpected first cycle counts'}
+    }
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
       & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"
@@ -213,8 +224,26 @@ try {
     RequireExit 'Copy withdrawal test'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/topic-withdraw.sql
     RequireExit 'Topic withdrawal and stale result rejection'
-    $third=& node $worker --fixture-container $container
-    RequireExit 'Recompute after withdrawal'
+    if($WithPipeline) {
+      $cycleOut=& python $cycle --fixture-container $container --limit 10
+      RequireExit 'Worker cycle after withdrawal'
+      $cycleOut | Write-Output
+      $stats=$cycleOut | ConvertFrom-Json
+      if($stats.state -ne 'ok' -or $stats.embedding.completed -ne 0 -or $stats.topics.completed -ne 1){throw 'Unexpected withdrawal cycle counts'}
+      $check=& docker exec $container psql -U postgres -d postgres -Atc "select count(*) from private.v2_version_embeddings;"
+      RequireExit 'Hidden embedding cleanup'
+      if($check -ne '3'){throw 'Expected three remaining embeddings'}
+      $cycleOut=& python $cycle --fixture-container $container --limit 10
+      RequireExit 'Repeat worker cycle'
+      $cycleOut | Write-Output
+      $stats=$cycleOut | ConvertFrom-Json
+      if($stats.state -ne 'ok' -or $stats.embedding.queued -ne 0 -or $stats.embedding.completed -ne 0 -or $stats.topics.pending -ne 0){throw 'Duplicate cycle work'}
+      Write-Output 'PASS: combined local worker cycle, hidden embedding cleanup and no duplicate work.'
+      $third='{"completed":1}'
+    } else {
+      $third=& node $worker --fixture-container $container
+      RequireExit 'Recompute after withdrawal'
+    }
     $third | Write-Output
     if(($third | ConvertFrom-Json).completed -ne 1){throw 'Expected changed topic only'}
     $state=& docker exec $container psql -U postgres -d postgres -Atc "select public.v2_get_topic(id)->>'state' from private.v2_topics where question->>'intent'='overall preference';"
