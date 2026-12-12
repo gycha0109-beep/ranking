@@ -163,6 +163,14 @@ try {
     RequireExit 'Copy declaration and taste contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/declaration-taste-contract.sql
     RequireExit 'Declaration and taste contract'
+    & docker cp (Join-Path $root 'tests/v2/rf1-input-contract.sql') "${container}:/tmp/rf1-input-contract.sql"
+    RequireExit 'Copy recommendation contract'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/rf1-input-contract.sql
+    RequireExit 'Recommendation contract'
+    & docker cp (Join-Path $root 'tests/v2/free-text-search-contract.sql') "${container}:/tmp/free-text-search-contract.sql"
+    RequireExit 'Copy free-text search contract'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/free-text-search-contract.sql
+    RequireExit 'Free-text search contract'
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
       & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"
