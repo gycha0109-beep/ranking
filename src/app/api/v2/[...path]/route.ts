@@ -94,6 +94,17 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
+    if (path[0] === 'community' && path.length === 3) {
+      const v = uuid(path[1])
+      if (path[2] === 'counts') return {name:'v2_community_counts',args:{p_version:v},publicRead:true}
+      if (path[2] === 'state') return {name:'v2_community_state',args:{p_version:v}}
+      if (path[2] === 'comments') return {name:'v2_list_comments',args:{p_version:v},publicRead:true}
+      if (path[2] === 'my-comments') return {name:'v2_my_comments',args:{p_version:v}}
+    }
+    if (path[0] === 'follow' && path.length === 2) return {name:'v2_follow_state',args:{p_handle:text(path[1],30,HANDLE)}}
+    if (path[0] === 'feed' && path.length === 2) return {name:'v2_community_feed',args:{p_mode:text(path[1],20,/^(following|saved|recommended)$/)}}
+    if (path[0] === 'notifications' && path.length === 1) return {name:'v2_notifications',args:{}}
+    if (path[0] === 'moderation' && path[1] === 'comments' && path.length === 2) return {name:'v2_comment_queue',args:{}}
     if (path.length === 1 && path[0] === 'browse') return { name: 'v2_browse', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 24 }, publicRead: true }
     if (path.length === 2 && path[0] === 'items' && path[1] === 'suggest') return { name: 'v2_suggest_items', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 10 }, publicRead: true }
     if (path.length === 2 && path[0] === 'me' && path[1] === 'handle') return { name: 'v2_my_handle', args: {} }
@@ -115,6 +126,26 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     throw new HttpError(404, 'NOT_FOUND')
   }
   sameOrigin(request)
+  if (method === 'PUT' && path[0] === 'community' && path.length === 3 && ['like','save'].includes(path[2])) {
+    const b=await jsonBody(request)
+    if(typeof b.enabled !== 'boolean') invalid()
+    return {name:'v2_set_interaction',args:{p_version:uuid(path[1]),p_kind:path[2],p_enabled:b.enabled}}
+  }
+  if (method === 'POST' && path[0] === 'community' && path.length === 3 && path[2] === 'comments') {
+    const b=await jsonBody(request)
+    return {name:'v2_create_comment',args:{p_version:uuid(path[1]),p_body:text(b.body,2000),p_request_key:requestKey(request)},created:true}
+  }
+  if (method === 'POST' && path[0] === 'comments' && path.length === 3 && path[2] === 'delete') return {name:'v2_delete_comment',args:{p_id:uuid(path[1])}}
+  if (method === 'PUT' && path[0] === 'follow' && path.length === 2) {
+    const b=await jsonBody(request)
+    if(typeof b.enabled !== 'boolean') invalid()
+    return {name:'v2_set_follow',args:{p_handle:text(path[1],30,HANDLE),p_enabled:b.enabled}}
+  }
+  if (method === 'PUT' && path[0] === 'moderation' && path[1] === 'comments' && path.length === 3) {
+    const b=await jsonBody(request)
+    return {name:'v2_review_comment',args:{p_id:uuid(path[2]),p_decision:text(b.decision,20,/^(approved|rejected|hidden)$/),p_reason:text(b.reason,1000)}}
+  }
+  if (method === 'POST' && path[0] === 'notifications' && path[1] === 'read' && path.length === 2) return {name:'v2_read_notifications',args:{}}
   if (method === 'PUT' && path.length === 3 && path[0] === 'topics' && path[2] === 'contribution') {
     const b = await jsonBody(request)
     return { name: 'v2_select_topic_post', args: { p_topic: uuid(path[1]), p_post: b.post_id === null ? null : uuid(b.post_id) } }

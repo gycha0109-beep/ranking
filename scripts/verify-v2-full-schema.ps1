@@ -151,6 +151,10 @@ try {
     RequireExit 'Repeated topic worker'
     $second | Write-Output
     if(($second | ConvertFrom-Json).pending -ne 0){throw 'Repeated topic work'}
+    & docker cp (Join-Path $root 'tests/v2/community-contract.sql') "${container}:/tmp/community-contract.sql"
+    RequireExit 'Copy community contract'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/community-contract.sql
+    RequireExit 'Community contract'
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
       & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"

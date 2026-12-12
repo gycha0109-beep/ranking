@@ -9,7 +9,7 @@ export default async function Page({params,searchParams}: {params:Promise<{scree
   if(process.env.RANKINGWIKI_V2_ENABLED !== '1') notFound()
   const {screen=[]}=await params
   const [view='home', a, b]=screen
-  if (!((['home','discover','mine','create','review'].includes(view)&&screen.length<=1) ||
+  if (!((['home','discover','mine','create','review','following','saved','recommended','notifications'].includes(view)&&screen.length<=1) ||
     (['topic','profile','edit'].includes(view)&&screen.length===2) || (view==='post'&&screen.length===3))) notFound()
   const query=(await searchParams).q
   const initialQuery=typeof query==="string"?query.slice(0,200):""
