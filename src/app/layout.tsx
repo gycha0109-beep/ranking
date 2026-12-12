@@ -49,9 +49,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <Navbar />
+        <div className="rw-legacy-header" style={{display:"contents"}}><Navbar /></div>
         <main className="flex-grow flex flex-col relative">{children}</main>
-        <LikeDock />
+        <div className="rw-legacy-dock" style={{display:"contents"}}><LikeDock /></div>
         <Suspense fallback={null}><ProductTelemetry /></Suspense>
         <footer className="relative z-10 border-t border-[#e7e9ed] bg-white text-[#4b5563]">
           <div className="rw-container flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">

@@ -14,10 +14,19 @@ BEGIN
  ASSERT (j->'ranking'->'items'->0->>'rank')::integer=1;
  ASSERT (j->'ranking'->'items'->1->>'rank')::integer=2;
  ASSERT jsonb_array_length(j->'posts')=3;
+ ASSERT jsonb_array_length(public.v2_browse('RPG',24)->'posts')=4;
+ ASSERT jsonb_array_length(public.v2_browse('RPG',24)->'topics')=2;
+ ASSERT jsonb_array_length(public.v2_browse('not-found-fixture',24)->'posts')=0;
+ ASSERT jsonb_array_length(public.v2_browse('not-found-fixture',24)->'topics')=0;
+ ASSERT jsonb_array_length(public.v2_suggest_items('Game',10))=2;
+ ASSERT jsonb_array_length(public.v2_suggest_items('Hidden',10))=0;
+ ASSERT public.v2_topic_item_labels(current_setting('rw.test.topic')::uuid)->>'11111111-1111-4111-8111-111111111111'='Game A';
+ ASSERT public.v2_get_public_post('author-a','games')->>'topic_id'=current_setting('rw.test.topic');
 END $$;
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','dddddddd-dddd-4ddd-8ddd-dddddddddddd',true);
 DO $$ BEGIN
+ ASSERT public.v2_my_handle()='author-d';
  PERFORM public.v2_hide_post(current_setting('rw.test.post_d')::uuid);
 END $$;
 SET LOCAL ROLE service_role;
@@ -32,6 +41,8 @@ BEGIN
  ASSERT j->>'ranking' IS NULL;
  ASSERT (j->>'memberCount')::integer=2;
  ASSERT jsonb_array_length(j->'posts')=2;
+ ASSERT jsonb_array_length(public.v2_browse('RPG',24)->'posts')=3;
+ ASSERT public.v2_get_public_post('author-d','games') IS NULL;
 END $$;
 RESET ROLE;
 COMMIT;

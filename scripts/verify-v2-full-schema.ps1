@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $id = 'rankingwiki-v2-replay-' + [guid]::NewGuid().ToString('N').Substring(0,10)
@@ -56,7 +56,19 @@ try {
   $actual=@([regex]::Matches($segment,'ALTER POLICY "([^"]+)"') | ForEach-Object {$_.Groups[1].Value})
   if(($actual -join '|') -ne ($expected -join '|')){throw 'Unexpected unrelated-app policy segment'}
   SaveText $f ($s.Substring(0,$a)+"-- Local-only replay excludes the other app's policies.`n"+$s.Substring($b))
-  & supabase db start --agent no
+  if($WithUI) {
+    if(!$WithTopics -or $WithEmbeddings){throw 'Use -WithTopics -WithUI'}
+    $network='rankingwiki-v2-loopback'
+    $networkInfo=(& docker network inspect $network | Out-String) | ConvertFrom-Json
+    $binding=$networkInfo[0].Options.'com.docker.network.bridge.host_binding_ipv4'
+    RequireExit 'Local network check'
+    if($binding -ne '127.0.0.1'){throw 'Expected loopback binding'}
+    $startLog=Join-Path $work 'supabase-start.log'
+    & cmd.exe /d /c "supabase start --network-id $network --agent no -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit > `"$startLog`" 2>&1"
+    if($LASTEXITCODE -ne 0){throw 'Local full stack failed to start (inspect fixture log)'}
+  } else {
+    & supabase db start --agent no
+  }
   RequireExit 'Local schema replay'
   # Only the uniquely named local container can be targeted.
   $name = & docker inspect --format '{{.Name}}' $container
@@ -139,6 +151,44 @@ try {
     RequireExit 'Repeated topic worker'
     $second | Write-Output
     if(($second | ConvertFrom-Json).pending -ne 0){throw 'Repeated topic work'}
+    if($WithUI) {
+      $statusFile=Join-Path $work 'local-status.json'
+      & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"
+      RequireExit 'Local status'
+      $localStatus=[IO.File]::ReadAllText($statusFile) | ConvertFrom-Json
+      Remove-Item -LiteralPath $statusFile
+      if($localStatus.API_URL -notmatch '^http://(127\.0\.0\.1|localhost):55421/?$'){throw 'Unexpected local API URL'}
+      $env:NEXT_PUBLIC_SUPABASE_URL='http://127.0.0.1:55421'
+      $env:NEXT_PUBLIC_SUPABASE_ANON_KEY=$localStatus.ANON_KEY
+      $env:SUPABASE_SERVICE_ROLE_KEY=$localStatus.SERVICE_ROLE_KEY
+      if(!$env:NEXT_PUBLIC_SUPABASE_ANON_KEY -or !$env:SUPABASE_SERVICE_ROLE_KEY){throw 'Local auth keys missing'}
+      $env:NEXT_PUBLIC_SITE_URL='http://127.0.0.1:3047'
+      $env:RANKINGWIKI_V2_ENABLED='1'
+      $env:RW_UI_FIXTURE_CONTAINER=$container
+      $env:ADMIN_BOOTSTRAP_EMAIL=''
+      $env:NEXT_TELEMETRY_DISABLED='1'
+      $env:RW_PLAYWRIGHT_MODULE=Join-Path $env:TEMP 'rankingwiki-v2-browser-tools/node_modules/playwright'
+      $env:RW_CHROME_PATH=Join-Path $env:LOCALAPPDATA 'ms-playwright/chromium-1243/chrome-win64/chrome.exe'
+      if(!(Test-Path $env:RW_PLAYWRIGHT_MODULE) -or !(Test-Path $env:RW_CHROME_PATH)){throw 'Local browser dependencies missing'}
+      if(Get-NetTCPConnection -LocalPort 3047 -State Listen -ErrorAction SilentlyContinue){throw 'Local test port occupied'}
+      $appLog=Join-Path $work 'next-app.log'
+      $appErr=Join-Path $work 'next-app-error.log'
+      $app=Start-Process -FilePath 'node.exe' -ArgumentList @('node_modules/next/dist/bin/next','dev','-H','127.0.0.1','-p','3047') -WorkingDirectory $root -PassThru -RedirectStandardOutput $appLog -RedirectStandardError $appErr
+      try {
+        $ready=$false
+        for($i=0;$i -lt 45;$i++) {
+          if($app.HasExited){throw 'Next app exited'}
+          try {$r=Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:3047/api/v2/browse' -TimeoutSec 5; if($r.StatusCode -eq 200){$ready=$true;break}}catch{}
+          Start-Sleep -Seconds 1
+        }
+        if(!$ready){Get-Content $appErr -Tail 10;throw 'Next app not ready'}
+        & node (Join-Path $root 'scripts/verify-v2-browser.mjs')
+        RequireExit 'Browser authentication and UI integration'
+      } finally {
+        if(!$app.HasExited){& taskkill.exe /PID $app.Id /T /F | Out-Null}
+      }
+    }
+
     & docker cp (Join-Path $root 'tests/v2/topic-withdraw.sql') "${container}:/tmp/topic-withdraw.sql"
     RequireExit 'Copy withdrawal test'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/topic-withdraw.sql
