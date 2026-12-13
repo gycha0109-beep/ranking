@@ -149,7 +149,7 @@ try{
    const jobs=await admin.rpc('v2_question_sources',{p_provider:provider,p_limit:10})
    assert.ifError(jobs.error)
    const job=jobs.data.find(x=>x.version_id===version);assert.ok(job)
-   const saved=await admin.rpc('v2_store_question_suggestion',{p_version:version,p_provider:provider,p_input_hash:job.input_hash,p_lease_token:job.lease_token,p_suggestion:s})
+   const saved=await admin.rpc('v2_store_question_suggestion',{p_version:version,p_provider:provider,p_input_hash:job.input_hash,p_lease:job.lease_token,p_suggestion:s})
    assert.ifError(saved.error);assert.equal(saved.data,true)
    const anonymous=await p.request.get(base+'/api/v2/posts/'+version+'/question-suggestion');assert.equal(anonymous.status(),401)
    const forbidden=await m.request.get(base+'/api/v2/posts/'+version+'/question-suggestion');assert.equal(forbidden.status(),403)

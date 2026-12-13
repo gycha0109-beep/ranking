@@ -10,3 +10,7 @@
 ## Remaining before merge
 - Keep draft PR separate from develop/v2 until targeted and full browser regression are verified. Run database advisors on the isolated stack and extend stale-version/concurrent moderation tests. The historical replay uses temporary compatibility transformations for old migrations; it is not hosted backup/restore validation.
 - All feature switches remain OFF in production. No automatic AI approval. Final deployment, workload testing and actual independent accuracy validation remain separate gates.
+
+## Browser runner recovery
+- Latest Windows log identifies docker inspect child termination at 0xC0000142 (DLL initialization failed). Exact underlying Windows subsystem cause is unconfirmed. Local Next dev browse returned HTTP 200. Reusing a production build made with placeholder public env values is invalid because Next.js inlines NEXT_PUBLIC_* at build time.
+- Corrected the Playwright test's RPC lease argument from p_lease_token to the actual p_lease parameter. Added Linux-compatible replay/cleanup and a dedicated GitHub-hosted Ubuntu browser verification workflow, pinned to the already-tested Supabase CLI 2.82.0 and Playwright 1.66.0. Uses only disposable fixtures; no production credentials or deployment. Targeted suite first, then full regression. Syntax and lint verified locally; Linux execution results pending. Do not merge until green.
