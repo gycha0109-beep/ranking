@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors,[switch]$WithDockerApp)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors,[switch]$WithDockerApp,[switch]$WithRecovery,[switch]$WithLoad)
 $ErrorActionPreference = 'Stop'
 $windowsHost = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
 $root = Split-Path -Parent $PSScriptRoot
@@ -179,6 +179,11 @@ try {
     RequireExit 'Copy browse equivalence'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/browse-equivalence.sql
     RequireExit 'Browse equivalence'
+    if($WithRecovery){
+      if($WithUI -or $WithLoad -or $WithPipeline){throw 'Recovery must run as a separate DB-only fixture'}
+      & (Join-Path $root 'scripts/verify-v2-native-recovery.ps1') -Container $container
+      RequireExit 'Recovery rehearsal'
+    }
     if(!$SafetyUIOnly) {
     & docker cp (Join-Path $root 'tests/v2/community-contract.sql') "${container}:/tmp/community-contract.sql"
     RequireExit 'Copy community contract'
@@ -215,6 +220,13 @@ try {
       $cycleOut | Write-Output
       $stats=$cycleOut | ConvertFrom-Json
       if($stats.state -ne 'ok' -or $stats.embedding.completed -ne 4 -or $stats.topics.completed -ne 0){throw 'Unexpected first cycle counts'}
+    }
+    if($WithLoad){
+      if(!$WithUI -or !$WithDockerApp -or $SafetyUIOnly -or $DiscoveryUIOnly -or $WithPipeline){throw 'Use -WithTopics -WithUI -WithDockerApp -WithLoad'}
+      & docker cp (Join-Path $root 'tests/v2/load-seed.sql') "${container}:/tmp/load-seed.sql"
+      RequireExit 'Copy load seed'
+      & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/load-seed.sql
+      RequireExit 'Seed 10k posts'
     }
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
@@ -280,7 +292,7 @@ try {
           throw 'Next app not ready'
         }
         if($WithDockerApp){ Write-Output 'PASS: production Next.js image connected to isolated Supabase fixture.' }
-        if($SafetyUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --safety-only } elseif($DiscoveryUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --discovery-only } else { & node (Join-Path $root 'scripts/verify-v2-browser.mjs') }
+        if($WithLoad){ & node (Join-Path $root 'scripts/verify-v2-http-load.mjs') } elseif($SafetyUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --safety-only } elseif($DiscoveryUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --discovery-only } else { & node (Join-Path $root 'scripts/verify-v2-browser.mjs') }
         RequireExit 'Browser authentication and UI integration'
       } finally {
         if($WithDockerApp){
@@ -294,6 +306,7 @@ try {
       }
     }
 
+    if($WithLoad){ Write-Output 'PASS: isolated HTTP load fixture.'; return }
     & docker cp (Join-Path $root 'tests/v2/topic-withdraw.sql') "${container}:/tmp/topic-withdraw.sql"
     RequireExit 'Copy withdrawal test'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/topic-withdraw.sql

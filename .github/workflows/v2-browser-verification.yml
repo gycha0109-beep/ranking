@@ -14,7 +14,7 @@ jobs:
   browser:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +39,12 @@ jobs:
       - name: Full Docker production-build browser and SQL regression
         shell: pwsh
         run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -WithSecurityAdvisors -WithDockerApp
+      - name: Independent native database recovery rehearsal
+        shell: pwsh
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithRecovery -WithSecurityAdvisors
+      - name: Docker HTTP read and concurrent publication load
+        shell: pwsh
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -WithDockerApp -WithLoad -WithSecurityAdvisors
       - name: Remove fixture network
         if: always()
         run: docker network rm rankingwiki-v2-loopback
