@@ -14,7 +14,7 @@ USER root
 RUN apt-get update && apt-get install -y --no-install-recommends python3-venv && rm -rf /var/lib/apt/lists/* && python3 -m venv /opt/rw-venv
 ENV PATH="/opt/rw-venv/bin:$PATH" HF_HOME=/opt/rw-model HF_HUB_DISABLE_XET=1
 COPY scripts/v2-worker-requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.10.0 && pip install --no-cache-dir -r /tmp/requirements.txt && pip check
+RUN pip install --no-cache-dir pip==26.3.1 && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu --no-deps torch==2.10.0+cpu && pip install --no-cache-dir -r /tmp/requirements.txt && pip check
 RUN PYTHONPATH=/app/scripts python -c "from benchmark_v2_models import load_model,encode; m,t,p=load_model('e5-ko-v2',False); assert encode(m,t,['ranking fixture'],'query: ',p).shape==(1,384)" && chmod -R a+rX /opt/rw-model
 ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 USER node
