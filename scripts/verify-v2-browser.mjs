@@ -24,6 +24,7 @@ execFileSync('docker',['exec',container,'psql','-U','postgres','-d','postgres','
 const browser=await chromium.launch({headless:true,...(process.env.RW_CHROME_PATH?{executablePath:process.env.RW_CHROME_PATH}:{})})
 const seen=[]
 const discoveryOnly=process.argv.includes('--discovery-only')
+const safetyOnly=process.argv.includes('--safety-only')
 const communityOnly=process.argv.includes('--community-only')
 const writerHandle='ui-writer-'+randomUUID().slice(0,8)
 async function check(label,fn){await fn();seen.push(label);console.log('PASS '+label)}
@@ -32,7 +33,7 @@ async function json(page,endpoint){const r=await page.request.get(base+'/api/v2/
 try{
  const visitor=await browser.newContext({viewport:{width:1440,height:900}})
  const p=await visitor.newPage()
- if(!communityOnly&&!discoveryOnly) {
+ if(!communityOnly&&!discoveryOnly&&!safetyOnly) {
  await check('public home and actual topic preview',async()=>{await p.goto(base+'/v2');await p.getByRole('heading',{name:'세상의 취향을 발견하세요.'}).waitFor();await p.getByText('RPG game · overall preference',{exact:false}).first().waitFor();assert.equal(await p.locator('.rwv2').count(),1);assert.equal(await p.locator('.rw-legacy-header').isVisible(),false);const b=await json(p,'browse');assert.equal(b.posts.length,4);assert.equal(b.topics.length,2)})
  const data=await json(p,'browse')
  const topic=data.topics.find(x=>x.question.intent==='overall preference')
@@ -45,7 +46,7 @@ try{
  await check('actual login and author handle',async()=>{await login(a,authorEmail,'/v2/mine');await a.getByLabel('작성자 이름').fill(writerHandle);await a.getByRole('button',{name:'설정',exact:true}).click();await a.getByText('@'+writerHandle,{exact:true}).waitFor()})
  const reviewer=await browser.newContext({viewport:{width:1440,height:900}})
  const m=await reviewer.newPage()
- if(!communityOnly&&!discoveryOnly) {
+ if(!communityOnly&&!discoveryOnly&&!safetyOnly) {
  await check('editor selects canonical items, reorders and stores draft',async()=>{await a.goto(base+'/v2/create');await a.getByLabel('제목',{exact:true}).fill('UI fixture RPG');await a.getByLabel('평가 기준',{exact:true}).fill('Overall personal preference');await a.getByLabel('항목 이름').fill('Game');await a.getByRole('button',{name:'검색',exact:true}).click();await a.getByRole('button',{name:/Game A ·/}).click();await a.getByLabel('항목 이름').fill('Game');await a.getByRole('button',{name:'검색',exact:true}).click();await a.getByRole('button',{name:/Game B ·/}).click();await a.getByRole('button',{name:'위로',exact:true}).nth(1).click();await a.getByRole('button',{name:'초안 저장',exact:true}).click();await a.waitForURL('**/v2/edit/*');await a.reload();await a.getByLabel('제목',{exact:true}).waitFor();assert.equal(await a.getByLabel('제목',{exact:true}).inputValue(),'UI fixture RPG');assert.ok((await a.locator('.editorrow').first().innerText()).includes('Game B'))})
  const postId=a.url().split('/').at(-1)
  await check('publish requested and private until reviewed',async()=>{await a.getByRole('button',{name:'랭킹 발행하기',exact:true}).click();await a.getByText('발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.',{exact:true}).waitFor();const d=await json(a,'posts/'+postId+'/draft');assert.equal(d.latest_decision,'pending');const b=await json(p,'browse');assert.ok(!b.posts.some(x=>x.id===postId))})
@@ -55,7 +56,7 @@ try{
  await check('fork creates independent draft',async()=>{await a.goto(base+'/v2/post/author-a/games');await a.getByRole('button',{name:/내 순위로 다시 만들기/}).click();await a.waitForURL('**/v2/edit/*');await a.getByLabel('제목',{exact:true}).waitFor();assert.equal(await a.getByLabel('제목',{exact:true}).inputValue(),'Favorite RPG games');assert.notEqual(a.url().split('/').at(-1),postId)})
  await check('hide removes published content immediately',async()=>{await a.goto(base+'/v2/edit/'+postId);await a.getByRole('button',{name:'게시글 숨기기',exact:true}).waitFor();a.once('dialog',d=>d.accept());await a.getByRole('button',{name:'게시글 숨기기',exact:true}).click();await a.getByText('숨김 상태입니다.',{exact:true}).waitFor();const b=await json(p,'browse');assert.ok(!b.posts.some(x=>x.id===postId))})
  }else if(!discoveryOnly){await login(m,reviewerEmail,'/v2/review')}
- if(!discoveryOnly){
+ if(!discoveryOnly&&!safetyOnly){
  await check('follow and bookmark persist across page reload',async()=>{
    await a.goto(base+'/v2/post/author-a/games')
    await a.getByRole('button',{name:'＋ 팔로우',exact:true}).click()
@@ -93,7 +94,7 @@ try{
    await p.getByRole('heading',{name:'댓글 0',exact:true}).waitFor()
  })
  }
- if(!communityOnly){
+ if(!communityOnly&&!safetyOnly){
  await check('item detail, related posts and actual aggregate prefill',async()=>{
    const b=await json(p,'browse')
    const topic=b.topics.find(t=>t.question.intent==='overall preference')
@@ -126,5 +127,67 @@ try{
    assert.equal(r.status(),401)
  })
  }
+ // Assisted review and reports use the same actual browser cookies and disposable Auth/PostgREST.
+ if(!communityOnly&&!discoveryOnly){
+ await check('AI suggestion loads only for owner and requires explicit missing conditions',async()=>{
+   const {readFileSync}=await import('node:fs')
+   const corpus=JSON.parse(readFileSync(new URL('../tests/v2/question-extraction-smoke.json',import.meta.url),'utf8'))
+   const result=JSON.parse(readFileSync(new URL('../tests/v2/question-extraction-smoke-result.json',import.meta.url),'utf8'))
+   const c=corpus.cases[0],s=result.suggestions[0]
+   const slug='assisted-'+randomUUID()
+   async function write(page,endpoint,method,data,extra={}){
+     const r=await page.request.fetch(base+'/api/v2/'+endpoint,{method,headers:{Origin:base,...extra},...(data!==undefined?{data}:{})})
+     assert.ok(r.ok(),endpoint+' HTTP '+r.status());return (await r.json()).data
+   }
+   const id=await write(a,'posts','POST',{slug},{'Idempotency-Key':slug})
+   const rev=await write(a,'posts/'+id+'/draft','PUT',{title:c.title,criteria_text:c.criteria,body:'',locale:'ko-KR',visibility:'public',entries:[{item_id:'11111111-1111-4111-8111-111111111111',label:'Game A'},{item_id:'22222222-2222-4222-8222-222222222222',label:'Game B'}]},{'If-Match':'0'})
+   const published=await write(a,'posts/'+id+'/publish','POST',undefined,{'If-Match':String(rev)})
+   const version=published.version_id
+   assert.equal(await write(m,'moderation/publications/'+version,'PUT',{approve:true}),'approved')
+   const provider='gemini-3.5-flash-lite@question-extract-v1'
+   execFileSync('docker',['exec',container,'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-c',"UPDATE private.v2_author_question_policy SET enabled=true; UPDATE private.v2_question_providers SET enabled=true WHERE provider='"+provider+"';"],{stdio:'ignore'})
+   const jobs=await admin.rpc('v2_question_sources',{p_provider:provider,p_limit:10})
+   assert.ifError(jobs.error)
+   const job=jobs.data.find(x=>x.version_id===version);assert.ok(job)
+   const saved=await admin.rpc('v2_store_question_suggestion',{p_version:version,p_provider:provider,p_input_hash:job.input_hash,p_lease:job.lease_token,p_suggestion:s})
+   assert.ifError(saved.error);assert.equal(saved.data,true)
+   const anonymous=await p.request.get(base+'/api/v2/posts/'+version+'/question-suggestion');assert.equal(anonymous.status(),401)
+   const forbidden=await m.request.get(base+'/api/v2/posts/'+version+'/question-suggestion');assert.equal(forbidden.status(),403)
+   await a.goto(base+'/v2/post/'+writerHandle+'/'+slug)
+   await a.getByRole('button',{name:'AI 분석 결과 불러오기',exact:true}).click()
+   await a.getByText('AI 초안입니다. 원문 근거를 확인하고 잘못된 내용이나 비어 있는 조건을 직접 수정하세요.',{exact:true}).waitFor()
+   assert.equal(await a.getByLabel('비교 대상',{exact:true}).inputValue(),s.question.subject)
+   assert.equal(await a.getByLabel('예산·가격',{exact:true}).inputValue(),'')
+   assert.equal(await a.getByRole('button',{name:'평가 질문 연결',exact:true}).isEnabled(),false)
+   await a.getByRole('checkbox').check()
+   assert.equal(await a.getByRole('button',{name:'평가 질문 연결',exact:true}).isEnabled(),false)
+   await a.getByLabel('비교 대상',{exact:true}).fill('Corrected fixture')
+   assert.equal(await a.getByRole('checkbox').isChecked(),false)
+   await m.goto(base+'/v2/review')
+   await m.getByRole('heading',{name:'평가 질문 검수 대기',exact:true}).waitFor()
+   await m.getByText(version,{exact:true}).waitFor()
+   const q=await json(m,'moderation/question-queue');assert.ok(q.some(x=>x.version_id===version&&x.has_suggestion))
+   // Hide own unconfirmed test post to leave the topic fixture unchanged.
+   await write(a,'posts/'+id+'/hide','POST')
+ })
+ await check('report submission and moderator dismissal via browser',async()=>{
+   await a.goto(base+'/v2/post/author-a/games')
+   await a.getByRole('button',{name:'게시글 신고',exact:true}).click()
+   await a.getByLabel('신고 사유',{exact:true}).selectOption('spam')
+   await a.getByLabel('상세 내용 (선택)',{exact:true}).fill('browser report fixture')
+   await a.getByRole('button',{name:'신고 접수',exact:true}).click()
+   await a.getByText('신고를 접수했습니다. 검수 결과에 따라 처리됩니다.',{exact:true}).waitFor()
+   const denied=await a.request.get(base+'/api/v2/moderation/reports');assert.equal(denied.status(),403)
+   await m.goto(base+'/v2/review')
+   await m.getByLabel('신고 처리 근거',{exact:true}).fill('fixture dismissal')
+   const row=m.locator('.commentrow').filter({hasText:'browser report fixture'})
+   await row.getByRole('button',{name:'기각',exact:true}).click()
+   await m.getByText('처리 결과를 저장했습니다.',{exact:true}).waitFor()
+   assert.equal((await json(m,'moderation/reports')).length,0)
+   await p.goto(base+'/v2/post/author-a/games')
+   await p.getByRole('heading',{name:'Favorite RPG games',exact:true}).waitFor()
+ })
+ }
+
  console.log('BROWSER_AUTH_UI_PASS='+seen.length)
 }finally{await browser.close()}

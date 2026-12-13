@@ -1,0 +1,16 @@
+# Assisted question review and community reports
+
+## Implemented and verified
+- Resumed on feature branch after desktop reconnected. Created the migration filename with installed Supabase CLI 2.82.0; retained this already-tested CLI rather than introducing unrelated upgrade to v3.6.0. Moved the SQL candidate into the migration directory. Only disposable RankingWiki local DBs used.
+- Authors can load current source-grounded stored AI suggestions, review evidence, correct missing conditions, explicitly confirm. Unknown remains blank, editing a field invalidates confirmation. AI never automatically approves/selects a contribution. Provider and author declaration gates remain disabled by default.
+- Moderator question queue lists unconfirmed current public posts. Post and approved-comment reports require login; self-report denied, one report per reporter/target, provisional limit 10 reports/24 hours. Reports are private, do not automatically hide or alter rank. Moderator records decision/reason; hiding applies only to reported current version and uses existing visibility/outbox or comment review path.
+- Full isolated database replay passed twice, including expanded actual saved AI output owner access, unauthorized access, unknown constraints, disabled provider and stale hash, question queue, post report duplicate/permission/hide/retry, pending comment denial, comment report and hide, 10-report limit. Prior storage, semantic, topic, community, discovery, taste and recommendation contracts passed. Core 23/23; TypeScript, changed-file ESLint and production build passed.
+- Expanded real-browser suite includes AI form prefill/unknown/confirmation reset and report submission/review. Full browser runner session ended before scenarios executed, and targeted retry was blocked by tool safety check. Browser tests are written but not verified. Disposable fixture was stopped; existing unrelated Postiz containers untouched. No live inference or hosted DB changes.
+
+## Remaining before merge
+- Keep draft PR separate from develop/v2 until targeted and full browser regression are verified. Run database advisors on the isolated stack and extend stale-version/concurrent moderation tests. The historical replay uses temporary compatibility transformations for old migrations; it is not hosted backup/restore validation.
+- All feature switches remain OFF in production. No automatic AI approval. Final deployment, workload testing and actual independent accuracy validation remain separate gates.
+
+## Browser runner recovery
+- Latest Windows log identifies docker inspect child termination at 0xC0000142 (DLL initialization failed). Exact underlying Windows subsystem cause is unconfirmed. Local Next dev browse returned HTTP 200. Reusing a production build made with placeholder public env values is invalid because Next.js inlines NEXT_PUBLIC_* at build time.
+- Corrected the Playwright test's RPC lease argument from p_lease_token to the actual p_lease parameter. Added Linux-compatible replay/cleanup and a dedicated GitHub-hosted Ubuntu browser verification workflow, pinned to the already-tested Supabase CLI 2.82.0 and Playwright 1.66.0. Uses only disposable fixtures; no production credentials or deployment. Targeted suite first, then full regression. Syntax and lint verified locally; Linux execution results pending. Do not merge until green.

@@ -96,6 +96,9 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
+    if (path[0]==='posts' && path.length===3 && path[2]==='question-suggestion') return {name:'v2_my_question_suggestion',args:{p_version:uuid(path[1])}}
+    if (path[0]==='moderation' && path[1]==='question-queue' && path.length===2) return {name:'v2_question_review_queue',args:{}}
+    if (path[0]==='moderation' && path[1]==='reports' && path.length===2) return {name:'v2_report_queue',args:{}}
     if (path.length===1 && path[0]==='declaration-available') return {name:'v2_declaration_available',args:{},publicRead:true}
     if (path.length===2 && path[0]==='me' && path[1]==='taste-consent') return {name:'v2_taste_consent',args:{}}
     if (path.length===2 && path[0]==='taste-compare') return {name:'v2_compare_taste',args:{p_handle:text(path[1],30,HANDLE)}}
@@ -135,6 +138,14 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     throw new HttpError(404, 'NOT_FOUND')
   }
   sameOrigin(request)
+  if(method==='POST' && path.length===1 && path[0]==='reports'){
+    const b=await jsonBody(request)
+    return {name:'v2_submit_report',args:{p_kind:text(b.kind,12,/^(post|comment)$/),p_target:uuid(b.target),p_reason:text(b.reason,24,/^(spam|abuse|misleading|rights|other)$/),p_detail:text(b.detail??'',1000)},created:true}
+  }
+  if(method==='PUT' && path[0]==='moderation' && path[1]==='reports' && path.length===3){
+    const b=await jsonBody(request)
+    return {name:'v2_resolve_report',args:{p_report:uuid(path[2]),p_decision:text(b.decision,20,/^(dismissed|confirmed|hidden)$/),p_reason:text(b.reason,1000)}}
+  }
   if(method==='PUT' && path.length===2 && path[0]==='me' && path[1]==='taste-consent'){
     const b=await jsonBody(request)
     if(typeof b.enabled!=='boolean') invalid()

@@ -1,7 +1,8 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly)
 $ErrorActionPreference = 'Stop'
+$windowsHost = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
 $root = Split-Path -Parent $PSScriptRoot
 $id = 'rankingwiki-v2-replay-' + [guid]::NewGuid().ToString('N').Substring(0,10)
 $work = Join-Path ([IO.Path]::GetTempPath()) $id
@@ -64,7 +65,11 @@ try {
     RequireExit 'Local network check'
     if($binding -ne '127.0.0.1'){throw 'Expected loopback binding'}
     $startLog=Join-Path $work 'supabase-start.log'
-    & cmd.exe /d /c "supabase start --network-id $network --agent no -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit > `"$startLog`" 2>&1"
+    if($windowsHost) {
+      & cmd.exe /d /c "supabase start --network-id $network --agent no -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit > `"$startLog`" 2>&1"
+    } else {
+      & supabase start --network-id $network --agent no -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit *> $startLog
+    }
     if($LASTEXITCODE -ne 0){throw 'Local full stack failed to start (inspect fixture log)'}
   } else {
     & supabase db start --agent no
@@ -75,6 +80,7 @@ try {
   RequireExit 'Fixture container identity'
   if($name -ne "/$container"){throw 'Unexpected container'}
   $p=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/full-schema-prestate.sql'))
+  if(!$SafetyUIOnly) {
   $s=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/storage_contract.sql'))
   $s=$s -replace '(?m)^BEGIN;\r?\n',''
   $s=ReplaceOnce $s "sanction_type,starts_at,ends_at) VALUES('dddddddd-dddd-4ddd-8ddd-dddddddddddd','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','account_suspension',now(),now()+interval '1 day');" "sanction_type,starts_at,ends_at,reason,admin_note) VALUES('dddddddd-dddd-4ddd-8ddd-dddddddddddd','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','account_suspension',now(),now()+interval '1 day','spam','Synthetic test sanction');"
@@ -105,6 +111,7 @@ try {
   $counts = & docker exec $container psql -U postgres -d postgres -Atc "select count(*) from private.v2_posts; select count(*) from auth.users; select count(*) from private.v2_feature_gate where enabled;"
   RequireExit 'Rollback verification'
   if(($counts -join '|') -ne '0|0|0'){throw 'Unexpected test state or enabled gate'}
+  }
   if($WithEmbeddings) {
     # Commit only synthetic fixtures in this disposable database, never hosted.
     $fixtureText=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/semantic-contract.sql'))
@@ -151,6 +158,7 @@ try {
     RequireExit 'Repeated topic worker'
     $second | Write-Output
     if(($second | ConvertFrom-Json).pending -ne 0){throw 'Repeated topic work'}
+    if(!$SafetyUIOnly) {
     & docker cp (Join-Path $root 'tests/v2/community-contract.sql') "${container}:/tmp/community-contract.sql"
     RequireExit 'Copy community contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/community-contract.sql
@@ -171,6 +179,11 @@ try {
     RequireExit 'Copy free-text search contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/free-text-search-contract.sql
     RequireExit 'Free-text search contract'
+    & docker cp (Join-Path $root 'tests/v2/assisted-reports-contract.sql') "${container}:/tmp/assisted-reports-contract.sql"
+    RequireExit 'Copy assisted reports contract'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/assisted-reports-contract.sql
+    RequireExit 'Assisted reports contract'
+    }
     if($WithPipeline) {
       if($WithUI){throw 'Run pipeline without browser fixture'}
       & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "UPDATE private.v2_embedding_models SET enabled=true WHERE model_key='dragonkue/multilingual-e5-small-ko-v2@fcfc26bf355882620c48df58be112275bd756f50';"
@@ -184,7 +197,11 @@ try {
     }
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
-      & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"
+      if($windowsHost) {
+        & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul"
+      } else {
+        & supabase status -o json --agent no 2>$null | Set-Content -LiteralPath $statusFile -Encoding utf8
+      }
       RequireExit 'Local status'
       $localStatus=[IO.File]::ReadAllText($statusFile) | ConvertFrom-Json
       Remove-Item -LiteralPath $statusFile
@@ -198,13 +215,17 @@ try {
       $env:RW_UI_FIXTURE_CONTAINER=$container
       $env:ADMIN_BOOTSTRAP_EMAIL=''
       $env:NEXT_TELEMETRY_DISABLED='1'
-      $env:RW_PLAYWRIGHT_MODULE=Join-Path $env:TEMP 'rankingwiki-v2-browser-tools/node_modules/playwright'
-      $env:RW_CHROME_PATH=Join-Path $env:LOCALAPPDATA 'ms-playwright/chromium-1243/chrome-win64/chrome.exe'
-      if(!(Test-Path $env:RW_PLAYWRIGHT_MODULE) -or !(Test-Path $env:RW_CHROME_PATH)){throw 'Local browser dependencies missing'}
-      if(Get-NetTCPConnection -LocalPort 3047 -State Listen -ErrorAction SilentlyContinue){throw 'Local test port occupied'}
+      if($windowsHost) {
+        $env:RW_PLAYWRIGHT_MODULE=Join-Path $env:TEMP 'rankingwiki-v2-browser-tools/node_modules/playwright'
+        $env:RW_CHROME_PATH=Join-Path $env:LOCALAPPDATA 'ms-playwright/chromium-1243/chrome-win64/chrome.exe'
+      }
+      if(!$env:RW_PLAYWRIGHT_MODULE -or !(Test-Path $env:RW_PLAYWRIGHT_MODULE)){throw 'Local browser dependencies missing'}
+      if($env:RW_CHROME_PATH -and !(Test-Path $env:RW_CHROME_PATH)){throw 'Local Chromium missing'}
+      $portCheck=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,3047)
+      try { $portCheck.Start() } catch { throw 'Local test port occupied' } finally { $portCheck.Stop() }
       $appLog=Join-Path $work 'next-app.log'
       $appErr=Join-Path $work 'next-app-error.log'
-      $app=Start-Process -FilePath 'node.exe' -ArgumentList @('node_modules/next/dist/bin/next','dev','-H','127.0.0.1','-p','3047') -WorkingDirectory $root -PassThru -RedirectStandardOutput $appLog -RedirectStandardError $appErr
+      $app=Start-Process -FilePath 'node' -ArgumentList @('node_modules/next/dist/bin/next','dev','-H','127.0.0.1','-p','3047') -WorkingDirectory $root -PassThru -RedirectStandardOutput $appLog -RedirectStandardError $appErr
       try {
         $ready=$false
         for($i=0;$i -lt 45;$i++) {
@@ -213,10 +234,13 @@ try {
           Start-Sleep -Seconds 1
         }
         if(!$ready){Get-Content $appErr -Tail 10;throw 'Next app not ready'}
-        if($DiscoveryUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --discovery-only } else { & node (Join-Path $root 'scripts/verify-v2-browser.mjs') }
+        if($SafetyUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --safety-only } elseif($DiscoveryUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --discovery-only } else { & node (Join-Path $root 'scripts/verify-v2-browser.mjs') }
         RequireExit 'Browser authentication and UI integration'
       } finally {
-        if(!$app.HasExited){& taskkill.exe /PID $app.Id /T /F | Out-Null}
+        if(!$app.HasExited){
+          if($windowsHost){ & taskkill.exe /PID $app.Id /T /F | Out-Null }
+          else { & pkill -TERM -P $app.Id; Stop-Process -Id $app.Id -ErrorAction SilentlyContinue }
+        }
       }
     }
 
@@ -251,7 +275,7 @@ try {
     if($state -ne 'provisional'){throw 'Expected provisional state after withdrawal'}
     Write-Output 'PASS: publish, confirmed topic, author selection, actual JS snapshot, stale rejection, withdrawal, recomputation.'
   }
-  Write-Output 'PASS: RankingWiki-only historical replay and full-schema storage contract.'
+  if($SafetyUIOnly){ Write-Output 'PASS: targeted browser fixture replay.' } else { Write-Output 'PASS: RankingWiki-only historical replay and full-schema storage contract.' }
 } finally {
   Set-Location $previous
   if(Test-Path $work){

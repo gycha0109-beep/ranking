@@ -59,6 +59,36 @@ BEGIN
  EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
 END $$;
 RESET ROLE;
+UPDATE private.v2_author_question_policy SET enabled=true;
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',true);
+DO $$ DECLARE j jsonb; BEGIN
+ j:=public.v2_my_question_suggestion(current_setting('rw.test.version')::uuid);
+ ASSERT j->>'state'='suggested';
+ ASSERT j->'suggestion'=current_setting('rw.test.suggestion')::jsonb;
+ BEGIN PERFORM public.v2_declare_question(current_setting('rw.test.version')::uuid,j->'suggestion'->'question'); RAISE EXCEPTION 'unknown accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM public.v2_question_review_queue(); RAISE EXCEPTION 'unauthorized queue'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
+SELECT set_config('request.jwt.claim.sub','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',true);
+DO $$ BEGIN
+ BEGIN PERFORM public.v2_my_question_suggestion(current_setting('rw.test.version')::uuid); RAISE EXCEPTION 'other owner accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
+SELECT set_config('request.jwt.claim.sub','cccccccc-cccc-4ccc-8ccc-cccccccccccc',true);
+DO $$ BEGIN
+ ASSERT jsonb_array_length(public.v2_question_review_queue())=1;
+ ASSERT (public.v2_question_review_queue()->0->>'has_suggestion')::boolean;
+END $$;
+RESET ROLE;
+UPDATE private.v2_question_providers SET enabled=false WHERE provider=current_setting('rw.test.provider');
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',true);
+DO $$ BEGIN ASSERT public.v2_my_question_suggestion(current_setting('rw.test.version')::uuid)->>'state'='pending'; END $$;
+RESET ROLE;
+UPDATE private.v2_question_providers SET enabled=true WHERE provider=current_setting('rw.test.provider');
+UPDATE private.v2_semantic_suggestions SET input_hash='stale' WHERE version_id=current_setting('rw.test.version')::uuid;
+SET LOCAL ROLE authenticated;
+DO $$ BEGIN ASSERT public.v2_my_question_suggestion(current_setting('rw.test.version')::uuid)->>'state'='pending'; END $$;
+RESET ROLE;
 DO $$ BEGIN
  ASSERT (SELECT count(*) FROM private.v2_semantic_suggestions)=1;
  ASSERT (SELECT count(*) FROM private.v2_verified_questions)=0;
