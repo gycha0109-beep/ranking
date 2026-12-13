@@ -1,0 +1,45 @@
+name: V2 worker runtime verification
+on:
+  push:
+    branches: [develop/v2]
+    paths:
+      - 'scripts/v2-*'
+      - 'scripts/benchmark_v2_models.py'
+      - 'scripts/verify-v2-full-schema.ps1'
+      - 'Dockerfile.v2-worker*'
+      - 'compose.v2-workers.yml'
+      - 'src/lib/v2/aggregate-core.ts'
+      - 'supabase/migrations/**'
+      - 'tests/v2/**'
+      - '.github/workflows/v2-worker-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rankingwiki-v2-workers-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v3
+        with:
+          version: '2.82.0'
+      - run: npm ci
+      - run: python3 tests/v2/runtime-contract.py
+      - name: Validate disabled-by-default configuration
+        run: docker compose -f compose.v2-workers.yml config --quiet
+      - name: Isolated network
+        run: docker network create --driver bridge --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 rankingwiki-v2-loopback
+      - name: Real CPU inference and ranking containers against disposable database
+        shell: pwsh
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithWorkerDocker -WithSecurityAdvisors
+      - name: Remove test network
+        if: always()
+        run: docker network rm rankingwiki-v2-loopback

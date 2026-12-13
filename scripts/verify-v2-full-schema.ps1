@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors,[switch]$WithDockerApp,[switch]$WithRecovery,[switch]$WithLoad)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors,[switch]$WithDockerApp,[switch]$WithRecovery,[switch]$WithLoad,[switch]$WithWorkerRuntime,[switch]$WithWorkerDocker)
 $ErrorActionPreference = 'Stop'
 $windowsHost = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
 $root = Split-Path -Parent $PSScriptRoot
@@ -57,7 +57,7 @@ try {
   $actual=@([regex]::Matches($segment,'ALTER POLICY "([^"]+)"') | ForEach-Object {$_.Groups[1].Value})
   if(($actual -join '|') -ne ($expected -join '|')){throw 'Unexpected unrelated-app policy segment'}
   SaveText $f ($s.Substring(0,$a)+"-- Local-only replay excludes the other app's policies.`n"+$s.Substring($b))
-  if($WithUI) {
+  if($WithUI -or $WithWorkerDocker) {
     if(!$WithTopics -or $WithEmbeddings){throw 'Use -WithTopics -WithUI'}
     $network='rankingwiki-v2-loopback'
     $networkInfo=(& docker network inspect $network | Out-String) | ConvertFrom-Json
@@ -209,6 +209,68 @@ try {
     RequireExit 'Copy assisted reports contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/assisted-reports-contract.sql
     RequireExit 'Assisted reports contract'
+    }
+    if($WithWorkerDocker){
+      if($WithUI -or $WithPipeline -or $WithWorkerRuntime -or $WithLoad -or $WithRecovery -or $SafetyUIOnly){throw 'Use an independent worker Docker fixture'}
+      $statusFile=Join-Path $work 'worker-status.json'
+      if($windowsHost){ & cmd.exe /d /c "supabase status -o json --agent no > `"$statusFile`" 2>nul" }
+      else { & supabase status -o json --agent no 2>$null | Set-Content -LiteralPath $statusFile -Encoding utf8 }
+      RequireExit 'Worker local status'
+      $localStatus=[IO.File]::ReadAllText($statusFile)|ConvertFrom-Json
+      Remove-Item -LiteralPath $statusFile
+      if($localStatus.API_URL -notmatch '^http://(127\.0\.0\.1|localhost):55421/?$' -or !$localStatus.SERVICE_ROLE_KEY){throw 'Local worker endpoint missing'}
+      $secret=Join-Path $work 'worker-fixture-key'
+      SaveText $secret $localStatus.SERVICE_ROLE_KEY
+      # Synthetic local key only. No hosted secret or Docker socket is mounted.
+      if(!$windowsHost){ & chmod 644 $secret; RequireExit 'Fixture key permissions' }
+      $kong="supabase_kong_$id"
+      if((& docker inspect --format '{{.Name}}' $kong) -ne "/$kong"){throw 'Wrong Kong fixture'}
+      $tag="rankingwiki-v2-worker-test:$id"
+      try{
+        & docker build --target embedding -f (Join-Path $root 'Dockerfile.v2-worker') -t $tag $root
+        RequireExit 'CPU worker image build'
+        & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "UPDATE private.v2_embedding_models SET enabled=true WHERE model_key='dragonkue/multilingual-e5-small-ko-v2@fcfc26bf355882620c48df58be112275bd756f50'; DELETE FROM private.v2_topic_snapshots;"
+        RequireExit 'Worker fixture preparation'
+        foreach($batch in @(1,2)){
+          foreach($role in @('embedding','topic')){
+            $out=& docker run --rm --network "container:$kong" --read-only --tmpfs /tmp:rw,noexec,nosuid,size=128m,mode=1777 --cap-drop ALL --security-opt no-new-privileges --cpus 2 --memory 2g --mount "type=bind,src=$secret,dst=/run/secrets/rw_service_key,readonly" -e RW_V2_RUNTIME_ENABLED=1 -e RW_V2_LOCAL_RUNTIME_TEST=1 -e RW_V2_SUPABASE_URL=http://127.0.0.1:8000 $tag --role $role --once
+            RequireExit 'Container worker HTTP cycle'
+            $out|Write-Output
+            $stats=$out|ConvertFrom-Json
+            $expected=if($batch -eq 2){0}elseif($role -eq 'embedding'){4}else{2}
+            if($stats.state -ne 'ok' -or $stats.completed -ne $expected){throw 'Unexpected worker Docker batch'}
+          }
+        }
+        $state=& docker exec $container psql -U postgres -d postgres -Atc "select count(*) from private.v2_version_embeddings; select count(*) from private.v2_topic_snapshots;"
+        RequireExit 'Container worker DB state'
+        if(($state -join '|') -ne '4|2'){throw 'Worker DB state mismatch'}
+        Write-Output 'PASS: Docker CPU model and ranking worker through real HTTP RPC, repeat idempotence.'
+      }finally{
+        Remove-Item -LiteralPath $secret -ErrorAction SilentlyContinue
+        & docker image rm $tag | Out-Null
+      }
+    }
+    if($WithWorkerRuntime){
+      if($WithUI -or $WithPipeline -or $WithLoad -or $WithRecovery){throw 'Runtime rehearsal needs its own disposable DB'}
+      & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "UPDATE private.v2_embedding_models SET enabled=true WHERE model_key='dragonkue/multilingual-e5-small-ko-v2@fcfc26bf355882620c48df58be112275bd756f50'; DELETE FROM private.v2_topic_snapshots;"
+      RequireExit 'Prepare isolated runtime fixture'
+      $runtime=Join-Path $root 'scripts/v2-runtime.py'
+      foreach($role in @('embedding','topic')){
+        $out=& python $runtime --role $role --once --fixture-container $container
+        RequireExit 'Runtime worker'
+        $out|Write-Output
+        $stats=$out|ConvertFrom-Json
+        $expected=if($role -eq 'embedding'){4}else{2}
+        if($stats.state -ne 'ok' -or $stats.completed -ne $expected){throw 'Unexpected runtime first batch'}
+      }
+      foreach($role in @('embedding','topic')){
+        $out=& python $runtime --role $role --once --fixture-container $container
+        RequireExit 'Runtime repeat'
+        $out|Write-Output
+        $stats=$out|ConvertFrom-Json
+        if($stats.state -ne 'ok' -or $stats.completed -ne 0){throw 'Duplicate runtime work'}
+      }
+      Write-Output 'PASS: independent runtime roles, actual embeddings and topic rebuild, idempotent rerun.'
     }
     if($WithPipeline) {
       if($WithUI){throw 'Run pipeline without browser fixture'}
