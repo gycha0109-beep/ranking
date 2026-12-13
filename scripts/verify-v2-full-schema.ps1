@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors,[switch]$WithDockerApp)
 $ErrorActionPreference = 'Stop'
 $windowsHost = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
 $root = Split-Path -Parent $PSScriptRoot
@@ -232,21 +232,50 @@ try {
       if($env:RW_CHROME_PATH -and !(Test-Path $env:RW_CHROME_PATH)){throw 'Local Chromium missing'}
       $portCheck=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,3047)
       try { $portCheck.Start() } catch { throw 'Local test port occupied' } finally { $portCheck.Stop() }
-      $appLog=Join-Path $work 'next-app.log'
-      $appErr=Join-Path $work 'next-app-error.log'
-      $app=Start-Process -FilePath 'node' -ArgumentList @('node_modules/next/dist/bin/next','dev','-H','127.0.0.1','-p','3047') -WorkingDirectory $root -PassThru -RedirectStandardOutput $appLog -RedirectStandardError $appErr
+      $app=$null
+      $dockerApp="rankingwiki-v2-app-$id"
+      $image="rankingwiki-v2-test:$id"
       try {
+        if($WithDockerApp){
+          # Archive only committed source; no host env, build caches or credentials.
+          $context=Join-Path $work 'app-source'
+          New-Item -ItemType Directory -Path $context | Out-Null
+          $archive=Join-Path $work 'source.tar'
+          & git -C $root archive --format=tar --output=$archive HEAD
+          RequireExit 'Archive committed app'
+          & tar -xf $archive -C $context
+          RequireExit 'Extract app context'
+          & docker build -f (Join-Path $context 'Dockerfile.v2-test') --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY -t $image $context
+          RequireExit 'Docker production build'
+          $env:RW_FIXTURE_KONG="supabase_kong_$id"
+          $env:RANKINGWIKI_V2_RF1_ENABLED='0'
+          $env:RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED='0'
+          & docker run -d --name $dockerApp --label "rankingwiki.fixture=$id" --network $network -p 127.0.0.1:3047:3047 --cap-drop ALL --security-opt no-new-privileges --env NEXT_PUBLIC_SUPABASE_URL --env NEXT_PUBLIC_SUPABASE_ANON_KEY --env NEXT_PUBLIC_SITE_URL --env SUPABASE_SERVICE_ROLE_KEY --env RANKINGWIKI_V2_ENABLED --env RANKINGWIKI_V2_RF1_ENABLED --env RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED --env RW_FIXTURE_KONG --env ADMIN_BOOTSTRAP_EMAIL $image
+          RequireExit 'Start Docker app'
+        } else {
+          $appLog=Join-Path $work 'next-app.log'
+          $appErr=Join-Path $work 'next-app-error.log'
+          $app=Start-Process -FilePath 'node' -ArgumentList @('node_modules/next/dist/bin/next','dev','-H','127.0.0.1','-p','3047') -WorkingDirectory $root -PassThru -RedirectStandardOutput $appLog -RedirectStandardError $appErr
+        }
         $ready=$false
         for($i=0;$i -lt 45;$i++) {
-          if($app.HasExited){throw 'Next app exited'}
+          if($app -and $app.HasExited){throw 'Next app exited'}
           try {$r=Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:3047/api/v2/browse' -TimeoutSec 5; if($r.StatusCode -eq 200){$ready=$true;break}}catch{}
           Start-Sleep -Seconds 1
         }
-        if(!$ready){Get-Content $appErr -Tail 10;throw 'Next app not ready'}
+        if(!$ready){
+          if($WithDockerApp){ & docker logs --tail 30 $dockerApp } else { Get-Content $appErr -Tail 10 }
+          throw 'Next app not ready'
+        }
+        if($WithDockerApp){ Write-Output 'PASS: production Next.js image connected to isolated Supabase fixture.' }
         if($SafetyUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --safety-only } elseif($DiscoveryUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --discovery-only } else { & node (Join-Path $root 'scripts/verify-v2-browser.mjs') }
         RequireExit 'Browser authentication and UI integration'
       } finally {
-        if(!$app.HasExited){
+        if($WithDockerApp){
+          $owner=& docker inspect --format '{{index .Config.Labels "rankingwiki.fixture"}}' $dockerApp 2>$null
+          if($LASTEXITCODE -eq 0 -and $owner -eq $id){ & docker rm -f $dockerApp | Out-Null }
+          & docker image rm $image 2>$null | Out-Null
+        } elseif($app -and !$app.HasExited){
           if($windowsHost){ & taskkill.exe /PID $app.Id /T /F | Out-Null }
           else { & pkill -TERM -P $app.Id; Stop-Process -Id $app.Id -ErrorAction SilentlyContinue }
         }

@@ -1,0 +1,14 @@
+.git
+.env*
+**/.env*
+node_modules
+.next
+out
+coverage
+**/__pycache__
+supabase/.temp
+supabase/.branches
+supabase/config.toml
+*.log
+*.pem
+*.key

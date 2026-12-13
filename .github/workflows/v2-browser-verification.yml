@@ -36,9 +36,9 @@ jobs:
       - name: Targeted assisted review and report browser tests
         shell: pwsh
         run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -SafetyUIOnly
-      - name: Full browser and SQL regression
+      - name: Full Docker production-build browser and SQL regression
         shell: pwsh
-        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -WithSecurityAdvisors
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -WithSecurityAdvisors -WithDockerApp
       - name: Remove fixture network
         if: always()
         run: docker network rm rankingwiki-v2-loopback
