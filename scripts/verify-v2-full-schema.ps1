@@ -171,6 +171,10 @@ try {
     RequireExit 'Copy free-text search contract'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/free-text-search-contract.sql
     RequireExit 'Free-text search contract'
+    & docker cp (Join-Path $root 'tests/v2/assisted-reports-contract.sql') "${container}:/tmp/assisted-reports-contract.sql"
+    RequireExit 'Copy assisted reports contract'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/assisted-reports-contract.sql
+    RequireExit 'Assisted reports contract'
     if($WithPipeline) {
       if($WithUI){throw 'Run pipeline without browser fixture'}
       & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "UPDATE private.v2_embedding_models SET enabled=true WHERE model_key='dragonkue/multilingual-e5-small-ko-v2@fcfc26bf355882620c48df58be112275bd756f50';"
