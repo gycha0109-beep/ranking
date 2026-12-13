@@ -32,7 +32,7 @@ SELECT 'V2 SECURITY CATALOG PASS' AS result;
 -- Fail closed when a new endpoint widens the anonymous or worker boundary.
 DO $$
 DECLARE
- anonymous_read text[]:=ARRAY['v2_browse','v2_community_counts','v2_declaration_available','v2_get_item','v2_get_public_post','v2_get_topic','v2_list_author_posts','v2_list_comments','v2_related_posts','v2_suggest_items','v2_topic_item_labels'];
+ anonymous_read text[]:=ARRAY['v2_browse','v2_community_counts','v2_declaration_available','v2_get_item','v2_get_public_post','v2_get_topic','v2_home_visuals','v2_list_author_posts','v2_list_comments','v2_related_posts','v2_suggest_items','v2_topic_item_labels'];
  workers text[]:=ARRAY['v2_claim_semantic_job','v2_commit_topic_snapshot','v2_complete_semantic_job','v2_fail_semantic_job','v2_find_semantic_candidates','v2_get_topic_work','v2_pending_topics','v2_question_sources','v2_reconcile_semantic_jobs','v2_release_question_claim','v2_search_embedding','v2_store_question_suggestion'];
 BEGIN
  ASSERT NOT EXISTS (

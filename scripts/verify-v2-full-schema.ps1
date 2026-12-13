@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors,[switch]$WithDockerApp,[switch]$WithRecovery,[switch]$WithLoad,[switch]$WithWorkerRuntime,[switch]$WithWorkerDocker)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors,[switch]$WithDockerApp,[switch]$WithRecovery,[switch]$WithLoad,[switch]$WithWorkerRuntime,[switch]$WithWorkerDocker,[switch]$Preview)
 $ErrorActionPreference = 'Stop'
 $windowsHost = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
 $root = Split-Path -Parent $PSScriptRoot
@@ -9,6 +9,8 @@ $work = Join-Path ([IO.Path]::GetTempPath()) $id
 $container = "supabase_db_$id"
 $utf8 = [Text.UTF8Encoding]::new($false)
 $previous = Get-Location
+$keepPreview=$false
+if($Preview -and (!$WithTopics -or !$WithUI -or !$WithDockerApp -or $WithLoad -or $WithPipeline -or $WithWorkerDocker -or $WithRecovery -or $SafetyUIOnly -or $DiscoveryUIOnly)){throw 'Use -WithTopics -WithUI -WithDockerApp -Preview'}
 function SaveText([string]$Path,[string]$Value) {
   [IO.File]::WriteAllText($Path,$Value.Replace("`r`n","`n"),$utf8)
 }
@@ -183,6 +185,10 @@ try {
     RequireExit 'Copy proposal review test'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/proposal-review-contract.sql
     RequireExit 'Proposal review test'
+    & docker cp (Join-Path $root 'tests/v2/home-visuals-contract.sql') "${container}:/tmp/home-visuals-contract.sql"
+    RequireExit 'Copy home visuals test'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/home-visuals-contract.sql
+    RequireExit 'Home visuals test'
     if($WithRecovery){
       if($WithUI -or $WithLoad -or $WithPipeline){throw 'Recovery must run as a separate DB-only fixture'}
       & (Join-Path $root 'scripts/verify-v2-native-recovery.ps1') -Container $container
@@ -294,6 +300,14 @@ try {
       & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/load-seed.sql
       RequireExit 'Seed 10k posts'
     }
+    if($Preview){
+      & docker cp (Join-Path $root 'tests/v2/design-preview-seed.sql') "${container}:/tmp/design-preview-seed.sql"
+      RequireExit 'Copy design preview content'
+      & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/design-preview-seed.sql
+      RequireExit 'Seed synthetic design preview'
+      & node $worker --fixture-container $container
+      RequireExit 'Build design preview snapshots'
+    }
     if($WithUI) {
       $statusFile=Join-Path $work 'local-status.json'
       if($windowsHost) {
@@ -338,9 +352,10 @@ try {
           & docker build -f (Join-Path $context 'Dockerfile.v2-test') --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY -t $image $context
           RequireExit 'Docker production build'
           $env:RW_FIXTURE_KONG="supabase_kong_$id"
+          $env:RW_V2_VISUAL_PREVIEW=if($Preview){'1'}else{'0'}
           $env:RANKINGWIKI_V2_RF1_ENABLED='0'
           $env:RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED='0'
-          & docker run -d --name $dockerApp --label "rankingwiki.fixture=$id" --network $network -p 127.0.0.1:3047:3047 --cap-drop ALL --security-opt no-new-privileges --env NEXT_PUBLIC_SUPABASE_URL --env NEXT_PUBLIC_SUPABASE_ANON_KEY --env NEXT_PUBLIC_SITE_URL --env SUPABASE_SERVICE_ROLE_KEY --env RANKINGWIKI_V2_ENABLED --env RANKINGWIKI_V2_RF1_ENABLED --env RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED --env RW_FIXTURE_KONG --env ADMIN_BOOTSTRAP_EMAIL $image
+          & docker run -d --name $dockerApp --label "rankingwiki.fixture=$id" --network $network -p 127.0.0.1:3047:3047 --cap-drop ALL --security-opt no-new-privileges --env NEXT_PUBLIC_SUPABASE_URL --env NEXT_PUBLIC_SUPABASE_ANON_KEY --env NEXT_PUBLIC_SITE_URL --env SUPABASE_SERVICE_ROLE_KEY --env RANKINGWIKI_V2_ENABLED --env RANKINGWIKI_V2_RF1_ENABLED --env RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED --env RW_FIXTURE_KONG --env RW_V2_VISUAL_PREVIEW --env ADMIN_BOOTSTRAP_EMAIL $image
           RequireExit 'Start Docker app'
         } else {
           $appLog=Join-Path $work 'next-app.log'
@@ -358,10 +373,15 @@ try {
           throw 'Next app not ready'
         }
         if($WithDockerApp){ Write-Output 'PASS: production Next.js image connected to isolated Supabase fixture.' }
+        if($Preview){
+          $keepPreview=$true
+          Write-Output "PREVIEW_READY http://127.0.0.1:3047/v2 fixture=$id"
+          return
+        }
         if($WithLoad){ & node (Join-Path $root 'scripts/verify-v2-http-load.mjs') } elseif($SafetyUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --safety-only } elseif($DiscoveryUIOnly){ & node (Join-Path $root 'scripts/verify-v2-browser.mjs') --discovery-only } else { & node (Join-Path $root 'scripts/verify-v2-browser.mjs') }
         RequireExit 'Browser authentication and UI integration'
       } finally {
-        if($WithDockerApp){
+        if($WithDockerApp -and !$keepPreview){
           $owner=& docker inspect --format '{{index .Config.Labels "rankingwiki.fixture"}}' $dockerApp 2>$null
           if($LASTEXITCODE -eq 0 -and $owner -eq $id){ & docker rm -f $dockerApp | Out-Null }
           & docker image rm $image 2>$null | Out-Null
@@ -407,7 +427,7 @@ try {
   if($SafetyUIOnly){ Write-Output 'PASS: targeted browser fixture replay.' } else { Write-Output 'PASS: RankingWiki-only historical replay and full-schema storage contract.' }
 } finally {
   Set-Location $previous
-  if(Test-Path $work){
+  if((Test-Path $work) -and !$keepPreview){
     # The generated project ID is never a real user project.
     & supabase stop --project-id $id --no-backup --agent no
     if($LASTEXITCODE -ne 0){Write-Warning "Check local fixture cleanup: $id"}

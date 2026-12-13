@@ -96,6 +96,18 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
+    if (path.length===1 && path[0]==='home-visuals') {
+      const query=new URL(request.url).searchParams
+      const ids=(key:string,max:number)=>{
+        const raw=query.get(key)??''
+        if(!raw)return []
+        if(raw.length>37*max)invalid()
+        const list=raw.split(',')
+        if(list.length>max)invalid()
+        return [...new Set(list.map(uuid))]
+      }
+      return {name:'v2_home_visuals',args:{p_versions:ids('versions',24),p_topics:ids('topics',6)},publicRead:true}
+    }
     if (path[0]==='posts' && path.length===3 && path[2]==='question-suggestion') return {name:'v2_my_question_suggestion',args:{p_version:uuid(path[1])}}
     if (path[0]==='moderation' && path[1]==='question-queue' && path.length===2) return {name:'v2_question_review_queue',args:{}}
     if (path[0]==='moderation' && path[1]==='item-proposals' && path.length===2) return {name:'v2_item_proposal_queue',args:{}}

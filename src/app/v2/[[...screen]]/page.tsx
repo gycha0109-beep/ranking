@@ -13,5 +13,5 @@ export default async function Page({params,searchParams}: {params:Promise<{scree
     (['topic','profile','edit','item','create-topic'].includes(view)&&screen.length===2) || (view==='post'&&screen.length===3))) notFound()
   const query=(await searchParams).q
   const initialQuery=typeof query==="string"?query.slice(0,200):""
-  return <Workspace key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery}/>
+  return <Workspace key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/>
 }
