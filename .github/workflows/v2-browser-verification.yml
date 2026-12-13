@@ -1,5 +1,7 @@
 name: V2 isolated browser verification
 on:
+  push:
+    branches: [develop/v2]
   pull_request:
     branches: [develop/v2]
   workflow_dispatch:
@@ -36,7 +38,7 @@ jobs:
         run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -SafetyUIOnly
       - name: Full browser and SQL regression
         shell: pwsh
-        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -WithSecurityAdvisors
       - name: Remove fixture network
         if: always()
         run: docker network rm rankingwiki-v2-loopback

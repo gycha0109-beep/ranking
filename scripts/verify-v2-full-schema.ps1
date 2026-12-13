@@ -1,6 +1,6 @@
 # Rebuild a disposable RankingWiki-only development schema and exercise V2 storage.
 # No hosted DB URLs, linked project or credentials are used.
-param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly)
+param([switch]$WithEmbeddings,[switch]$WithTopics,[switch]$WithUI,[switch]$DiscoveryUIOnly,[switch]$WithPipeline,[switch]$SafetyUIOnly,[switch]$WithSecurityAdvisors)
 $ErrorActionPreference = 'Stop'
 $windowsHost = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
 $root = Split-Path -Parent $PSScriptRoot
@@ -79,6 +79,15 @@ try {
   $name = & docker inspect --format '{{.Name}}' $container
   RequireExit 'Fixture container identity'
   if($name -ne "/$container"){throw 'Unexpected container'}
+  & docker cp (Join-Path $root 'tests/v2/security-catalog.sql') "${container}:/tmp/security-catalog.sql"
+  RequireExit 'Copy V2 security catalog'
+  & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/security-catalog.sql
+  RequireExit 'V2 security catalog'
+  if($WithSecurityAdvisors){
+    & supabase db advisors --local --type security --level warn --fail-on warn --agent no
+    RequireExit 'Local security advisors'
+    Write-Output 'PASS: local security advisor warning/error gate.'
+  }
   $p=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/full-schema-prestate.sql'))
   if(!$SafetyUIOnly) {
   $s=[IO.File]::ReadAllText((Join-Path $root 'tests/v2/storage_contract.sql'))
