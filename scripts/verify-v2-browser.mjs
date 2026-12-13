@@ -129,6 +129,34 @@ try{
  }
  // Assisted review and reports use the same actual browser cookies and disposable Auth/PostgREST.
  if(!communityOnly&&!discoveryOnly){
+ await check('moderator resolves an actual proposed item in the browser',async()=>{
+   const slug='proposal-'+randomUUID()
+   async function write(page,endpoint,method,data,extra={}){
+     const r=await page.request.fetch(base+'/api/v2/'+endpoint,{method,headers:{Origin:base,...extra},...(data!==undefined?{data}:{})})
+     assert.ok(r.ok(),endpoint+' HTTP '+r.status());return (await r.json()).data
+   }
+   const q=await write(a,'items/proposals','POST',{label:'Browser Game A alias',type:'game',discriminator:'same edition'})
+   const id=await write(a,'posts','POST',{slug},{'Idempotency-Key':slug})
+   const rev=await write(a,'posts/'+id+'/draft','PUT',{title:'Browser alias fixture',criteria_text:'Personal preference',body:'',locale:'ko-KR',visibility:'public',entries:[{proposal_id:q,label:'Browser Game A alias'},{item_id:'22222222-2222-4222-8222-222222222222',label:'Game B'}]},{'If-Match':'0'})
+   const pub=await write(a,'posts/'+id+'/publish','POST',undefined,{'If-Match':String(rev)})
+   assert.equal((await a.request.get(base+'/api/v2/moderation/item-proposals')).status(),403)
+   assert.equal((await p.request.get(base+'/api/v2/moderation/item-proposals')).status(),401)
+   await m.goto(base+'/v2/review')
+   const row=m.locator('.commentrow').filter({has:m.getByRole('heading',{name:'Browser Game A alias',exact:true})})
+   await row.getByLabel('기존 항목 검색').fill('Game A')
+   await row.getByRole('button',{name:'검색',exact:true}).click()
+   await row.getByRole('button',{name:'Game A (game)',exact:true}).click()
+   await row.getByLabel('검수 근거').fill('Same canonical game and edition')
+   m.once('dialog',d=>d.accept())
+   await row.getByRole('button',{name:'동일 항목으로 연결',exact:true}).click()
+   await row.waitFor({state:'detached'})
+   assert.ok(!(await json(m,'moderation/item-proposals')).some(x=>x.id===q))
+   assert.equal(await write(m,'moderation/publications/'+pub.version_id,'PUT',{approve:true}),'approved')
+   const post=await json(p,'users/'+writerHandle+'/posts/'+slug)
+   assert.equal(post.entries[0].item_id,'11111111-1111-4111-8111-111111111111')
+   assert.equal(post.entries[0].unresolved,false)
+   await write(a,'posts/'+id+'/hide','POST')
+ })
  await check('AI suggestion loads only for owner and requires explicit missing conditions',async()=>{
    const {readFileSync}=await import('node:fs')
    const corpus=JSON.parse(readFileSync(new URL('../tests/v2/question-extraction-smoke.json',import.meta.url),'utf8'))

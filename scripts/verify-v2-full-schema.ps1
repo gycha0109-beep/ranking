@@ -179,6 +179,10 @@ try {
     RequireExit 'Copy browse equivalence'
     & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/browse-equivalence.sql
     RequireExit 'Browse equivalence'
+    & docker cp (Join-Path $root 'tests/v2/proposal-review-contract.sql') "${container}:/tmp/proposal-review-contract.sql"
+    RequireExit 'Copy proposal review test'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/proposal-review-contract.sql
+    RequireExit 'Proposal review test'
     if($WithRecovery){
       if($WithUI -or $WithLoad -or $WithPipeline){throw 'Recovery must run as a separate DB-only fixture'}
       & (Join-Path $root 'scripts/verify-v2-native-recovery.ps1') -Container $container

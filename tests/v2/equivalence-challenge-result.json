@@ -1997,5 +1997,5 @@
     "authorized": false,
     "reason": "retrieval-only scores, synthetic author-labeled challenge; no independent validation of complete question extraction or real-user equivalence"
   },
-  "elapsed_seconds": 19.86
+  "elapsed_seconds": 11.17
 }
