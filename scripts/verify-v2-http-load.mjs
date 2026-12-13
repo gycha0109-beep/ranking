@@ -44,6 +44,12 @@ async function prepare(i){
 try{
  for(let i=0;i<8;i++)await prepare(i)
  assert.equal(drafts.length,32)
+ // Route handlers, rather than the middleware, must enforce these boundaries.
+ const protectedPath=base+'/api/v2/posts/'+drafts[0].id+'/publish'
+ const unauth=await fetch(protectedPath,{method:'POST',headers:{Origin:base,'If-Match':'1'}})
+ assert.equal(unauth.status,401)
+ const cross=await drafts[0].ctx.request.post(protectedPath,{headers:{Origin:'https://untrusted.invalid','If-Match':'1'}})
+ assert.equal(cross.status(),403)
  const warm=await fetch(base+'/api/v2/browse',{signal:AbortSignal.timeout(15000)})
  assert.equal(warm.status,200);assert.equal((await warm.json()).data.posts.length,24)
  const start=performance.now(),tasks=new Set()

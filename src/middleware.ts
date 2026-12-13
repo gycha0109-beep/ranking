@@ -39,6 +39,12 @@ export async function middleware(request: NextRequest) {
   const suppressedTelemetry = suppressReadOnlyProductionE2ETelemetry(request)
   if (suppressedTelemetry) return suppressedTelemetry
 
+  // V2 route handlers own authentication, cookie refresh, origin checks and
+  // RPC authorization. Do not call Auth twice for the same API request.
+  if (request.nextUrl.pathname.startsWith('/api/v2/')) {
+    return NextResponse.next({ request })
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

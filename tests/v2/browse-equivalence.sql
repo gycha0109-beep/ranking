@@ -10,6 +10,17 @@ BEGIN
   END LOOP;
  END LOOP;
 END $$;
+DELETE FROM private.v2_topic_snapshots WHERE topic_id IN (SELECT id FROM private.v2_topics WHERE question->>'intent'='story');
+DO $$ BEGIN
+ ASSERT public.v2_browse('',24)=private.rw_browse_reference('',24),'Mixed snapshot presence mismatch';
+ ASSERT EXISTS(SELECT 1 FROM jsonb_array_elements(public.v2_browse('',24)->'topics') t WHERE t->>'state'='updating');
+END $$;
+SAVEPOINT all_missing_snapshots;
+DELETE FROM private.v2_topic_snapshots;
+DO $$ BEGIN
+ ASSERT public.v2_browse('',24)=private.rw_browse_reference('',24),'Absent snapshots mismatch';
+END $$;
+ROLLBACK TO SAVEPOINT all_missing_snapshots;
 UPDATE private.v2_posts SET lifecycle='hidden' WHERE author_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 DO $$ BEGIN
  ASSERT public.v2_browse('',24)=private.rw_browse_reference('',24),'Hidden author posts mismatch';
