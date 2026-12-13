@@ -1,0 +1,2 @@
+SET ROLE anon;
+SELECT public.v2_browse('',24);

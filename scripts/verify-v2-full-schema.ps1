@@ -167,6 +167,18 @@ try {
     RequireExit 'Repeated topic worker'
     $second | Write-Output
     if(($second | ConvertFrom-Json).pending -ne 0){throw 'Repeated topic work'}
+    # Compare the optimized public response with the exact preceding migration.
+    $legacy=[IO.File]::ReadAllText((Join-Path $root 'supabase/migrations/20261212163100_v2_browse_ui.sql'))
+    $start=$legacy.IndexOf('CREATE FUNCTION public.v2_browse(')
+    $end=$legacy.IndexOf('CREATE FUNCTION public.v2_my_handle()', $start)
+    if($start -lt 0 -or $end -le $start){throw 'Browse reference anchor changed'}
+    $reference=$legacy.Substring($start,$end-$start).Replace('CREATE FUNCTION public.v2_browse(','CREATE FUNCTION private.rw_browse_reference(')
+    $eq=Join-Path $work 'browse-equivalence.sql'
+    SaveText $eq ('BEGIN;'+[char]10+$reference+[char]10+[IO.File]::ReadAllText((Join-Path $root 'tests/v2/browse-equivalence.sql')))
+    & docker cp $eq "${container}:/tmp/browse-equivalence.sql"
+    RequireExit 'Copy browse equivalence'
+    & docker exec $container psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /tmp/browse-equivalence.sql
+    RequireExit 'Browse equivalence'
     if(!$SafetyUIOnly) {
     & docker cp (Join-Path $root 'tests/v2/community-contract.sql') "${container}:/tmp/community-contract.sql"
     RequireExit 'Copy community contract'
