@@ -1219,6 +1219,60 @@
       "licenseUrl": "",
       "caption": "몬테크리스토 백작 프랑스어판(1889) 표제지 · 원본 스캔에서 발췌",
       "presentation": "contain"
+    },
+    "웹툰·만화:간결한 선": {
+      "src": "/v2-content/rw-seventeenth-line.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "간결한 윤곽선",
+      "illustration": true
+    },
+    "웹툰·만화:세밀한 묘사": {
+      "src": "/v2-content/rw-seventeenth-detail.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세밀한 해칭과 소품",
+      "illustration": true
+    },
+    "웹툰·만화:수채화 느낌": {
+      "src": "/v2-content/rw-seventeenth-watercolor.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "번져 겹치는 수채색",
+      "illustration": true
+    },
+    "웹툰·만화:강한 명암": {
+      "src": "/v2-content/rw-seventeenth-contrast.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "광원과 짙은 실루엣",
+      "illustration": true
+    },
+    "웹툰·만화:귀여운 데포르메": {
+      "src": "/v2-content/rw-seventeenth-chibi.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "비율을 과장한 귀여운 형태",
+      "illustration": true
+    },
+    "웹툰·만화:흑백 만화풍": {
+      "src": "/v2-content/rw-seventeenth-mono.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "흑백 잉크선과 톤",
+      "illustration": true
     }
   },
   "context": {}
