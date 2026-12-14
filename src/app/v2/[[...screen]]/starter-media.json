@@ -417,6 +417,94 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "Amin",
       "caption": "삶은 달걀 · 크기 조정"
+    },
+    "음식:김치전": {
+      "src": "/v2-content/rw-third-4a883a37b22e4c49.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kimchibuchimgae_(kimchi_pancake).jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "sharonang",
+      "caption": "김치전 · 크기 조정"
+    },
+    "음식:해물파전": {
+      "src": "/v2-content/rw-third-b4207e2c4dcf1a73.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_seafood_pancake_%ED%95%B4%EB%AC%BC%ED%8C%8C%EC%A0%84_(5534738474).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Matt @ PEK from Taipei, Taiwan",
+      "caption": "해물파전 · 크기 조정"
+    },
+    "음식:수제비": {
+      "src": "/v2-content/rw-third-26ab531a53669411.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sujebi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "방신애",
+      "caption": "수제비 · 크기 조정"
+    },
+    "음식:떡볶이": {
+      "src": "/v2-content/rw-third-90fc955542f85c27.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tteokbokki.JPG",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Popo le Chien",
+      "caption": "떡볶이 · 크기 조정"
+    },
+    "음식:콩국수": {
+      "src": "/v2-content/rw-third-eab79a64e0d6bf22.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_noodles-Kongguksu-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "egg (Hong, Yun Seon)",
+      "caption": "콩국수 · 크기 조정"
+    },
+    "음식:막국수": {
+      "src": "/v2-content/rw-third-7de30ba2a84c5b19.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Makguksu-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "pcamp (a flickr user)",
+      "caption": "막국수 · 크기 조정"
+    },
+    "음식:냉모밀": {
+      "src": "/v2-content/rw-third-74b082ebff96bf2c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "加茂川の民2",
+      "caption": "냉모밀 · 자루소바 스타일 예시"
+    },
+    "음식:물회": {
+      "src": "/v2-content/rw-third-2296892f8a24c54d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mulhoe.jpg",
+      "license": "CC BY 2.0 kr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+      "artist": "사람냄새",
+      "caption": "물회 · 크기 조정"
+    },
+    "음식:오이냉국": {
+      "src": "/v2-content/rw-third-4d7e67b0a82c5aa3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_cold_cucumber_soup-Oi_naengguk-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "SauceSupreme",
+      "caption": "오이냉국 · 크기 조정"
+    },
+    "음식:빙수": {
+      "src": "/v2-content/rw-third-00e765e1f69eb02b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Patbingsu.jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+      "artist": "국립국어원",
+      "caption": "빙수 · 팥빙수 예시"
+    },
+    "음식:라면": {
+      "src": "/v2-content/rw-third-shin-ramyun.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Shin_ramyun.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Pravit726",
+      "caption": "라면 · 김치를 곁들인 신라면 예시"
     }
   },
   "context": {}
