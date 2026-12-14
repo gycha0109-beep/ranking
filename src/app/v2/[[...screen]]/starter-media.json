@@ -657,6 +657,126 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "artist": "Letmeuseflowers",
       "caption": "한라산 정상부에서 본 풍경 · 크기 조정"
+    },
+    "동물·자연:골든 리트리버": {
+      "src": "/v2-content/rw-seventh-de0c7de2aac63403.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_(Pet_Dog).jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Apurv013",
+      "caption": "골든 리트리버 개체 예시 · 크기 조정"
+    },
+    "동물·자연:래브라도 리트리버": {
+      "src": "/v2-content/rw-seventh-1ecf0cf1680ea9d7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Labrador-retriever.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "artist": "Webdude1",
+      "caption": "래브라도 리트리버 개체 예시 · 크기 조정"
+    },
+    "동물·자연:비글": {
+      "src": "/v2-content/rw-seventh-10b443da23c7e8cc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Beagle_sitting_alone.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Slyronit",
+      "caption": "비글 개체 예시 · 크기 조정"
+    },
+    "동물·자연:보더콜리": {
+      "src": "/v2-content/rw-seventh-74d90772ef2bc89b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Border_collie_image.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Ckeefe3",
+      "caption": "보더콜리 개체 예시 · 크기 조정"
+    },
+    "동물·자연:저먼 셰퍼드": {
+      "src": "/v2-content/rw-seventh-69adbbfadade8560.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:German_Shepherd_-_DSC_0346_(10096362833).jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "artist": "gomagoti",
+      "caption": "저먼 셰퍼드 개체 예시 · 크기 조정"
+    },
+    "동물·자연:시바견": {
+      "src": "/v2-content/rw-seventh-a5577e39ad1e1522.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Shiba-Inu.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Michishiba",
+      "caption": "시바견 개체 예시 · 크기 조정"
+    },
+    "동물·자연:푸들": {
+      "src": "/v2-content/rw-seventh-41e52fbd6acf4f33.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Poodle,_white_standard_01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Sagaciousphil",
+      "caption": "스탠더드 푸들 개체 예시 · 크기 조정"
+    },
+    "동물·자연:고래": {
+      "src": "/v2-content/rw-seventh-9695be8fba25e6df.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Humpback-whale.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "NPS / Kaitlin Thoreson",
+      "caption": "혹등고래 개체 예시 · 크기 조정"
+    },
+    "동물·자연:늑대": {
+      "src": "/v2-content/rw-seventh-744302f215b40356.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Canis_lupus_standing_in_snow.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Tracy Brooks",
+      "caption": "회색늑대 개체 예시 · 크기 조정"
+    },
+    "동물·자연:북극곰": {
+      "src": "/v2-content/rw-seventh-21ec629641764ae5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Polar_white_bear_ursus_maritimus.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Regehr Eric, U.S. Fish and Wildlife Service",
+      "caption": "북극곰 개체 예시 · 크기 조정"
+    },
+    "동물·자연:코끼리": {
+      "src": "/v2-content/rw-seventh-f1f6a5d6fbfb0e9d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:African_bush_elephant_Image01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Timothy Akolamazima",
+      "caption": "아프리카사바나코끼리 개체 예시 · 크기 조정"
+    },
+    "동물·자연:수달": {
+      "src": "/v2-content/rw-seventh-6a54c7f8b378b252.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lutra_lutra_qtl4.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Quartl",
+      "caption": "유라시아수달 개체 예시 · 크기 조정"
+    },
+    "동물·자연:기린": {
+      "src": "/v2-content/rw-seventh-96b889c96a2152f2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Giraffa_walking.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Tiia Monto",
+      "caption": "그물무늬기린 개체 예시 · 크기 조정"
+    },
+    "동물·자연:치타": {
+      "src": "/v2-content/rw-seventh-6ea9365d4be6a4bf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheetah_Standing_Tall.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Ashley Lee",
+      "caption": "치타 개체 예시 · 크기 조정"
+    },
+    "동물·자연:펭귄": {
+      "src": "/v2-content/rw-seventh-2d45c044fe285355.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Manchot_empereur_-_Emperor_Penguin_-_Aptenodytes_forsteri.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Samuel Blanc",
+      "caption": "황제펭귄 개체 예시 · 크기 조정"
     }
   },
   "context": {}
