@@ -982,6 +982,62 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "AutoRentals",
       "caption": "렌터카 사례: 찰스턴 공항의 대여 카운터 · 크기 조정"
+    },
+    "생활용품:냄비": {
+      "src": "/v2-content/rw-twelfth-45f0ff038c3a3754.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern_cooking_pot_with_glass_cover_and_vegetable-beef_stew.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Marc-Lautenbacher",
+      "caption": "조리용 냄비 · 크기 조정"
+    },
+    "생활용품:프라이팬": {
+      "src": "/v2-content/rw-twelfth-33e0867253d2f7f5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Frying_Pan_2_2019-03-21.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "FASTILY",
+      "caption": "손잡이가 달린 조리용 팬 · 크기 조정"
+    },
+    "생활용품:도마": {
+      "src": "/v2-content/rw-twelfth-fa776c82ddb7322f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopping_Board.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "artist": "Donovan Govan.",
+      "caption": "나무 도마와 주방칼 · 크기 조정"
+    },
+    "생활용품:주방칼": {
+      "src": "/v2-content/rw-twelfth-6505622d1db1472d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chef%27s_knife.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "ProjectManhattan",
+      "caption": "조리용 칼 · 크기 조정"
+    },
+    "생활용품:뒤집개": {
+      "src": "/v2-content/rw-twelfth-eec15e67481ed054.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Presumed_1960s_or_1970s_Skyline_slotted_fish_slice_with_orange_plastic_handle_by_Prestige_England.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "R. Henrik Nilsson",
+      "caption": "홈이 있는 금속 뒤집개 사례 · 크기 조정"
+    },
+    "생활용품:밀폐용기": {
+      "src": "/v2-content/rw-twelfth-92854aac4ff00c4f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Food_container.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Сергей Михель",
+      "caption": "뚜껑이 달린 밀폐형 보관 용기 · 크기 조정"
+    },
+    "생활용품:계량컵": {
+      "src": "/v2-content/rw-twelfth-1f11893a5b145cb8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Measuring_cup.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Alupus",
+      "caption": "주방용 계량컵 · 크기 조정"
     }
   },
   "context": {}
