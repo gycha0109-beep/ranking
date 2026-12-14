@@ -1273,6 +1273,51 @@
       "artist": "랭킹위키 편집부",
       "caption": "흑백 잉크선과 톤",
       "illustration": true
+    },
+    "예능·연예:개별 인터뷰": {
+      "src": "/v2-content/rw-eighteenth-interview.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 사람의 이야기 흐름",
+      "illustration": true
+    },
+    "예능·연예:퀴즈 단일 라운드": {
+      "src": "/v2-content/rw-eighteenth-quiz.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문제와 선택, 정답 공개",
+      "illustration": true
+    },
+    "예능·연예:먹방 단일 코너": {
+      "src": "/v2-content/rw-eighteenth-food.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "음식과 시식 반응",
+      "illustration": true
+    },
+    "예능·연예:일상 관찰 에피소드": {
+      "src": "/v2-content/rw-eighteenth-observation.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "아침에서 저녁으로 이어지는 관찰",
+      "illustration": true
+    },
+    "예능·연예:연속 프로젝트": {
+      "src": "/v2-content/rw-eighteenth-project.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 회차에 걸친 진행",
+      "illustration": true
     }
   },
   "context": {}
