@@ -886,6 +886,46 @@
       "artist": "랭킹위키 편집부",
       "caption": "연속 프레임과 반복 재생 도식",
       "illustration": true
+    },
+    "자동차:해치백": {
+      "src": "/v2-content/rw-tenth-e9544630819e6fec.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Golf_R_mk7_side_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Gogodance",
+      "caption": "해치백 사례: 폭스바겐 골프 R Mk7 · 크기 조정"
+    },
+    "자동차:세단": {
+      "src": "/v2-content/rw-tenth-0ec15c3d906a45cc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_Hybrid_XLE_XV70_Graphite_Metallic_(2).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Damian B Oh",
+      "caption": "세단 사례: 토요타 캠리 XV70 · 크기 조정"
+    },
+    "자동차:왜건": {
+      "src": "/v2-content/rw-tenth-329f2b1a17b7f408.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_Volvo_V60_D4_side_view.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Renée Kools",
+      "caption": "왜건 사례: 볼보 V60 · 크기 조정"
+    },
+    "자동차:SUV": {
+      "src": "/v2-content/rw-tenth-9eb428488f1521ef.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_(XA50)_Hybrid_(6).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Dinkun Chen",
+      "caption": "SUV 사례: 토요타 RAV4 XA50 · 크기 조정"
+    },
+    "자동차:미니밴": {
+      "src": "/v2-content/rw-tenth-ad94842fda61e53b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toyota_Sienna_(XL40)_DSC_2920.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Alexander Migl",
+      "caption": "미니밴 사례: 토요타 시에나 XL40 · 크기 조정"
     }
   },
   "context": {}
