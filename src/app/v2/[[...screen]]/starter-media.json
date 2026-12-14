@@ -1550,6 +1550,70 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "artist": "Shixart1985",
       "caption": "실내에서 아령을 드는 근력운동 사례 · 크기 조정"
+    },
+    "직업:개발자": {
+      "src": "/v2-content/rw-twentysecond-fce0f7b72b580a57.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wikimedia_Hackathon_2019_main_hall_software_problem_solving.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Geertivp",
+      "caption": "위키미디어 해커톤에서 소프트웨어 문제를 함께 푸는 모습 · 크기 조정"
+    },
+    "직업:요리사": {
+      "src": "/v2-content/rw-twentysecond-653abebe973e05e6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chef_cooking.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Delasoul1",
+      "caption": "호텔 주방에서 조리하는 요리사 사례 · 크기 조정"
+    },
+    "직업:교사": {
+      "src": "/v2-content/rw-twentysecond-71a53f7b1ee2dc0a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Teacher-writing-on-blackboard564.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "artist": "user:Alegri, Romania",
+      "caption": "학교 수업 중 칠판에 쓰는 교사 · 크기 조정"
+    },
+    "직업:디자이너": {
+      "src": "/v2-content/rw-twentysecond-02fdf8e8a7c07d90.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_fashion_designer_at_work.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Stephany5757",
+      "caption": "치수를 재는 패션 디자이너 사례 · 크기 조정"
+    },
+    "직업:연구원": {
+      "src": "/v2-content/rw-twentysecond-16f86f9679144906.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Researcher_at_work_in_her_laboratory.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "axventura",
+      "caption": "실험실에서 시료를 다루는 연구원 사례 · 크기 조정"
+    },
+    "직업:사진작가": {
+      "src": "/v2-content/rw-twentysecond-34a2e2867c793d6b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Photographer_working_on_event.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "KelvinJM",
+      "caption": "행사 현장에서 사진을 찍는 사진작가 사례 · 크기 조정"
+    },
+    "직업:간호사": {
+      "src": "/v2-content/rw-twentysecond-199cc79dae29e3e0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nursing_Simulation_at_Lawrence_Tech_University.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "JPInTheD",
+      "caption": "간호 학생이 환자 모형으로 실습하는 장면 · 크기 조정"
+    },
+    "직업:목수": {
+      "src": "/v2-content/rw-twentysecond-b29900f3ab7e97d3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Carpenter_measuring_a_piece_of_wood_in_his_workshop.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Shixart1985",
+      "caption": "작업대에서 목재의 치수를 재는 목수 사례 · 크기 조정"
     }
   },
   "context": {}
