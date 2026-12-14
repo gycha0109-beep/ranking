@@ -1051,5 +1051,428 @@
     "licenseUrl": "",
     "caption": "식극의 소마 작품 이미지",
     "previewOnly": true
+  },
+  "음악:박효신 - 야생화": {
+    "src": "/api/v2-poster-preview/7a0d4cd9ede4973c",
+    "source": "https://music.apple.com/us/album/wild-flower/1523257571?i=1523257572&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Wild Flower - Single 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:성시경 - 거리에서": {
+    "src": "/api/v2-poster-preview/64a1a1910b06d12c",
+    "source": "https://music.apple.com/us/album/%EA%B1%B0%EB%A6%AC%EC%97%90%EC%84%9C/1543850903?i=1543850904&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "The Ballads 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:윤하 - 사건의 지평선": {
+    "src": "/api/v2-poster-preview/e867054f6aedf402",
+    "source": "https://music.apple.com/us/album/event-horizon/1616649347?i=1616649362&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "YOUNHA 6th Album Repackage 'END THEORY : Final Edition' 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:DAY6 - 한 페이지가 될 수 있게": {
+    "src": "/api/v2-poster-preview/00a6ef784e82f9e5",
+    "source": "https://music.apple.com/us/album/time-of-our-life/1689325535?i=1689325541&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "The Book of Us : Gravity - EP 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:아이유 - 마음": {
+    "src": "/api/v2-poster-preview/60a968ea0d910ac3",
+    "source": "https://music.apple.com/us/album/heart/995855731?i=995855732&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Heart - Single 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:이적 - 걱정말아요 그대": {
+    "src": "/api/v2-poster-preview/b9082e88d589c397",
+    "source": "https://music.apple.com/us/album/dont-worry/1639307678?i=1639308035&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Reply 1988 (Original Television Soundtrack) 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:박효신 - 눈의 꽃": {
+    "src": "/api/v2-poster-preview/4d432a21fc88e0da",
+    "source": "https://music.apple.com/us/album/%EB%88%88%EC%9D%98-%EA%BD%83/1449538000?i=1449538002&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Sorry, I Love You (Original Television Soundtrack) 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:성시경 - 두 사람": {
+    "src": "/api/v2-poster-preview/3910f860be724a5c",
+    "source": "https://music.apple.com/us/album/%EB%91%90-%EC%82%AC%EB%9E%8C/1543850397?i=1543850531&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "다시 꿈꾸고 싶다 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:윤하 - 오르트구름": {
+    "src": "/api/v2-poster-preview/889a8abca5ce22ec",
+    "source": "https://music.apple.com/us/album/oort-cloud/1594292081?i=1594292084&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "YOUNHA 6th Album 'END THEORY' 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:국카스텐 - 거울": {
+    "src": "/api/v2-poster-preview/d2d40365b0de7647",
+    "source": "https://music.apple.com/us/album/mirror/1654481442?i=1654481443&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Guckkasten 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:DAY6 - 예뻤어": {
+    "src": "/api/v2-poster-preview/112fda904a22432e",
+    "source": "https://music.apple.com/us/album/you-were-beautiful/1689198298?i=1689198306&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Every DAY6 February - Single 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:사랑했지만": {
+    "src": "/api/v2-poster-preview/c74043829f15c86d",
+    "source": "https://music.apple.com/us/album/%EC%82%AC%EB%9E%91%ED%96%88%EC%A7%80%EB%A7%8C/1501123926?i=1501123930&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "김광석 다시 부르기 I 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:옛사랑": {
+    "src": "/api/v2-poster-preview/ff5bd5afbbe364ea",
+    "source": "https://music.apple.com/us/album/%EC%98%9B-%EC%82%AC%EB%9E%91/1823608077?i=1823608078&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "이문세 7집 [VII] 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:이 밤이 지나면": {
+    "src": "/api/v2-poster-preview/8487a9e7849bbd65",
+    "source": "https://music.apple.com/us/album/%EC%9D%B4-%EB%B0%A4%EC%9D%B4-%EC%A7%80%EB%82%98%EB%A9%B4/1449554274?i=1449554336&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "On the Turning Away 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:너에게로 또 다시": {
+    "src": "/api/v2-poster-preview/9cc37d3854cdf6c2",
+    "source": "https://music.apple.com/us/album/%EB%84%88%EC%97%90%EA%B2%8C%EB%A1%9C-%EB%98%90-%EB%8B%A4%EC%8B%9C/1617968177?i=1617968178&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "너에게로 또 다시 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:그대 내 맘에 들어오면은": {
+    "src": "/api/v2-poster-preview/4a658109d1119ff7",
+    "source": "https://music.apple.com/us/album/if-you-come-into-my-heart/1739833310?i=1739833315&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Jo Duck Bai's 5th Album (If You Come Into My Heart) 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Bill Evans - Waltz for Debby": {
+    "src": "/api/v2-poster-preview/ec6ae3f069a5d5c7",
+    "source": "https://music.apple.com/us/album/waltz-for-debby/1443195132?i=1443195687&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "New Jazz Conceptions 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Dave Brubeck Quartet - Take Five": {
+    "src": "/api/v2-poster-preview/6d1814058b70849e",
+    "source": "https://music.apple.com/us/album/take-five/158515135?i=158516134&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Jazz: The Definitive Performances 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Miles Davis - So What": {
+    "src": "/api/v2-poster-preview/8397a665b68f9e9e",
+    "source": "https://music.apple.com/us/album/so-what/268443092?i=268443097&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Kind of Blue 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:John Coltrane - Naima": {
+    "src": "/api/v2-poster-preview/bdfd65a6b9d8bf76",
+    "source": "https://music.apple.com/us/album/naima/266601952?i=266603249&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "A Giant Step In Jazz 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Duke Ellington - Take the A Train": {
+    "src": "/api/v2-poster-preview/e46ff5fadf8fba43",
+    "source": "https://music.apple.com/us/album/take-the-a-train/204123042?i=204123464&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Ellington Uptown 앨범 아트",
+    "previewOnly": true
+  },
+  "스포츠:미로슬라프 클로제": {
+    "src": "/api/v2-poster-preview/3573c3d90d63f606",
+    "source": "https://commons.wikimedia.org/wiki/File:2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg",
+    "artist": "Sven Mandel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "미로슬라프 클로제 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:호나우두(브라질)": {
+    "src": "/api/v2-poster-preview/8f6618e51d96af28",
+    "source": "https://commons.wikimedia.org/wiki/File:051119SMcC0014.jpg",
+    "artist": "Web Summit",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "호나우두(브라질) 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:게르트 뮐러": {
+    "src": "/api/v2-poster-preview/97fd7d4412e7109b",
+    "source": "https://commons.wikimedia.org/wiki/File:Gerd_M%C3%BCller_c1973_(cropped).jpg",
+    "artist": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "게르트 뮐러 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:쥐스트 퐁텐": {
+    "src": "/api/v2-poster-preview/7905c52e1fac7091",
+    "source": "https://commons.wikimedia.org/wiki/File:Just_Fontaine_en_1958.jpg",
+    "artist": "Panini",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "쥐스트 퐁텐 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:펠레": {
+    "src": "/api/v2-poster-preview/d3f369b2632c74e9",
+    "source": "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg",
+    "artist": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "펠레 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:이탈리아": {
+    "src": "/api/v2-poster-preview/7c92b8b93ddb89b3",
+    "source": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_50.jpg",
+    "artist": "MichaelEmilio",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "이탈리아 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:프랑스": {
+    "src": "/api/v2-poster-preview/6b812b7f86b9ea18",
+    "source": "https://commons.wikimedia.org/wiki/File:France_national_football_team_2018.jpg",
+    "artist": "Кирилл Венедиктов",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "프랑스 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:우루과이": {
+    "src": "/api/v2-poster-preview/c5491d9224b2570e",
+    "source": "https://commons.wikimedia.org/wiki/File:Uruguay_national_football_team_1930.jpg",
+    "artist": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "우루과이 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:축구": {
+    "src": "/api/v2-poster-preview/08627d25d8613a7f",
+    "source": "https://commons.wikimedia.org/wiki/File:Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Yacine_Brahimi_(Alg)_face_%C3%A0_Taron_Voskanyan_(Arm).jpg",
+    "artist": "Clément Bucco-Lechat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "축구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:야구": {
+    "src": "/api/v2-poster-preview/8394edc15550f91d",
+    "source": "https://commons.wikimedia.org/wiki/File:Zack_Greinke_on_July_29,_2009.jpg",
+    "artist": "Keith Allison on Flickr",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "야구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:농구": {
+    "src": "/api/v2-poster-preview/04a4adca57ca9995",
+    "source": "https://commons.wikimedia.org/wiki/File:Dream_Team_at_the_1992_Summer_Olympics.JPEG",
+    "artist": "Ken Hackman, U.S. Air Force",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "농구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:배구": {
+    "src": "/api/v2-poster-preview/985a5007b4b54aa1",
+    "source": "https://commons.wikimedia.org/wiki/File:Triple_block_(Serbia_vs_China,_Grand_Prix_2017).jpg",
+    "artist": "Jeffrey Ng from Hong Kong",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "배구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:테니스": {
+    "src": "/api/v2-poster-preview/b5243e380030bb4b",
+    "source": "https://commons.wikimedia.org/wiki/File:Roger_Federer_2.jpg",
+    "artist": "Aleksmot at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "테니스 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:아이스하키": {
+    "src": "/api/v2-poster-preview/d121ff5a707107fa",
+    "source": "https://commons.wikimedia.org/wiki/File:NLA,_Lausanne_HC_vs._Rapperswil-Jona_Lakers,_11th_November_2014_03.JPG",
+    "artist": "Fabien Perissinotto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "아이스하키 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:육상": {
+    "src": "/api/v2-poster-preview/46fb49aaf0d5ca75",
+    "source": "https://commons.wikimedia.org/wiki/File:Naisten_400_m_aidat.jpg",
+    "artist": "Lumijaguaari",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "육상 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:마라톤": {
+    "src": "/api/v2-poster-preview/c048fac2122b610c",
+    "source": "https://commons.wikimedia.org/wiki/File:Berlin_marathon.jpg",
+    "artist": "KJohansson",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "마라톤 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:하프 마라톤": {
+    "src": "/api/v2-poster-preview/e8e1c77747220a27",
+    "source": "https://commons.wikimedia.org/wiki/File:Nychalfmarathon.jpg",
+    "artist": "Jason Q",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "하프 마라톤 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:5000 m 달리기": {
+    "src": "/api/v2-poster-preview/b2da957ffa286868",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka07_D6A_M5000M_Heat2.jpg",
+    "artist": "Eckhard Pecher ( Arcimboldo )",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "caption": "5000 m 달리기 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:1500 m 달리기": {
+    "src": "/api/v2-poster-preview/2ed091c80f636680",
+    "source": "https://commons.wikimedia.org/wiki/File:Carlos_ga...jpg",
+    "artist": "Elporfavor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "1500 m 달리기 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:100 m 달리기": {
+    "src": "/api/v2-poster-preview/94a6d044aa8a3929",
+    "source": "https://commons.wikimedia.org/wiki/File:Leichtathletik_WM_2013_Moskau_100_m_Vorlauf.jpg",
+    "artist": "Tobi 87",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "100 m 달리기 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:100m": {
+    "src": "/api/v2-poster-preview/94a6d044aa8a3929",
+    "source": "https://commons.wikimedia.org/wiki/File:Leichtathletik_WM_2013_Moskau_100_m_Vorlauf.jpg",
+    "artist": "Tobi 87",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "100m 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:400m 웨이드 판 니커르크": {
+    "src": "/api/v2-poster-preview/03d7db9289eb0c11",
+    "source": "https://commons.wikimedia.org/wiki/File:Wayde_van_Niekerk_080817_London_2017ceopped.jpg",
+    "artist": "Erik van Leeuwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "400m 웨이드 판 니커르크 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:탁구": {
+    "src": "/api/v2-poster-preview/83496a99e365653a",
+    "source": "https://commons.wikimedia.org/wiki/File:Mondial_Ping_-_Men%27s_Singles_-_Round_4_-_Kenta_Matsudaira-Vladimir_Samsonov_-_57.jpg",
+    "artist": "Pierre-Yves Beaudouin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "탁구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:스쿼시": {
+    "src": "/api/v2-poster-preview/21f320299d6adbf7",
+    "source": "https://commons.wikimedia.org/wiki/File:Squash_court.JPG",
+    "artist": "No machine-readable author provided. Jensbn~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "스쿼시 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:피클볼": {
+    "src": "/api/v2-poster-preview/60c415c4ef660a03",
+    "source": "https://commons.wikimedia.org/wiki/File:Pickleball_Players.jpg",
+    "artist": "TheVillagesFL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "피클볼 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:패들": {
+    "src": "/api/v2-poster-preview/5fc5d00d515e20b3",
+    "source": "https://commons.wikimedia.org/wiki/File:Padelspel_i_Bagartorp_1000_Solnabilder.jpg",
+    "artist": "Sniper Zeta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "패들 관련 사진",
+    "previewOnly": true
   }
 }

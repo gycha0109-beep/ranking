@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import {useState} from 'react'
 import { Film, Tv, Music2, Trophy, Gamepad2, BookOpen, Utensils, Coffee, Cookie, Smartphone, Cpu, Car, TrainFront, House, Shirt, Sparkles, Dumbbell, BriefcaseBusiness, GraduationCap, Wallet, Landmark, Atom, Map, PawPrint, Heart, Palette, Clapperboard, PanelsTopLeft, type LucideIcon } from 'lucide-react'
 import media from './starter-media.json'
 import previewPosters from './starter-poster-preview.json'
@@ -21,10 +22,12 @@ function FilmScene({name}:{name:string}){
 export function MediaCredit({asset}:{asset:Asset}){return <small className="rw-media-credit"><a href={asset.source} target="_blank" rel="noreferrer">{asset.caption} · {asset.artist} · {asset.license}</a>{asset.licenseUrl&&<> · <a href={asset.licenseUrl} target="_blank" rel="noreferrer">라이선스</a></>}</small>}
 export function StarterVisual({category,label,cover=false}:{category:string;label?:string;cover?:boolean}){
  const [Icon,dark,mid,light]=themeFor(category)
- const asset=visualFor(category,label)
+ const candidate=visualFor(category,label)
+ const [failedSrc,setFailedSrc]=useState<string>()
+ const asset=candidate?.src===failedSrc?undefined:candidate
  const scene=!cover&&category==='영화'&&label!==undefined&&label in scenes
- return <div className={'rw-starter-visual '+(cover?'is-cover':'')+(asset?.previewOnly?' is-real-poster':'')} style={{background:'linear-gradient(135deg,'+dark+','+mid+')',color:light}}>
- {asset?<Image src={asset.src} alt={asset.caption} fill sizes={cover?'(max-width: 700px) 100vw, 650px':'(max-width: 700px) 120px, 320px'} unoptimized={!!asset.previewOnly} style={{objectFit:asset.previewOnly?'contain':'cover'}}/>:scene?<FilmScene name={label!}/>:<div className="rw-visual-graphic"><span className="rw-visual-orbit"/><span className="rw-visual-orbit two"/><Icon size={cover?94:58} strokeWidth={1.15}/>{cover&&<span className="rw-visual-tiny">RANKINGWIKI / {category}</span>}</div>}
- {asset&&!cover&&<span className="rw-asset-tag">{asset.previewOnly?'작품 포스터':registry.context[label??'']?'관련 인물·자료':'참고 이미지'}</span>}
+ return <div className={'rw-starter-visual '+(cover?'is-cover':'')+(asset?.previewOnly?' is-real-poster'+(category==='음악'?' is-album-art':category==='스포츠'?' is-sports-photo':''):'')} style={{background:'linear-gradient(135deg,'+dark+','+mid+')',color:light}}>
+ {asset?<Image src={asset.src} alt={asset.caption} fill sizes={cover?'(max-width: 700px) 100vw, 650px':'(max-width: 700px) 120px, 320px'} unoptimized={!!asset.previewOnly} onError={()=>setFailedSrc(asset.src)} style={{objectFit:asset.previewOnly?'contain':'cover'}}/>:scene?<FilmScene name={label!}/>:<div className="rw-visual-graphic"><span className="rw-visual-orbit"/><span className="rw-visual-orbit two"/><Icon size={cover?94:58} strokeWidth={1.15}/>{cover&&<span className="rw-visual-tiny">RANKINGWIKI / {category}</span>}</div>}
+ {asset&&!cover&&<span className="rw-asset-tag">{asset.previewOnly?(category==='음악'?'앨범 아트':category==='스포츠'?'관련 사진':'작품 이미지'):registry.context[label??'']?'관련 인물·자료':'참고 이미지'}</span>}
  </div>
 }

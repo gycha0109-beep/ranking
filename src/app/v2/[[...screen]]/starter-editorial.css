@@ -15,3 +15,9 @@
 .rwv2 .rw-hero-filmstrip .is-real-poster{background:#16191c!important;border-radius:4px;box-shadow:0 7px 16px #0007}
 .rwv2 .rw-related-link .is-real-poster{background:#24292e!important}
 @media(max-width:700px){.rwv2 .rw-rank-card:has(.is-real-poster){grid-template-columns:36px minmax(0,1fr)}.rwv2 .rw-item-media>.is-real-poster{max-width:160px}.rwv2 .rw-hero-filmstrip:has(.is-real-poster){width:35%;grid-template-columns:1fr;grid-template-rows:1fr;opacity:.68}.rwv2 .rw-hero-filmstrip:has(.is-real-poster)>.rw-starter-visual:not(:first-child){display:none}}
+
+/* Album covers and sports photographs retain their distinct proportions. */
+.rwv2 .rw-item-media>.is-album-art{aspect-ratio:1;min-height:120px;max-width:172px}
+.rwv2 .rw-item-media>.is-sports-photo{aspect-ratio:4/3;min-height:105px;max-width:205px}
+.rwv2 .rw-rank-card:has(.is-sports-photo){grid-template-columns:62px minmax(140px,30%) minmax(0,1fr)}
+@media(max-width:700px){.rwv2 .rw-rank-card:has(.is-sports-photo){grid-template-columns:36px minmax(0,1fr)}.rwv2 .rw-item-media>.is-album-art{max-width:170px}.rwv2 .rw-item-media>.is-sports-photo{max-width:210px}}
