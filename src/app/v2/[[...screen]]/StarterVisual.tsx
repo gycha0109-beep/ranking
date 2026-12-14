@@ -5,7 +5,7 @@ import { Film, Tv, Music2, Trophy, Gamepad2, BookOpen, Utensils, Coffee, Cookie,
 import media from './starter-media.json'
 import previewPosters from './starter-poster-preview.json'
 
-type Asset={src:string;source:string;license:string;licenseUrl:string;artist:string;caption:string;previewOnly?:boolean;illustration?:boolean}
+type Asset={src:string;source:string;license:string;licenseUrl:string;artist:string;caption:string;previewOnly?:boolean;illustration?:boolean;presentation?:"contain"}
 const posters=previewPosters as Record<string,Asset>
 const registry=media as {categories:Record<string,Asset>;items:Record<string,Asset>;context:Record<string,Asset>}
 const themes:Record<string,[LucideIcon,string,string,string]> = {
@@ -30,7 +30,7 @@ export function StarterVisual({category,label,cover=false}:{category:string;labe
  const asset=candidate?.src===failedSrc?undefined:candidate
  const scene=!cover&&category==='영화'&&label!==undefined&&label in scenes
  return <div className={'rw-starter-visual '+(cover?'is-cover':'')+(asset?.previewOnly?' is-real-poster'+(category==='음악'?' is-album-art':category==='스포츠'?' is-sports-photo':''):'')} style={{background:'linear-gradient(135deg,'+dark+','+mid+')',color:light}}>
- {asset?<Image src={asset.src} alt={asset.caption} fill sizes={cover?'(max-width: 700px) 100vw, 650px':'(max-width: 700px) 120px, 320px'} unoptimized={!!(asset.previewOnly||asset.illustration)} onError={()=>setFailedSrc(asset.src)} style={{objectFit:asset.previewOnly?'contain':'cover'}}/>:scene?<FilmScene name={label!}/>:<div className="rw-visual-graphic"><span className="rw-visual-orbit"/><span className="rw-visual-orbit two"/><Icon size={cover?94:58} strokeWidth={1.15}/>{cover&&<span className="rw-visual-tiny">RANKINGWIKI / {category}</span>}</div>}
+ {asset?<Image src={asset.src} alt={asset.caption} fill sizes={cover?'(max-width: 700px) 100vw, 650px':'(max-width: 700px) 120px, 320px'} unoptimized={!!(asset.previewOnly||asset.illustration)} onError={()=>setFailedSrc(asset.src)} style={{objectFit:asset.previewOnly||asset.presentation==='contain'?'contain':'cover'}}/>:scene?<FilmScene name={label!}/>:<div className="rw-visual-graphic"><span className="rw-visual-orbit"/><span className="rw-visual-orbit two"/><Icon size={cover?94:58} strokeWidth={1.15}/>{cover&&<span className="rw-visual-tiny">RANKINGWIKI / {category}</span>}</div>}
  {asset&&!cover&&<span className="rw-asset-tag">{asset.previewOnly?(category==='음악'?'앨범 아트':category==='스포츠'?'관련 사진':'작품 이미지'):asset.illustration?'편집부 도식':registry.context[label??'']?'관련 인물·자료':'참고 이미지'}</span>}
  </div>
 }

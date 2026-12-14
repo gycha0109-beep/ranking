@@ -1174,6 +1174,51 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "artist": "ajay_suresh",
       "caption": "립 브러시가 포함된 브러시 세트 · 여러 용도의 도구가 함께 보임 · 크기 조정"
+    },
+    "도서·문학:보물섬": {
+      "src": "/v2-content/rw-sixteenth-a004b086a872c598.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Treasure_Island_(title_page,_1883).webp",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Robert Louis Stevenson",
+      "caption": "보물섬 영문판(1883) 표제지 · 크기 조정",
+      "presentation": "contain"
+    },
+    "도서·문학:로빈슨 크루소": {
+      "src": "/v2-content/rw-sixteenth-1ff7658f2689b3a5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:The_life_and_Strange_Surprizing_Adventures_of_Robinson_Crosoe,_London,_1719.png",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Ambre Troizat",
+      "caption": "로빈슨 크루소 영문판(1719) 표제지와 앞쪽 삽화 · 크기 조정",
+      "presentation": "contain"
+    },
+    "도서·문학:해저 2만 리": {
+      "src": "/v2-content/rw-sixteenth-e4a4e7add7bfa7ed.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Title_page_of_Vingt_mille_lieues_sous_les_mers.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Édouard Riou / Henri Théophile Hildibrand",
+      "caption": "해저 2만 리 에첼 프랑스어판(1871) 표제지 · 크기 조정",
+      "presentation": "contain"
+    },
+    "도서·문학:삼총사": {
+      "src": "/v2-content/rw-sixteenth-3b82a87cf5354c54.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dumas_-_Les_Trois_Mousquetaires_-_1849.pdf",
+      "artist": "Alexandre Dumas",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "caption": "삼총사 프랑스어판(1849) 표제지 · 원본 스캔에서 발췌",
+      "presentation": "contain"
+    },
+    "도서·문학:몬테크리스토 백작": {
+      "src": "/v2-content/rw-sixteenth-949f88a20e31b48f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dumas_-_Le_Comte_de_Monte-Cristo_%281889%29_Tome_1.djvu",
+      "artist": "Alexandre Dumas",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "caption": "몬테크리스토 백작 프랑스어판(1889) 표제지 · 원본 스캔에서 발췌",
+      "presentation": "contain"
     }
   },
   "context": {}
