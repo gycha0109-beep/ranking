@@ -169,6 +169,254 @@
       "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
       "artist": "부산광역시",
       "caption": "부산 · 크기 조정"
+    },
+    "음식:순대": {
+      "src": "/v2-content/rw-second-80ec68dee43afb7f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sundae.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Popo le Chien",
+      "caption": "순대 · 크기 조정"
+    },
+    "음식:주먹밥": {
+      "src": "/v2-content/rw-second-d9cfc17859e86474.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jumeok-bap.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Chloe Lim",
+      "caption": "주먹밥 · 크기 조정"
+    },
+    "음식:김치찌개": {
+      "src": "/v2-content/rw-second-91aab31f78f58f16.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_stew_dish_-_Kimchi-jjigae_Kimchi_Stew_2019_(01).jpg",
+      "license": "KOGL Type 1",
+      "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+      "artist": "한국농수산식품유통공사",
+      "caption": "김치찌개 · 크기 조정"
+    },
+    "음식:된장찌개": {
+      "src": "/v2-content/rw-second-f9e1da358d8a0c93.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Doenjang-jjigae.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "jyleen21",
+      "caption": "된장찌개 · 크기 조정"
+    },
+    "음식:순두부찌개": {
+      "src": "/v2-content/rw-second-f98ea2d4ab7fc3d2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sundubu-jjigae.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "행복한 초록개구리",
+      "caption": "순두부찌개 · 크기 조정"
+    },
+    "음식:부대찌개": {
+      "src": "/v2-content/rw-second-305ac759887f2c1d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Budae_jjigae_(28587380901).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "T.Tseng",
+      "caption": "부대찌개 · 크기 조정"
+    },
+    "외식·프랜차이즈:에스프레소": {
+      "src": "/v2-content/rw-second-df719d168ebb2625.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Lemone",
+      "caption": "에스프레소 · 크기 조정"
+    },
+    "외식·프랜차이즈:아메리카노": {
+      "src": "/v2-content/rw-second-befa9e652e22f887.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Espresso_Americano.jpeg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "User:Sameer.siddhanti",
+      "caption": "아메리카노 · 크기 조정"
+    },
+    "외식·프랜차이즈:카페라테": {
+      "src": "/v2-content/rw-second-5b7f8452c0b38a4e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "B adger1",
+      "caption": "카페라테 · 크기 조정"
+    },
+    "외식·프랜차이즈:카푸치노": {
+      "src": "/v2-content/rw-second-af56717016dac43f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cappuccino_in_original.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Vee Satayamas",
+      "caption": "카푸치노 · 크기 조정"
+    },
+    "외식·프랜차이즈:카페모카": {
+      "src": "/v2-content/rw-second-e498461622070ebd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mocha_coffee.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Ernst Vikne",
+      "caption": "카페모카 · 크기 조정"
+    },
+    "여행·지리:도쿄": {
+      "src": "/v2-content/rw-second-d15eb43ec0e5d677.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "artist": "Morio",
+      "caption": "도쿄 · 크기 조정"
+    },
+    "여행·지리:오사카": {
+      "src": "/v2-content/rw-second-f6d6851a884d1c0f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "artist": "663highland",
+      "caption": "오사카 · 크기 조정"
+    },
+    "여행·지리:타이베이": {
+      "src": "/v2-content/rw-second-8d4dfd1e315ba3dc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Taipei_Skyline_2022.06.29.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "毛貓大少爺",
+      "caption": "타이베이 · 크기 조정"
+    },
+    "여행·지리:방콕": {
+      "src": "/v2-content/rw-second-48f666bcdc8d8571.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:4Y1A1159_Bangkok_(33536795515).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Ninara from Helsinki, Finland",
+      "caption": "방콕 · 크기 조정"
+    },
+    "여행·지리:다낭": {
+      "src": "/v2-content/rw-second-fed82c98014cf180.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dragon_Bridge,_Da_Nang_during_day_-_20230819_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Somerset999",
+      "caption": "다낭 · 크기 조정"
+    },
+    "여행·지리:쿠알라룸푸르": {
+      "src": "/v2-content/rw-second-45f63a24933d07d4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bukit_Bintang_junction_in_2024_2.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Renek78",
+      "caption": "쿠알라룸푸르 · 크기 조정"
+    },
+    "여행·지리:싱가포르": {
+      "src": "/v2-content/rw-second-94380d9f019577a2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_in_the_evening_-_20101120.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Someformofhuman",
+      "caption": "싱가포르 · 크기 조정"
+    },
+    "여행·지리:하노이": {
+      "src": "/v2-content/rw-second-da30892f6e5a77a7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Quangnlnhe182394",
+      "caption": "하노이 · 크기 조정"
+    },
+    "식품·간식:달고나": {
+      "src": "/v2-content/rw-second-e5b75b026ef3e36f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dalgona.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "도자놀자",
+      "caption": "달고나 · 크기 조정"
+    },
+    "식품·간식:쫀드기": {
+      "src": "/v2-content/rw-second-2717ceb2becf9692.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Baked_taste_jjondeugi.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Roadgo",
+      "caption": "쫀드기 · 크기 조정"
+    },
+    "식품·간식:아폴로": {
+      "src": "/v2-content/rw-second-e8100213ac48a889.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%EC%95%84%ED%8F%B4%EB%A1%9C_%EA%B3%BC%EC%9E%90.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "린눈라단",
+      "caption": "아폴로 · 크기 조정"
+    },
+    "식품·간식:계란빵": {
+      "src": "/v2-content/rw-second-3717142cb0d6b878.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeranppang_by_travel_oriented.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "travel oriented from Seoul, South Korea",
+      "caption": "계란빵 · 크기 조정"
+    },
+    "음식:잔치국수": {
+      "src": "/v2-content/rw-second-b19112e877246b81.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Janchi-guksu.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Chloe Lim",
+      "caption": "잔치국수 · 크기 조정"
+    },
+    "음식:칼국수": {
+      "src": "/v2-content/rw-second-2df9d60d939fe36b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Haemul-kal-guksu.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "행복한 초록개구리",
+      "caption": "칼국수 · 크기 조정"
+    },
+    "음식:짬뽕": {
+      "src": "/v2-content/rw-second-3ed8d0663b9e5a92.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jjampong.JPG",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Alfpooh",
+      "caption": "짬뽕 · 크기 조정"
+    },
+    "음식:비빔국수": {
+      "src": "/v2-content/rw-second-993b4819e7b840fb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bibim-guksu.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "JeongHO Suh (daecheonnet)",
+      "caption": "비빔국수 · 크기 조정"
+    },
+    "음식:튀김만두": {
+      "src": "/v2-content/rw-second-2bdc8e629ce84fcb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fried_Korean_dumplings,_L%27Arbre_de_Sel,_Paris_23_May_2016.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Guilhem Vellut from Paris, France",
+      "caption": "튀김만두 · 크기 조정"
+    },
+    "음식:물냉면": {
+      "src": "/v2-content/rw-second-267c11c685dc5b65.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mul_Naengmyeon.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Suohros",
+      "caption": "물냉면 · 크기 조정"
+    },
+    "음식:청국장": {
+      "src": "/v2-content/rw-second-0e52660aeeb74b40.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheonggukjang-jjigae.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "차차PD",
+      "caption": "청국장 · 크기 조정"
+    },
+    "음식:삶은 달걀": {
+      "src": "/v2-content/rw-second-4c171549174cb40a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Soft-boiled-egg.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Amin",
+      "caption": "삶은 달걀 · 크기 조정"
     }
   },
   "context": {}
