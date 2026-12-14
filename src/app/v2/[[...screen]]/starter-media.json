@@ -1038,6 +1038,46 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "artist": "Alupus",
       "caption": "주방용 계량컵 · 크기 조정"
+    },
+    "주거:천장 조명": {
+      "src": "/v2-content/rw-thirteenth-27c5384cd2fc09d0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Simple_ceiling_light.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "YDK1122",
+      "caption": "천장에 설치한 조명 사례 · 크기 조정"
+    },
+    "주거:스탠드": {
+      "src": "/v2-content/rw-thirteenth-b4a365a8b1aa8574.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Free_standing_lamp.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Godslave",
+      "caption": "바닥에 세우는 스탠드 조명 사례 · 크기 조정"
+    },
+    "주거:침대 옆 조명": {
+      "src": "/v2-content/rw-thirteenth-e955cd5c9f5267ca.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_bed_with_lit_lamp_at_Hotel_Esplanade_in_October_2023.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "JIP",
+      "caption": "호텔 침대 옆에 설치된 조명 사례 · 크기 조정"
+    },
+    "주거:간접 조명": {
+      "src": "/v2-content/rw-thirteenth-91d34c2d6667b51f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Indirekte_Beleuchtung.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "User:Mattes",
+      "caption": "천장 홈에 숨긴 빛이 퍼지는 간접 조명 사례 · 크기 조정"
+    },
+    "주거:독서등": {
+      "src": "/v2-content/rw-thirteenth-1889f1221c37e5c2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:LED_Gooseneck_Reading_Light_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Stilfehler",
+      "caption": "각도를 조절하는 목이 긴 LED 독서등 사례 · 크기 조정"
     }
   },
   "context": {}
