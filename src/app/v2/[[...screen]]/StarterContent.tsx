@@ -4,7 +4,7 @@ import {useMemo,useState} from 'react'
 import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users} from 'lucide-react'
 import catalog from './starter-content.json'
 import details from './starter-details.json'
-import {StarterVisual,MediaCredit,visualFor} from './StarterVisual'
+import {StarterVisual,MediaCredit,starterPhotoFor,visualFor} from './StarterVisual'
 export type StarterEntry=(typeof catalog)[number]
 export const starterEntries:StarterEntry[]=catalog
 export const starterById=(id?:string)=>starterEntries.find(x=>x.id.toLowerCase()===id?.toLowerCase())
@@ -25,10 +25,11 @@ export function StarterRelated({id}:{id?:string}){
 }
 function Detail({entry:x}:{entry:StarterEntry}){
  const ordered=x.type!=='참여';let previousValue='',previousRank=0
- const coverAsset=visualFor(x.category)
+ const coverLabel=x.items.find(i=>starterPhotoFor(x.category,i.label))?.label
+ const coverAsset=visualFor(x.category,coverLabel)
  const intro=x.id==='RW001'?'한국 영화를 처음 접한다면 어디서 시작하면 좋을까요? 익숙한 가족 이야기부터 코미디, 괴수물, 시대극까지 서로 다른 장르의 매력을 만날 수 있는 여섯 편을 골랐습니다. 흥행 순위가 아니라 장르의 다양성과 입문 순서를 기준으로 한 편집 추천입니다.':x.body
  return <article className="rw-content-detail"><div className="rw-detail-top"><Link className="textlink" href="/v2/starter"><ArrowLeft size={15}/> 랭킹 탐색</Link><span>{x.category}</span><Badge entry={x}/></div><h1>{x.title}</h1><div className="rw-editorline"><span className="rw-editor-avatar">#1</span><b>랭킹위키 편집부</b><span>·</span><small>AI 활용 콘텐츠</small></div>
- <div className="rw-cover-hero"><StarterVisual category={x.category} cover/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} label={i.label}/>)}</div>}</div>
+ <div className="rw-cover-hero"><StarterVisual category={x.category} label={coverLabel} cover/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} label={i.label}/>)}</div>}</div>
  {coverAsset&&<MediaCredit asset={coverAsset}/>}
  <div className="rw-detail-intro"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
  <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}<Share/></div>

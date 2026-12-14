@@ -73,6 +73,102 @@
       "license": "NASA 이미지 이용 지침",
       "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "caption": "수성 관측 이미지"
+    },
+    "여행·지리:경주": {
+      "src": "/v2-content/rw-first-0cec89055afa8867.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeongju_montage.png",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Kyoww (montage)",
+      "caption": "경주 · 크기 조정"
+    },
+    "여행·지리:전주": {
+      "src": "/v2-content/rw-first-e89ef54aed40e39c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeonju_Hanok_Maeul_01.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Bernard Gagnon",
+      "caption": "전주 · 크기 조정"
+    },
+    "여행·지리:강릉": {
+      "src": "/v2-content/rw-first-66171dbe398799fa.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jumunjin_Lighthouse_20220501_026.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Mobius6",
+      "caption": "강릉 · 크기 조정"
+    },
+    "여행·지리:여수": {
+      "src": "/v2-content/rw-first-8dd339f9b1866769.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dolsan_Bridge1.JPG",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Glabb",
+      "caption": "여수 · 크기 조정"
+    },
+    "여행·지리:대전": {
+      "src": "/v2-content/rw-first-56610caa525d5826.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korea-Daejeon-Uam_Historic_Park-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Jo",
+      "caption": "대전 · 크기 조정"
+    },
+    "음식:설렁탕": {
+      "src": "/v2-content/rw-first-fa069e17aef75107.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seolleongtang2024.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Kimhs5400",
+      "caption": "설렁탕 · 크기 조정"
+    },
+    "음식:곰탕": {
+      "src": "/v2-content/rw-first-35ead99f6e580248.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gomtang.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "chomjong",
+      "caption": "곰탕 · 크기 조정"
+    },
+    "음식:육개장": {
+      "src": "/v2-content/rw-first-daba64c4bcb0a2e5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Yukgaejang-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "live",
+      "caption": "육개장 · 크기 조정"
+    },
+    "음식:돼지국밥": {
+      "src": "/v2-content/rw-first-642480eeb9819527.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dwaeji-gukbap.jpg",
+      "license": "CC BY 2.0 kr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+      "artist": "http://blog.daum.net/wjlee4284 사이팔사]",
+      "caption": "돼지국밥 · 크기 조정"
+    },
+    "음식:순대국밥": {
+      "src": "/v2-content/rw-first-55b1a40e6c031312.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Sundaeguk-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "pcamp",
+      "caption": "순대국밥 · 크기 조정"
+    },
+    "음식:갈비탕": {
+      "src": "/v2-content/rw-first-4c87517b3a523900.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Galbitang-01.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "stu_spivack",
+      "caption": "갈비탕 · 크기 조정"
+    },
+    "여행·지리:부산": {
+      "src": "/v2-content/rw-first-690676a276e94d76.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Busan_City_Haeundae_District_(01).jpg",
+      "license": "KOGL Type 1",
+      "licenseUrl": "http://www.kogl.or.kr/info/licenseType1.do",
+      "artist": "부산광역시",
+      "caption": "부산 · 크기 조정"
     }
   },
   "context": {}
