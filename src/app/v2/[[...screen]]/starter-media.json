@@ -926,6 +926,62 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "Alexander Migl",
       "caption": "미니밴 사례: 토요타 시에나 XL40 · 크기 조정"
+    },
+    "교통:기차": {
+      "src": "/v2-content/rw-eleventh-120f7dbdd6a830aa.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:KTX-%EC%B2%AD%EB%A3%A1_%EB%8B%A8%EB%8F%85_%ED%8E%B8%EC%84%B1.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "artist": "블루라인",
+      "caption": "기차 사례: KTX 청룡 · 크기 조정"
+    },
+    "교통:페리": {
+      "src": "/v2-content/rw-eleventh-980a7145d9dad5cb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023-05_MF_Estelle_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Sinikka Halme",
+      "caption": "페리 사례: 스톡홀름 MF Estelle 여객선 · 크기 조정"
+    },
+    "교통:시외버스": {
+      "src": "/v2-content/rw-eleventh-e85bc4f457b99ea9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%ED%95%B4%EC%83%81%EC%82%AC%EA%B3%A0%EC%86%8D_%EC%86%8D%EC%B4%88%EB%8F%99%EC%84%9C%EC%9A%B8%EC%8B%9C%EC%99%B8_1546%ED%98%B8.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "YanggoK",
+      "caption": "시외버스 사례: 속초–동서울 노선 · 크기 조정"
+    },
+    "교통:트램": {
+      "src": "/v2-content/rw-eleventh-9b47605f1fd2975c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tram_in_central_Amsterdam_20240511.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "VynedJ",
+      "caption": "트램 사례: 암스테르담 트램 · 크기 조정"
+    },
+    "교통:자전거": {
+      "src": "/v2-content/rw-eleventh-4ec4d403579f6c7f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bicyclist_at_Amsterdam.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Dr Vikramjit Kakati",
+      "caption": "자전거 사례: 암스테르담 자전거 · 크기 조정"
+    },
+    "교통:도보": {
+      "src": "/v2-content/rw-eleventh-1af583f3cc87e098.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:People_walking_on_a_street_in_Copenhagen.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Øyvind Holmstad",
+      "caption": "도보 사례: 보행자 거리 · 크기 조정"
+    },
+    "교통:렌터카": {
+      "src": "/v2-content/rw-eleventh-d4369c5e09c23313.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Hertz_Corporation_Airport_Car_Rental_Counter_Charleston_AutoRentals.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "AutoRentals",
+      "caption": "렌터카 사례: 찰스턴 공항의 대여 카운터 · 크기 조정"
     }
   },
   "context": {}
