@@ -1318,6 +1318,182 @@
       "artist": "랭킹위키 편집부",
       "caption": "여러 회차에 걸친 진행",
       "illustration": true
+    },
+    "역사:석굴암과 불국사": {
+      "src": "/v2-content/rw-nineteenth-47c348458064cd13.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:BulguksaDabotap.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Der-T-aus-H",
+      "caption": "석굴암과 불국사의 구성 유산: 불국사 다보탑 · 크기 조정"
+    },
+    "역사:해인사 장경판전": {
+      "src": "/v2-content/rw-nineteenth-732b6507b064a949.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:20170812.%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84(Haeinsa_Janggyeong_Panjeon).03.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "SpongeFan0304",
+      "caption": "팔만대장경 보관 건물인 장경판전의 출입구 · 크기 조정"
+    },
+    "역사:종묘": {
+      "src": "/v2-content/rw-nineteenth-d92a49c782074d71.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jongmyo-Jeongjeon.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "João Trindade",
+      "caption": "종묘 정전 · 크기 조정"
+    },
+    "역사:창덕궁": {
+      "src": "/v2-content/rw-nineteenth-1d317bbdba18d3ca.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Injeongjeon,_Changdeokgung.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Smin630",
+      "caption": "창덕궁 인정전 · 크기 조정"
+    },
+    "역사:경주 역사유적지구": {
+      "src": "/v2-content/rw-nineteenth-78f0df2507ad4cdf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheomseongdae,_Gyeongju.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Md Reyazul Islam",
+      "caption": "경주 역사유적지구의 첨성대 · 크기 조정"
+    },
+    "역사:수원화성": {
+      "src": "/v2-content/rw-nineteenth-710675d8d9c5a6ea.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hwaseong.Fortress-Janganmun.01.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "d'n'c (a flickr user)",
+      "caption": "수원화성의 북문인 장안문 · 크기 조정"
+    },
+    "역사:고창·화순·강화 고인돌 유적": {
+      "src": "/v2-content/rw-nineteenth-46760cef52a19333.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gochang_Dolmens,_South_Korea.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Lance Vanlewen",
+      "caption": "고창·화순·강화 고인돌 유적의 구성 유산: 고창 고인돌군 · 크기 조정"
+    },
+    "역사:공주 공산성": {
+      "src": "/v2-content/rw-nineteenth-f0d3f36629cef8f9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Geumseoru_Gate_Pavilion_of_Gongsanseong_Fortress.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Ashy Minivet",
+      "caption": "공주 공산성의 서문인 금서루 · 크기 조정"
+    },
+    "역사:석굴암": {
+      "src": "/v2-content/rw-nineteenth-46dac6e2c56acc2f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Seokguram_grotto-Outside_view-01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "by Julien Ambrosiano at Flickr",
+      "caption": "석굴암 석굴 앞의 외부 모습 · 크기 조정"
+    },
+    "역사:경복궁": {
+      "src": "/v2-content/rw-nineteenth-29e0b16392b62e5e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Geunjeongjeon.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Craig Nagy",
+      "caption": "경복궁 근정전 · 크기 조정"
+    },
+    "역사:불국사": {
+      "src": "/v2-content/rw-nineteenth-47c348458064cd13.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:BulguksaDabotap.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "Der-T-aus-H",
+      "caption": "불국사 대웅전 앞 다보탑 · 크기 조정"
+    },
+    "과학:가니메데": {
+      "src": "/v2-content/rw-twentieth-pia00716.webp",
+      "source": "https://science.nasa.gov/photojournal/ganymede-color-global/",
+      "artist": "NASA/JPL",
+      "license": "Public domain (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "갈릴레오 관측 영상으로 합성한 자연색 가니메데 · PIA00716 · 크기 조정"
+    },
+    "과학:칼리스토": {
+      "src": "/v2-content/rw-twentieth-pia03456.webp",
+      "source": "https://science.nasa.gov/photojournal/global-callisto-in-color/",
+      "artist": "NASA/JPL/DLR",
+      "license": "Public domain (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "갈릴레오가 촬영한 칼리스토 전구 컬러 영상 · PIA03456 · 크기 조정"
+    },
+    "과학:이오": {
+      "src": "/v2-content/rw-twentieth-pia02308.webp",
+      "source": "https://science.nasa.gov/photojournal/global-image-of-io-true-color/",
+      "artist": "NASA/JPL/University of Arizona",
+      "license": "Public domain (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "갈릴레오 관측을 사람 눈에 가까운 색으로 재구성한 이오 모자이크 · PIA02308 · 크기 조정"
+    },
+    "과학:유로파": {
+      "src": "/v2-content/rw-twentieth-pia19048.webp",
+      "source": "https://science.nasa.gov/image-detail/pia19048-europa-stunning-surface/",
+      "artist": "NASA/JPL-Caltech/SETI Institute",
+      "license": "Public domain (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "갈릴레오 관측을 실제에 가까운 색으로 재처리한 유로파 모자이크 · PIA19048 · 크기 조정"
+    },
+    "과학:개기일식": {
+      "src": "/v2-content/rw-twentieth-sky-bda4d0a7b218371f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Total_Solar_Eclipse_Corona.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Brucewaters",
+      "caption": "2024년 개기일식의 코로나 · 노출이 다른 18장 합성 · 크기 조정"
+    },
+    "과학:월식": {
+      "src": "/v2-content/rw-twentieth-sky-aa70c585434cfc65.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Total_Lunar_Eclipse_and_Blood_Moon_(GRC-2025-C-01603).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "NASA Glenn Research Center / NASA/GRC/Sara Lowthian-Hanna",
+      "caption": "2025년 개기월식 동안 시간차를 두고 찍은 달 사진 18장 합성 · 크기 조정"
+    },
+    "과학:유성우": {
+      "src": "/v2-content/rw-twentieth-sky-ac2417281363c2c5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Perseid_Meteor_Shower_(NHQ202108110005).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "NASA/Bill Ingalls",
+      "caption": "2021년 페르세우스자리 유성우 때 30초 노출로 촬영된 유성 한 줄기 · 크기 조정"
+    },
+    "과학:오로라": {
+      "src": "/v2-content/rw-twentieth-sky-163be4f5616edb1d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_Trysil.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "TimothyBoocock",
+      "caption": "노르웨이 트리실 밤하늘의 북극광 사진 · 크기 조정"
+    },
+    "과학:토성의 고리": {
+      "src": "/v2-content/rw-twentieth-pia11141.webp",
+      "source": "https://science.nasa.gov/photojournal/saturn-four-years-on/",
+      "artist": "NASA/JPL/Space Science Institute",
+      "license": "Public domain (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "카시니 관측 사진 30장을 합성한 자연색 토성과 고리 · PIA11141 · 크기 조정"
+    },
+    "과학:은하수": {
+      "src": "/v2-content/rw-twentieth-sky-3b17a628a22635f6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Milky_Way_Arch.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Bruno Gilli/ESO",
+      "caption": "칠레 파라날의 밤하늘에 보인 은하수 아치 사진 · 크기 조정"
+    },
+    "과학:혜성": {
+      "src": "/v2-content/rw-twentieth-sky-a352043b5c5b7818.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Comet_NEOWISE_2020.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Benjamin Inouye",
+      "caption": "2020년 미국 캘리포니아에서 촬영한 니오와이즈 혜성 · 크기 조정"
     }
   },
   "context": {}
