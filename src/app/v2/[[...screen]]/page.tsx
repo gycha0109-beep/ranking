@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Workspace from './Workspace'
+import starterCatalog from './starter-content.json'
 import './workspace.css'
+import './starter-editorial.css'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: '랭킹위키 · 취향이 모이는 곳', robots: { index: false, follow: false } }
@@ -9,9 +11,13 @@ export default async function Page({params,searchParams}: {params:Promise<{scree
   if(process.env.RANKINGWIKI_V2_ENABLED !== '1') notFound()
   const {screen=[]}=await params
   const [view='home', a, b]=screen
-  if (!((['home','discover','mine','create','review','following','saved','recommended','notifications','taste'].includes(view)&&screen.length<=1) ||
+  const starterEnabled=process.env.RW_V2_STARTER_PREVIEW==='1'
+  const starterEntry=starterCatalog.find(x=>x.id.toLowerCase()===a?.toLowerCase())
+  const starterRoute=(view==='starter'&&screen.length<=2&&(!a||!!starterEntry))||(view==='create-starter'&&screen.length===2&&!!starterEntry&&starterEntry.type!=='객관')
+  if((view==='starter'||view==='create-starter')&&(!starterEnabled||!starterRoute))notFound()
+  if (!(starterRoute||(['home','discover','mine','create','review','following','saved','recommended','notifications','taste'].includes(view)&&screen.length<=1) ||
     (['topic','profile','edit','item','create-topic'].includes(view)&&screen.length===2) || (view==='post'&&screen.length===3))) notFound()
   const query=(await searchParams).q
   const initialQuery=typeof query==="string"?query.slice(0,200):""
-  return <Workspace key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/>
+  return <Workspace key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} starterEnabled={starterEnabled} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/>
 }

@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp');const d='src/app/v2/[[...screen]]/starter-media.json',out=JSON.parse(fs.readFileSync(d,'utf8'));fs.mkdirSync('public/v2-content',{recursive:true});
+const list=[
+['과학','solar-system','https://science.nasa.gov/image-detail/solar-system-model/','category'],
+['목성','jupiter','https://science.nasa.gov/image-detail/jupiter-marble-pia22946-1920x640/','item'],
+['토성','saturn','https://science.nasa.gov/image-detail/amf-cda9ff2b-35bd-4a6f-9c87-de73faf68c94/','item'],
+['천왕성','uranus','https://science.nasa.gov/image-detail/amf-pia18182/','item'],
+['해왕성','neptune','https://science.nasa.gov/image-detail/amf-2a9a3aef-acf0-4334-b13e-9adb839cf331/','item'],
+['금성','venus','https://science.nasa.gov/image-detail/venus-mariner-10-pia23791-fig2-2/','item'],
+['수성','mercury','https://science.nasa.gov/image-detail/amf-pia11406/','item']
+];
+const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000),headers:{'User-Agent':'RankingWikiDev/1.0 (curated editorial image)'}});if(!r.ok)throw Error('HTTP '+r.status);return r};
+(async()=>{for(const [name,id,source,kind] of list){try{const html=await(await get(source)).text();const url=html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];const artist=html.match(/Image Credit:\s*([^<]+)/i)?.[1]?.trim();if(!url||!artist||!artist.includes('NASA')||!/^https:\/\/(?:science\.nasa\.gov|assets\.science\.nasa\.gov)\//.test(url))throw Error('missing image or credit');if(/©|copyright/i.test(artist))throw Error('copyright credit');const b=Buffer.from(await(await get(url.replaceAll('&amp;','&'))).arrayBuffer());const filename='nasa-'+id+'.webp';await sharp(b,{limitInputPixels:80000000}).resize({width:900,withoutEnlargement:true}).webp({quality:84}).toFile('public/v2-content/'+filename);const v={src:'/v2-content/'+filename,source,artist,license:'NASA 이미지 이용 지침',licenseUrl:'https://www.nasa.gov/nasa-brand-center/images-and-media/',caption:kind==='category'?'태양계 삽화 (크기 비례 아님)':name+' 관측 이미지'};out[kind==='category'?'categories':'items'][name]=v;fs.writeFileSync(d,JSON.stringify(out,null,2));console.log('OK',name,artist)}catch(e){console.log('SKIP',name,e.message)}}console.log('TOTAL',Object.keys(out.categories).length,Object.keys(out.items).length)})()

@@ -1,0 +1,64 @@
+'use client'
+import Link from 'next/link'
+import {useMemo,useState} from 'react'
+import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users} from 'lucide-react'
+import catalog from './starter-content.json'
+import details from './starter-details.json'
+import {StarterVisual,MediaCredit,visualFor} from './StarterVisual'
+export type StarterEntry=(typeof catalog)[number]
+export const starterEntries:StarterEntry[]=catalog
+export const starterById=(id?:string)=>starterEntries.find(x=>x.id.toLowerCase()===id?.toLowerCase())
+const enriched=details as Record<string,Record<string,{meta:string[];description:string}>>
+const label=(t:string)=>t==='참여'?'시민 참여 주제':t==='객관'?'객관 데이터':'편집 추천'
+const href=(x:StarterEntry)=>'/v2/starter/'+x.id.toLowerCase()
+const createHref=(x:StarterEntry)=>'/v2/create-starter/'+x.id.toLowerCase()
+const related=(x:StarterEntry)=>{const labels=new Set(x.items.map(i=>i.label));return starterEntries.filter(r=>r.id!==x.id&&r.category===x.category).map(r=>({r,n:r.items.filter(i=>labels.has(i.label)).length})).sort((a,b)=>b.n-a.n).slice(0,5).map(v=>v.r)}
+function Share(){const [copied,setCopied]=useState(false);return <button className="btn secondary" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true)}catch{setCopied(false)}}}><Share2 size={16}/>{copied?'링크 복사됨':'공유'}</button>}
+function Badge({entry:x}:{entry:StarterEntry}){return <span className={'rw-kind '+(x.type==='참여'?'community':x.type==='객관'?'data':'editorial')}>{label(x.type)}</span>}
+function Card({entry:x}:{entry:StarterEntry}){
+ const imageLabel=x.items.find(i=>visualFor(x.category,i.label))?.label??(x.category==='영화'?x.items.find(i=>['기생충','극한직업','괴물','암살','택시운전사','명량'].includes(i.label))?.label:undefined)
+ return <Link className="rw-discovery-card" href={href(x)}><div className="rw-discovery-image"><StarterVisual category={x.category} label={imageLabel} cover={!imageLabel}/><div className="rw-card-badge"><Badge entry={x}/></div><span className="rw-card-category">{x.category}</span></div><div className="rw-discovery-body"><h3>{x.title}</h3><p>{x.body}</p><div className="rw-card-preview">{x.items.slice(0,3).map((i,n)=><div key={i.label}><b>{x.type==='참여'?'·':x.type==='객관'?x.items.findIndex(v=>v.note===i.note)+1:n+1}</b><span>{i.label}</span></div>)}</div><footer><span>{x.items.length}개 항목</span><b>{x.type==='참여'?'참여하기':'랭킹 보기'} <ArrowUpRight size={13}/></b></footer></div></Link>
+}
+export function StarterRelated({id}:{id?:string}){
+ const x=starterById(id);if(!x)return null
+ return <><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{related(x).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} label={r.items.find(i=>visualFor(r.category,i.label))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
+}
+function Detail({entry:x}:{entry:StarterEntry}){
+ const ordered=x.type!=='참여';let previousValue='',previousRank=0
+ const coverAsset=visualFor(x.category)
+ const intro=x.id==='RW001'?'한국 영화를 처음 접한다면 어디서 시작하면 좋을까요? 익숙한 가족 이야기부터 코미디, 괴수물, 시대극까지 서로 다른 장르의 매력을 만날 수 있는 여섯 편을 골랐습니다. 흥행 순위가 아니라 장르의 다양성과 입문 순서를 기준으로 한 편집 추천입니다.':x.body
+ return <article className="rw-content-detail"><div className="rw-detail-top"><Link className="textlink" href="/v2/starter"><ArrowLeft size={15}/> 랭킹 탐색</Link><span>{x.category}</span><Badge entry={x}/></div><h1>{x.title}</h1><div className="rw-editorline"><span className="rw-editor-avatar">#1</span><b>랭킹위키 편집부</b><span>·</span><small>AI 활용 콘텐츠</small></div>
+ <div className="rw-cover-hero"><StarterVisual category={x.category} cover/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{x.category==='영화'&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} label={i.label}/>)}</div>}</div>
+ {coverAsset&&<MediaCredit asset={coverAsset}/>}
+ <div className="rw-detail-intro"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
+ <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}<Share/></div>
+ <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
+ <div className="rw-editorial-list">{x.items.map((item,i)=>{
+ const rank=x.type==='객관'&&i>0&&item.note===previousValue?previousRank:i+1;previousValue=item.note;previousRank=rank
+ const info=enriched[x.category]?.[item.label];const asset=visualFor(x.category,item.label)
+ return <section className={'rw-rank-card '+(!ordered?'unranked':'')+(x.type==='객관'?' fact':'')} key={item.label}>
+ {ordered?<div className={'rw-rank-number '+(rank<=3?'top-rank':'')}>{rank===1&&<Crown size={18}/>}<b>{rank}</b></div>:<div className="rw-rank-number unranked"><span>·</span></div>}
+ <div className="rw-item-media"><StarterVisual category={x.category} label={item.label}/>{asset&&<MediaCredit asset={asset}/>}</div><div className="rw-item-copy"><div className="rw-item-title"><h3>{item.label}</h3>{x.type==='객관'&&<strong className="rw-fact-value">{item.note}</strong>}</div>
+ {!!info?.meta?.length&&<div className="rw-item-meta">{info.meta.map(m=><span key={m}>{m}</span>)}</div>}
+ {info?<p>{info.description}</p>:item.note&&x.type!=='객관'?<p>{item.note}</p>:null}
+ {info&&item.note&&x.type==='편집'&&<div className="rw-reason"><b>선정 포인트</b> {item.note}</div>}
+ {x.type==='참여'&&!info&&<small className="rw-candidate-caption">내 순위의 후보로 선택할 수 있습니다.</small>}
+ </div></section>})}</div>
+ {x.sources.length>0&&<section className="panel rw-source-panel"><h3>자료 출처</h3>{x.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">원자료 {i+1} · {new URL(url).hostname} <ArrowUpRight size={14}/></a>)}</section>}
+ <p className="rw-ranking-note">{x.type==='참여'?'현재 시민 통합 순위가 없는 참여 주제입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
+ <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{related(x).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
+}
+const PAGE=24
+export function StarterCatalog({id,initialQuery=''}:{id?:string;initialQuery?:string}){
+ const [category,setCategory]=useState(''),[query,setQuery]=useState(initialQuery),[kind,setKind]=useState(''),[page,setPage]=useState(1)
+ const entry=starterById(id);const categories=[...new Set(starterEntries.map(x=>x.category))]
+ const filtered=useMemo(()=>starterEntries.filter(x=>(!category||x.category===category)&&(!kind||x.type===kind)&&(!query||[x.title,x.category,x.criteria,...x.items.map(i=>i.label)].join(' ').toLowerCase().includes(query.toLowerCase()))),[category,kind,query])
+ if(id&&!entry)return <div className="panel">콘텐츠를 찾을 수 없습니다. <Link href="/v2/starter">목록으로</Link></div>
+ if(entry)return <Detail entry={entry}/>
+ const pages=Math.max(1,Math.ceil(filtered.length/PAGE)),current=Math.min(page,pages)
+ return <section className="rw-discovery"><div className="rw-discover-heading"><span className="eyebrow">EXPLORE RANKINGS</span><h1>세상의 모든 랭킹</h1><p>취향을 발견하고, 새로운 주제에 참여해 보세요.</p></div><div className="rw-discovery-controls"><div className="rw-discovery-search"><Search size={19}/><input id="starter-search" aria-label="콘텐츠 검색" value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="궁금한 주제 또는 항목 검색"/></div><select id="starter-category" aria-label="분야" value={category} onChange={e=>{setCategory(e.target.value);setPage(1)}}><option value="">전체 분야</option>{categories.map(c=><option key={c}>{c}</option>)}</select><select id="starter-kind" aria-label="유형" value={kind} onChange={e=>{setKind(e.target.value);setPage(1)}}><option value="">모든 유형</option><option>객관</option><option>편집</option><option>참여</option></select></div><div className="rw-category-chips"><button onClick={()=>{setCategory('');setPage(1)}} className={!category?'active':''}>전체</button>{categories.map(c=><button key={c} onClick={()=>{setCategory(c);setPage(1)}} className={c===category?'active':''}>{c}</button>)}</div><div className="rw-result-count"><b>총 {filtered.length}개 콘텐츠</b><span>{current} / {pages} 페이지</span></div><div className="rw-discovery-grid">{filtered.slice((current-1)*PAGE,current*PAGE).map(x=><Card key={x.id} entry={x}/>)}</div>{!filtered.length&&<div className="panel">검색 결과가 없습니다.</div>}<div className="rw-pagination"><button className="btn secondary" disabled={current<=1} onClick={()=>{setPage(current-1);window.scrollTo(0,0)}}><ChevronLeft size={16}/> 이전</button><span>{current} / {pages}</span><button className="btn secondary" disabled={current>=pages} onClick={()=>{setPage(current+1);window.scrollTo(0,0)}}>다음 <ChevronRight size={16}/></button></div></section>
+}
+export function StarterHome(){
+ const picks=['RW001','RW493','RW198','RW103','RW553','RW588'].map(starterById).filter((x):x is StarterEntry=>!!x)
+ return <section className="rw-home-content"><div className="sectionhead"><h2>랭킹위키 콘텐츠</h2><Link className="textlink" href="/v2/starter">전체 {starterEntries.length}개 보기 →</Link></div><div className="rw-discovery-grid">{picks.map(x=><Card key={x.id} entry={x}/>)}</div></section>
+}

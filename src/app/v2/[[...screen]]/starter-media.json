@@ -1,0 +1,79 @@
+{
+  "categories": {
+    "과학": {
+      "src": "/v2-content/nasa-solar-system.webp",
+      "source": "https://science.nasa.gov/image-detail/solar-system-model/",
+      "artist": "NASA/JPL-Caltech",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "태양계 삽화 (크기 비례 아님)"
+    }
+  },
+  "items": {
+    "토성": {
+      "src": "/v2-content/nasa-saturn.webp",
+      "source": "https://science.nasa.gov/image-detail/amf-cda9ff2b-35bd-4a6f-9c87-de73faf68c94/",
+      "artist": "NASA/JPL-Caltech/Space Science Institute",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "토성 관측 이미지"
+    },
+    "해왕성": {
+      "src": "/v2-content/nasa-neptune.webp",
+      "source": "https://science.nasa.gov/image-detail/amf-2a9a3aef-acf0-4334-b13e-9adb839cf331/",
+      "artist": "NASA/JPL",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "해왕성 관측 이미지"
+    },
+    "금성": {
+      "src": "/v2-content/nasa-venus.webp",
+      "source": "https://science.nasa.gov/image-detail/venus-mariner-10-pia23791-fig2-2/",
+      "artist": "NASA/JPL-Caltech",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "금성 관측 이미지"
+    },
+    "목성": {
+      "src": "/v2-content/nasa-jupiter.webp",
+      "source": "https://science.nasa.gov/photojournal/voyager-picture-of-jupiter/",
+      "artist": "NASA/JPL",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "목성 관측 이미지"
+    },
+    "천왕성": {
+      "src": "/v2-content/nasa-uranus.webp",
+      "source": "https://science.nasa.gov/photojournal/uranus-as-seen-by-nasas-voyager-2/",
+      "artist": "NASA/JPL",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "천왕성 관측 이미지"
+    },
+    "화성": {
+      "src": "/v2-content/nasa-mars.webp",
+      "source": "https://science.nasa.gov/photojournal/mars-full-disk-approach-view-from-mariner-7/",
+      "artist": "NASA/JPL",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "화성 관측 이미지"
+    },
+    "지구": {
+      "src": "/v2-content/nasa-earth.webp",
+      "source": "https://science.nasa.gov/earth/earth-/",
+      "artist": "NASA",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "지구 관측 이미지"
+    },
+    "수성": {
+      "src": "/v2-content/nasa-mercury.webp",
+      "source": "https://science.nasa.gov/photojournal/a-world-view/",
+      "artist": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+      "license": "NASA 이미지 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "caption": "수성 관측 이미지"
+    }
+  },
+  "context": {}
+}

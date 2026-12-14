@@ -1,0 +1,56 @@
+{
+  "기생충": {
+    "src": "/api/v2-poster-preview/20183782",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20183782",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "기생충 공식 포스터",
+    "previewOnly": true
+  },
+  "극한직업": {
+    "src": "/api/v2-poster-preview/20182530",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20182530",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "극한직업 공식 포스터",
+    "previewOnly": true
+  },
+  "괴물": {
+    "src": "/api/v2-poster-preview/20060151",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20060151",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "괴물 공식 포스터",
+    "previewOnly": true
+  },
+  "암살": {
+    "src": "/api/v2-poster-preview/20148851",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20148851",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "암살 공식 포스터",
+    "previewOnly": true
+  },
+  "택시운전사": {
+    "src": "/api/v2-poster-preview/20162869",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20162869",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "택시운전사 공식 포스터",
+    "previewOnly": true
+  },
+  "명량": {
+    "src": "/api/v2-poster-preview/20129370",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20129370",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "명량 공식 포스터",
+    "previewOnly": true
+  }
+}

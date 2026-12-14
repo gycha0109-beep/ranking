@@ -25,7 +25,7 @@ SELECT set_config('rw.visual.demo','[{"subject":"역대 최고의 오픈월드 �
 SET LOCAL ROLE authenticated;
 DO $$
 DECLARE a uuid[]:=ARRAY['aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','dddddddd-dddd-4ddd-8ddd-dddddddddddd','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','ffffffff-ffff-4fff-8fff-ffffffffffff']::uuid[];
- handles text[]:=ARRAY['author-a','author-b','author-d','game-archive','taste-editor'];
+ handles text[]:=ARRAY['dalgona92','mogu_mogu','sundaykid','pixelcat','juno_log'];
  spec jsonb; e jsonb; p uuid; v uuid; t uuid; q jsonb; i integer;
 BEGIN
  FOR spec IN SELECT value FROM jsonb_array_elements(current_setting('rw.visual.demo')::jsonb) LOOP
