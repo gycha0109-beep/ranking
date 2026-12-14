@@ -505,6 +505,78 @@
       "licenseUrl": "",
       "artist": "Pravit726",
       "caption": "라면 · 김치를 곁들인 신라면 예시"
+    },
+    "음식:달걀프라이": {
+      "src": "/v2-content/rw-fourth-42001f5eb41a1e66.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fried_Egg_Sunny_Side_Up.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Sumit Surai",
+      "caption": "달걀프라이 · 크기 조정"
+    },
+    "음식:스크램블드에그": {
+      "src": "/v2-content/rw-fourth-bfb4ea5182c1fa5d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Scrambled_egg_on_plate.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Chammy17",
+      "caption": "스크램블드에그 · 크기 조정"
+    },
+    "음식:오믈렛": {
+      "src": "/v2-content/rw-fourth-c25486dde19d1ec2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Omelette.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Carldecanada",
+      "caption": "오믈렛 · 크기 조정"
+    },
+    "음식:비빔밥": {
+      "src": "/v2-content/rw-fourth-c95d4457e67fbad4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Sous Chef",
+      "caption": "비빔밥 · 크기 조정"
+    },
+    "음식:리소토": {
+      "src": "/v2-content/rw-fourth-43fb7c0eba30f531.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Risotto_bowl.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "frank wouters from antwerpen, belgium",
+      "caption": "리소토 · 크기 조정"
+    },
+    "음식:가츠동": {
+      "src": "/v2-content/rw-fourth-875ad780037273bb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Katsudon_of_Katsuten.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "ノボホショコロトソ",
+      "caption": "가츠동 · 크기 조정"
+    },
+    "음식:빠에야": {
+      "src": "/v2-content/rw-fourth-4d7044fc0ac5569f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Paella_Valenciana.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "artist": "Pkmink at Dutch Wikipedia",
+      "caption": "빠에야 · 크기 조정"
+    },
+    "음식:계란찜": {
+      "src": "/v2-content/rw-fourth-6a166c2c755d7462.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeran-jjim.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "stu_spivack",
+      "caption": "계란찜 · 크기 조정"
+    },
+    "음식:나시고렝": {
+      "src": "/v2-content/rw-fourth-f358671d6de46bfe.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_indonesia.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Helito",
+      "caption": "나시고렝 · 크기 조정"
     }
   },
   "context": {}
