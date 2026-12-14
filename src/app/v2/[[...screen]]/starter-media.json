@@ -577,6 +577,46 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "Helito",
       "caption": "나시고렝 · 크기 조정"
+    },
+    "음식:수박": {
+      "src": "/v2-content/rw-fifth-175f677b32197c17.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Watermelon.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "artist": "USDA photo by Scott Bauer",
+      "caption": "수박 · 크기 조정"
+    },
+    "음식:참외": {
+      "src": "/v2-content/rw-fifth-abdfbcab6708677b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_melons.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Lee Yeondoo",
+      "caption": "참외 · 크기 조정"
+    },
+    "음식:복숭아": {
+      "src": "/v2-content/rw-fifth-236824ed5e3078d6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Peach_fruits.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Prianxi",
+      "caption": "복숭아 · 크기 조정"
+    },
+    "음식:자두": {
+      "src": "/v2-content/rw-fifth-42d9795cc96e0c7b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plum_-_fruit_x1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Unuplusunu",
+      "caption": "자두 · 크기 조정"
+    },
+    "음식:블루베리": {
+      "src": "/v2-content/rw-fifth-20b384b7dd7732fc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Blueberries_.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "LanaDelRey",
+      "caption": "블루베리 · 크기 조정"
     }
   },
   "context": {}
