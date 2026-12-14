@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc"><title id="title">Transparent pixels</title><desc id="desc">A leaf cutout over a checkerboard reveals transparent surrounds.</desc><defs>
+ <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#3b332d" opacity=".13"/></pattern>
+ <pattern id="check" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#f7e9d7"/><path d="M0 0h16v16H0zM16 16h16v16H16z" fill="#dcc9b5"/></pattern>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f0a053"/><stop offset="1" stop-color="#ffdeab"/></linearGradient>
+ <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#504239"/><stop offset="1" stop-color="#292620"/></linearGradient>
+ <clipPath id="frame"><rect x="106" y="76" width="287" height="180" rx="12"/></clipPath>
+</defs>
+<rect width="640" height="360" fill="#f5e9d8"/><rect x="19" y="19" width="602" height="322" rx="21" fill="url(#dots)" stroke="#cbbb9f"/>
+<path d="M38 45v-7h8M594 38h8v7M38 315v7h8M594 322h8v-7" fill="none" stroke="#a48d78" stroke-width="2"/>
+<rect x="46" y="53" width="550" height="226" rx="16" fill="#231f1b"/>
+<path d="M46 296h550" stroke="#a48d78" stroke-width="1" opacity=".52"/>
+<rect x="174" y="75" width="292" height="182" rx="12" fill="url(#check)" stroke="#fee4bd"/>
+<path d="M320 94c47 29 68 56 60 87-7 24-35 48-60 56-25-8-53-32-60-56-8-31 13-58 60-87z" fill="#e6773f" stroke="#6a3325" stroke-width="2"/>
+<path d="M320 231c11-41 10-79 0-127m0 88c-18-23-31-31-45-38m48 25c18-15 31-21 44-26" fill="none" stroke="#fcdfaa" stroke-width="3" stroke-linecap="round"/>
+<path d="M141 94h18m-18 0v18m0 125h18m-18 0v-18m358-125h-18m18 0v18m0 125h-18m18 0v-18" stroke="#e29461" stroke-width="2" fill="none"/>
+<path d="M192 104v35m0-35h36m215 115v23m0 0h-24" fill="none" stroke="#805c47" stroke-width="2" stroke-dasharray="4 4"/><text x="46" y="324" fill="#422d22" font-family="system-ui,sans-serif" font-size="21" font-weight="800">PNG</text><text x="594" y="323" text-anchor="end" fill="#6e4934" font-family="system-ui,sans-serif" letter-spacing="2" font-size="10" font-weight="700">CUTOUT / ALPHA</text></svg>

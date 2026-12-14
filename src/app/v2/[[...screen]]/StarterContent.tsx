@@ -4,7 +4,7 @@ import {useMemo,useState} from 'react'
 import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users} from 'lucide-react'
 import catalog from './starter-content.json'
 import details from './starter-details.json'
-import {StarterVisual,MediaCredit,starterPhotoFor,visualFor} from './StarterVisual'
+import {StarterVisual,MediaCredit,starterPhotoFor, starterIllustrationFor,visualFor} from './StarterVisual'
 export type StarterEntry=(typeof catalog)[number]
 export const starterEntries:StarterEntry[]=catalog
 export const starterById=(id?:string)=>starterEntries.find(x=>x.id.toLowerCase()===id?.toLowerCase())
@@ -25,7 +25,7 @@ export function StarterRelated({id}:{id?:string}){
 }
 function Detail({entry:x}:{entry:StarterEntry}){
  const ordered=x.type!=='참여';let previousValue='',previousRank=0
- const coverLabel=x.items.find(i=>starterPhotoFor(x.category,i.label))?.label
+ const coverLabel=(x.items.find(i=>starterPhotoFor(x.category,i.label))??x.items.find(i=>starterIllustrationFor(x.category,i.label)))?.label
  const coverAsset=visualFor(x.category,coverLabel)
  const intro=x.id==='RW001'?'한국 영화를 처음 접한다면 어디서 시작하면 좋을까요? 익숙한 가족 이야기부터 코미디, 괴수물, 시대극까지 서로 다른 장르의 매력을 만날 수 있는 여섯 편을 골랐습니다. 흥행 순위가 아니라 장르의 다양성과 입문 순서를 기준으로 한 편집 추천입니다.':x.body
  return <article className="rw-content-detail"><div className="rw-detail-top"><Link className="textlink" href="/v2/starter"><ArrowLeft size={15}/> 랭킹 탐색</Link><span>{x.category}</span><Badge entry={x}/></div><h1>{x.title}</h1><div className="rw-editorline"><span className="rw-editor-avatar">#1</span><b>랭킹위키 편집부</b><span>·</span><small>AI 활용 콘텐츠</small></div>

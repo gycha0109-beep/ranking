@@ -841,6 +841,51 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "メイド理世",
       "caption": "iPhone 13 Pro Max 실물 사진 · 크기 조정"
+    },
+    "AI·소프트웨어:JPEG": {
+      "src": "/v2-content/rw-ninth-jpeg.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사진 압축의 경계선 예시",
+      "illustration": true
+    },
+    "AI·소프트웨어:PNG": {
+      "src": "/v2-content/rw-ninth-png.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "투명 배경을 쓰는 그림",
+      "illustration": true
+    },
+    "AI·소프트웨어:WebP": {
+      "src": "/v2-content/rw-ninth-webp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사진을 웹에 맞게 압축하는 예시",
+      "illustration": true
+    },
+    "AI·소프트웨어:SVG": {
+      "src": "/v2-content/rw-ninth-svg.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "점과 곡선으로 그린 벡터 도형",
+      "illustration": true
+    },
+    "AI·소프트웨어:GIF": {
+      "src": "/v2-content/rw-ninth-gif.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "연속 프레임과 반복 재생 도식",
+      "illustration": true
     }
   },
   "context": {}

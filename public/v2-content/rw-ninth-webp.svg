@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc"><title id="title">Web image encoding</title><desc id="desc">Photo asset with a symbolic file-size gauge. No benchmark is shown.</desc><defs>
+ <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#3b332d" opacity=".13"/></pattern>
+ <pattern id="check" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#f7e9d7"/><path d="M0 0h16v16H0zM16 16h16v16H16z" fill="#dcc9b5"/></pattern>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f0a053"/><stop offset="1" stop-color="#ffdeab"/></linearGradient>
+ <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#504239"/><stop offset="1" stop-color="#292620"/></linearGradient>
+ <clipPath id="frame"><rect x="106" y="76" width="287" height="180" rx="12"/></clipPath>
+</defs>
+<rect width="640" height="360" fill="#f5e9d8"/><rect x="19" y="19" width="602" height="322" rx="21" fill="url(#dots)" stroke="#cbbb9f"/>
+<path d="M38 45v-7h8M594 38h8v7M38 315v7h8M594 322h8v-7" fill="none" stroke="#a48d78" stroke-width="2"/>
+<rect x="46" y="53" width="550" height="226" rx="16" fill="#231f1b"/>
+<path d="M46 296h550" stroke="#a48d78" stroke-width="1" opacity=".52"/>
+<g clip-path="url(#frame)"><rect x="106" y="76" width="287" height="180" fill="url(#sky)"/>
+<circle cx="319" cy="125" r="29" fill="#ffe6b6"/><path d="M96 230l89-88 30 22 42-71 92 137z" fill="#7c6353"/>
+<path d="M214 164l43-71 32 48-24-11-15 15-9-15z" fill="#ecd1a9"/>
+<path d="M97 236l69-62 28 29 30-34 35 37 53-49 91 64v42H97z" fill="url(#ridge)"/>
+<path d="M106 255c73-30 174-23 287-7v9H106z" fill="#d27b44"/></g><rect x="106" y="76" width="287" height="180" rx="12" fill="none" stroke="#f9d6ad" stroke-opacity=".5"/><path d="M407 164h20m-6-6 6 6-6 6" fill="none" stroke="#e29461" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M456 177a49 49 0 1 1 85 0" fill="none" stroke="#746052" stroke-width="11" stroke-linecap="round"/><path d="M456 177a49 49 0 0 1 33-77" fill="none" stroke="#f2a260" stroke-width="11" stroke-linecap="round"/><path d="M499 150l-23-18" stroke="#ffe2ab" stroke-width="4" stroke-linecap="round"/><circle cx="499" cy="150" r="6" fill="#ffe2ab"/>
+<rect x="454" y="198" width="91" height="29" rx="6" stroke="#f0b77c" stroke-width="2" fill="none"/><path d="M461 207h43m-43 10h31m26-10h20v11h-20z" fill="none" stroke="#f0b77c" stroke-width="2" stroke-linecap="round"/><text x="46" y="324" fill="#422d22" font-family="system-ui,sans-serif" font-size="21" font-weight="800">WebP</text><text x="594" y="323" text-anchor="end" fill="#6e4934" font-family="system-ui,sans-serif" letter-spacing="2" font-size="10" font-weight="700">PHOTO / FILE SIZE</text></svg>
