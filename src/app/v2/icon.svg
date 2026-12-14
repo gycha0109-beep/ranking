@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="RankingWiki number one">
-  <rect width="64" height="64" rx="15" fill="#F45116"/>
-  <g fill="#fff">
-    <path d="M18 13h7l-8 38h-7zm12 0h7l-8 38h-7z"/>
-    <path d="M10 23h27l-1.5 6h-27zm-2.5 13h27L33 42H6z"/>
-    <path d="M40 23v-8l8-4h7v40h-9V21z"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#F45116"/><g transform="translate(9 8) scale(.75)"><defs><mask id="n"><path fill="#fff" d="M0 0h64v64H0z"/><path fill="#000" d="m35 19 9-5h7L39 51h-9l9-27-7 3z"/></mask></defs><g fill="#fff" mask="url(#n)"><path d="M23 4h11L17 60H6zM44 4h11L38 60H27zM8 17h53l-3 10H5zM3 37h53l-3 10H0z"/></g></g></svg>
