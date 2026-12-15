@@ -7884,6 +7884,222 @@
       "caption": "책상 위에서 사용하는 독립형 모니터의 예 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "presentation": "contain"
+    },
+    "RW255:전자책 리더": {
+      "src": "/v2-content/rw-v2-wake-7a209bb3a7e5df0e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kobo_Clara_HD.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "DYVER",
+      "caption": "전자종이 화면을 사용하는 전용 전자책 리더의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW255:스마트폰": {
+      "src": "/v2-content/rw-v2-wake-641bf022161adea7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:IPhone_14_Product_Red.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hajoon0102",
+      "caption": "작은 크기로 들고 다니는 스마트폰의 예 · 후면 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW255:노트북": {
+      "src": "/v2-content/rw-v2-wake-61c550061768b80c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",
+      "license": "CC0",
+      "artist": "AzureSaturn",
+      "caption": "문서와 필기를 함께 할 수 있는 노트북의 실제 키보드·트랙패드 · 디스플레이와 배경 제외",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW263:스마트폰": {
+      "src": "/v2-content/rw-v2-wake-641bf022161adea7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:IPhone_14_Product_Red.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hajoon0102",
+      "caption": "별도의 렌즈를 챙기지 않고 촬영할 수 있는 스마트폰의 후면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW263:컴팩트 카메라": {
+      "src": "/v2-content/rw-v2-wake-0742bdba5d619201.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sony_RX100_VII_(1).jpg",
+      "license": "CC BY 4.0",
+      "artist": "ChromeGames",
+      "caption": "작은 본체에 고정 렌즈를 넣은 컴팩트 카메라의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW263:액션 카메라": {
+      "src": "/v2-content/rw-v2-wake-7f86fb34f55bb00c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Action_camera.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "GautamSudhanshu",
+      "caption": "움직이면서 촬영할 때 쓰는 고프로 액션 카메라 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW263:미러리스": {
+      "src": "/v2-content/rw-v2-wake-9f3d8cbe616d4a40.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Olympus_mirrorless_camera.jpg",
+      "license": "CC BY 4.0",
+      "artist": "AlbertGy",
+      "caption": "렌즈를 교체할 수 있는 미러리스 카메라의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW263:DSLR": {
+      "src": "/v2-content/rw-v2-wake-1917c2efbf6f9e44.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nikon_D3500.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Christian Galán Lenti",
+      "caption": "그립이 큰 렌즈 교환식 DSLR의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW255:대형 태블릿": {
+      "src": "/v2-content/rw-v2-wake-7cf5553009bf8647.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_S8_Ultra_-_Rear_Side.jpg",
+      "license": "CC0",
+      "artist": "Dylan240",
+      "caption": "넓은 화면을 갖춘 대형 태블릿의 후면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW255:소형 태블릿": {
+      "src": "/v2-content/rw-v2-wake-96a9c200344a45e3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:IPad_Mini_6_back_side_(20250525_154241).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "茅野ふたば",
+      "caption": "들고 읽기에 편한 크기인지 비교할 수 있는 소형 태블릿의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW506:빛의 굴절": {
+      "src": "/v2-content/rw-physics-refraction.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공기에서 물로 들어가는 빛이 경계에서 꺾이는 방향을 나타낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW506:자석의 힘": {
+      "src": "/v2-content/rw-physics-magnet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "자석의 마주 보는 극이 서로 다를 때와 같을 때를 나란히 놓은 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW506:부력": {
+      "src": "/v2-content/rw-physics-buoyancy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "물에 떠 있는 물체에 작용하는 위쪽 부력과 아래쪽 중력의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW506:파동": {
+      "src": "/v2-content/rw-physics-wave.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "줄의 한 지점을 흔들면 변형이 옆으로 퍼지는 모습을 옮긴 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW506:정전기": {
+      "src": "/v2-content/rw-physics-static.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문지른 풍선이 가벼운 종잇조각을 끌어당기는 모습을 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW506:진자의 움직임": {
+      "src": "/v2-content/rw-physics-pendulum.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 길이의 줄에 매단 추가 좌우로 움직이는 세 위치를 나타낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW506:무지개": {
+      "src": "/v2-content/rw-physics-rainbow.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "햇빛과 빗방울의 위치 관계를 설명하는 비교 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW264:시간 확인": {
+      "src": "/v2-content/rw-watch-use-hour.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "손목을 들어 현재 시각을 빠르게 확인하는 가상 시계 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW264:알림": {
+      "src": "/v2-content/rw-watch-use-notice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작은 화면에서 메시지 알림의 일부를 훑는 가상 시계 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW264:운동 기록": {
+      "src": "/v2-content/rw-watch-use-exercise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "움직이는 중 기록 상태와 시간을 보는 가상 시계 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW264:타이머": {
+      "src": "/v2-content/rw-watch-use-timer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "남은 시간을 중심에 크게 표시한 가상 시계 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW264:음악 제어": {
+      "src": "/v2-content/rw-watch-use-music.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "재생을 멈추거나 다음 곡으로 넘기는 가상 시계 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW264:일정": {
+      "src": "/v2-content/rw-watch-use-calendar.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가까운 다음 시간에 무엇을 할지 먼저 보는 가상 시계 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW264:날씨": {
+      "src": "/v2-content/rw-watch-use-weather.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현재 조건과 외출 전 날씨를 훑는 가상 시계 화면 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
