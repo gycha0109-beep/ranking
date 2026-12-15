@@ -3412,7 +3412,9 @@
     ],
     "sources": [
       "https://worldathletics.org/en/competitions/world-athletics-championships/world-athletics-championships-tokyo-2025-7190593/news/feature/record-watch-world-athletics-championships-tokyo-25",
-      "https://worldathletics.org/disciplines/sprintes/400-metres"
+      "https://worldathletics.org/disciplines/sprintes/400-metres",
+      "https://www.worldathletics.org/news/news/world-records-set-at-berlin-world-championshi",
+      "https://worldathletics.org/news/report/rio-2016-olympic-games-men-400m-final"
     ],
     "ai_assisted": true
   },
@@ -3440,7 +3442,9 @@
     ],
     "sources": [
       "https://worldathletics.org/en/competitions/world-athletics-championships/world-athletics-championships-tokyo-2025-7190593/news/feature/record-watch-world-athletics-championships-tokyo-25",
-      "https://worldathletics.org/disciplines/sprintes/400-metres"
+      "https://worldathletics.org/disciplines/sprintes/400-metres",
+      "https://www.worldathletics.org/news/news/world-records-set-at-berlin-world-championshi",
+      "https://worldathletics.org/news/report/rio-2016-olympic-games-men-400m-final"
     ],
     "ai_assisted": true
   },
@@ -3617,7 +3621,9 @@
     ],
     "sources": [
       "https://www.olympics.com/ioc/news/tokyo-2020-event-programme-to-see-major-boost-for-female-participation-youth-and-urban-appeal",
-      "https://www.olympics.com/ioc/news/swimming-long-course-world-records"
+      "https://www.olympics.com/ioc/news/swimming-long-course-world-records",
+      "https://www.worldaquatics.com/competitions/paris-2024-swimming-info",
+      "https://www.worldaquatics.com/swimming/rules"
     ],
     "ai_assisted": true,
     "id": "RW097"
@@ -3747,7 +3753,8 @@
       }
     ],
     "sources": [
-      "https://triathlon.org/"
+      "https://triathlon.org/",
+      "https://triathlon.org/agegroup"
     ],
     "ai_assisted": true,
     "id": "RW101"

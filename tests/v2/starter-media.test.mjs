@@ -505,3 +505,21 @@ test('fabric care and denim fit preserve article types and photo scope',()=>{
     assert.equal(load('starter-illustrations')[key],undefined)
   }
 })
+
+test('official swimming, sprint and triathlon contexts retain baseline distances and rounding',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const get=id=>rows.find(x=>x.id===id)
+  for(const id of ['RW091','RW092','RW097','RW101']){
+    const row=get(id)
+    assert.equal(row.type,'객관')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=2)
+  }
+  const seconds=[9.58,19.19,43.03]
+  assert.deepEqual(get('RW091').items.map(i=>i.note),[100,200,400].map((m,i)=>(m*3.6/seconds[i]).toFixed(2)+' km/h'))
+  assert.deepEqual(get('RW092').items.map(i=>i.note),['2009년','2009년','2016년'])
+  assert.deepEqual(get('RW097').items.map(i=>i.note),[1500,800,400,200,100,50].map(m=>m+' m'))
+  assert.deepEqual(get('RW101').items.map(i=>i.note),[(1.5+40+10)+' km',(.75+20+5)+' km'])
+})
