@@ -594,5 +594,93 @@
   "게임:드래곤 퀘스트 XI": {
     "publisher": "Square Enix",
     "url": "https://www.dq11.jp/talk/"
+  },
+  "예능·연예:무한도전": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/challenge"
+  },
+  "예능·연예:런닝맨": {
+    "publisher": "SBS",
+    "url": "https://programs.sbs.co.kr/enter/runningman/main"
+  },
+  "예능·연예:신서유기": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/tvnbros/"
+  },
+  "예능·연예:아는 형님": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/jtbcbros/"
+  },
+  "예능·연예:놀면 뭐하니?": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/hangoutwithyoo"
+  },
+  "예능·연예:유 퀴즈 온 더 블럭": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/youquizontheblock/"
+  },
+  "예능·연예:나 혼자 산다": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/singlelife"
+  },
+  "예능·연예:전지적 참견 시점": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/omniscient"
+  },
+  "게임:Into the Breach": {
+    "publisher": "Subset Games",
+    "url": "https://subsetgames.com/itb.html"
+  },
+  "게임:파이어 엠블렘 풍화설월": {
+    "publisher": "Nintendo",
+    "url": "https://www.nintendo.com/us/store/products/fire-emblem-three-houses-switch/"
+  },
+  "게임:XCOM 2": {
+    "publisher": "2K",
+    "url": "https://store.steampowered.com/app/268500/XCOM_2/"
+  },
+  "게임:문명 VI": {
+    "publisher": "2K",
+    "url": "https://newsroom.2k.com/games/sid-meiers-civilization-vi"
+  },
+  "게임:Heroes of Might and Magic III": {
+    "publisher": "Ubisoft",
+    "url": "https://www.ubisoft.com/en-ca/news/ignt.55241/wi-tujemy-30-lecie-heroes-of-might-and-magic"
+  },
+  "게임:Cities: Skylines": {
+    "publisher": "GDC Vault",
+    "url": "https://gdcvault.com/play/1022809/Cities-Skylines-A-Case"
+  },
+  "게임:언래블 투": {
+    "publisher": "Electronic Arts",
+    "url": "https://www.ea.com/games/unravel/unravel-two"
+  },
+  "게임:오버쿡드! 2": {
+    "publisher": "Team17",
+    "url": "https://store.steampowered.com/app/728880/Overcooked_2/"
+  },
+  "음악:폴킴 - 비": {
+    "publisher": "Apple Music",
+    "url": "https://music.apple.com/us/song/1732912110"
+  },
+  "음악:김현식 - 비처럼 음악처럼": {
+    "publisher": "Apple Music",
+    "url": "https://music.apple.com/us/song/1804627286"
+  },
+  "음악:김광석 - 일어나": {
+    "publisher": "Apple Music",
+    "url": "https://music.apple.com/us/song/1501124553"
+  },
+  "음악:김동률 - 다시 사랑한다 말할까": {
+    "publisher": "Apple Music",
+    "url": "https://music.apple.com/us/song/1562082057"
+  },
+  "음악:페퍼톤스 - 행운을 빌어요": {
+    "publisher": "Apple Music",
+    "url": "https://music.apple.com/us/song/1623109987"
+  },
+  "음악:페퍼톤스 - 공원여행": {
+    "publisher": "Apple Music",
+    "url": "https://music.apple.com/us/album/sounds-good/1623109655"
   }
 }
