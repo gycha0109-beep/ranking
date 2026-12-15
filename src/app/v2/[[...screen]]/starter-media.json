@@ -11484,6 +11484,150 @@
       "artist": "랭킹위키 편집부",
       "caption": "김밥과 어묵 꼬치를 한 끼로 묶는 조합 · 편집부 도식",
       "illustration": true
+    },
+    "RW234:진라면 매운맛 봉지": {
+      "src": "/v2-content/rw-v2-wake-713890822800e10e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jin_Ramen_(spicy)_20210731_001.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mobius6",
+      "caption": "진라면 매운맛 봉지 안에 든 면과 별도 스프의 구성 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW234:너구리 봉지": {
+      "src": "/v2-content/rw-v2-wake-7f46478506f6528b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nongshim_Neoguri_20201112_001.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mobius6",
+      "caption": "너구리 봉지 안에 든 면과 별도 스프의 구성 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW234:짜파게티 봉지": {
+      "src": "/v2-content/rw-v2-wake-b88084af10b78a21.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nongshim_Chapagetti_20201120_001.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mobius6",
+      "caption": "짜파게티 봉지 안에 든 면과 별도 스프의 구성 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW234:육개장 사발면": {
+      "src": "/v2-content/rw-v2-wake-0bbdfc15fdb57a07.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nongshim_Yukejang_Bowl_Noodle_Soup_20201111_001.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mobius6",
+      "caption": "육개장 사발면 안에 든 면과 별도 스프의 구성 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW232:슬러시": {
+      "src": "/v2-content/rw-v2-wake-42dfefa5590c9da4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Slushscoop1b.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Entheta",
+      "caption": "작은 얼음 결정이 섞인 슬러시 음료의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW234:신라면 봉지": {
+      "src": "/v2-content/rw-v2-wake-bf799cf5b0945711.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%EC%8B%A0%EB%9D%BC%EB%A9%B4(%EB%B4%89%EC%A7%80%EB%A9%B4)_%EA%B5%AC%EC%84%B1%ED%92%88.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "K-foodie",
+      "caption": "봉지 신라면의 면과 별도 스프 구성 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW093:피클볼": {
+      "src": "/v2-content/rw-v2-wake-ed0016b59eb47d3e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pickleball_Players.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "TheVillagesFL",
+      "caption": "피클볼 경기의 한 장면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW093:패들": {
+      "src": "/v2-content/rw-v2-wake-a1c589f88b8420aa.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Padel_court.jpg",
+      "license": "CC0",
+      "artist": "Samson Ssemakadde",
+      "caption": "뒤와 옆 벽을 활용하는 파델(패들) 코트의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW093:탁구": {
+      "src": "/v2-content/rw-v2-wake-1f824dd05f964e9e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Table_Tennis_racquet_and_ball_on_table_with_the_net_-_side_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "KeepActive Australia from Melbourne, VIC, Australia",
+      "caption": "네트가 놓인 탁구대와 라켓, 공 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW093:스쿼시": {
+      "src": "/v2-content/rw-v2-wake-988b4d5152158599.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Squash_court.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Jens Buurgaard Nielsen",
+      "caption": "공을 앞 벽에 치는 스쿼시 코트의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "RW093:테니스": {
+      "src": "/v2-content/rw-v2-wake-fd2bbdfd86d46f0c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Roger_Federer_serve_in_Wimbledon_2012.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Nick Webb",
+      "caption": "2012년 윔블던에서 서브하는 로저 페더러 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW093:배드민턴": {
+      "src": "/v2-content/rw-v2-wake-7a3f527b5793b652.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Badminton_2012_Olympics.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Chris Eason",
+      "caption": "2012년 런던 올림픽에서 진행된 배드민턴 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW238:요구르트": {
+      "src": "/v2-content/rw-v2-wake-7ce3215e8263d512.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yakult_drink.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Amin",
+      "caption": "요구르트 음료의 한 예로 꺼내 놓은 야쿠르트 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW238:사이다": {
+      "src": "/v2-content/rw-v2-wake-20909d3f5bd6e4ec.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korea_Chilsung_Cider_01_(15891088219).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "전한(Jeon Han) / 문화체육관광부 해외문화홍보원 Korea.net",
+      "caption": "한국에서 판매되는 청량음료 사이다의 예: 칠성사이다 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW238:아이스티": {
+      "src": "/v2-content/rw-v2-wake-10f38089e7ec1f3b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_Iced_Tea.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Zantastik",
+      "caption": "잔에 담아 차게 마시는 아이스티 예시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "RW238:물": {
+      "src": "/v2-content/rw-v2-wake-8a3431c8ca092334.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottle_of_Water.jpg",
+      "license": "CC0",
+      "artist": "Jiafei Slay Queen",
+      "caption": "휴대용 병에 담겨 있는 물의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW238:우유": {
+      "src": "/v2-content/rw-v2-wake-a28b764de7ef8d72.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Glass_of_Milk.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Peachyeung316",
+      "caption": "잔에 따른 흰 우유의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW238:콜라": {
+      "src": "/v2-content/rw-v2-wake-44c469e7dfc512b9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_cola.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Corn cheese",
+      "caption": "잔에 담은 청량음료 콜라 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
