@@ -6316,7 +6316,12 @@
     "sources": [
       "https://thebookerprizes.com/the-booker-library/prize-years?decade_date=1&field_prize=booker",
       "https://thebookerprizes.com/the-booker-library/features/full-list-of-booker-prize-winners-shortlisted-and-longlisted-authors",
-      "https://thebookerprizes.com/the-booker-library/prize-years/2024"
+      "https://thebookerprizes.com/the-booker-library/prize-years/2024",
+      "https://thebookerprizes.com/the-booker-library/books/shuggie-bain",
+      "https://thebookerprizes.com/the-booker-library/books/the-promise",
+      "https://thebookerprizes.com/the-booker-library/books/the-seven-moons-of-maali-almeida",
+      "https://thebookerprizes.com/the-booker-library/books/prophet-song",
+      "https://thebookerprizes.com/the-booker-library/books/orbital"
     ],
     "ai_assisted": true
   },
@@ -6511,7 +6516,10 @@
     ],
     "sources": [
       "https://thebookerprizes.com/the-booker-library/features/full-list-of-booker-prize-winners-shortlisted-and-longlisted-authors",
-      "https://thebookerprizes.com/the-booker-library/prize-years/2019"
+      "https://thebookerprizes.com/the-booker-library/prize-years/2019",
+      "https://thebookerprizes.com/the-booker-library/books/the-sellout",
+      "https://thebookerprizes.com/the-booker-library/books/lincoln-in-the-bardo",
+      "https://thebookerprizes.com/the-booker-library/books/the-testaments"
     ],
     "ai_assisted": true,
     "id": "RW173"
@@ -6545,7 +6553,13 @@
         "note": "프란츠 카프카의 중편에 가까운 짧은 소설입니다. 설명되지 않는 첫 사건 뒤 가족이 바뀐 몸을 받아들이는 모습에서 일상과 불안이 같이 커집니다."
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0029955",
+      "https://encykorea.aks.ac.kr/Article/E0040334",
+      "https://encykorea.aks.ac.kr/Article/E0018494",
+      "https://www.gutenberg.org/files/3707/3707-h/3707-h.htm",
+      "https://www.gutenberg.org/ebooks/5200"
+    ],
     "ai_assisted": true,
     "id": "RW174"
   },

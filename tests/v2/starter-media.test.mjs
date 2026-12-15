@@ -1084,3 +1084,17 @@ test('horror, mystery and food manga notes distinguish each reading intent and l
   assert.match(d.RW159['몬스터'].description,/텐마/)
   assert.match(d.RW161['심야식당'].description,/손님이 부탁한 음식/)
 })
+
+test('Booker awards preserve exact years and the 2019 tie, separate from editorial story picks',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),d=load('starter-article-details')
+  for(const [id,type] of [['RW168','객관'],['RW173','객관'],['RW174','편집']]){
+    const r=rows.find(x=>x.id===id)
+    assert.equal(r.type,type)
+    assert.deepEqual(Object.keys(d[id]),r.items.map(i=>i.label))
+    assert.ok(r.sources.length>=5)
+  }
+  assert.deepEqual(rows.find(x=>x.id==='RW168').items.map(i=>i.note),['2020년','2021년','2022년','2023년','2024년'])
+  assert.deepEqual(rows.find(x=>x.id==='RW173').items.map(i=>i.note),['2015년','2016년','2017년','2018년','2019년','2019년'])
+})
