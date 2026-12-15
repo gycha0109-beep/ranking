@@ -2472,6 +2472,170 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "Valenzuela400",
       "caption": "김에 속을 말아 바삭하게 튀긴 김말이 · 크기 조정"
+    },
+    "음식:토스트": {
+      "src": "/v2-content/rw-breakfast-156b19e2a3f35473.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jam_and_toast.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Harry Wood",
+      "caption": "잼을 올린 토스트 한 조각 · 크기 조정"
+    },
+    "음식:죽": {
+      "src": "/v2-content/rw-breakfast-b6783353774f5c45.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_rice_porridge_Vegetable_juk.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Mar del Este",
+      "caption": "채소를 넣고 쌀을 푹 끓인 한국식 채소죽 · 크기 조정"
+    },
+    "음식:계란밥": {
+      "src": "/v2-content/rw-breakfast-761a1915f37e6b55.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ganjang-gyeran-bap_3.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "건강한 레시피",
+      "caption": "밥에 달걀 프라이와 간장을 곁들인 간장계란밥 · 크기 조정"
+    },
+    "음식:시리얼": {
+      "src": "/v2-content/rw-breakfast-3e0706a77d3100e4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_cereal_and_milk.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "The Eloquent Peasant",
+      "caption": "우유에 시리얼과 바나나를 담은 그릇 · 크기 조정"
+    },
+    "음식:샌드위치": {
+      "src": "/v2-content/rw-breakfast-20a0ea48d8cfc5d4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ham_and_cheese_sandwich_(2).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "jeffreyw",
+      "caption": "햄과 치즈, 계란을 넣은 샌드위치의 예시 · 크기 조정"
+    },
+    "음식:과일과 요거트": {
+      "src": "/v2-content/rw-breakfast-742e4bbb7c1ef893.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yogurt_fruit_bowl.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Jumbocombo0811",
+      "caption": "과일과 요거트를 함께 담은 한 그릇 · 크기 조정"
+    },
+    "음식:국밥": {
+      "src": "/v2-content/rw-breakfast-2ed7c04abee175ac.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Gukbap-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "egg (Hong, Yun Seon)",
+      "caption": "국물과 밥을 함께 먹는 한국식 국밥의 예시 · 크기 조정"
+    },
+    "영화:열린 결말": {
+      "src": "/v2-content/rw-ending-open.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 방향으로 갈라진 마지막 컷: 다음 선택을 관객에게 남기는 결말 · 편집부 도식",
+      "illustration": true
+    },
+    "영화:주인공의 귀환": {
+      "src": "/v2-content/rw-ending-home.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 집으로 돌아오는 인물을 두 시점에서 보여주는 결말 · 편집부 도식",
+      "illustration": true
+    },
+    "영화:반전 공개": {
+      "src": "/v2-content/rw-ending-reveal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음에는 잠겨 있던 정보가 마지막 장면에 공개되는 결말 · 편집부 도식",
+      "illustration": true
+    },
+    "영화:짧은 에필로그": {
+      "src": "/v2-content/rw-ending-epilogue.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "본편이 끝난 뒤 다른 날의 일상을 작은 한 컷으로 붙이는 결말 · 편집부 도식",
+      "illustration": true
+    },
+    "영화:첫 장면과 연결": {
+      "src": "/v2-content/rw-ending-loop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "영화 첫 컷과 마지막 컷이 같은 구도를 공유하는 결말 · 편집부 도식",
+      "illustration": true
+    },
+    "영화:여운이 남는 침묵": {
+      "src": "/v2-content/rw-ending-quiet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "말풍선과 음악 없이 인물과 빈 공간을 오래 담는 결말 · 편집부 도식",
+      "illustration": true
+    },
+    "애니메이션:따뜻한 노을빛": {
+      "src": "/v2-content/rw-palette-sunset.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다리와 건물에 주황빛이 얹히고 그림자는 자주색으로 물드는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "애니메이션:차가운 도시 야경": {
+      "src": "/v2-content/rw-palette-night.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "남청색 하늘과 청록 물결에 작은 창문 불빛만 남는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "애니메이션:밝은 파스텔": {
+      "src": "/v2-content/rw-palette-pastel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "비슷하게 밝은 연분홍과 연보라가 명암의 대비를 줄이는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "애니메이션:수채화풍": {
+      "src": "/v2-content/rw-palette-watercolor.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "맑은 바탕에 번진 색 경계와 물가의 짧은 여백을 남긴 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "애니메이션:고대비 색감": {
+      "src": "/v2-content/rw-palette-contrast.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "노란빛과 짙은 보라색을 멀리 떼어 인물이나 구조물의 윤곽을 읽기 쉬운 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "애니메이션:자연 녹색": {
+      "src": "/v2-content/rw-palette-green.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "먼 녹색과 그늘진 녹색을 나눠 같은 다리 주변의 깊이를 만들 수 있는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
