@@ -1012,3 +1012,23 @@ test('only relevant household cleaning and storage photos override illustrations
   }
   for(const k of ['RW332:스퀴지','RW337:파일 박스','RW342:수납 바구니'])assert.ok(illus[k]?.illustration,k)
 })
+
+test('only relevant small space storage and hydration photos override illustrations and include usable credits',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const items=load('starter-media').items,illus=load('starter-illustrations');
+  for(const id of ['RW327','RW334','RW340']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,id==='RW334'?'참여':'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const k of ['RW327:재질','RW334:접이식 테이블','RW334:쌓는 수납함','RW340:빨대형 병']){
+    assert.match(items[k].src,/^\/v2-content\/rw-store-bottle-/);
+    assert.match(items[k].source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(items[k].licenseUrl,/creativecommons\.org/);
+    assert.ok(items[k].artist);
+    assert.equal(illus[k],undefined);
+  }
+  for(const k of ['RW327:가격','RW334:압축팩','RW340:대용량 물병'])assert.ok(illus[k]?.illustration,k)
+})
