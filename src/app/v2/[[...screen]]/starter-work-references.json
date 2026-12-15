@@ -342,5 +342,13 @@
   "영화:리틀 포레스트": {
     "publisher": "영화진흥위원회",
     "url": "https://www.koreanfilm.or.kr/eng/news/news.jsp?blbdComCd=601006&mode=VIEW&seq=4537"
+  },
+  "영화:써니": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20110193"
+  },
+  "영화:완득이": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20112695"
   }
 }
