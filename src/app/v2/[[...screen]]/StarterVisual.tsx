@@ -2,13 +2,14 @@
 import Image from 'next/image'
 import {useState} from 'react'
 import { Film, Tv, Music2, Trophy, Gamepad2, BookOpen, Utensils, Coffee, Cookie, Smartphone, Cpu, Car, TrainFront, House, Shirt, Sparkles, Dumbbell, BriefcaseBusiness, GraduationCap, Wallet, Landmark, Atom, Map, PawPrint, Heart, Palette, Clapperboard, PanelsTopLeft, type LucideIcon } from 'lucide-react'
-import media from './starter-media.json'
-import {resolveStarterAsset} from '@/lib/v2/starter-media.mjs'
+import photos from './starter-media.json'
+import illustrations from './starter-illustrations.json'
+import {combineStarterMedia,resolveStarterAsset} from '@/lib/v2/starter-media.mjs'
 import previewPosters from './starter-poster-preview.json'
 
 type Asset={src:string;source:string;license:string;licenseUrl:string;artist:string;caption:string;previewOnly?:boolean;illustration?:boolean;presentation?:"contain"}
 const posters=previewPosters as Record<string,Asset>
-const registry=media as {categories:Record<string,Asset>;items:Record<string,Asset>;context:Record<string,Asset>}
+const registry=combineStarterMedia(photos,illustrations) as {categories:Record<string,Asset>;items:Record<string,Asset>;context:Record<string,Asset>}
 const themes:Record<string,[LucideIcon,string,string,string]> = {
  '영화':[Film,'#162f39','#b47847','#f4c98a'],'드라마':[Tv,'#40384d','#8c657f','#f5c7a4'],'예능·연예':[Clapperboard,'#643b2a','#be774b','#ffe0a0'],'음악':[Music2,'#202940','#805e88','#eec9c5'],'스포츠':[Trophy,'#244840','#578364','#d4ed9a'],'게임':[Gamepad2,'#27304f','#686da3','#b7d7ff'],'애니메이션':[Sparkles,'#69496c','#d79d8e','#ffe6bc'],'웹툰·만화':[PanelsTopLeft,'#34405d','#8d7eaa','#f8e1ba'],'도서·문학':[BookOpen,'#433a2a','#a18453','#f3e2be'],'음식':[Utensils,'#713b27','#cd8055','#ffe6af'],'외식·프랜차이즈':[Coffee,'#70402d','#b87557','#f9d5a2'],'식품·간식':[Cookie,'#824b40','#d5916b','#ffe8a8'],'전자기기':[Smartphone,'#293d4b','#5f8098','#c8e7ef'],'AI·소프트웨어':[Cpu,'#273957','#566d99','#cfddff'],'자동차':[Car,'#323b41','#667985','#e7bb88'],'교통':[TrainFront,'#274857','#5a8b98','#d6e8dc'],'생활용품':[House,'#595243','#afa27d','#fff1cc'],'패션':[Shirt,'#4b4250','#aa8090','#f3d1bc'],'뷰티':[Sparkles,'#77515a','#c68c98','#fff0d7'],'주거':[House,'#484f43','#8c9b7a','#f1deb8'],'건강·운동':[Dumbbell,'#294740','#608b70','#d7e9b4'],'직업':[BriefcaseBusiness,'#33475c','#698ca0','#d5e6ee'],'교육':[GraduationCap,'#4b5064','#858da9','#f9e3bc'],'경제·소비':[Wallet,'#36514a','#779788','#d6e5c0'],'역사':[Landmark,'#554034','#a77955','#eed7ae'],'과학':[Atom,'#192d4d','#4d6497','#d9e7ff'],'여행·지리':[Map,'#275a62','#83a89b','#f7e5ab'],'동물·자연':[PawPrint,'#304b3b','#7d9b72','#f3e6b6'],'연애·인간관계':[Heart,'#745057','#ba8586','#ffe3cb'],'취미·일상·유머':[Palette,'#61513a','#c79b66','#ffe7b8']
 }

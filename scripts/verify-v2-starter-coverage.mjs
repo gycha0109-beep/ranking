@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
-import {resolveStarterAsset} from '../src/lib/v2/starter-media.mjs'
+import {combineStarterMedia,resolveStarterAsset} from '../src/lib/v2/starter-media.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=name=>JSON.parse(readFileSync(join(root,'src/app/v2/[[...screen]]','starter-'+name+'.json'),'utf8'))
-const entries=read('content'), details=read('details'), articleDetails=read('article-details'), media=read('media'), previews=read('poster-preview')
+const entries=read('content'), details=read('details'), articleDetails=read('article-details'), media=combineStarterMedia(read('media'),read('illustrations')), previews=read('poster-preview')
 
 // Counts files and credits, not whether an unseen photo has the right subject or commercial permission.
 assert.equal(entries.length,600)

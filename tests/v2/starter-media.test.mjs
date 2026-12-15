@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {resolveStarterAsset} from '../../src/lib/v2/starter-media.mjs'
+import {combineStarterMedia,resolveStarterAsset} from '../../src/lib/v2/starter-media.mjs'
 
 const example = Object.freeze({source:'https://example.test/source',artist:'credited photographer',license:'CC BY 4.0'})
 const shared = Object.freeze({source:'https://example.test/science',artist:'credited researcher',license:'CC BY-SA 4.0'})
@@ -16,7 +16,7 @@ test('starter media keeps exact identity and attribution, and shares only the in
 test('objective planet pages share credited canonical media keys',()=>{
   const folder='../../src/app/v2/[[...screen]]/';
   const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'));
-  const media=load('starter-media'), entries=load('starter-content');
+  const media=combineStarterMedia(load('starter-media'),load('starter-illustrations')), entries=load('starter-content');
   const ids=['RW493','RW494','RW496','RW497','RW502','RW503','RW504','RW508'];
   const keys=new Map()
   for(const id of ids){
@@ -35,7 +35,8 @@ test('objective planet pages share credited canonical media keys',()=>{
 
 test('article-specific assets never leak into other topics with the same option label',()=>{
   const folder='../../src/app/v2/[[...screen]]/';
-  const media=JSON.parse(readFileSync(new URL(folder+'starter-media.json',import.meta.url),'utf8'));
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'));
+  const media=combineStarterMedia(load('starter-media'),load('starter-illustrations'));
   const check=(category,label,topicId,otherId,source)=>{
     const resolved=resolveStarterAsset(media,category,label,topicId)
     assert.equal(resolved.key,topicId+':'+label)
@@ -48,4 +49,13 @@ test('article-specific assets never leak into other topics with the same option 
   check('식품·간식','녹차','RW241','RW237',/[.]webp$/)
   const shared=resolveStarterAsset(media,'식품·간식','순중량','RW229')
   assert.deepEqual(resolveStarterAsset(media,'식품·간식','순중량','RW231'),shared)
+})
+
+test('photo and illustration registry shards merge without allowing duplicate keys',()=>{
+  const diagram={src:'/v2-content/original.svg',illustration:true}
+  const base={categories:{},items:{'RW101:항목':example},context:{}}
+  const merged=combineStarterMedia(base,{'RW102:항목':diagram})
+  assert.equal(resolveStarterAsset(merged,'게임','항목','RW101')?.asset,example)
+  assert.equal(resolveStarterAsset(merged,'게임','항목','RW102')?.asset,diagram)
+  assert.throws(()=>combineStarterMedia(base,{'RW101:항목':diagram}),/duplicate starter media key/)
 })

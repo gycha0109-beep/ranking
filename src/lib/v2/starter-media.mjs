@@ -24,3 +24,18 @@ export function resolveStarterAsset(registry, category, label, topicId) {
   }
   return undefined
 }
+
+/**
+ * Catalog photos and original illustrations are stored separately, but use
+ * the same identity and fallback rules. Never silently overwrite a photo.
+ * @template T
+ * @template U
+ * @param {{categories:Record<string,T>;items:Record<string,T>;context:Record<string,T>}} media
+ * @param {Record<string,U>} illustrations
+ */
+export function combineStarterMedia(media, illustrations) {
+  for (const key of Object.keys(illustrations)) {
+    if (Object.hasOwn(media.items,key)) throw new Error('duplicate starter media key: '+key)
+  }
+  return {...media,items:{...media.items,...illustrations}}
+}

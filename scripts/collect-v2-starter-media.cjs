@@ -29,5 +29,9 @@ const out={categories:{},items:{},context:{}};const stored={};async function get
 for(const [k,v] of Object.entries(groups)){for(const t of v){const a=await get(t);if(a){out.categories[k]={...a,caption:t+' · 분야 참고 이미지'};break}}}
 for(const [k,t] of Object.entries(pairs)){const a=await get(t);if(a)out.items[k]={...a,caption:k}}
 for(const [k,[t,caption]] of Object.entries(contextual)){const a=await get(t);if(a)out.context[k]={...a,caption}}
-fs.writeFileSync(json,JSON.stringify(out,null,2));console.log('MEDIA',JSON.stringify({categories:Object.keys(out.categories).length,items:Object.keys(out.items).length,context:Object.keys(out.context).length,files:Object.keys(stored).length}));}
+const current=JSON.parse(fs.readFileSync(json,'utf8'));
+const illustrations=JSON.parse(fs.readFileSync(path.join(path.dirname(json),'starter-illustrations.json'),'utf8'));
+for (const key of Object.keys(illustrations)) delete out.items[key];
+for (const bucket of ['categories','items','context']) current[bucket]={...out[bucket],...current[bucket]};
+fs.writeFileSync(json,JSON.stringify(current,null,2)+'\n');console.log('MEDIA',JSON.stringify({categories:Object.keys(out.categories).length,items:Object.keys(out.items).length,context:Object.keys(out.context).length,files:Object.keys(stored).length}));}
 main().catch(e=>{console.error(e);process.exitCode=1});
