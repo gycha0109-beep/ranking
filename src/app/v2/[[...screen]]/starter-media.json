@@ -3345,6 +3345,70 @@
       "artist": "랭킹위키 편집부",
       "caption": "길에서 기억한 감각이나 생각 한 문장을 따로 둘러 표시하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "여행·지리:숲속 산장": {
+      "src": "/v2-content/rw-recovery-food-9a10915eed2859.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Recreation_cabin_in_forest.jpg",
+      "artist": "Steve Hillebrand / U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "caption": "숲에 자리한 휴양용 오두막 · 크기 조정"
+    },
+    "여행·지리:바닷가": {
+      "src": "/v2-content/rw-recovery-food-1ef0b49b79f156.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pacific_Ocean_with_sand_at_Dockweiler_Beach.jpg",
+      "artist": "Andrek02",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "미국 도크와일러 해변에서 바라본 태평양 바닷가 · 크기 조정"
+    },
+    "여행·지리:호숫가": {
+      "src": "/v2-content/rw-recovery-food-8c6777ef5482af.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Distant_Forested_Shoreline_Across_a_Lake_in_Ghana.jpg",
+      "artist": "Tiisu Sharif",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "가나의 호수 너머로 보이는 숲이 우거진 호숫가 · 크기 조정"
+    },
+    "여행·지리:산골 마을": {
+      "src": "/v2-content/rw-recovery-food-2420333dc4fc6a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_village_in_the_alps.jpg",
+      "artist": "Fattaholmanan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "스위스 알프스 산사면 아래 자리한 작은 마을 · 크기 조정"
+    },
+    "여행·지리:강변": {
+      "src": "/v2-content/rw-recovery-food-57b763c73b3a7b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Thames_river_bank_at_Thamesmead_-_geograph.org.uk_-_5604653.jpg",
+      "artist": "Malc McDonald",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "caption": "영국 템스미드에서 본 템스강 강변 · 크기 조정"
+    },
+    "여행·지리:초원": {
+      "src": "/v2-content/rw-recovery-food-f570d356295017.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpine_Meadow.jpg",
+      "artist": "Bugabusu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "캐나다 밴프 국립공원 잉크팟츠 인근의 산지 초원 · 크기 조정"
+    },
+    "여행·지리:섬": {
+      "src": "/v2-content/rw-recovery-food-7c26b998ced81d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Udo_Island_by_jeon.jpg",
+      "artist": "Libjbr",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "제주 우도에서 담은 섬 풍경 · 크기 조정"
+    },
+    "여행·지리:계곡": {
+      "src": "/v2-content/rw-recovery-food-4c60ec884bd706.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoraksan_National_Park%2C_stream.jpg",
+      "artist": "Olga Lipunova",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "설악산 국립공원의 바위 사이로 흐르는 계곡물 · 크기 조정"
     }
   },
   "context": {}
