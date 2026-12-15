@@ -1069,3 +1069,18 @@ test('only relevant outerwear and winter hat photos override illustrations and i
   }
   for(const k of ['RW355:후드 집업','RW359:플리스','RW366:귀마개'])assert.ok(illus[k]?.illustration,k)
 })
+
+test('horror, mystery and food manga notes distinguish each reading intent and link to original works',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),d=load('starter-article-details')
+  for(const id of ['RW152','RW159','RW161']){
+    const r=rows.find(x=>x.id===id)
+    assert.equal(r.type,'편집')
+    assert.deepEqual(Object.keys(d[id]),r.items.map(i=>i.label))
+    assert.ok(r.sources.length>=5)
+  }
+  assert.match(d.RW152['타인은 지옥이다'].description,/고시원/)
+  assert.match(d.RW159['몬스터'].description,/텐마/)
+  assert.match(d.RW161['심야식당'].description,/손님이 부탁한 음식/)
+})
