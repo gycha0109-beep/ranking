@@ -8786,6 +8786,193 @@
       "caption": "가지 위에서 부리를 벌리고 지저귀는 유럽울새 (사진이며 녹음 아님) · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "presentation": "contain"
+    },
+    "RW243:팝콘": {
+      "src": "/v2-content/rw-v2-wake-2a05d9bf0a2b14d4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Popcorn_in_a_bowl.jpg",
+      "license": "CC0",
+      "artist": "Ziongarage",
+      "caption": "그릇에 담아 먹기 좋게 준비한 팝콘 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW243:나초": {
+      "src": "/v2-content/rw-v2-wake-f67da9c0e2d26dad.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nachos_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Marife.altabano",
+      "caption": "토르티야 칩을 사용하는 나초의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW243:젤리": {
+      "src": "/v2-content/rw-v2-wake-a025a8095e9a4b81.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gummy_bears.jpg",
+      "license": "CC BY-SA 2.5",
+      "artist": "Thomas Rosenau",
+      "caption": "곰 모양으로 만든 구미 젤리의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "presentation": "contain"
+    },
+    "RW243:감자칩": {
+      "src": "/v2-content/rw-v2-wake-012c814f0280cbf9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "얇게 썰어 만든 감자칩 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW243:쿠키": {
+      "src": "/v2-content/rw-v2-wake-eb307c21ebf61d0a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Cookies_-_kimberlykv.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Kimberly Vardeman from Lubbock, TX, USA",
+      "caption": "초콜릿 조각을 넣어 구운 쿠키의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW243:견과": {
+      "src": "/v2-content/rw-v2-wake-67ae2f5a11070406.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MixedNuts.JPG",
+      "license": "Public domain",
+      "artist": "Vicki Nunn",
+      "caption": "껍질을 벗기고 섞어 담은 무염 견과 간식 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW243:초콜릿": {
+      "src": "/v2-content/rw-v2-wake-7e9556280fba49e2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dark_chocolate_bar.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Simon A. Eugster",
+      "caption": "작게 나누어 먹을 수 있는 다크 초콜릿 판의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "presentation": "contain"
+    },
+    "RW339:파우치": {
+      "src": "/v2-content/rw-v2-wake-1e49da5689db9f0c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kulturbeutel1.jpg",
+      "license": "CC BY 2.5",
+      "artist": "Peng",
+      "caption": "소형 세면용품을 모아 넣은 투명 파우치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "presentation": "contain"
+    },
+    "RW339:크로스백": {
+      "src": "/v2-content/rw-v2-wake-828a30244533b39c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:DKNY_Mini_Flap_Crossbody_W_-_SS_Crossbody_R1513004_Kalbsleder_taupe_(4)_(16688909500).jpg",
+      "license": "CC BY 2.0",
+      "artist": "SPERA.de Designerschuhe, Taschen und Accessoires from Deutschland",
+      "caption": "긴 끈을 대각선으로 메는 크로스백의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW339:토트백": {
+      "src": "/v2-content/rw-v2-wake-f4a384750ff24374.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Totebag.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Duphyc",
+      "caption": "손잡이 두 개를 달아 들고 다니는 토트백 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW339:숄더백": {
+      "src": "/v2-content/rw-v2-wake-7f2630a53420e30e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Shoulder_bag_Wikimedia_Commons.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Flávia Varella",
+      "caption": "한쪽 어깨에 거는 숄더백의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW339:백팩": {
+      "src": "/v2-content/rw-v2-wake-d2e148b67ff07e71.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fjallraven_Kanken_backpack_(Unsplash).jpg",
+      "license": "CC0",
+      "artist": "Mitchell Orr mitchorr",
+      "caption": "두 어깨에 메는 생활형 백팩의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW266:가벼운 무게": {
+      "src": "/v2-content/rw-device-upgrade-light.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "매일 가방에 넣는 기기의 무게 차이를 사용 상황으로 본 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW266:긴 배터리": {
+      "src": "/v2-content/rw-device-upgrade-power.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 번 나가면 밤까지 충전할 자리가 없는 날의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW266:빠른 반응": {
+      "src": "/v2-content/rw-device-upgrade-fast.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 문서를 검색할 때 입력부터 결과까지 기다리는 구간을 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW266:편한 충전": {
+      "src": "/v2-content/rw-device-upgrade-charge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 기기에 맞는 충전 도구를 한 자리에 모으는 사용 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW266:적은 소음": {
+      "src": "/v2-content/rw-device-upgrade-quiet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 공간에서 팬 소리에 묻히는 낮은 소리를 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW266:넓은 저장공간": {
+      "src": "/v2-content/rw-device-upgrade-space.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "안 지워도 되는 파일의 자리가 늘어나는 모습을 본 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW266:좋은 화면": {
+      "src": "/v2-content/rw-device-upgrade-view.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작업 공간과 글자 크기가 실제 읽기에 어떻게 보이는지 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW298:Level 1": {
+      "src": "/v2-content/rw-v2-wake-3168a3ad8b9ca77f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nissan_LEAF_Level_1_EVSE.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "User: KF6OAK (Richard Kelly)",
+      "caption": "미국식 Level 1 휴대형 전기차 충전 케이블의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW298:Level 2": {
+      "src": "/v2-content/rw-v2-wake-d353e5832ddccb73.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:ChargePoint_Home_Charger.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Ken Fields",
+      "caption": "미국 코네티컷주 주택에 설치한 ChargePoint Home 가정용 충전기 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
   },
   "context": {}
