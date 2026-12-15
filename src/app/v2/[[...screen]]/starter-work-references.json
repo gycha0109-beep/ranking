@@ -1042,5 +1042,41 @@
   "게임:파이널 판타지 XIV 그리다니아": {
     "publisher": "Square Enix · 세계 소개",
     "url": "https://eu.finalfantasyxiv.com/a_realm_reborn/sp/world/cities/gridania/"
+  },
+  "애니메이션:나루토와 사스케": {
+    "publisher": "VIZ · 나루토 공식 소개",
+    "url": "https://www.viz.com/naruto"
+  },
+  "애니메이션:손오공과 베지터": {
+    "publisher": "드래곤볼 공식",
+    "url": "https://en.dragon-ball-official.com/news/01_4593.html"
+  },
+  "애니메이션:히나타와 카게야마": {
+    "publisher": "하이큐!! 공식",
+    "url": "https://haikyu.jp/"
+  },
+  "애니메이션:데쿠와 바쿠고": {
+    "publisher": "나의 히어로 아카데미아 공식",
+    "url": "https://heroaca.com/character/chara_group01/"
+  },
+  "애니메이션:애쉬와 게리": {
+    "publisher": "포켓몬 공식 · 애니메이션 회차",
+    "url": "https://www.pokemon.com/uk/animation/seasons/9/episode-47-home-is-where-the-start-is"
+  },
+  "애니메이션:도라에몽의 어디로든 문": {
+    "publisher": "도라에몽 채널 · 비밀도구",
+    "url": "https://dora-world.com/sp/tencomi_detective/himitsu_start/himitsu_start_vol002.html"
+  },
+  "애니메이션:키키의 빗자루": {
+    "publisher": "GKIDS · 마녀 배달부 키키",
+    "url": "https://gkids.com/films/kikis-delivery-service/"
+  },
+  "애니메이션:카드캡터 사쿠라의 지팡이": {
+    "publisher": "도쿄 국립신미술관 · CLAMP전",
+    "url": "https://www.nact.jp/exhibition_special/2024/clamp/index.html"
+  },
+  "애니메이션:하울의 이동하는 성": {
+    "publisher": "스튜디오 지브리",
+    "url": "https://www.ghibli.jp/works/howl/"
   }
 }
