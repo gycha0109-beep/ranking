@@ -2803,6 +2803,126 @@
       "artist": "랭킹위키 편집부",
       "caption": "보조 글줄과 인물을 덜어냈을 때 중심 요소가 얼마나 명료하게 보이는지 비교 · 편집부 도식",
       "illustration": true
+    },
+    "음식:갈비찜": {
+      "src": "/v2-content/rw-recovery-food-c29e63d5592488.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Galbi-jjim.jpg",
+      "artist": "빽호랑",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "갈비를 양념에 익혀 담아 낸 갈비찜 · 크기 조정"
+    },
+    "음식:잡채": {
+      "src": "/v2-content/rw-recovery-food-5b404831dd1f75.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Japchae.jpg",
+      "artist": "최광모",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "당면과 채소를 함께 담아 낸 잡채 · 크기 조정"
+    },
+    "음식:동그랑땡": {
+      "src": "/v2-content/rw-recovery-food-6085d928f21b53.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Donggeurang-ttaeng.jpg",
+      "artist": "Chloe Lim",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "동글납작한 모양으로 부친 동그랑땡 · 크기 조정"
+    },
+    "음식:송편": {
+      "src": "/v2-content/rw-recovery-food-674fd30eac796c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Songpyeon.jpg",
+      "artist": "wizdata",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "접시에 담아 낸 한국식 송편 · 크기 조정"
+    },
+    "음식:떡국": {
+      "src": "/v2-content/rw-recovery-food-7f7c49f3b4cd23.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tteokguk.jpg",
+      "artist": "soscs",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "caption": "떡을 국물에 담아 내는 떡국 · 크기 조정"
+    },
+    "음식:산적": {
+      "src": "/v2-content/rw-recovery-food-5f1cd7d5d5bf1b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sanjeok_and_dombaegi.jpg",
+      "artist": "Eugene Kim",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "caption": "접시 앞쪽의 소고기·파 꼬치가 산적, 뒤쪽의 흰 조각은 돔배기 · 크기 조정"
+    },
+    "음식:약과": {
+      "src": "/v2-content/rw-recovery-food-0f65e79c0c0a2b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Yakgwa-01.jpg",
+      "artist": "stu_spivack (a flickr user)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "caption": "한국 전통 과자인 약과 · 크기 조정"
+    },
+    "음식:식혜": {
+      "src": "/v2-content/rw-recovery-food-706ecf48993f0f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_rice_punch-Sikhye-01.jpg",
+      "artist": "by gliuoo",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "caption": "잔에 따라 내어 쌀알이 보이는 한국식 식혜 · 크기 조정"
+    },
+    "동물·자연:넓은 잎": {
+      "src": "/v2-content/rw-v2-wake-51a9935cac98008a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Feuille_Monstera_deliciosa.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Anne Jea.",
+      "caption": "넓게 펼쳐지는 몬스테라의 잎 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:작은 잎": {
+      "src": "/v2-content/rw-v2-wake-51b543cb1fa6e71f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Potted_Fittonia_albivenis.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Why can't i get a cow",
+      "caption": "작은 잎 여러 장이 모여 자란 피토니아 화분 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:덩굴형": {
+      "src": "/v2-content/rw-v2-wake-bcca781136dc3156.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Starr_080531-4816_Epipremnum_pinnatum.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Forest & Kim Starr",
+      "caption": "건물 벽을 타고 올라가는 스킨답서스 덩굴의 예시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "동물·자연:다육형": {
+      "src": "/v2-content/rw-v2-wake-5fc75170d6c83e53.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Echeveria_lilacina_rosette.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Willow Coville",
+      "caption": "두꺼운 잎이 둥글게 모이는 에케베리아 다육식물 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:꽃이 피는 형태": {
+      "src": "/v2-content/rw-v2-wake-83d479db16f6d9a9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Potted_African_violet.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Clyde Charles Brown",
+      "caption": "화분에서 꽃을 피운 아프리칸 바이올렛 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:곧게 자라는 형태": {
+      "src": "/v2-content/rw-v2-wake-aed59525df18cfd2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sansevieria_in_pot.jpg",
+      "license": "Public domain",
+      "artist": "Mokkie",
+      "caption": "잎이 위로 곧게 뻗는 산세비에리아 화분 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "동물·자연:늘어지는 형태": {
+      "src": "/v2-content/rw-v2-wake-b5c401e570185734.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Spider_plant_with_plantlets_and_flowers.jpg",
+      "license": "CC0",
+      "artist": "W.carter",
+      "caption": "어미 포기에서 줄기를 아래로 늘어뜨린 접란 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
     }
   },
   "context": {}

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import {useState} from 'react'
 import { Film, Tv, Music2, Trophy, Gamepad2, BookOpen, Utensils, Coffee, Cookie, Smartphone, Cpu, Car, TrainFront, House, Shirt, Sparkles, Dumbbell, BriefcaseBusiness, GraduationCap, Wallet, Landmark, Atom, Map, PawPrint, Heart, Palette, Clapperboard, PanelsTopLeft, type LucideIcon } from 'lucide-react'
 import media from './starter-media.json'
+import {resolveStarterAsset} from '@/lib/v2/starter-media.mjs'
 import previewPosters from './starter-poster-preview.json'
 
 type Asset={src:string;source:string;license:string;licenseUrl:string;artist:string;caption:string;previewOnly?:boolean;illustration?:boolean;presentation?:"contain"}
@@ -15,7 +16,7 @@ export const themeFor=(category:string)=>themes[category]??themes['취미·일�
 const registeredAsset=(category:string,label:string)=>registry.items[category+':'+label]
 export const starterPhotoFor=(category:string,label:string)=>{const asset=registeredAsset(category,label);return asset&&!asset.illustration?asset:undefined}
 export const starterIllustrationFor=(category:string,label:string)=>{const asset=registeredAsset(category,label);return asset?.illustration?asset:undefined}
-export const visualFor=(category:string,label?:string)=>label?((process.env.NODE_ENV==='development'?(posters[category+':'+label]??(category==='영화'?posters[label]:undefined)):undefined)??registry.items[category+':'+label]??(category==='과학'?registry.items[label]:undefined)??(category==='영화'?registry.context[label]:undefined)):registry.categories[category]
+export const visualFor=(category:string,label?:string)=>label?((process.env.NODE_ENV==='development'?(posters[category+':'+label]??(category==='영화'?posters[label]:undefined)):undefined)??resolveStarterAsset(registry,category,label)?.asset):registry.categories[category]
 const scenes:Record<string,number>={'기생충':0,'극한직업':1,'괴물':2,'암살':3,'택시운전사':4,'명량':5}
 const colors=[['#18383d','#a8b89b','#e3c38b'],['#493126','#df9150','#ffd8a1'],['#243d52','#779da2','#d8e6cf'],['#273441','#9e7454','#e2c6a2'],['#27413e','#bbad66','#e8dcb9'],['#22334a','#778896','#e6bb84']]
 function FilmScene({name}:{name:string}){

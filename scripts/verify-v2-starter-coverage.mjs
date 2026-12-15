@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
+import {resolveStarterAsset} from '../src/lib/v2/starter-media.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=name=>JSON.parse(readFileSync(join(root,'src/app/v2/[[...screen]]','starter-'+name+'.json'),'utf8'))
@@ -36,10 +37,11 @@ for(const entry of entries){
  for(const item of entry.items){
   const {category}=entry, label=item.label, key=category+':'+label
   assert.ok(details[category]?.[label]?.description?.trim(),entry.id+': '+label+' lacks a description')
-  const visual=media.items[key]??(category==='과학'?media.items[label]:undefined)??(category==='영화'?media.context[label]:undefined)
+  const resolved=resolveStarterAsset(media,category,label)
+  const visual=resolved?.asset
   const status=visual?.illustration?'illustrated':visual?'credited':previews[key]||(category==='영화'&&previews[label])?'previewOnly':'missing'
   s[status+'Slots']++
-  out.slots.push({label,status})
+  out.slots.push({label,status,...(resolved?{mediaKey:resolved.bucket+':'+resolved.key}:{})})
  }
  const count=type=>out.slots.filter(i=>i.status===type).length
  const credited=count('credited'),illustrated=count('illustrated')
