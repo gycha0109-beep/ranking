@@ -523,3 +523,22 @@ test('official swimming, sprint and triathlon contexts retain baseline distances
   assert.deepEqual(get('RW097').items.map(i=>i.note),[1500,800,400,200,100,50].map(m=>m+' m'))
   assert.deepEqual(get('RW101').items.map(i=>i.note),[(1.5+40+10)+' km',(.75+20+5)+' km'])
 })
+
+test('packaging articles compare consistent units and keep example photo credits tied to the drink containers',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'), media=load('starter-media').items
+  for(const id of ['RW229','RW231','RW267']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length)
+  }
+  assert.notEqual(detail.RW229['순중량'].description,detail.RW231['순중량'].description)
+  for(const label of Object.keys(detail.RW267)){
+    const key='RW267:'+label
+    assert.ok(media[key].src.startsWith('/v2-content/rw-beverage-'))
+    assert.ok(media[key].artist&&media[key].source&&media[key].licenseUrl)
+    assert.equal(load('starter-illustrations')[key],undefined)
+  }
+})

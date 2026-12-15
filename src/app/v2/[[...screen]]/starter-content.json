@@ -10041,7 +10041,9 @@
         "note": "유연한 포장"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.tetrapak.com/solutions/packaging/openings-and-closures"
+    ],
     "ai_assisted": true,
     "id": "RW267"
   },
