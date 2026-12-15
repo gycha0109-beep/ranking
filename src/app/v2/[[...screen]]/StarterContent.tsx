@@ -70,7 +70,8 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
  {x.type==='참여'&&!info&&<small className="rw-candidate-caption">내 순위의 후보로 선택할 수 있습니다.</small>}
  </div></section>})}</div>
  {!!(sources.length||references.length)&&<section className="panel rw-source-panel"><h3>자료 출처</h3>{sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">원자료 {i+1} · {new URL(url).hostname} <ArrowUpRight size={14}/></a>)}{!!references.length&&<div aria-label="공식 작품 자료">{references.map(({name,url,publisher})=><a key={name} href={url} target="_blank" rel="noreferrer">{name} · {publisher} <ArrowUpRight size={14}/></a>)}</div>}</section>}
- <p className="rw-ranking-note">{x.type==='참여'?'현재 시민 통합 순위가 없는 참여 주제입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
+ <p className="rw-ranking-note">{x.type==='참여'?'이 목록은 무순위 후보입니다. 시민 통합 순위와 별개입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
+ {fromDb&&x.type==='참여'&&<StarterCitizenTopic id={x.id}/>}
  {fromDb&&x.type!=='객관'&&<StarterReaderPosts id={x.id}/>}
  <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{related(x).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
 }
@@ -196,6 +197,17 @@ function useStarterRead<T>(url:string,delayMs=0) {
  return state?.url===url?state:null
 }
 
+type CitizenTopicLink={id:string;question:{subject:string;intent:string};state:string;rankedAuthors:number|null}
+function StarterCitizenTopic({id}:{id:string}){
+ const rs=useStarterRead<{topic:CitizenTopicLink|null}>('/api/v2/starter/'+encodeURIComponent(id)+'/citizen-topic')
+ const topic=rs?.value?.topic
+ return <section className="panel" aria-label="시민 통합 순위">
+  <h2>시민 통합 순위</h2>
+  {!rs?<p role="status">연결된 통합 순위를 확인 중입니다.</p>:rs.failed?<p>통합 순위를 불러오지 못했습니다.</p>:topic?
+   <><p>{topic.question.subject} · {topic.question.intent}</p><p className="muted">{topic.state==='live'?(topic.rankedAuthors===null?'대표 참여 수 확인 중':('대표 순위를 제출한 '+topic.rankedAuthors+'명 기준')):topic.state==='updating'?'집계 갱신 중입니다.':'잠정 주제입니다. 공개 순위가 아직 확정되지 않았습니다.'}</p>
+    <Link className="textlink" href={'/v2/topic/'+encodeURIComponent(topic.id)}>시민 통합 주제 보기 <ChevronRight size={15}/></Link></>:<p className="muted">아직 연결된 시민 통합 순위가 없습니다.</p>}
+ </section>
+}
 type ReaderPost={id:string;title:string;handle:string;slug:string}
 function StarterReaderPosts({id}:{id:string}){
  const rs=useStarterRead<ReaderPost[]>('/api/v2/starter/'+encodeURIComponent(id)+'/posts')

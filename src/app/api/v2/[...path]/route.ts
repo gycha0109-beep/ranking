@@ -103,6 +103,21 @@ function starterBookmark(mode:'state'|'set'|'list',id:string|null=null,enabled:b
 
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
+  if ((method==='GET'||method==='PUT') && path[0]==='moderation' && path[1]==='starter-topics' && path.length===3) {
+    requireStarterCatalog()
+    const id=text(path[2],5,/^rw[0-9]{3}$/i)
+    if (method==='GET') return {name:'v2_starter_review_citizen_topic',args:{p_mode:'candidates',p_id:id,p_topic:null,p_reason:null}}
+    sameOrigin(request)
+    const body=await jsonBody(request)
+    return {name:'v2_starter_review_citizen_topic',args:{p_mode:text(body.decision,6,/^(link|unlink)$/),p_id:id,p_topic:uuid(body.topic_id),p_reason:text(body.reason,1000)}}
+  }
+  if (method==='POST' && path[0]==='starter' && path.length===3 && path[2]==='comments') {
+    sameOrigin(request)
+    requireStarterCatalog()
+    const id=text(path[1],5,/^rw[0-9]{3}$/i)
+    const body=await jsonBody(request)
+    return {name:'v2_starter_actor_comments',args:{p_mode:'create',p_id:id,p_body:text(body.body,2000),p_request_key:requestKey(request)},created:true}
+  }
   if (method==='PUT' && path[0]==='starter' && path.length===3 && path[2]==='recommendation') {
     sameOrigin(request)
     requireStarterCatalog()
@@ -128,6 +143,9 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
       }
       if (path.length===3 && path[2]==='recommendation') return {name:'v2_starter_recommendation_count',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
       if (path.length===3 && path[2]==='recommendation-state') return {name:'v2_starter_recommendation',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i),p_enabled:null}}
+      if (path.length===3 && path[2]==='comments') return {name:'v2_starter_list_comments',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
+      if (path.length===3 && path[2]==='my-comments') return {name:'v2_starter_actor_comments',args:{p_mode:'mine',p_id:text(path[1],5,/^rw[0-9]{3}$/i),p_body:null,p_request_key:null}}
+      if (path.length===3 && path[2]==='citizen-topic') return {name:'v2_starter_citizen_topic',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
       if (path.length===3 && path[2]==='bookmark') return starterBookmark('state',text(path[1],5,/^rw[0-9]{3}$/i))
       if (path.length === 3 && path[1] === 'origin') return { name:'v2_starter_post_origin', args:{ p_post:uuid(path[2]) }, publicRead:true }
       if (path.length === 3 && path[2] === 'posts') return { name:'v2_starter_reader_posts', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }
@@ -314,7 +332,7 @@ async function handle(request: Request, context: Context) {
     }
     const { data, error } = await db.rpc(op.name, op.args)
     if (error) throw mapDatabaseError(error.code)
-    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get','v2_starter_recommendation_count'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
+    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get','v2_starter_recommendation_count','v2_starter_list_comments','v2_starter_citizen_topic'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
     if(op.name==='v2_browse' && data && typeof op.args.p_query==='string')return reply({data:await semanticSupplement(op.args.p_query,data)})
     return reply({ data }, op.created ? 201 : 200)
   } catch (error) {

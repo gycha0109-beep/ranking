@@ -18,7 +18,7 @@ CREATE TABLE public.user_sanction_states(sanction_id uuid PRIMARY KEY REFERENCES
 CREATE TABLE private.fixture_moderators(user_id uuid PRIMARY KEY);
 CREATE FUNCTION private.assert_user_capability(u uuid,c text) RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
-  IF u IS NULL OR c<>'engagement_write' THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
+  IF u IS NULL OR c NOT IN ('engagement_write','comment_write') THEN RAISE EXCEPTION 'not allowed' USING ERRCODE='42501'; END IF;
   IF EXISTS(SELECT 1 FROM public.user_sanctions s JOIN public.user_sanction_states ss ON ss.sanction_id=s.id WHERE s.target_user_id=u AND s.sanction_type='account_suspension' AND ss.state='active' AND s.starts_at<=now() AND (s.ends_at IS NULL OR s.ends_at>now())) THEN
     RAISE EXCEPTION 'suspended' USING ERRCODE='P0003';
   END IF;

@@ -159,6 +159,45 @@ function PostCommunity({version}:{version:string}){
   if(!counts.value)return null
   return <section className="panel" style={{marginTop:16}}><div className="headeractions" style={{marginTop:0}}><button className={'btn '+(mine.value?.liked?'secondary':'')} type="button" disabled={busy||mine.loading} aria-pressed={!!mine.value?.liked} onClick={()=>toggle('like')}>♥ 추천 {counts.value.likes}</button><button className={'btn '+(mine.value?.saved?'secondary':'')} type="button" disabled={busy||mine.loading} aria-pressed={!!mine.value?.saved} onClick={()=>toggle('save')}>{mine.value?.saved?'★ 저장됨':'☆ 저장'}</button></div><p className="muted" style={{marginTop:8}}>게시글 추천과 통합 순위 점수는 별개입니다.</p><div className="rule"/><h2>댓글 {counts.value.comments}</h2>{comments.value?.map(c=><div className="commentrow" key={c.id}><Person handle={c.handle??'unknown'}/><p>{c.body}</p><small>{new Date(c.created_at).toLocaleDateString('ko-KR')}</small><ReportButton kind="comment" target={c.id}/></div>)}{!comments.value?.length&&<p className="muted" style={{padding:'12px 0'}}>공개된 댓글이 없습니다.</p>}{own.value?.length? <div className="commentown"><h3>내 댓글</h3>{own.value.map(c=><div key={c.id} className="draftrow"><span>{c.body}<br/><small>{stateLabel(c.state??'pending')}</small></span><button className="btn" disabled={busy} onClick={()=>remove(c.id)}>삭제</button></div>)}</div>:null}<form onSubmit={submit}><label className="field">댓글 작성<textarea rows={3} value={body} maxLength={2000} onChange={e=>{setBody(e.target.value);request.current=''}} placeholder="다른 관점을 남겨보세요."/></label><button className="btn primary" disabled={busy||!body.trim()}>댓글 등록</button></form>{notice&&<Notice>{notice}</Notice>}</section>
 }
+function StarterComments({id}:{id:string}){
+ const [refresh,setRefresh]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[body,setBody]=useState('')
+ const request=useRef('')
+ const prefix='starter/'+encodeURIComponent(id)+'/'
+ const published=useLoad<Comment[]>(prefix+'comments?r='+refresh)
+ const own=useLoad<Comment[]>(prefix+'my-comments?r='+refresh)
+ async function submit(e:FormEvent){
+  e.preventDefault()
+  if(!body.trim()||busy)return
+  setBusy(true);setNotice('')
+  try{
+   if(!request.current)request.current=crypto.randomUUID()
+   await api(prefix+'comments','POST',{body},{'Idempotency-Key':request.current})
+   request.current='';setBody('');setRefresh(n=>n+1);setNotice('댓글을 등록했습니다. 검수 후 공개됩니다.')
+  }catch(e){setNotice(e instanceof ApiError&&e.status===403?'댓글을 등록할 수 없습니다. 내 랭킹에서 작성자 이름과 계정 상태를 확인해 주세요.':message(e))}
+  finally{setBusy(false)}
+ }
+ async function remove(cid:string){
+  if(busy)return
+  setBusy(true);setNotice('')
+  try{
+   const ok=await api<boolean>('comments/'+encodeURIComponent(cid)+'/delete','POST')
+   if(!ok)throw new Error('comment not deleted')
+   setRefresh(n=>n+1);setNotice('댓글을 삭제했습니다.')
+  }catch(e){setNotice(message(e))}
+  finally{setBusy(false)}
+ }
+ return <section className="panel" aria-label="콘텐츠 댓글" style={{marginTop:16}}>
+  <h2>댓글</h2>
+  {published.loading?<p role="status">공개 댓글을 불러오는 중입니다.</p>:published.error?<Notice>{published.error}</Notice>:published.value?.length?published.value.map(c=><div className="commentrow" key={c.id}><Person handle={c.handle??'unknown'}/><p>{c.body}</p><small>{new Date(c.created_at).toLocaleDateString('ko-KR')}</small><ReportButton kind="comment" target={c.id}/></div>):<p className="muted">공개된 댓글이 없습니다.</p>}
+  {published.value?.length===50&&<p className="muted">최근 공개된 댓글 50개를 표시합니다.</p>}
+  {!!own.value?.length&&<div className="commentown"><h3>내 댓글</h3>{own.value.map(c=><div className="draftrow" key={c.id}><span>{c.body}<br/><small>{stateLabel(c.state??'pending')}</small></span><button type="button" className="btn" disabled={busy} onClick={()=>remove(c.id)}>삭제</button></div>)}</div>}
+  {own.value?<form onSubmit={submit}>
+   <label className="field">댓글 작성<textarea rows={3} maxLength={2000} value={body} disabled={busy} onChange={e=>{setBody(e.target.value);request.current=''}} placeholder="다른 관점을 남겨보세요."/></label>
+   <button className="btn primary" disabled={busy||!body.trim()}>댓글 등록</button>
+  </form>:own.error==='로그인이 필요합니다.'?<Link className="textlink" href={'/login?next='+encodeURIComponent(path('starter/'+id.toLowerCase()))}>로그인하고 댓글 쓰기</Link>:null}
+  {notice&&<Notice>{notice}</Notice>}
+ </section>
+}
 function CommunityFeed({mode,starterDbEnabled}:{mode:string;starterDbEnabled:boolean}){
   const r=useLoad<(Post&{reason?:string})[]>('feed/'+mode)
   const title=mode==='following'?'팔로잉 피드':mode==='saved'?'저장한 랭킹':'추천 랭킹'
@@ -170,6 +209,50 @@ function Notifications(){
   const r=useLoad<N[]>('notifications?r='+refresh)
   async function read(){setBusy(true);try{await api('notifications/read','POST');setRefresh(n=>n+1)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
   return <><div className="welcome"><h1>알림</h1><button className="btn" disabled={busy||!r.value?.some(n=>!n.read_at)} onClick={read}>모두 읽음</button></div>{r.error?<Notice>{r.error}</Notice>:<div className="panel">{r.value?.length?r.value.map(n=><div className="draftrow" key={n.id}><div><span className="tag">{n.read_at?'읽음':'새 알림'}</span><p>{n.actor_handle?'@'+n.actor_handle:'사용자'} 님이 {n.kind==='follow'?'회원님을 팔로우했습니다.':'랭킹에 댓글을 남겼습니다.'}</p><small>{new Date(n.created_at).toLocaleString('ko-KR')}</small></div>{n.post_handle&&n.slug?<Link className="textlink" href={postPath({handle:n.post_handle,slug:n.slug})}>게시글 →</Link>:n.actor_handle?<Link className="textlink" href={path('profile/'+n.actor_handle)}>프로필 →</Link>:null}</div>):<Empty title={r.loading?'불러오는 중':'알림이 없습니다'}/>}</div>}{notice&&<Notice>{notice}</Notice>}</>
+}
+function StarterTopicReview(){
+ type Target={linked:string|null;candidates:{id:string;question:Q}[]}
+ type Source={id:string;title:string;criteria:string;scope:string}
+ const [id,setId]=useState(''),[source,setSource]=useState<Source|null>(null),[result,setResult]=useState<Target|null>(null)
+ const [topic,setTopic]=useState(''),[reason,setReason]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
+ const endpoint=(value:string)=>'moderation/starter-topics/'+encodeURIComponent(value)
+ async function lookup(e:FormEvent){
+  e.preventDefault()
+  const code=id.trim().toUpperCase()
+  if(!/^RW[0-9]{3}$/.test(code)||busy)return
+  setBusy(true);setNotice('');setSource(null);setResult(null);setTopic('');setReason('')
+  try{
+   const [article,result]=await Promise.all([api<Source>('starter/'+code),api<Target>(endpoint(code))])
+   setSource(article);setResult(result);setTopic(result.linked??'')
+  }catch(e){setNotice(message(e))}finally{setBusy(false)}
+ }
+ async function decide(decision:'link'|'unlink'){
+  const target=decision==='unlink'?result?.linked:topic
+  if(!source||!target||!reason.trim()||busy)return
+  setBusy(true);setNotice('')
+  try{
+   await api(endpoint(source.id),'PUT',{decision,topic_id:target,reason})
+   const next=await api<Target>(endpoint(source.id))
+   setResult(next);setTopic(next.linked??'');setReason('')
+   setNotice(decision==='link'?'시민 통합 주제 연결을 승인했습니다.':'시민 통합 주제 연결을 해제했습니다.')
+  }catch(e){setNotice(message(e))}finally{setBusy(false)}
+ }
+ const candidate=result?.candidates.find(c=>c.id===topic)
+ return <section className="panel" aria-label="시민 통합 주제 연결 검수" style={{marginTop:16}}><h2>시민 통합 주제 연결 검수</h2>
+  <p className="muted">평가 질문과 조건이 같은 경우에만 연결합니다. 연결은 투표나 집계에 영향을 주지 않습니다.</p>
+  <form onSubmit={lookup}><label className="field">참여 글 번호<input value={id} maxLength={5} placeholder="RW009" disabled={busy} onChange={e=>setId(e.target.value)}/></label>
+   <button type="submit" className="btn" disabled={busy||!/^rw[0-9]{3}$/i.test(id.trim())}>연결 후보 찾기</button>
+  </form>
+  {source&&result&&<div>
+   <p><Link className="textlink" href={path('starter/'+source.id.toLowerCase())}>{source.title}</Link></p>
+   <p>{source.criteria}</p><small>{source.scope}</small>
+   {result.linked?<p>승인된 연결: <Link className="textlink" href={path('topic/'+result.linked)}>통합 주제 보기</Link></p>:result.candidates.length?<label className="field">검수할 통합 주제<select disabled={busy} value={topic} onChange={e=>setTopic(e.target.value)}><option value="">통합 주제 선택</option>{result.candidates.map(c=><option value={c.id} key={c.id}>{topicTitle(c.question)}</option>)}</select></label>:<p>이 글을 원본으로 삼아 실제 참여를 선택한 통합 주제가 없습니다.</p>}
+   {candidate&&<p className="muted">비교 조건: {Object.entries(candidate.question.limits??{}).map(([k,v])=>v.kind==='value'?(new Map([['scope','범위'],['platform','플랫폼'],['market','시장'],['budget','예산'],['period','기간'],['edition','버전']]).get(k)??k)+' '+v.value:'').filter(Boolean).join(' · ')||'추가 범위 제한 없음'}</p>}
+   {(result.linked||result.candidates.length>0)&&<><label className="field">연결 검수 사유<input maxLength={1000} value={reason} disabled={busy} onChange={e=>setReason(e.target.value)}/></label>
+    {result.linked?<button type="button" className="btn" disabled={busy||!reason.trim()} onClick={()=>decide('unlink')}>연결 해제</button>:<button type="button" className="btn primary" disabled={busy||!topic||!reason.trim()} onClick={()=>decide('link')}>연결 승인</button>}</>}
+  </div>}
+  {notice&&<Notice>{notice}</Notice>}
+ </section>
 }
 function CommentReview(){
   const [refresh,setRefresh]=useState(0),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
@@ -267,5 +350,5 @@ export default function Workspace({view,a,b,initialQuery="",preview=false,starte
  if(starterEnabled)links.splice(2,0,{icon:ListOrdered,label:'랭킹 콘텐츠',v:'starter'})
  const authors=Array.from(data.posts.reduce((m,p)=>m.set(p.handle,(m.get(p.handle)??0)+1),new Map<string,number>())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5)
  const router=useRouter()
- return <div className="rwv2"><header className="top"><div className="topinner"><Link className="brand" href={path()}><Image src="/rankingwiki-v2-mark.svg" alt="" width={38} height={38} priority/><span>랭킹위키</span></Link><form className="search" onSubmit={e=>{e.preventDefault();if(view==='home'||view==='discover')setSearch(query.trim());else router.push(path('discover')+'?q='+encodeURIComponent(query.trim()))}}><Search size={22}/><input aria-label="랭킹 검색" placeholder="궁금한 랭킹을 검색해 보세요 (예: 최고의 게임, 가장 맛있는 음식)" value={query} onChange={e=>setQuery(e.target.value)}/></form><Link className="btn primary" href={path('create')}><Plus size={20}/> 랭킹 만들기</Link><Link className="header-icon" aria-label="알림" href={path('notifications')}><Bell size={23}/></Link><Link className="avatar header-avatar" aria-label="내 프로필" href={path('mine')}><UserRound size={22}/></Link></div></header>{preview&&<div className="preview-notice">개발 환경 · 운영 서비스와 분리되어 있습니다.</div>}<div className="layout"><aside className="left"><nav aria-label="주 메뉴">{links.map(({icon:Icon,label,v})=><Link key={v} className={'sideitem '+(view===v?'active':'')} href={v==='home'?path():path(v)}><Icon size={20} strokeWidth={1.8}/>{label}</Link>)}</nav><div className="rule"/><div className="side-title">함께 만드는 순위</div><div className="sidefoot">당신의 취향도 순위가 됩니다.<br/>© RankingWiki 2026</div></aside><main aria-label="랭킹위키 본문">{starterEnabled&&view==='starter'?<StarterCatalog id={a} initialQuery={initialQuery} fromDb={starterDbEnabled}/>:view==='home'||view==='discover'?feed.loading?<Empty title="랭킹을 불러오는 중"/>:feed.error?<Notice>{feed.error}</Notice>:<BrowseView data={data} discover={view==='discover'} search={search} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled}/>:view==='topic'&&a?<TopicView id={a} topics={data.topics}/>:view==='post'&&a&&b?<PostView handle={a} slug={b} topics={data.topics} starterDbEnabled={starterDbEnabled}/>:view==='profile'&&a?<Profile handle={a}/>:view==='mine'?<Mine/>:view==='review'?<><Review/><ProposalReview/><QuestionQueue/><CommentReview/><ReportReview/></>:view==='notifications'?<Notifications/>:view==='taste'?<><TasteView/><TasteComparison/></>:view==='item'&&a?<ItemView id={a}/>:['following','saved','recommended'].includes(view)?<CommunityFeed mode={view} starterDbEnabled={starterDbEnabled}/>:<Editor id={view==='edit'?a:undefined} topicSource={view==='create-topic'?a:undefined} starter={starterEnabled&&view==='create-starter'?(starterDbEnabled?starterEditorEntry:starterById(a)):undefined} linkStarter={starterDbEnabled&&view==='create-starter'}/>}</main><aside className="right">{starterEnabled&&view==='starter'&&a?<StarterRelated id={a}/>:<><div className="panel"><div className="panelhead"><h3><TrendingUp size={22}/> 인기 주제</h3></div>{data.topics.slice(0,5).map((t,i)=><Link className="trendrow" key={t.id} href={path('topic/'+t.id)}><span className={'trendnum trend-'+(i+1)}>{i+1}</span><b>{topicTitle(t.question)}</b><small title="참여 랭킹 수">{t.member_count.toLocaleString('ko-KR')}개</small></Link>)}{!data.topics.length&&<small>새로운 주제를 기다리고 있습니다.</small>}</div><div className="panel"><div className="panelhead"><h3><Users size={22}/> 최근 참여 작성자</h3></div>{authors.map(([handle,count],i)=><div className="creatorrow" key={handle}><span className="trendnum">{i+1}</span><div className="creatorinfo"><Person handle={handle}/><small>최근 목록에 {count}개</small></div><Link className="btn secondary" href={path('profile/'+handle)}>보기</Link></div>)}{!authors.length&&<small>첫 번째 작성자를 기다립니다.</small>}</div><div className="invitation"><span className="eyebrow">MY RANKING</span><h3>당신의 1위는 무엇인가요?</h3><p>정답은 없어도 취향은 있습니다.</p><Link href={path('create')} className="btn primary"><Plus size={16}/> 내 랭킹 만들기</Link></div></>}</aside></div><nav className="mobilebar" aria-label="모바일 메뉴">{links.filter(l=>['home','discover','mine','notifications'].includes(l.v)).map(({icon:Icon,label,v})=><Link key={v} className={view===v?'active':''} href={v==='home'?path():path(v)}><Icon size={20}/>{label}</Link>)}<Link href={path('create')}><Plus size={20}/> 작성</Link></nav></div>
+ return <div className="rwv2"><header className="top"><div className="topinner"><Link className="brand" href={path()}><Image src="/rankingwiki-v2-mark.svg" alt="" width={38} height={38} priority/><span>랭킹위키</span></Link><form className="search" onSubmit={e=>{e.preventDefault();if(view==='home'||view==='discover')setSearch(query.trim());else router.push(path('discover')+'?q='+encodeURIComponent(query.trim()))}}><Search size={22}/><input aria-label="랭킹 검색" placeholder="궁금한 랭킹을 검색해 보세요 (예: 최고의 게임, 가장 맛있는 음식)" value={query} onChange={e=>setQuery(e.target.value)}/></form><Link className="btn primary" href={path('create')}><Plus size={20}/> 랭킹 만들기</Link><Link className="header-icon" aria-label="알림" href={path('notifications')}><Bell size={23}/></Link><Link className="avatar header-avatar" aria-label="내 프로필" href={path('mine')}><UserRound size={22}/></Link></div></header>{preview&&<div className="preview-notice">개발 환경 · 운영 서비스와 분리되어 있습니다.</div>}<div className="layout"><aside className="left"><nav aria-label="주 메뉴">{links.map(({icon:Icon,label,v})=><Link key={v} className={'sideitem '+(view===v?'active':'')} href={v==='home'?path():path(v)}><Icon size={20} strokeWidth={1.8}/>{label}</Link>)}</nav><div className="rule"/><div className="side-title">함께 만드는 순위</div><div className="sidefoot">당신의 취향도 순위가 됩니다.<br/>© RankingWiki 2026</div></aside><main aria-label="랭킹위키 본문">{starterEnabled&&view==='starter'?<><StarterCatalog id={a} initialQuery={initialQuery} fromDb={starterDbEnabled}/>{starterDbEnabled&&a&&<StarterComments key={a} id={a}/>}</>:view==='home'||view==='discover'?feed.loading?<Empty title="랭킹을 불러오는 중"/>:feed.error?<Notice>{feed.error}</Notice>:<BrowseView data={data} discover={view==='discover'} search={search} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled}/>:view==='topic'&&a?<TopicView id={a} topics={data.topics}/>:view==='post'&&a&&b?<PostView handle={a} slug={b} topics={data.topics} starterDbEnabled={starterDbEnabled}/>:view==='profile'&&a?<Profile handle={a}/>:view==='mine'?<Mine/>:view==='review'?<><Review/><ProposalReview/><QuestionQueue/><CommentReview/><ReportReview/>{starterDbEnabled&&<StarterTopicReview/>}</>:view==='notifications'?<Notifications/>:view==='taste'?<><TasteView/><TasteComparison/></>:view==='item'&&a?<ItemView id={a}/>:['following','saved','recommended'].includes(view)?<CommunityFeed mode={view} starterDbEnabled={starterDbEnabled}/>:<Editor id={view==='edit'?a:undefined} topicSource={view==='create-topic'?a:undefined} starter={starterEnabled&&view==='create-starter'?(starterDbEnabled?starterEditorEntry:starterById(a)):undefined} linkStarter={starterDbEnabled&&view==='create-starter'}/>}</main><aside className="right">{starterEnabled&&view==='starter'&&a?<StarterRelated id={a}/>:<><div className="panel"><div className="panelhead"><h3><TrendingUp size={22}/> 인기 주제</h3></div>{data.topics.slice(0,5).map((t,i)=><Link className="trendrow" key={t.id} href={path('topic/'+t.id)}><span className={'trendnum trend-'+(i+1)}>{i+1}</span><b>{topicTitle(t.question)}</b><small title="참여 랭킹 수">{t.member_count.toLocaleString('ko-KR')}개</small></Link>)}{!data.topics.length&&<small>새로운 주제를 기다리고 있습니다.</small>}</div><div className="panel"><div className="panelhead"><h3><Users size={22}/> 최근 참여 작성자</h3></div>{authors.map(([handle,count],i)=><div className="creatorrow" key={handle}><span className="trendnum">{i+1}</span><div className="creatorinfo"><Person handle={handle}/><small>최근 목록에 {count}개</small></div><Link className="btn secondary" href={path('profile/'+handle)}>보기</Link></div>)}{!authors.length&&<small>첫 번째 작성자를 기다립니다.</small>}</div><div className="invitation"><span className="eyebrow">MY RANKING</span><h3>당신의 1위는 무엇인가요?</h3><p>정답은 없어도 취향은 있습니다.</p><Link href={path('create')} className="btn primary"><Plus size={16}/> 내 랭킹 만들기</Link></div></>}</aside></div><nav className="mobilebar" aria-label="모바일 메뉴">{links.filter(l=>['home','discover','mine','notifications'].includes(l.v)).map(({icon:Icon,label,v})=><Link key={v} className={view===v?'active':''} href={v==='home'?path():path(v)}><Icon size={20}/>{label}</Link>)}<Link href={path('create')}><Plus size={20}/> 작성</Link></nav></div>
 }

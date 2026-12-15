@@ -27,11 +27,13 @@ const seen=[]
 const starterBrowser=process.env.RW_V2_STARTER_PREVIEW==='1'&&process.env.RW_V2_STARTER_DB_READS==='1'
 let starterSample
 if(starterBrowser){
-  starterSample=readStarterSeed().find(row=>row.id==='RW001')
-  assert.ok(starterSample)
+  const records=readStarterSeed()
+  starterSample=records.find(row=>row.id==='RW001')
+  const citizenSample=records.find(row=>row.id==='RW009'&&row.type==='참여')
+  assert.ok(starterSample&&citizenSample)
   // The named disposable, loopback-only test container was checked above.
   execFileSync('docker',['exec','-i',container,'psql','-X','-q','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1'],{
-    input:'BEGIN;\n'+starterFixtureBatch([starterSample])+'\nUPDATE v2_starter.read_gate SET enabled=true WHERE singleton;\nCOMMIT;\n',stdio:['pipe','ignore','pipe']
+    input:'BEGIN;\n'+starterFixtureBatch([starterSample,citizenSample])+'\nUPDATE v2_starter.read_gate SET enabled=true WHERE singleton;\nCOMMIT;\n',stdio:['pipe','ignore','pipe']
   })
 }
 const discoveryOnly=process.argv.includes('--discovery-only')
@@ -125,6 +127,69 @@ try{
    await a.getByRole('button',{name:'추천 1',exact:true}).click()
    await a.getByRole('button',{name:'추천 0',exact:true}).waitFor()
    assert.equal(await json(p,count),0)
+ })
+ if(starterBrowser)await check('starter comments are private until review and can be withdrawn',async()=>{
+   const url=base+'/v2/starter/rw001'
+   const section=(page)=>page.getByRole('region',{name:'콘텐츠 댓글'})
+   const text='Browser starter fixture comment'
+   await a.goto(url)
+   await section(a).getByLabel('댓글 작성').fill(text)
+   await section(a).getByRole('button',{name:'댓글 등록',exact:true}).click()
+   await section(a).getByText('댓글을 등록했습니다. 검수 후 공개됩니다.',{exact:true}).waitFor()
+   await p.goto(url)
+   assert.deepEqual(await json(p,'starter/rw001/comments'),[])
+   await m.goto(base+'/v2/review')
+   await m.getByLabel('검수 사유',{exact:true}).fill('Starter comment fixture review')
+   await m.locator('.commentrow').filter({hasText:text}).getByRole('button',{name:'댓글 승인',exact:true}).click()
+   await m.getByText('검수 결과를 저장했습니다.',{exact:true}).waitFor()
+   await p.reload()
+   await section(p).getByText(text,{exact:true}).waitFor()
+   await a.reload()
+   await section(a).locator('.commentown').getByRole('button',{name:'삭제',exact:true}).click()
+   await section(a).getByText('댓글을 삭제했습니다.',{exact:true}).waitFor()
+   assert.deepEqual(await json(p,'starter/rw001/comments'),[])
+ })
+ if(starterBrowser)await check('verified starter topic links only after explicit author choice and moderator review',async()=>{
+   const fixture='rw009'
+   const endpoint='moderation/starter-topics/'+fixture
+   const current='starter/'+fixture+'/citizen-topic'
+   async function write(page,endpoint,method,data,extra={}){
+    const r=await page.request.fetch(base+'/api/v2/'+endpoint,{method,headers:{Origin:base,...extra},...(data!==undefined?{data}:{})})
+    assert.ok(r.ok(),endpoint+' HTTP '+r.status())
+    return (await r.json()).data
+   }
+   assert.equal((await a.request.get(base+'/api/v2/'+endpoint)).status(),403)
+   const slug='starter-topic-'+randomUUID()
+   const post=await write(a,'posts','POST',{slug,starter_id:fixture},{'Idempotency-Key':slug})
+   const rev=await write(a,'posts/'+post+'/draft','PUT',{title:'Starter topic synthetic ranking',criteria_text:'Fixture preference',locale:'ko-KR',visibility:'public',
+    entries:[{item_id:'11111111-1111-4111-8111-111111111111',label:'Game A'},{item_id:'22222222-2222-4222-8222-222222222222',label:'Game B'}]},{'If-Match':'0'})
+   const v=await write(a,'posts/'+post+'/publish','POST',undefined,{'If-Match':String(rev)})
+   await write(m,'moderation/publications/'+v.version_id,'PUT',{approve:true})
+   const question={subject:'Starter browser fixture',intent:'explicit choice',method:'subjective',direction:'higher',candidates:'open',
+     limits:Object.fromEntries(['scope','platform','market','budget','period','edition'].map(k=>[k,{kind:'any'}]))}
+   const tid=await write(m,'moderation/questions/'+v.version_id,'PUT',{question})
+   assert.deepEqual(await json(m,endpoint),{linked:null,candidates:[]})
+   await write(a,'topics/'+tid+'/contribution','PUT',{post_id:post})
+   assert.deepEqual(await json(p,current),{topic:null})
+   const before=await json(p,'topics/'+tid)
+   await m.goto(base+'/v2/review')
+   const box=m.getByRole('region',{name:'시민 통합 주제 연결 검수'})
+   await box.getByLabel('참여 글 번호').fill(fixture)
+   await box.getByRole('button',{name:'연결 후보 찾기'}).click()
+   await box.getByLabel('검수할 통합 주제').selectOption(tid)
+   await box.getByLabel('연결 검수 사유').fill('Synthetic matching question')
+   await box.getByRole('button',{name:'연결 승인',exact:true}).click()
+   await box.getByText('시민 통합 주제 연결을 승인했습니다.',{exact:true}).waitFor()
+   await p.goto(base+'/v2/starter/'+fixture)
+   const link=p.getByRole('link',{name:'시민 통합 주제 보기',exact:true})
+   await link.waitFor()
+   assert.equal(await link.getAttribute('href'),'/v2/topic/'+tid)
+   assert.deepEqual(await json(p,'topics/'+tid),before)
+   await write(a,'topics/'+tid+'/contribution','PUT',{post_id:null})
+   await p.reload()
+   await p.getByText('아직 연결된 시민 통합 순위가 없습니다.',{exact:true}).waitFor()
+   await write(m,endpoint,'PUT',{decision:'unlink',topic_id:tid,reason:'Fixture cleanup'})
+   await write(a,'posts/'+post+'/hide','POST')
  })
  await check('comment approval and removal through browser',async()=>{
    await a.goto(base+'/v2/post/author-a/games')
