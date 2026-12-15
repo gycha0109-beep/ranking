@@ -7041,6 +7041,51 @@
       "artist": "랭킹위키 편집부",
       "caption": "같은 가상 구릉을 색과 경계선으로 나눈 지질도 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW509:그림자": {
+      "src": "/v2-content/rw-science-optic-shadow.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빛이 막히는 곳을 차광 물체 앞뒤의 경계선으로 보여준 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW509:거울": {
+      "src": "/v2-content/rw-science-optic-mirror.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "거울에 닿아 반사되는 빛과 기준선을 그린 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW509:물컵 속 물체": {
+      "src": "/v2-content/rw-science-optic-glass.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "물에 잠긴 막대가 수면 경계에서 꺾여 보이는 모습의 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW509:비눗방울": {
+      "src": "/v2-content/rw-science-optic-bubble.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "얇은 막의 두 표면에서 반사되는 빛이 겹치는 모습을 그린 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW509:프리즘": {
+      "src": "/v2-content/rw-science-optic-prism.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "백색광이 유리 프리즘을 통과하며 색마다 다른 방향으로 나오는 도식 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
