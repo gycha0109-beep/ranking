@@ -70,7 +70,11 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.paramount.com/movies/shutter-island",
+      "https://www.loc.gov/item/prn-17-178/",
+      "https://www.20thcenturystudios.com/movies/gone-girl"
+    ],
     "ai_assisted": true
   },
   {
@@ -103,7 +107,11 @@
         "note": "경쟁과 숨겨진 단서"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.20thcenturystudios.com/movies/murder-on-the-orient-express",
+      "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20030046",
+      "https://www.loc.gov/item/prn-17-178/"
+    ],
     "ai_assisted": true
   },
   {

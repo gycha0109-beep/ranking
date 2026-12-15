@@ -346,3 +346,33 @@ test('home and hobby citizen prompts keep topic-specific context without rank nu
   }
   for(const [a,b] of [['RW388','RW401'],['RW577','RW584']])for(const label of Object.keys(detail[a]).filter(k=>detail[b][k]))assert.notEqual(detail[a][label].description,detail[b][label].description)
 })
+
+test('mystery films use different angles for personal recommendation and clue reading',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'), detail=load('starter-article-details')
+  for(const [id,type] of [['RW002','참여'],['RW003','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.equal(row.sources.length,3)
+  }
+  for(const label of ['메멘토','프레스티지']){
+    assert.notEqual(detail.RW002[label].description,detail.RW003[label].description)
+    assert.deepEqual(detail.RW002[label].meta,detail.RW003[label].meta)
+  }
+})
+
+test('cosmetics display real labels without treating one package as a universal rule',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const assets=combineStarterMedia(load('starter-media'),load('starter-illustrations'))
+  for(const [a,b,label] of [['RW367','RW377','전성분'],['RW367','RW377','사용기한'],['RW370','RW377','용기']]){
+    const aLabel=label==='용기'?'펌프':label
+    const x=assets.items[a+':'+aLabel],y=assets.items[b+':'+label]
+    assert.equal(x.src,y.src)
+    assert.ok(x.source&&x.artist&&x.licenseUrl)
+    if(label==='사용기한')assert.match(x.caption,/공통으로 적용되지 않음/)
+  }
+  assert.ok(assets.items['RW370:단지형'].caption.includes('제품 성능의 예시는 아님'))
+})
