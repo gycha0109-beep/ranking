@@ -691,3 +691,17 @@ test('monthly expense tracking, discretionary regret and fixed constraints do no
   }
   assert.equal(new Set(['RW457','RW461','RW471'].map(id=>detail[id]['통신비'].description)).size,3)
 })
+
+test('home essentials and meals reuse correctly labelled photographs without affecting rain suggestions',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'),media=load('starter-media').items
+  for(const id of ['RW328','RW330','RW338']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW328['전자레인지'].description,detail.RW330['전자레인지'].description)
+  assert.equal(media['RW328:전자레인지'].src,media['RW330:전자레인지'].src)
+  for(const k of ['RW330:전기밥솥','RW338:우산','RW338:건조대'])assert.ok(media[k].artist&&media[k].licenseUrl)
+})
