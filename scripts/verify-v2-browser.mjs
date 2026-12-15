@@ -109,6 +109,23 @@ try{
      assert.deepEqual(await json(a,'starter/bookmarks'),{items:[],total:0})
    }finally{await a.setViewportSize({width:1440,height:900})}
  })
+ if(starterBrowser)await check('starter recommendations count once and do not become ranking votes',async()=>{
+   const state='starter/rw001/recommendation-state'
+   const count='starter/rw001/recommendation'
+   assert.equal(await json(p,count),0)
+   assert.equal((await p.request.get(base+'/api/v2/'+state)).status(),401)
+   const before=await json(p,'starter/rw001')
+   await a.goto(base+'/v2/starter/rw001')
+   await a.getByRole('button',{name:'추천 0',exact:true}).click()
+   await a.getByRole('button',{name:'추천 1',exact:true}).waitFor()
+   assert.equal(await a.getByRole('button',{name:'추천 1',exact:true}).getAttribute('aria-pressed'),'true')
+   assert.deepEqual(await json(m,state),{recommended:false,count:1})
+   assert.deepEqual(await json(p,'starter/rw001'),before)
+   await a.reload()
+   await a.getByRole('button',{name:'추천 1',exact:true}).click()
+   await a.getByRole('button',{name:'추천 0',exact:true}).waitFor()
+   assert.equal(await json(p,count),0)
+ })
  await check('comment approval and removal through browser',async()=>{
    await a.goto(base+'/v2/post/author-a/games')
    await a.getByLabel('댓글 작성').fill('Browser fixture comment')

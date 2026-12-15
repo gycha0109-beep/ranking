@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
-import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users,Bookmark} from 'lucide-react'
+import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users,Bookmark,Heart} from 'lucide-react'
 import catalog from './starter-content.json'
 import details from './starter-details.json'
 import articleDetails from './starter-article-details.json'
@@ -56,7 +56,7 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
  <div className="rw-cover-hero"><StarterVisual category={x.category} topicId={x.id} label={fromDb?dbCover?.label:coverLabel} cover assetOverride={fromDb?dbCover?.media??null:undefined}/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} topicId={x.id} label={i.label} assetOverride={fromDb?dbItem(i)?.media??null:undefined}/>)}</div>}</div>
  {coverAsset&&<MediaCredit asset={coverAsset}/>}
  <div className="rw-detail-intro"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
- <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<StarterBookmark key={x.id} id={x.id}/>}<Share/></div>
+ <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<><StarterRecommend key={x.id+'-recommend'} id={x.id}/><StarterBookmark key={x.id} id={x.id}/></>}<Share/></div>
  <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
  <div className="rw-editorial-list">{x.items.map((item,i)=>{
  const rank=x.type==='객관'&&i>0&&item.note===previousValue?previousRank:i+1;previousValue=item.note;previousRank=rank
@@ -76,6 +76,54 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
 }
 const PAGE=24
 type ReadState<T>={url:string;value:T|null;failed:boolean}
+
+function StarterRecommend({id}:{id:string}){
+ const url='/api/v2/starter/'+encodeURIComponent(id)+'/recommendation'
+ const [state,setState]=useState<{recommended:boolean|null;count:number}|null>(null)
+ const [busy,setBusy]=useState(false),[notice,setNotice]=useState('')
+ const countValid=(value:unknown):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0
+ useEffect(()=>{
+  const c=new AbortController()
+  void (async()=>{
+   try{
+    const r=await fetch(url+'-state',{cache:'no-store',signal:c.signal})
+    if(c.signal.aborted)return
+    if(r.status===401){
+     const count=await fetch(url,{cache:'no-store',signal:c.signal})
+     if(!count.ok)throw new Error()
+     const {data}=await count.json()
+     if(c.signal.aborted)return
+     if(!countValid(data))throw new Error()
+     setState({recommended:null,count:data})
+     return
+    }
+    if(!r.ok)throw new Error()
+    const {data}=await r.json()
+    if(c.signal.aborted)return
+    if(typeof data?.recommended!=='boolean'||!countValid(data.count))throw new Error()
+    setState(data)
+   }catch{if(!c.signal.aborted)setNotice('추천 수를 불러오지 못했습니다.')}
+  })()
+  return ()=>c.abort()
+ },[url])
+ async function toggle(){
+  if(!state||state.recommended===null||busy)return
+  setBusy(true);setNotice('')
+  try{
+   const r=await fetch(url,{method:'PUT',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!state.recommended})})
+   if(r.status===401){setState({count:state.count,recommended:null});return}
+   if(!r.ok)throw new Error()
+   const {data}=await r.json()
+   if(typeof data?.recommended!=='boolean'||!countValid(data.count))throw new Error()
+   setState(data)
+  }catch{setNotice('추천을 변경하지 못했습니다. 다시 시도해 주세요.')}
+  finally{setBusy(false)}
+ }
+ if(!state)return notice?<small role="status">{notice}</small>:null
+ const count=state.count.toLocaleString('ko-KR')
+ if(state.recommended===null)return <Link className="btn" href={'/login?next='+encodeURIComponent(href({id}))} aria-label={`추천 ${count} · 로그인`}><Heart size={17}/> 추천 {count}</Link>
+ return <><button type="button" className="btn" aria-pressed={state.recommended} disabled={busy} onClick={toggle}><Heart size={17} fill={state.recommended?'currentColor':'none'}/> 추천 {count}</button>{notice&&<small role="status">{notice}</small>}</>
+}
 
 function StarterBookmark({id}:{id:string}){
  const [saved,setSaved]=useState<boolean|null>(null),[signIn,setSignIn]=useState(false),[notice,setNotice]=useState('')
