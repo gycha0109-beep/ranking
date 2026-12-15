@@ -230,3 +230,20 @@ test('meal pace and restaurant or cafe seating descriptions follow the exact pro
   for(const [a,b,same] of [['RW207','RW218',['김밥','햄버거','덮밥']],['RW217','RW224',['창가','바 좌석','소파']]])
     for(const label of same)assert.notEqual(details[a][label].description,details[b][label].description)
 })
+
+test('exterior paint references are eight credited car photos, not interior swatches',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content'),details=load('starter-article-details'),assets=combineStarterMedia(load('starter-media'),load('starter-illustrations'))
+  const exterior=entries.find(e=>e.id==='RW302'), interior=entries.find(e=>e.id==='RW306')
+  assert.equal(exterior.type,'참여')
+  assert.equal(interior.type,'참여')
+  assert.equal(exterior.items.length,8)
+  for(const e of [exterior,interior])assert.deepEqual(Object.keys(details[e.id]),e.items.map(i=>i.label))
+  for(const i of exterior.items){
+    const photo=resolveStarterAsset(assets,exterior.category,i.label,exterior.id)
+    assert.equal(photo.key,'RW302:'+i.label)
+    assert.ok(photo.asset.source&&photo.asset.artist&&photo.asset.licenseUrl&&!photo.asset.illustration)
+    if(details.RW306[i.label])assert.notEqual(details.RW302[i.label].description,details.RW306[i.label].description)
+  }
+})
