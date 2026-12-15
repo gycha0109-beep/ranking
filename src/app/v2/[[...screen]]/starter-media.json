@@ -10859,6 +10859,236 @@
       "artist": "Ilya Plekhanov",
       "caption": "서울 시내 택시의 예 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW313:가로수길": {
+      "src": "/v2-content/rw-v2-wake-0eccbc8d1cbed5af.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeongdong-gil_(%EC%A0%95%EB%8F%99%EA%B8%B8),_One_of_the_most_popular_pedestrian_alleys_in_Seoul_by_the_lovers.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Joongwon Lee - SKKU DOA",
+      "caption": "가로수와 돌담이 이어지는 서울 정동길 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW313:시장 골목": {
+      "src": "/v2-content/rw-v2-wake-0b9cb11ff48bdd47.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Namdaemun_Market_Alley.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Adbar",
+      "caption": "서울 남대문시장의 상점 골목 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW313:공원길": {
+      "src": "/v2-content/rw-v2-wake-6a0ef98595dc9353.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_Forest_Walk_Path.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Qhairy",
+      "caption": "나무 사이로 난 서울숲 공원 산책길 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW313:해안 보도": {
+      "src": "/v2-content/rw-v2-wake-ab463a1519d0be9a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Igidae_Coastal_Trail.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "dom brassey draws comics",
+      "caption": "부산 이기대 해안 산책길 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW313:문화 거리": {
+      "src": "/v2-content/rw-v2-wake-41945bdbf2654821.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Insadong_Street_in_Seoul.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Choi2451",
+      "caption": "서울 인사동 문화거리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW313:주택가 골목": {
+      "src": "/v2-content/rw-v2-wake-e30590536c44947d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Flowery_alley_lined_with_hanok_houses_and_red_rosebush_in_Bukchon_Hanok_Village_Seoul.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Basile Morin",
+      "caption": "오래된 주택이 이어지는 서울 북촌의 한옥 골목 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW313:강변 산책로": {
+      "src": "/v2-content/rw-v2-wake-39484458afd04ec6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_tree-lined_stream_and_footbridge_at_sunrise_in_Seoul.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Basile Morin",
+      "caption": "서울 청계천 물가를 따라 이어지는 도심 산책로 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW317:음악 듣기": {
+      "src": "/v2-content/rw-train-time-audio.svg",
+      "artist": "랭킹위키 편집부",
+      "caption": "이어폰을 끼고 자리에 앉아 음악을 듣는 상황 · 편집부 도식",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "illustration": true
+    },
+    "RW317:책 읽기": {
+      "src": "/v2-content/rw-train-time-book.svg",
+      "artist": "랭킹위키 편집부",
+      "caption": "자리에서 종이책을 펼친 상황 · 편집부 도식",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "illustration": true
+    },
+    "RW317:창밖 보기": {
+      "src": "/v2-content/rw-train-time-window.svg",
+      "artist": "랭킹위키 편집부",
+      "caption": "카메라가 아닌 열차 창문 밖 풍경을 바라보는 상황 · 편집부 도식",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "illustration": true
+    },
+    "RW317:영상 감상": {
+      "src": "/v2-content/rw-train-time-screen.svg",
+      "artist": "랭킹위키 편집부",
+      "caption": "손에 든 화면으로 영상을 보는 상황 · 편집부 도식",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "illustration": true
+    },
+    "RW317:일기 쓰기": {
+      "src": "/v2-content/rw-train-time-journal.svg",
+      "artist": "랭킹위키 편집부",
+      "caption": "수첩을 무릎에 펴고 짧은 메모를 하는 상황 · 편집부 도식",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "illustration": true
+    },
+    "RW317:잠자기": {
+      "src": "/v2-content/rw-train-time-rest.svg",
+      "artist": "랭킹위키 편집부",
+      "caption": "등받이에 머리를 기대고 눈을 감은 상황 · 편집부 도식",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "illustration": true
+    },
+    "RW317:퍼즐": {
+      "src": "/v2-content/rw-train-time-puzzle.svg",
+      "artist": "랭킹위키 편집부",
+      "caption": "작은 퍼즐 격자를 좌석에 앉아 푸는 상황 · 편집부 도식",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "illustration": true
+    },
+    "RW320:출발 안내 확인": {
+      "src": "/v2-content/rw-train-journey-schedule.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "역 대합실의 출발 안내판에서 행선지와 열차 번호를 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW320:승강장 도착": {
+      "src": "/v2-content/rw-train-journey-platform.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "열차가 오기 전 안전선을 지나지 않고 타는 위치를 찾아가는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW320:열차 탑승": {
+      "src": "/v2-content/rw-train-journey-board.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "열린 열차 문 앞에서 내리는 사람의 길부터 비워 두는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW320:창밖 풍경": {
+      "src": "/v2-content/rw-train-journey-look.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "달리는 열차 창을 통해 하늘·산·논밭을 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW320:중간역 정차": {
+      "src": "/v2-content/rw-train-journey-pause.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이동 경로에서 현재 정차한 중간역과 마지막 목적지를 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW320:목적지 도착": {
+      "src": "/v2-content/rw-train-journey-arrive.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "열차에서 내린 다음 역명 표지와 나가는 곳 안내를 만나는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW319:공중화장실": {
+      "src": "/v2-content/rw-v2-wake-a6751f0902f6621f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_Grand_Park_toilet_20180420.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Holiakim",
+      "caption": "서울대공원의 공중화장실 외관 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW319:벤치": {
+      "src": "/v2-content/rw-v2-wake-7724257fdd438644.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Long_benches_of_Pyeongchon_Central_Park.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "BoeunKim",
+      "caption": "안양 평촌중앙공원에 놓인 긴 벤치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW319:그늘": {
+      "src": "/v2-content/rw-v2-wake-fc4bafa8afa80f7c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bench_in_a_shade_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "verygreen",
+      "caption": "그늘이 드리운 휴식 자리의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW319:편의점": {
+      "src": "/v2-content/rw-v2-wake-152e60e089e58af3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:20220912_GS25_%EC%98%81%EB%93%B1%ED%8F%AC%EB%8C%80%EA%B8%B8%EC%A0%90.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Striker9498",
+      "caption": "서울 영등포의 한 편의점 외관 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW319:횡단보도": {
+      "src": "/v2-content/rw-v2-wake-058e9b9ade998f04.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pedestrian_crossing_in_Seoul,_KOREA.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "AhmedAlElq",
+      "caption": "서울의 도로를 건널 수 있는 횡단보도 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW319:음수대": {
+      "src": "/v2-content/rw-v2-wake-8bbe61d5cf04ca82.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_fountain_and_bottle_filler_in_park.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "IlPinguinoOSM",
+      "caption": "공원에 있는 음수대와 병을 채우는 급수 장치의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW319:안내 지도": {
+      "src": "/v2-content/rw-walk-you-are-here.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "산책 중 안내 지도에서 현재 위치와 출구를 찾는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
