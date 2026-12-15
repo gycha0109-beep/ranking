@@ -121,3 +121,16 @@ test('Nintendo release chronology and dated global hardware snapshot are distinc
   }
   assert.notEqual(details.RW104.Wii.description,details.RW110.Wii.description)
 })
+
+test('cookware picks show six credited examples and reuse the matching storage photo',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const media=combineStarterMedia(load('starter-media'),load('starter-illustrations'))
+  const entry=load('starter-content').find(x=>x.id==='RW326')
+  const photos=entry.items.map(i=>resolveStarterAsset(media,entry.category,i.label,entry.id)?.asset)
+  assert.equal(new Set(photos.map(x=>x.src)).size,6)
+  assert.ok(photos.every(x=>x.source.startsWith('https://commons.wikimedia.org/wiki/File:')&&x.artist&&x.licenseUrl&&!x.illustration&&!x.previewOnly&&x.caption))
+  const same=resolveStarterAsset(media,entry.category,'밀폐 플라스틱 용기','RW329')?.asset
+  assert.deepEqual(same,photos[5])
+  assert.notEqual(resolveStarterAsset(media,entry.category,'밀폐용기','RW325')?.asset?.src,same.src)
+})
