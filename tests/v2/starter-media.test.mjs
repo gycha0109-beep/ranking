@@ -757,3 +757,17 @@ test('distinct rice and noodle guides retain editorial and citizen choices',()=>
   assert.notEqual(detail.RW183['비빔밥'].description,detail.RW191['비빔밥'].description)
   assert.notEqual(detail.RW186['물냉면'].description,detail.RW187['물냉면'].description)
 })
+
+test('room decor and seasonal bedding are distinct, and bed setup illustration makes no size claim',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'),media=load('starter-media').items
+  for(const [id,type] of [['RW390','참여'],['RW396','편집'],['RW402','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW390['침구'].description,detail.RW396['침구'].description)
+  assert.match(media['RW402:침대 크기'].caption,/실제 규격을 보여주는 사진은 아님/)
+  for(const k of ['RW390:커튼','RW390:쿠션','RW396:창문 주변','RW402:침대 크기'])assert.ok(media[k].artist&&media[k].licenseUrl)
+})
