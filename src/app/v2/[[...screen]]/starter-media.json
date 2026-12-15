@@ -10636,6 +10636,133 @@
       "artist": "Corn cheese",
       "caption": "잔에 담은 청량음료 콜라 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW478:도시의 발전": {
+      "src": "/v2-content/rw-met-ffac4665f163b6e6.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/381436",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "Antonio Tempesta / The Metropolitan Museum of Art",
+      "caption": "도시 변화를 살펴볼 수 있는 사료: 안토니오 템페스타가 그린 옛 로마 지도 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW478:기술의 발명": {
+      "source": "https://access.si.edu/object/nmah_704361",
+      "artist": "Smithsonian Institution, National Museum of American History",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "/v2-content/rw-invention-77233f6e15fa379b.webp",
+      "caption": "에디슨의 초기 백열전구 실물. 기술이 쓰이기까지의 과정을 살펴볼 수 있는 사례 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW478:옛 교통수단": {
+      "src": "/v2-content/rw-v2-wake-232c8225e0d9469b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_150275_Cutty_Sark_(ship).jpg",
+      "license": "Public domain",
+      "artist": "Jack Spurling",
+      "caption": "범선 교통의 사례: 돛을 펼친 영국 범선 커티 사크를 그린 잭 스퍼링의 그림 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW478:문자와 기록": {
+      "src": "/v2-content/rw-met-913ad0741183eb9b.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/322004",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "작자 미상 / The Metropolitan Museum of Art",
+      "caption": "보리와 밀 지급 약속을 설형문자로 남긴 고대 점토판 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW478:문화 교류": {
+      "src": "/v2-content/rw-place-dd751fdfd5d6533430.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=173793",
+      "artist": "한석홍 / 국립해양유산연구소",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "신안 해저에서 발견된 교역품 청자 주자. 출처: 국립해양유산연구소 [한140-靑磁注子] · WebP 변환"
+    },
+    "RW482:장터": {
+      "src": "/v2-content/rw-place-3542916b482294b4e3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_shops_or_market_stalls,_in_Korea._Photograph,_ca.1900._Wellcome_V0048609.jpg",
+      "artist": "Wellcome Library, London",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "presentation": "contain",
+      "caption": "대한제국기에 조선 후기의 상업 공간을 이어 간 서울 거리의 상점들(1900년대 초 추정) · Wellcome Library, London V0048609 · 크기 조정"
+    },
+    "RW482:교통": {
+      "src": "/v2-content/rw-v2-wake-5b7ad6a83a112224.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Carro_de_Bois.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Paulo Sousa",
+      "caption": "사람과 물자의 옛 이동 수단 중 수확물을 싣는 소 수레의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "RW482:주거": {
+      "src": "/v2-content/rw-history-aks-hanok.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0069054",
+      "artist": "한국민족문화대백과사전(한국학중앙연구원)",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "경주 양동마을의 서백당. 조선 전기 주거의 한 사례 · 출처: [경주 양동마을 서백당] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "RW482:학교생활": {
+      "src": "/v2-content/rw-v2-wake-71a1e1fe9129af09.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danwon_Seodang.jpg",
+      "license": "Public domain",
+      "artist": "Kim Hong-do",
+      "caption": "김홍도의 풍속화 〈서당〉. 조선 후기 배움터의 한 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW482:직업": {
+      "src": "/v2-content/rw-v2-wake-4f1f763d25add998.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danwon-Daejanggan.jpg",
+      "license": "Public domain",
+      "artist": "단원 김홍도 (檀園 金弘道, 1745 - 1816 이후)",
+      "caption": "김홍도의 풍속화 〈대장간〉. 도구를 써서 함께 일하는 장면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW482:놀이": {
+      "src": "/v2-content/rw-v2-wake-8c2f12a1054fa2ae.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danwon_Ssireum.jpg",
+      "license": "Public domain",
+      "artist": "Kim Hong-do",
+      "caption": "김홍도의 풍속화 〈씨름〉. 구경꾼이 둘러앉은 가운데 씨름하는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW478:의복의 변화": {
+      "src": "/v2-content/rw-v2-wake-d2640b92e3816c83.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danwon_Jarijjagi.jpg",
+      "license": "Public domain",
+      "artist": "Kim Hong-do",
+      "caption": "김홍도의 풍속화 〈자리짜기〉에 보이는 일상 작업복. 의복을 살펴볼 수 있는 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW482:옷": {
+      "src": "/v2-content/rw-v2-wake-e0f970fcdaae4c04.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Woodsellers19c.jpg",
+      "license": "Public domain",
+      "artist": "촬영자 미상",
+      "caption": "19세기 말 서울 거리의 나무 장수들. 일할 때 입던 흰옷과 차림을 볼 수 있는 기록 사진 · 인물 주변 자름",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW478:음식의 역사": {
+      "src": "/v2-content/rw-history-met-meal-39571.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/39571",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "The Metropolitan Museum of Art",
+      "caption": "16세기 전반 조선의 분청사기 그릇. 당시 민간 식기의 재료와 쓰임을 읽을 수 있는 한 사례 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW482:아침 식사": {
+      "src": "/v2-content/rw-history-met-meal-44976.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/44976",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "The Metropolitan Museum of Art",
+      "caption": "18~19세기 조선의 백자 그릇. 당대 식생활을 살필 수 있는 유물이며 아침 식단의 기록은 아님 · 크기 조정",
+      "presentation": "contain"
     }
   },
   "context": {}
