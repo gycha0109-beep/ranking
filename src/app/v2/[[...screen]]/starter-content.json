@@ -9404,7 +9404,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.fda.gov/food/buy-store-serve-safe-food/test-your-safety-knowledge-about-ready-cook-foods"
+    ],
     "ai_assisted": true,
     "id": "RW246"
   },

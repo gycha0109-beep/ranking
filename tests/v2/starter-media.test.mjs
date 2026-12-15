@@ -1131,3 +1131,24 @@ test('soup and dumpling product notes remain in original order and distinguish t
   assert.match(d.RW223['샤브샤브'].description,/테이블에서 재료를 익혀/)
   assert.ok(rows.find(x=>x.id==='RW195').sources.includes('https://dtf.com/en-us/menu/kurobuta-pork-xiao-long-bao'))
 })
+
+test('snack textures use exact examples and uncooked pizza remains scoped to freezer storage',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'), d=load('starter-article-details'), m=load('starter-media').items
+  for(const id of ['RW245','RW246']){
+    const a=rows.find(x=>x.id===id)
+    assert.equal(a.type,'참여')
+    assert.deepEqual(Object.keys(d[id]),a.items.map(i=>i.label))
+  }
+  const pairs=[['바삭함','RW243:감자칩'],['쫀득함','RW243:젤리'],['부드러움','RW268:카스텔라'],['입에서 녹음','RW235:밀크 초콜릿']]
+  for(const [texture,k] of pairs){
+    assert.equal(m['RW245:'+texture].source,m[k].source)
+    assert.equal(m['RW245:'+texture].artist,m[k].artist)
+    assert.equal(m['RW245:'+texture].licenseUrl,m[k].licenseUrl)
+  }
+  assert.match(d.RW246['피자'].description,/서랍 폭/)
+  assert.match(m['RW246:피자'].caption,/가열 전/)
+  assert.equal(m['RW246:피자'].artist,'Amin')
+  assert.match(m['RW246:피자'].src,/rw-frozen-pizza/)
+})
