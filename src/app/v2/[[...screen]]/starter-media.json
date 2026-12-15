@@ -7158,6 +7158,179 @@
       "artist": "NASA/JPL",
       "caption": "보이저 2호의 필터 촬영 자료를 조합한 해왕성의 원반 영상 · 크기 조정 · 행성 간 비교 축척 아님",
       "presentation": "contain"
+    },
+    "RW488:옷감 가게": {
+      "src": "/v2-content/rw-market-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "감아 세운 천과 다른 결의 옷감을 나란히 둔 옛 장터 상점의 상상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW488:책방": {
+      "src": "/v2-content/rw-market-books.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "제본한 책과 펼친 책을 놓은 옛 장터 책방의 상상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW488:곡물 가게": {
+      "src": "/v2-content/rw-market-grain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "묶은 곡물 자루와 저울을 놓은 옛 장터 상점의 상상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW488:그릇 가게": {
+      "src": "/v2-content/rw-market-pots.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "높이가 다른 항아리와 바리·접시를 두 선반에 놓은 상상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW488:음식점": {
+      "src": "/v2-content/rw-market-food.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "김이 나는 솥과 담아 놓은 그릇을 그린 옛 장터 음식점의 상상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW488:목공 도구점": {
+      "src": "/v2-content/rw-market-tools.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "나무 자루, 톱, 대패가 서로 다른 선반에 걸린 상상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW488:약재 가게": {
+      "src": "/v2-content/rw-market-herbs.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서랍, 꾸러미, 마른 잎이 담긴 병을 진열한 옛 장터 약재상의 상상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW235:밀크 초콜릿": {
+      "src": "/v2-content/rw-v2-wake-abbb76b00ba21f0f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Milk_chocolate.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Siona Watson",
+      "caption": "베이킹용 밀크 초콜릿 판 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW235:다크 초콜릿": {
+      "src": "/v2-content/rw-v2-wake-7e9556280fba49e2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dark_chocolate_bar.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Simon A. Eugster",
+      "caption": "카카오 함량과 풍미가 다른 다크 초콜릿 판의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW235:화이트 초콜릿": {
+      "src": "/v2-content/rw-v2-wake-722954c183dcb0f5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopped_white_chocolate_chunks.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Mixy Lorenzo",
+      "caption": "잘게 자른 화이트 초콜릿 조각 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW235:헤이즐넛": {
+      "src": "/v2-content/rw-v2-wake-cabec817f378563e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hazelnuts_in_chocolate_7657657.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "MOs810",
+      "caption": "헤이즐넛을 넣은 초콜릿의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW235:민트": {
+      "src": "/v2-content/rw-v2-wake-07602efd4156b6ad.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2026_After_Eight_mint_chocolate_thins_with_exposed_peppermint_fondant_filling_and_black_paper_sleeves.jpg",
+      "license": "CC BY 4.0",
+      "artist": "R. Henrik Nilsson",
+      "caption": "페퍼민트 필링을 넣은 얇은 민트 초콜릿 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW235:카라멜": {
+      "src": "/v2-content/rw-v2-wake-04eda78b93d21fde.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Milky-Way-Simply-Caramel-Split.jpg",
+      "license": "CC0",
+      "artist": "Evan-Amos",
+      "caption": "반으로 잘라 카라멜 속이 보이는 초콜릿 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW235:오렌지": {
+      "src": "/v2-content/rw-v2-wake-1e8a71d9b7c1c07b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Orange_candy_opened.jpg",
+      "license": "CC0",
+      "artist": "Ll1324",
+      "caption": "오렌지처럼 조각이 나뉜 오렌지 초콜릿 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW591:안경 쓰고 안경 찾기": {
+      "src": "/v2-content/rw-small-mistake-glasses.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이미 안경을 쓴 사람이 안경집을 들여다보는 상상 삽화 · 편집부 도식",
+      "illustration": true
+    },
+    "RW591:휴대폰 들고 휴대폰 찾기": {
+      "src": "/v2-content/rw-small-mistake-phone.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "손에 든 휴대폰 조명으로 소파 틈을 비추는 상상 삽화 · 편집부 도식",
+      "illustration": true
+    },
+    "RW591:냉장고 열고 목적 잊기": {
+      "src": "/v2-content/rw-small-mistake-fridge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "냉장고 문을 연 뒤 무엇을 꺼낼지 잊은 사람의 상상 삽화 · 편집부 도식",
+      "illustration": true
+    },
+    "RW591:다른 방에 가서 할 일 잊기": {
+      "src": "/v2-content/rw-small-mistake-door.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "방 문턱을 넘은 뒤 할 일을 잊고 되돌아보는 순간의 상상 삽화 · 편집부 도식",
+      "illustration": true
+    },
+    "RW591:양말 뒤집어 신기": {
+      "src": "/v2-content/rw-small-mistake-socks.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한쪽 양말의 뒤집힌 솔기와 다른 쪽의 정상 무늬를 나란히 놓은 상상 삽화 · 편집부 도식",
+      "illustration": true
+    },
+    "RW591:알람 끄고 시간 착각": {
+      "src": "/v2-content/rw-small-mistake-alarm.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이불 옆 시계에서 생각한 시간과 실제 시각이 다른 장면의 상상 삽화 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
