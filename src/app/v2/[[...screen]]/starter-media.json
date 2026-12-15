@@ -3872,6 +3872,60 @@
       "artist": "CartoonChess",
       "caption": "1월 눈이 쌓인 서울숲의 밤 산책길 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "여행·지리:신분증 및 결제 수단": {
+      "src": "/v2-content/rw-pack-id.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "신분증과 결제 수단을 바로 꺼낼 수 있는 수납칸에 두는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "여행·지리:휴대전화와 충전기": {
+      "src": "/v2-content/rw-pack-phone.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴대전화와 충전기, 케이블을 함께 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "여행·지리:필요한 개인 물품": {
+      "src": "/v2-content/rw-pack-personal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "안경처럼 본인에게 꼭 필요한 물건을 별도 파우치에 두는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "여행·지리:갈아입을 옷": {
+      "src": "/v2-content/rw-pack-clothes.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다음 날 입을 옷 한 벌을 접어 가방 안쪽에 넣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "여행·지리:세면도구": {
+      "src": "/v2-content/rw-pack-wash.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "숙소에서 제공하지 않는 세면도구만 작은 파우치에 챙기는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "여행·지리:추가 여가용품": {
+      "src": "/v2-content/rw-pack-optional.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "필수품을 다 담고 남은 공간에만 얇은 책을 더하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
