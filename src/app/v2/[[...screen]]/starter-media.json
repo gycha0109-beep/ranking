@@ -14023,6 +14023,267 @@
       "artist": "Yelderberry ( talk )",
       "caption": "창가 좌석이 있는 호텔 객실. 책을 읽을 자리를 떠올릴 수 있는 예 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW228:시간": {
+      "src": "/v2-content/rw-distance-228-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 사람이 다른 시점의 선택을 떠올리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW228:기억": {
+      "src": "/v2-content/rw-distance-228-memory.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 사건을 서로 다르게 기억하는 인물의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW228:정체성": {
+      "src": "/v2-content/rw-distance-228-identity.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정해진 이름보다 인물이 하는 선택으로 정체성을 살펴보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW228:우정": {
+      "src": "/v2-content/rw-distance-228-friend.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "친구가 서로 다른 입장을 이해하며 약속을 지키는 이야기의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW228:자유": {
+      "src": "/v2-content/rw-distance-228-freedom.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "어떤 길을 고를 수 있고 고른 뒤에 무엇을 책임지는지를 묻는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW228:정의": {
+      "src": "/v2-content/rw-distance-228-justice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 규칙을 적용해도 결과가 다를 수 있는지를 생각하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW228:가족": {
+      "src": "/v2-content/rw-distance-228-family.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가족 구성원 두 사람이 같은 날의 경험을 다르게 떠올리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW228:행복": {
+      "src": "/v2-content/rw-distance-228-happy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "뚜렷한 성취보다 조용한 일상에서 행복을 느끼는 인물의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW126:용기를 주는 말": {
+      "src": "/v2-content/rw-distance-126-courage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물이 첫 행동을 망설일 때 할 수 있는 작은 일을 건네는 말 · 편집부 도식",
+      "illustration": true
+    },
+    "RW126:웃긴 말": {
+      "src": "/v2-content/rw-distance-126-laugh.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "팽팽하던 장면에서 인물이 예상 밖의 말을 하며 웃음을 만드는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW126:짧은 작별 인사": {
+      "src": "/v2-content/rw-distance-126-bye.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "헤어지는 두 인물이 긴 설명 없이 남기는 짧은 인사의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW126:현명한 조언": {
+      "src": "/v2-content/rw-distance-126-wise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다른 인물이 이전에 보지 못한 선택지를 보여 주는 조언의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW126:예상 밖의 고백": {
+      "src": "/v2-content/rw-distance-126-confess.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이전에는 몰랐던 사실을 인물이 직접 털어놓는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW126:결심의 선언": {
+      "src": "/v2-content/rw-distance-126-resolve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "망설이던 인물이 무엇을 하겠다고 스스로 정하는 말의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW142:숨은 복선": {
+      "src": "/v2-content/rw-distance-142-hint.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "뒤에서 의미를 알게 된 물건이 초반에도 보였음을 보여 주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW142:캐릭터 대사": {
+      "src": "/v2-content/rw-distance-142-talk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물의 사정을 알고 나서 같은 말이 다르게 들리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW142:음악": {
+      "src": "/v2-content/rw-distance-142-sound.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앞서 나왔던 선율이 다른 장면에서 다시 등장하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW142:연출": {
+      "src": "/v2-content/rw-distance-142-direct.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "카메라가 멀리서 가까이 오며 시선의 중심이 바뀌는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW142:배경 미술": {
+      "src": "/v2-content/rw-distance-142-bg.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "배경에 쓰인 빛과 색을 다시 보며 장면의 느낌을 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW142:인물 관계": {
+      "src": "/v2-content/rw-distance-142-bonds.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 낯설었던 인물들이 시간이 지나 의지하게 되는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW142:개그": {
+      "src": "/v2-content/rw-distance-142-humor.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "말을 듣고 반응하기까지의 간격이 재미를 만드는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:작화": {
+      "src": "/v2-content/rw-distance-148-art.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물의 표정과 배경이 어떻게 그려졌는지 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:스토리": {
+      "src": "/v2-content/rw-distance-148-story.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기존 사건이 새로운 선택으로 이어져 다음 편이 궁금해지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:캐릭터": {
+      "src": "/v2-content/rw-distance-148-character.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물이 이전과 다른 행동을 하면서 다음 편을 궁금하게 만드는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:대사": {
+      "src": "/v2-content/rw-distance-148-dialogue.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "말투와 생각이 다른 두 인물의 대화 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:연출": {
+      "src": "/v2-content/rw-distance-148-layout.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "컷 사이 간격과 화면 배치가 독서 속도를 바꾸는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:연재 분량": {
+      "src": "/v2-content/rw-distance-148-length.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 화의 분량과 여러 화를 이어서 읽는 방식을 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:완결 여부": {
+      "src": "/v2-content/rw-distance-148-done.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "완결 여부와 독자가 자기 속도로 읽을 수 있는지를 알아보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW148:개그": {
+      "src": "/v2-content/rw-distance-148-gags.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이야기 흐름과 다른 반응을 보여 주면서 웃음을 만드는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
