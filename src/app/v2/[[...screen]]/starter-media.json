@@ -16613,6 +16613,510 @@
       "artist": "Kabelleger / David Gubler",
       "caption": "스위스 란트바서 고가교를 지나는 글라시어 익스프레스 열차 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW328:충전기": {
+      "src": "/v2-content/rw-distance-328-charger.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "충전기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW328:냉장고": {
+      "src": "/v2-content/rw-distance-328-fridge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "냉장고의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW328:전자레인지": {
+      "src": "/v2-content/rw-distance-328-micro.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전자레인지의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW328:이불": {
+      "src": "/v2-content/rw-distance-328-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이불의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW328:휴지": {
+      "src": "/v2-content/rw-distance-328-paper.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴지의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW328:세탁기": {
+      "src": "/v2-content/rw-distance-328-washer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세탁기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW328:커튼": {
+      "src": "/v2-content/rw-distance-328-curtain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "커튼의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW328:수건": {
+      "src": "/v2-content/rw-distance-328-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수건의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW330:전자레인지": {
+      "src": "/v2-content/rw-distance-330-micro.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전자레인지의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW330:전기밥솥": {
+      "src": "/v2-content/rw-distance-330-rice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전기밥솥의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW330:에어프라이어": {
+      "src": "/v2-content/rw-distance-330-air.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "에어프라이어의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW336:설거지": {
+      "src": "/v2-content/rw-distance-336-dishwash.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "설거지의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW336:빨래 개기": {
+      "src": "/v2-content/rw-distance-336-fold.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빨래 개기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW336:바닥 청소": {
+      "src": "/v2-content/rw-distance-336-mop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바닥 청소의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW336:쓰레기 분리": {
+      "src": "/v2-content/rw-distance-336-recycle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "쓰레기 분리의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW336:욕실 청소": {
+      "src": "/v2-content/rw-distance-336-bathclean.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "욕실 청소의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW336:먼지 닦기": {
+      "src": "/v2-content/rw-distance-336-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "먼지 닦기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW336:침구 정리": {
+      "src": "/v2-content/rw-distance-336-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침구 정리의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW338:우산": {
+      "src": "/v2-content/rw-distance-338-rain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "우산의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW338:우비": {
+      "src": "/v2-content/rw-distance-338-coat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "우비의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW338:제습기": {
+      "src": "/v2-content/rw-distance-338-dehum.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "제습기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW338:건조대": {
+      "src": "/v2-content/rw-distance-338-rack.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "건조대의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW338:방수 가방": {
+      "src": "/v2-content/rw-distance-338-waterbag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "방수 가방의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW338:수건": {
+      "src": "/v2-content/rw-distance-338-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수건의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW338:신발 건조 도구": {
+      "src": "/v2-content/rw-distance-338-dryshoe.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "신발 건조 도구의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW340:소형 병": {
+      "src": "/v2-content/rw-distance-340-small.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "소형 병의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW340:일반 텀블러": {
+      "src": "/v2-content/rw-distance-340-tumbler.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일반 텀블러의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW340:손잡이 병": {
+      "src": "/v2-content/rw-distance-340-handle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "손잡이 병의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW340:빨대형 병": {
+      "src": "/v2-content/rw-distance-340-straw.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빨대형 병의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW340:대용량 물병": {
+      "src": "/v2-content/rw-distance-340-big.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대용량 물병의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW341:펜": {
+      "src": "/v2-content/rw-distance-341-pens.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "펜의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW341:USB 메모리": {
+      "src": "/v2-content/rw-distance-341-usb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "USB 메모리의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW341:충전 케이블": {
+      "src": "/v2-content/rw-distance-341-cable.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "충전 케이블의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW341:이어폰": {
+      "src": "/v2-content/rw-distance-341-ear.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이어폰의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW341:지우개": {
+      "src": "/v2-content/rw-distance-341-eraser.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "지우개의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW341:메모지": {
+      "src": "/v2-content/rw-distance-341-note.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "메모지의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW341:안경": {
+      "src": "/v2-content/rw-distance-341-glasses.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "안경의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW342:수건걸이": {
+      "src": "/v2-content/rw-distance-342-towelrack.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수건걸이의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW342:비누받침": {
+      "src": "/v2-content/rw-distance-342-soap.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "비누받침의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW342:칫솔꽂이": {
+      "src": "/v2-content/rw-distance-342-tooth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "칫솔꽂이의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW342:샤워 선반": {
+      "src": "/v2-content/rw-distance-342-shower.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샤워 선반의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW342:수납 바구니": {
+      "src": "/v2-content/rw-distance-342-basket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수납 바구니의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW343:선풍기": {
+      "src": "/v2-content/rw-distance-343-standfan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "선풍기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW343:부채": {
+      "src": "/v2-content/rw-distance-343-handfan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "부채의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW343:물병": {
+      "src": "/v2-content/rw-distance-343-bottle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "물병의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW343:양산": {
+      "src": "/v2-content/rw-distance-343-rain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "양산의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW343:가벼운 이불": {
+      "src": "/v2-content/rw-distance-343-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가벼운 이불의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW343:모자": {
+      "src": "/v2-content/rw-distance-343-hat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모자의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW343:휴대용 선풍기": {
+      "src": "/v2-content/rw-distance-343-pocketfan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴대용 선풍기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW344:조리 도구": {
+      "src": "/v2-content/rw-distance-344-board.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조리 도구의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW344:책상": {
+      "src": "/v2-content/rw-distance-344-desk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책상의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW344:의자": {
+      "src": "/v2-content/rw-distance-344-chair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "의자의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW344:가방": {
+      "src": "/v2-content/rw-distance-344-bag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가방의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW344:수납장": {
+      "src": "/v2-content/rw-distance-344-bin.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수납장의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW344:침구": {
+      "src": "/v2-content/rw-distance-344-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침구의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW344:식기": {
+      "src": "/v2-content/rw-distance-344-dish.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "식기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
