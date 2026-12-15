@@ -23,7 +23,7 @@ test('objective planet pages share credited canonical media keys',()=>{
     const entry=entries.find(x=>x.id===id)
     assert.equal(entry.type,'객관')
     for(const item of entry.items){
-      const r=resolveStarterAsset(media,entry.category,item.label);
+      const r=resolveStarterAsset(media,entry.category,item.label,entry.id);
       assert.ok(r?.asset?.source&&r.asset.artist&&r.asset.license&&!r.asset.previewOnly)
       const id=r.bucket+':'+r.key;
       if(keys.has(item.label))assert.equal(keys.get(item.label),id)
@@ -31,4 +31,21 @@ test('objective planet pages share credited canonical media keys',()=>{
     }
   }
   assert.equal(keys.size,8);
+})
+
+test('article-specific assets never leak into other topics with the same option label',()=>{
+  const folder='../../src/app/v2/[[...screen]]/';
+  const media=JSON.parse(readFileSync(new URL(folder+'starter-media.json',import.meta.url),'utf8'));
+  const check=(category,label,topicId,otherId,source)=>{
+    const resolved=resolveStarterAsset(media,category,label,topicId)
+    assert.equal(resolved.key,topicId+':'+label)
+    assert.match(resolved.asset.src,source)
+    assert.notEqual(resolveStarterAsset(media,category,label,otherId)?.asset?.src,resolved.asset.src)
+    assert.notEqual(resolveStarterAsset(media,category,label)?.asset?.src,resolved.asset.src)
+  }
+  check('전자기기','가격','RW260','RW257',/rw-key-check-price/)
+  check('전자기기','휴대성','RW260','RW257',/rw-key-check-travel/)
+  check('식품·간식','녹차','RW241','RW237',/[.]webp$/)
+  const shared=resolveStarterAsset(media,'식품·간식','순중량','RW229')
+  assert.deepEqual(resolveStarterAsset(media,'식품·간식','순중량','RW231'),shared)
 })

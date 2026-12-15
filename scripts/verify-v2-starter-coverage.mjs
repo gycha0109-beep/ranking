@@ -13,9 +13,11 @@ assert.equal(entries.length,600)
 assert.equal(new Set(entries.map(row=>row.id)).size,entries.length)
 const totals=()=>({topics:0,describedTopics:0,objectiveTopics:0,topicsWithSomeVisual:0,creditedTopics:0,illustratedTopics:0,mixedTopics:0,slots:0,creditedSlots:0,illustratedSlots:0,previewOnlySlots:0,missingSlots:0})
 const topics=[],categories={}
+const articleKeys=new Set(entries.flatMap(e=>e.items.map(i=>e.id+':'+i.label)))
 const assetFile=asset=>/^\/v2-content\/[A-Za-z0-9._-]+$/.test(asset.src)&&existsSync(join(root,'public',asset.src))
 for(const [scope, group] of Object.entries(media)){
  for(const [key,asset] of Object.entries(group)){
+  if(scope==='items'&&/^RW\d{3}:/.test(key)) assert.ok(articleKeys.has(key),'orphan article asset: '+key)
   assert.ok(assetFile(asset),scope+': '+key+' does not resolve to a local public asset')
   assert.ok(asset.artist&&asset.caption&&!asset.previewOnly,scope+': '+key+' has missing caption/credit or is only for preview')
   if(asset.illustration){
@@ -37,7 +39,7 @@ for(const entry of entries){
  for(const item of entry.items){
   const {category}=entry, label=item.label, key=category+':'+label
   assert.ok(details[category]?.[label]?.description?.trim(),entry.id+': '+label+' lacks a description')
-  const resolved=resolveStarterAsset(media,category,label)
+  const resolved=resolveStarterAsset(media,category,label,entry.id)
   const visual=resolved?.asset
   const status=visual?.illustration?'illustrated':visual?'credited':previews[key]||(category==='영화'&&previews[label])?'previewOnly':'missing'
   s[status+'Slots']++

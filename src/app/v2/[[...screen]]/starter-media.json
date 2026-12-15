@@ -4465,14 +4465,6 @@
       "caption": "같은 네트워크에서 여러 기기가 저장 장치의 사진에 접근하는 예시 · 편집부 도식",
       "illustration": true
     },
-    "식품·간식:녹차": {
-      "src": "/v2-content/rw-teas-4f0689964ffcbd.webp",
-      "source": "https://commons.wikimedia.org/wiki/File:Cup_of_green_tea.jpg",
-      "artist": "motograf",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "caption": "잔에 따라 낸 녹차 · 크기 조정"
-    },
     "식품·간식:우롱차": {
       "src": "/v2-content/rw-teas-be083d110d1b98.webp",
       "source": "https://commons.wikimedia.org/wiki/File:Small_pot_of_oolong_tea.jpg",
@@ -4729,6 +4721,77 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "caption": "중국 쓰촨식 마파두부의 예 · 크기 조정"
+    },
+    "RW260:키감": {
+      "src": "/v2-content/rw-key-check-feel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "키를 눌렀을 때의 이동과 손끝에 오는 걸림을 보여주는 개념도 · 편집부 도식",
+      "illustration": true
+    },
+    "RW260:소음": {
+      "src": "/v2-content/rw-key-check-noise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 키를 눌러도 전달되는 소리의 세기와 울림이 다를 수 있음을 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW260:배열": {
+      "src": "/v2-content/rw-key-check-layout.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "숫자 키패드가 있는 배열과 없는 배열을 나란히 비교한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW260:키 높이": {
+      "src": "/v2-content/rw-key-check-height.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "옆에서 볼 때 낮은 키와 높은 키의 높이 차이를 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW260:휴대성": {
+      "src": "/v2-content/rw-key-check-travel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작은 키보드가 가방에 들어가는지 본체의 크기와 여유 공간을 대조하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW260:유무선 연결": {
+      "src": "/v2-content/rw-key-check-connect.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 키보드를 케이블로 연결할 때와 무선으로 연결할 때를 나눈 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW260:가격": {
+      "src": "/v2-content/rw-key-check-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "본체 가격뿐 아니라 별도 구입할 손목 받침 등 필요한 구성의 비용을 함께 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW241:녹차": {
+      "src": "/v2-content/rw-teas-4f0689964ffcbd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cup_of_green_tea.jpg",
+      "artist": "motograf",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "잔에 따라 낸 녹차 · 크기 조정"
     }
   },
   "context": {}
