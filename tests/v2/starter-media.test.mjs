@@ -448,3 +448,16 @@ test('variety notes distinguish revisiting, eating, and observing without changi
   for(const [a,b] of [['RW043','RW045'],['RW045','RW082']])
     for(const label of Object.keys(detail[a]).filter(k=>detail[b][k]))assert.notEqual(detail[a][label].description,detail[b][label].description)
 })
+
+test('anime worlds and first watches use distinct rationales and ranking modes',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW127','참여'],['RW133','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=row.items.length)
+  }
+  for(const label of ['장송의 프리렌','강철의 연금술사 BROTHERHOOD'])assert.notEqual(detail.RW127[label].description,detail.RW133[label].description)
+})

@@ -4664,7 +4664,14 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://lineup.toei-anim.co.jp/ja/tv/onep/",
+      "https://www.aniplex.co.jp/lineup/hagarenfa/",
+      "https://frieren-anime.jp/intro/",
+      "https://miabyss.com/intro.html",
+      "https://www.ntv.co.jp/hunterhunter/intro/index.html",
+      "https://www.sunrise-inc.co.jp/work/detail.php?cid=41"
+    ],
     "ai_assisted": true
   },
   {
@@ -4883,7 +4890,13 @@
         "note": "던전 탐험과 음식"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://ccsakura-official.com/anime/",
+      "https://www.witstudio.co.jp/works/mahoyome",
+      "https://frieren-anime.jp/intro/",
+      "https://www.aniplex.co.jp/lineup/hagarenfa/",
+      "https://delicious-in-dungeon.com/"
+    ],
     "ai_assisted": true
   },
   {
