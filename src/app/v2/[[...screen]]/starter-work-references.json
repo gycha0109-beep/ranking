@@ -294,5 +294,37 @@
   "게임:Just Dance": {
     "publisher": "유비소프트 · 2026판 입력 장치",
     "url": "https://www.ubisoft.com/en-gb/help/just-dance-2026/connectivity-and-performance/article/supported-peripherals-for-just-dance-2026-edition/000114570"
+  },
+  "도서·문학:마션": {
+    "publisher": "펭귄 랜덤하우스",
+    "url": "https://www.penguinrandomhouse.com/books/234102/the-martian-by-andy-weir/"
+  },
+  "도서·문학:당신 인생의 이야기": {
+    "publisher": "펭귄 랜덤하우스 · 수록집",
+    "url": "https://www.penguinrandomhouse.com/books/538163/stories-of-your-life-and-others-by-ted-chiang/"
+  },
+  "도서·문학:듄": {
+    "publisher": "펭귄 랜덤하우스",
+    "url": "https://www.penguinrandomhouse.com/books/829984/dune-deluxe-trade-paperback-edition-by-frank-herbert/paperback/"
+  },
+  "도서·문학:솔라리스": {
+    "publisher": "스타니스와프 렘 공식 자료",
+    "url": "https://www.lem.pl/ksiazki/beletrystyka/solaris"
+  },
+  "도서·문학:이방인": {
+    "publisher": "Penguin · 영어판",
+    "url": "https://www.penguin.co.uk/books/182322/the-outsider-by-camus-albert/9780241554401"
+  },
+  "도서·문학:페스트": {
+    "publisher": "Penguin · 영어판",
+    "url": "https://www.penguin.co.uk/books/176308/the-plague-by-camus-albert/9780241458877"
+  },
+  "도서·문학:운수 좋은 날": {
+    "publisher": "한국저작권위원회 · 원문",
+    "url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200030&wrtSn=9002094"
+  },
+  "도서·문학:메밀꽃 필 무렵": {
+    "publisher": "한국문학번역원 · 작품 소개",
+    "url": "https://library.ltikorea.or.kr/originalworks/101038?currentLanguageCd=CO-LAN-ENG"
   }
 }
