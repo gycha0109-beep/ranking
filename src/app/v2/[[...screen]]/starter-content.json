@@ -307,7 +307,13 @@
         "note": "인간과 정체성"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.20thcenturystudios.com/movies/the-martian",
+      "https://www.pixar.com/wall-e/",
+      "https://www.paramountpictures.com/movies/interstellar",
+      "https://www.paramountpictures.com/movies/arrival",
+      "https://www.alconent.com/film/bladerunner2049"
+    ],
     "ai_assisted": true
   },
   {
@@ -559,7 +565,13 @@
         "note": "식사와 공동체"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.pixar.com/ratatouille",
+      "https://www.sonypictures.com/movies/juliejulia",
+      "https://www.koreafilm.or.kr/museum/theater/module/TI_00000035",
+      "https://www.universalpicturesathome.com/movies/chef",
+      "https://www.koreafilm.or.kr/library/search/video/10692"
+    ],
     "ai_assisted": true,
     "id": "RW015"
   },
@@ -783,7 +795,13 @@
         "note": "여행과 사회적 발견"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.sonypictures.com/movies/standbyme",
+      "https://www.searchlightpictures.com/littlemisssunshine",
+      "https://www.criterion.com/films/29164",
+      "https://amblin.com/movie/green-book/",
+      "https://www.focusfeatures.com/motorcycle_diaries"
+    ],
     "ai_assisted": true,
     "id": "RW021"
   },

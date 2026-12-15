@@ -784,3 +784,19 @@ test('phone, earbud and keyboard choices stay unranked and reflect different set
   assert.notEqual(detail.RW252['통화 품질'].description,detail.RW257['통화 품질'].description)
   assert.notEqual(detail.RW257['휴대성'].description,detail.RW260['휴대성'].description)
 })
+
+test('film guides keep Academy ceremony years separate from editorial film recommendations',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW007','객관'],['RW008','편집'],['RW015','편집'],['RW021','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=row.items.length)
+  }
+  assert.equal(detail.RW001,undefined)
+  const row=rows.find(x=>x.id==='RW007')
+  assert.deepEqual(row.items.map(x=>x.note.match(/20\d{2}/)?.[0]),['2020','2021','2022','2023','2024','2025'])
+  assert.match(detail.RW007['기생충'].description,/시상식/)
+})
