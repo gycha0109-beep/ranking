@@ -12437,6 +12437,110 @@
       "artist": "랭킹위키 편집부",
       "caption": "여러 동료가 연속으로 움직이며 좋은 기회를 만드는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW086:브라질": {
+      "src": "/v2-content/rw-v2-wake-f351a8b96f8a419e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pele_celebrating_1970.jpg",
+      "license": "Public domain",
+      "artist": "Unknown - Distributed by the Associated Press",
+      "caption": "1970년 월드컵 결승에서 브라질의 펠레와 동료들이 기뻐하는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW086:독일(서독 포함)": {
+      "src": "/v2-content/rw-v2-wake-a261e0858c61720c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Germany_champions_2014_FIFA_World_Cup.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Danilo Borges / Portal da Copa",
+      "caption": "2014년 월드컵에서 우승한 독일 대표팀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "RW086:이탈리아": {
+      "src": "/v2-content/rw-v2-wake-581167e69767078b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Italia_Campione_del_mondo_FIFA_Germany_2006_(192588585).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Rino Porrovecchio from Palermo, Italy",
+      "caption": "2006년 월드컵 우승을 축하하는 이탈리아 팬들 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW086:아르헨티나": {
+      "src": "/v2-content/rw-v2-wake-11ea258b0355b313.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Argentina_3-3_Francia_-_Copa_Mundial_2022_-_Argentina_campe%C3%B3n.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Sebas",
+      "caption": "2022년 월드컵 우승을 기뻐하는 아르헨티나 대표팀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "RW086:프랑스": {
+      "src": "/v2-content/rw-v2-wake-21d23c2435503db1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:France_champion_of_the_Football_World_Cup_Russia_2018.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Russian Presidential Press and Information Office",
+      "caption": "2018년 월드컵에서 우승한 프랑스 대표팀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW086:우루과이": {
+      "src": "/v2-content/rw-v2-wake-2dafb16e3c2a7381.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Uruguay_national_football_team_1930.jpg",
+      "license": "Public domain",
+      "artist": "촬영자 미상",
+      "caption": "1930년 첫 월드컵 당시 우루과이 대표팀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW086:잉글랜드": {
+      "src": "/v2-content/rw-v2-wake-b1fbb28a8b838b91.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:England_germany_entering_pitch_(better_quality).jpg",
+      "license": "Public domain",
+      "artist": "촬영자 미상",
+      "caption": "1966년 월드컵 결승에 입장하는 잉글랜드와 서독 선수들 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW086:스페인": {
+      "src": "/v2-content/rw-v2-wake-d4584a68c9107aaa.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_2010_Spain_with_cup.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Anthony Stanley",
+      "caption": "2010년 월드컵 우승 트로피와 스페인 대표팀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW088:2014 브라질-독일": {
+      "src": "/v2-content/rw-v2-wake-b99043ae6090854d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Brazil_vs_Germany,_in_Belo_Horizonte_07.jpg",
+      "license": "CC BY 3.0 br",
+      "artist": "Agência Brasil",
+      "caption": "2014년 월드컵 준결승 브라질과 독일의 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+    },
+    "RW088:2018 한국-독일": {
+      "src": "/v2-content/rw-v2-wake-d1cb221e5295ac12.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:South_Korea_vs_Germany_2018_World_Cup_40.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Министерство спорта Республики Татарстан",
+      "caption": "2018년 월드컵 한국과 독일의 조별리그 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW088:2022 아르헨티나-프랑스": {
+      "src": "/v2-content/rw-v2-wake-e4d49995f1be678a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Argentina_3-3_Francia_-_Copa_Mundial_2022_-_Celebraci%C3%B3n_de_victoria.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Sebas",
+      "caption": "2022년 월드컵 아르헨티나와 프랑스의 결승 종료 뒤 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "RW088:2022 한국-포르투갈": {
+      "src": "/v2-content/rw-v2-wake-c9d44ec8a459a4a8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Education_city_stadium_(Portugal_Vs_Korea_Republic_Match).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mohammed Sardar/Kushared",
+      "caption": "2022년 월드컵 한국과 포르투갈이 맞붙은 에듀케이션 시티 스타디움 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW088:2002 한국-스페인": {
+      "src": "/v2-content/rw-v2-wake-deb56e1bd481595a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2002%EB%85%84_%ED%95%9C%C2%B7%EC%9D%BC_%EC%9B%94%EB%93%9C%EC%BB%B5-%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%C2%B7%EC%8A%A4%ED%8E%98%EC%9D%B8_8%EA%B0%95_%EA%B2%BD%EA%B8%B0-%EA%B2%BD%EA%B8%B0%EC%9E%A5_%EC%A0%84%EA%B2%BD.jpg",
+      "license": "공공누리 제1유형",
+      "artist": "국립민속박물관 민속아카이브 (문덕관 기증)",
+      "caption": "2002년 월드컵 한국과 스페인의 8강전 중 촬영한 광주월드컵경기장 전경 · 크기 조정",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
     }
   },
   "context": {}
