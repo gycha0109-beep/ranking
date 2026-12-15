@@ -11275,6 +11275,89 @@
       "artist": "Corn cheese",
       "caption": "잔에 담은 청량음료 콜라 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW236:크래커": {
+      "src": "/v2-content/rw-v2-wake-6bec646dd3a27047.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tuc_Crackers_On_Plate_With_Packing_2012.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Knud Winckelmann",
+      "caption": "포장을 풀어 접시에 담은 크래커 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW236:에너지바": {
+      "src": "/v2-content/rw-v2-wake-d1eca929cbc86c54.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Three_L%C3%A4rabar_energy_bars.jpg",
+      "license": "CC0",
+      "artist": "Mx. Granger",
+      "caption": "포장을 풀어 종류별로 놓은 에너지바의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW236:말린 과일": {
+      "src": "/v2-content/rw-v2-wake-6b93217776b04a49.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dried_apricots.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Vis M",
+      "caption": "말린 과일 간식의 한 예인 살구 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW236:쌀과자": {
+      "src": "/v2-content/rw-v2-wake-cf18e568769bd052.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bin_bin_rice_crackers.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "MOs810",
+      "caption": "쌀을 사용한 크래커 형태 간식의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW239:개별 포장 쿠키": {
+      "src": "/v2-content/rw-v2-wake-5601a16e650c31e2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Morinaga_moon_light_cookie_2014.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Kentin",
+      "caption": "소포장 한 봉지와 안에 들어 있는 쿠키 두 조각의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW239:초콜릿 상자": {
+      "src": "/v2-content/rw-v2-wake-c47528d656984157.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pralinenteller_-_box_of_chocolates.jpg",
+      "license": "CC0",
+      "artist": "Blechmodelle",
+      "caption": "여러 종류의 프랄린을 담은 초콜릿 상자의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW239:과자 모둠": {
+      "src": "/v2-content/rw-v2-wake-f1ab6074074f4399.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Snacks_box.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Cloud2225",
+      "caption": "봉지 과자와 한입 간식을 함께 묶어 담은 상자의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW236:개별 포장 견과": {
+      "src": "/v2-content/rw-pack-choice-parcel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "개별 견과 간식 한 봉지와 가방에 넣는 방식의 예시 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW239:견과 소포장": {
+      "src": "/v2-content/rw-pack-choice-gift.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "견과가 담긴 작은 봉지를 여러 사람이 나눠 갖는 상자 구성 예시 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW239:양갱 세트": {
+      "src": "/v2-content/rw-pack-choice-yokan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "긴 상자에 서로 다른 맛의 양갱을 낱개로 넣은 구성 예시 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
     }
   },
   "context": {}
