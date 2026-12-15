@@ -434,3 +434,17 @@ test('desk lighting and workspace preserve the editorial order and scoped photog
   for(const field of ['src','source','license','licenseUrl','artist'])assert.equal(media['RW331:스탠드'][field],media['RW325:스탠드 조명'][field])
   assert.equal(load('starter-illustrations')['RW331:스탠드'],undefined)
 })
+
+test('variety notes distinguish revisiting, eating, and observing without changing the article types',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW043','참여'],['RW045','편집'],['RW082','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=4)
+  }
+  for(const [a,b] of [['RW043','RW045'],['RW045','RW082']])
+    for(const label of Object.keys(detail[a]).filter(k=>detail[b][k]))assert.notEqual(detail[a][label].description,detail[b][label].description)
+})

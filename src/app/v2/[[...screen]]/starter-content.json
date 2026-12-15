@@ -1603,7 +1603,12 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://program.imbc.com/Concept/challenge",
+      "https://program.sbs.co.kr/builder/programMainList.do?pgm_id=22000009018",
+      "https://tvn.cjenm.com/ko/tvnbros/about/",
+      "https://program.imbc.com/hangoutwithyoo"
+    ],
     "ai_assisted": true
   },
   {
@@ -1676,7 +1681,10 @@
     "sources": [
       "https://tvn.cjenm.com/ko/YouQuizontheBlock/",
       "https://program.imbc.com/singlelife",
-      "https://program.imbc.com/Concept/omniscient"
+      "https://program.imbc.com/Concept/omniscient",
+      "https://tvn.cjenm.com/ko/youquizontheblock/about/",
+      "https://program.sbs.co.kr/builder/programMainList.do?pgm_id=22000009018",
+      "https://program.imbc.com/hangoutwithyoo"
     ],
     "ai_assisted": true
   },
@@ -3029,7 +3037,10 @@
     ],
     "sources": [
       "https://program.imbc.com/singlelife",
-      "https://program.imbc.com/Concept/omniscient"
+      "https://program.imbc.com/Concept/omniscient",
+      "https://mylovekbs.kbs.co.kr/index.html?contents_id=70000000283911&sname=mylovekbs&source=mylovekbs&stype=magazine",
+      "https://tvn.cjenm.com/ko/3bob/episodes/",
+      "https://vod.jtbc.co.kr/player/program/ep10034460"
     ],
     "ai_assisted": true,
     "id": "RW082"
