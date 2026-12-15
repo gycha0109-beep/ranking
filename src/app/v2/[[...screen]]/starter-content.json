@@ -8203,7 +8203,11 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.kingarthurbaking.com/recipes/tiramisu-recipe",
+      "https://www.kingarthurbaking.com/recipes/scones-recipe",
+      "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe"
+    ],
     "ai_assisted": true,
     "id": "RW216"
   },
@@ -8347,7 +8351,12 @@
         "note": "팥 소"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883",
+      "https://www.kingarthurbaking.com/recipes/rustic-italian-ciabatta-recipe",
+      "https://www.kingarthurbaking.com/recipes/pain-de-mie-recipe",
+      "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe"
+    ],
     "ai_assisted": true,
     "id": "RW220"
   },
@@ -10181,7 +10190,11 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=f7377896-630d-458c-836a-78ddaaf38901",
+      "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=dc7613a2-c568-4212-af8a-1a86a18e96a9",
+      "https://www.korean.go.kr/nkview/nknews/199910/15_11.htm"
+    ],
     "ai_assisted": true,
     "id": "RW268"
   },

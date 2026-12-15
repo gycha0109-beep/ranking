@@ -889,3 +889,17 @@ test('only relevant takeout and burger photos override illustrations and include
   }
   for(const k of ['RW205:가격','RW206:식감','RW211:직원 추천 메뉴'])assert.ok(illus[k]?.illustration,k)
 })
+
+test('cafe desserts, functional bread picks, and nostalgic breads stay distinct',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),d=load('starter-article-details')
+  for(const [id,type] of [['RW216','참여'],['RW220','편집'],['RW268','참여']]){
+    const r=rows.find(x=>x.id===id)
+    assert.equal(r.type,type)
+    assert.deepEqual(Object.keys(d[id]),r.items.map(i=>i.label))
+    assert.ok(r.sources.length>=3)
+  }
+  assert.notEqual(d.RW216['크루아상'].description,d.RW220['크루아상'].description)
+  assert.notEqual(d.RW220['단팥빵'].description,d.RW268['단팥빵'].description)
+})
