@@ -13493,6 +13493,228 @@
       "artist": "랭킹위키 편집부",
       "caption": "만든 사람의 이름이 올라가는 동안 노래가 이어지는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW024:장르": {
+      "src": "/v2-content/rw-distance-024-genre.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작품 소개에 적힌 중심 장르와 함께 있는 요소를 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW024:출연진": {
+      "src": "/v2-content/rw-distance-024-cast.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "어떤 배우가 어떤 배역을 맡는지 따로 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW024:줄거리": {
+      "src": "/v2-content/rw-distance-024-story.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스포일러 없이 소개 문장에서 인물과 초반 사건만 알아보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW024:회차 수": {
+      "src": "/v2-content/rw-distance-024-episodes.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "몇 회인지와 한 회 길이를 따로 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW024:완결 여부": {
+      "src": "/v2-content/rw-distance-024-complete.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "연재 중인지 모든 회차가 공개됐는지 알아보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW024:작가": {
+      "src": "/v2-content/rw-distance-024-writer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작품 정보에서 극본을 쓴 사람과 이전 작업을 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW024:주변 추천": {
+      "src": "/v2-content/rw-distance-024-word.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주변 추천의 이유가 자신의 시청 취향과 맞는지 따져 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW038:매회 독립 사건": {
+      "src": "/v2-content/rw-distance-038-single.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 회차에서 각각 하나의 별도 사건을 따라가는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW038:빠른 사건 전개": {
+      "src": "/v2-content/rw-distance-038-fast.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음부터 마지막까지 여러 사건이 빠르게 이어지는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW038:느린 인물 성장": {
+      "src": "/v2-content/rw-distance-038-gentle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 회차를 거치며 인물이 조금씩 달라지는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW038:중반부 반전": {
+      "src": "/v2-content/rw-distance-038-middle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "중반의 한 사건으로 이야기를 이해하는 방향이 바뀌는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW038:복선 중심": {
+      "src": "/v2-content/rw-distance-038-hints.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앞에 제시한 단서들이 뒤쪽에서 연결되는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW038:잔잔한 일상": {
+      "src": "/v2-content/rw-distance-038-life.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "큰 사건 없이도 일상에서 작은 변화가 나타나는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW033:오랜 친구에서 연인": {
+      "src": "/v2-content/rw-distance-033-friend.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "오래 알고 지낸 두 사람이 서로를 다른 눈으로 보기 시작하는 전개 · 편집부 도식",
+      "illustration": true
+    },
+    "RW033:라이벌에서 동료": {
+      "src": "/v2-content/rw-distance-033-rival.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "경쟁하던 인물들이 같은 문제를 해결하며 동료가 되는 이야기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW033:낯선 사람의 우정": {
+      "src": "/v2-content/rw-distance-033-stranger.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음 본 사람들이 작은 경험을 함께하면서 친구가 되는 전개 · 편집부 도식",
+      "illustration": true
+    },
+    "RW033:가족 화해": {
+      "src": "/v2-content/rw-distance-033-family.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "거리를 뒀던 가족 구성원들이 다시 이야기를 시작하는 전개 · 편집부 도식",
+      "illustration": true
+    },
+    "RW033:멘토와 제자": {
+      "src": "/v2-content/rw-distance-033-mentor.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "배우는 사람이 스스로 선택하고 가르치는 사람도 달라지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW033:팀의 성장": {
+      "src": "/v2-content/rw-distance-033-team.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "역할이 겹치던 팀이 차츰 공통 목표를 찾는 전개 · 편집부 도식",
+      "illustration": true
+    },
+    "RW032:삼국시대": {
+      "src": "/v2-content/rw-place-a8a3af5ace2dd03fd9.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0024376",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "삼국시대 백제 사비도성의 왕궁터가 확인되는 부여 관북리 유적 전경 · 출처: [부여 관북리 유적 전경] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW032:통일신라": {
+      "src": "/v2-content/rw-nineteenth-47c348458064cd13.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:BulguksaDabotap.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "artist": "Der-T-aus-H",
+      "caption": "통일신라 불교 건축의 사례로 불국사의 다보탑 · 크기 조정"
+    },
+    "RW032:고려": {
+      "src": "/v2-content/rw-place-232a3bed18ffe05eed.webp",
+      "source": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=178122&schM=view&searchId=search",
+      "artist": "국립중앙박물관",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "고려 왕궁터인 개성 만월대의 옛 기록 사진 · 출처: 국립중앙박물관 「경기 개성 만월대 전경」(원판번호 無210130) · 크기 조정"
+    },
+    "RW032:조선 전기": {
+      "src": "/v2-content/rw-history-aks-hanok.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0069054",
+      "artist": "한국민족문화대백과사전(한국학중앙연구원)",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "조선 전기 주거 사례로 경주 양동마을의 서백당 · 출처: [경주 양동마을 서백당] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "RW032:조선 후기": {
+      "src": "/v2-content/rw-v2-wake-8c2f12a1054fa2ae.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danwon_Ssireum.jpg",
+      "license": "Public domain",
+      "artist": "Kim Hong-do",
+      "caption": "조선 후기 사람들의 놀이를 그린 단원 김홍도의 〈씨름〉 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW032:대한제국": {
+      "src": "/v2-content/rw-place-3542916b482294b4e3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_shops_or_market_stalls,_in_Korea._Photograph,_ca.1900._Wellcome_V0048609.jpg",
+      "artist": "Wellcome Library, London",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "presentation": "contain",
+      "caption": "대한제국기 서울 시가의 상점들(1900년대 초 추정) · Wellcome Library, London V0048609 · 크기 조정"
     }
   },
   "context": {}
