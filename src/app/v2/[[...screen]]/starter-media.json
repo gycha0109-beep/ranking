@@ -4293,6 +4293,105 @@
       "artist": "랭킹위키 편집부",
       "caption": "문이 열리는 실내에서 같은 색을 가진 멀리 있는 등대로 곧바로 시점을 바꾼 예시 · 편집부 도식",
       "illustration": true
+    },
+    "동물·자연:관찰 날짜": {
+      "src": "/v2-content/rw-plant-work-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 식물의 두 관찰 날짜를 나란히 남겨 변화를 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:식물 이름": {
+      "src": "/v2-content/rw-plant-work-identity.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "종을 모를 때 이름을 미확인으로 두고 임시 관찰 번호를 붙인 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:관찰 장소": {
+      "src": "/v2-content/rw-plant-work-place.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "길의 분기점과 화단의 상대 위치를 작은 지도에 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:잎과 줄기 상태": {
+      "src": "/v2-content/rw-plant-work-leaves.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잎 가장자리와 줄기에서 잎이 붙는 위치를 따로 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:꽃·열매 여부": {
+      "src": "/v2-content/rw-plant-work-flower.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "관찰 시점에 보이는 꽃과 열매를 별개로 기록하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:사진 또는 스케치": {
+      "src": "/v2-content/rw-plant-work-sketch.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잎과 줄기 주변이 함께 보이도록 사진이나 스케치의 영역을 잡은 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "직업:받은 자료": {
+      "src": "/v2-content/rw-plant-work-workflow-received.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "받은 원본 파일에 손대지 않고 새로 도착한 상태로 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "직업:진행 중": {
+      "src": "/v2-content/rw-plant-work-workflow-draft.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 업무의 수정본을 현재 진행 상태로 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "직업:검토 요청": {
+      "src": "/v2-content/rw-plant-work-workflow-review.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "누가 무엇을 검토할 차례인지 별도 상태로 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "직업:완료 결과": {
+      "src": "/v2-content/rw-plant-work-workflow-done.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "승인 뒤 공유할 정본 한 개를 완료 상태에 두는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "직업:보관 자료": {
+      "src": "/v2-content/rw-plant-work-workflow-archive.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "진행 중인 파일과 분리해 완료 이력을 날짜와 함께 보관하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
