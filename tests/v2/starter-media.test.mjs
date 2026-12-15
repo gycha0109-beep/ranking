@@ -869,3 +869,23 @@ test('egg, breakfast and potato notes use the intended situations',()=>{
   assert.match(detail.RW192['국밥'].description,/국물/)
   assert.match(detail.RW200['감자전'].description,/쫀득한.*바삭한/)
 })
+
+test('only relevant takeout and burger photos override illustrations and include usable credits',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const items=load('starter-media').items,illus=load('starter-illustrations');
+  for(const id of ['RW205','RW206','RW211']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const k of ['RW205:맛','RW205:포장 상태','RW206:번','RW206:치즈']){
+    assert.match(items[k].src,/^\/v2-content\/rw-takeout-/);
+    assert.match(items[k].source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(items[k].licenseUrl,/creativecommons\.org/);
+    assert.ok(items[k].artist);
+    assert.equal(illus[k],undefined);
+  }
+  for(const k of ['RW205:가격','RW206:식감','RW211:직원 추천 메뉴'])assert.ok(illus[k]?.illustration,k)
+})
