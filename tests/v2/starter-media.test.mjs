@@ -992,3 +992,23 @@ test('Korea rail, Jeju scenery, and Busan local notes keep verified travel disti
   assert.match(d.RW517['한라산'].description,/통제·예약 안내/)
   assert.match(d.RW525['감천문화마을'].description,/실제 주거지/)
 })
+
+test('only relevant household cleaning and storage photos override illustrations and include usable credits',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const items=load('starter-media').items,illus=load('starter-illustrations');
+  for(const id of ['RW332','RW337','RW342']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,id==='RW332'?'참여':'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const k of ['RW332:빗자루','RW337:펜꽂이','RW342:비누받침']){
+    assert.match(items[k].src,/^\/v2-content\/rw-house-tools-/);
+    assert.match(items[k].source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(items[k].licenseUrl,/creativecommons\.org/);
+    assert.ok(items[k].artist);
+    assert.equal(illus[k],undefined);
+  }
+  for(const k of ['RW332:스퀴지','RW337:파일 박스','RW342:수납 바구니'])assert.ok(illus[k]?.illustration,k)
+})
