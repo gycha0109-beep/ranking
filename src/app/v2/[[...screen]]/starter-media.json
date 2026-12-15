@@ -5215,6 +5215,229 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "caption": "아이폰 16 기본형의 뒷면 · 크기 조정",
       "presentation": "contain"
+    },
+    "RW285:정확한 문구 검색": {
+      "src": "/v2-content/rw-tools-search-quote.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "따옴표로 묶은 문구가 연속으로 나오는 문서를 찾는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW285:키워드 검색": {
+      "src": "/v2-content/rw-tools-search-words.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "찾는 글에 들어갈 핵심 단어를 먼저 입력하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW285:필터 검색": {
+      "src": "/v2-content/rw-tools-search-filter.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "검색 범위를 12월 자료와 PDF로 좁히는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW285:태그 탐색": {
+      "src": "/v2-content/rw-tools-search-tag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문서 제목이 아니라 연결된 꼬리표를 눌러 찾는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW285:의미 검색": {
+      "src": "/v2-content/rw-tools-search-semantic.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "입력 문구가 제목과 다르더라도 관련 의미를 기준으로 찾는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW286:일일 메모": {
+      "src": "/v2-content/rw-tools-notes-daily.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 날에 생긴 기록들을 날짜 단위로 펼쳐보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW286:목록": {
+      "src": "/v2-content/rw-tools-notes-lists.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "할 일에 체크 항목을 붙여 같은 목록 안에서 진행을 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW286:폴더": {
+      "src": "/v2-content/rw-tools-notes-folders.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주제가 다른 메모를 서로 다른 폴더 안에 모아두는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW286:태그": {
+      "src": "/v2-content/rw-tools-notes-tags.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "내용이 서로 다른 두 메모에 같은 꼬리표를 붙여 한꺼번에 찾아보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW286:링크형 노트": {
+      "src": "/v2-content/rw-tools-notes-links.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "하나의 메모를 다른 메모와 연결해 다시 읽을 때 이어서 여는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW288:채팅 도구": {
+      "src": "/v2-content/rw-tools-team-chat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "짧은 확인 질문과 답을 빠르게 주고받는 팀 채팅 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW288:화상 회의": {
+      "src": "/v2-content/rw-tools-team-meeting.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 사람이 동시에 이야기하며 막힌 문제를 맞추는 회의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW288:공유 문서": {
+      "src": "/v2-content/rw-tools-team-document.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 문서 문단을 기준으로 수정 의견을 이어서 남기는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW288:작업 보드": {
+      "src": "/v2-content/rw-tools-team-board.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작업별 담당자와 상태를 요청·진행·완료 칸으로 나누는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW288:위키": {
+      "src": "/v2-content/rw-tools-team-wiki.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반복해서 찾는 절차를 문서 목차와 링크로 묶어두는 위키 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "외식·프랜차이즈:쌀국수": {
+      "src": "/v2-content/rw-cuisine-c3cbe5f8d160b7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg",
+      "artist": "Codename5281",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "베트남 하노이 꺼우저이에서 제공된 쇠고기 쌀국수 포보 · 크기 조정"
+    },
+    "외식·프랜차이즈:쫄면": {
+      "src": "/v2-content/rw-v2-wake-5e6e5a5180bda7db.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jjolmyeon.jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "artist": "국립국어원",
+      "caption": "쫄깃한 면에 채소와 양념을 곁들인 쫄면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+    },
+    "외식·프랜차이즈:국밥": {
+      "src": "/v2-content/rw-breakfast-2ed7c04abee175ac.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Gukbap-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "egg (Hong, Yun Seon)",
+      "caption": "국물과 밥을 함께 먹는 한국식 국밥의 예시 · 크기 조정"
+    },
+    "외식·프랜차이즈:김밥": {
+      "src": "/v2-content/rw-v2-wake-a4d89ae5a9bb3243.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gimbap_Kimbap_Korean_food_01.jpg",
+      "license": "CC0",
+      "artist": "한국의 멋",
+      "caption": "김과 밥으로 속재료를 싼 김밥의 단면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "외식·프랜차이즈:덮밥": {
+      "src": "/v2-content/rw-recovery-food-e81e50eaf2fc7f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyutoro-donburi.jpg",
+      "artist": "moja",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "밥 위에 잘게 썬 소고기와 김을 얹은 일본식 규토로 덮밥 · 크기 조정"
+    },
+    "외식·프랜차이즈:정식": {
+      "src": "/v2-content/rw-recovery-food-e8c82695a57ec3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rotary_Korean_Traditional_Set_Menu.jpg",
+      "artist": "Ina Woo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "밥과 찌개, 여러 반찬을 차려 낸 한국식 정식의 예시 · 크기 조정"
+    },
+    "외식·프랜차이즈:설렁탕": {
+      "src": "/v2-content/rw-first-fa069e17aef75107.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seolleongtang2024.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Kimhs5400",
+      "caption": "설렁탕 · 크기 조정"
+    },
+    "외식·프랜차이즈:순댓국": {
+      "src": "/v2-content/rw-first-55b1a40e6c031312.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_soup-Sundaeguk-01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "pcamp",
+      "caption": "밥을 함께 차린 순댓국의 예 · 크기 조정"
+    },
+    "외식·프랜차이즈:칼국수": {
+      "src": "/v2-content/rw-second-2df9d60d939fe36b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Haemul-kal-guksu.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "행복한 초록개구리",
+      "caption": "칼국수 · 크기 조정"
+    },
+    "외식·프랜차이즈:햄버거": {
+      "src": "/v2-content/rw-meal-out-18eba83cc2427e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hamburger_on_a_plate.jpg",
+      "artist": "Lyndadelz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "접시에 담긴 햄버거의 예시 · 크기 조정"
+    },
+    "외식·프랜차이즈:돈가스": {
+      "src": "/v2-content/rw-meal-out-4cf8cb1032bbe6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dongaseu_2.jpg",
+      "artist": "crocodelicacy",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "튀긴 돼지고기 커틀릿을 담은 한국식 돈가스의 예시 · 크기 조정"
     }
   },
   "context": {}
