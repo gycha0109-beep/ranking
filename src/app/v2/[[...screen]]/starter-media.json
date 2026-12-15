@@ -1614,6 +1614,51 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "artist": "Shixart1985",
       "caption": "작업대에서 목재의 치수를 재는 목수 사례 · 크기 조정"
+    },
+    "교육:그림": {
+      "src": "/v2-content/rw-twentythird-drawing.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 장면에 나타낸 전체 구조",
+      "illustration": true
+    },
+    "교육:도표": {
+      "src": "/v2-content/rw-twentythird-chart.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 단계를 비교한 도표",
+      "illustration": true
+    },
+    "교육:애니메이션": {
+      "src": "/v2-content/rw-twentythird-animation.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "순서가 다른 세 장면",
+      "illustration": true
+    },
+    "교육:시뮬레이션": {
+      "src": "/v2-content/rw-twentythird-simulation.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조건 조작과 모델 출력",
+      "illustration": true
+    },
+    "교육:다큐멘터리": {
+      "src": "/v2-content/rw-twentythird-documentary.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "촬영 구도를 설명한 자체 도해",
+      "illustration": true
     }
   },
   "context": {}
