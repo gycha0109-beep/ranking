@@ -625,3 +625,18 @@ test('noodles, pizza sides and buffets explain different reasons to choose the s
   }
   assert.equal(new Set(['RW215','RW219','RW222'].map(id=>detail[id]['파스타'].description)).size,3)
 })
+
+test('travel packing and lip finishes describe distinct uses without implying product efficacy',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'),media=load('starter-media').items
+  for(const [id,type] of [['RW368','편집'],['RW369','참여'],['RW378','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  const ks=['RW368:립밤','RW369:립밤','RW378:립밤']
+  assert.equal(new Set(ks.map(k=>media[k].src)).size,1)
+  assert.equal(new Set(ks.map(k=>media[k].caption)).size,3)
+  for(const k of [...ks,'RW378:립스틱','RW378:립글로스'])assert.ok(media[k].artist&&media[k].licenseUrl)
+})
