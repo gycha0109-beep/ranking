@@ -4792,6 +4792,150 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "caption": "잔에 따라 낸 녹차 · 크기 조정"
+    },
+    "RW270:서비스 소개": {
+      "src": "/v2-content/rw-app-sheet-purpose.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음 화면에서 사진을 날짜별로 정리하는 앱이라는 목적을 한 줄로 알려주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW270:핵심 기능": {
+      "src": "/v2-content/rw-app-sheet-core.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 사진이 날짜에 따라 묶이는 대표 동작을 결과까지 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW270:필요한 권한": {
+      "src": "/v2-content/rw-app-sheet-permission.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사진 선택을 누른 순간에 접근 이유와 선택한 범위를 설명하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW270:첫 작업": {
+      "src": "/v2-content/rw-app-sheet-action.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샘플 사진 한 장을 고르고 첫 묶음이 만들어지는 것을 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW270:도움말": {
+      "src": "/v2-content/rw-app-sheet-help.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "초기 안내를 닫은 뒤에도 앱 메뉴 안에서 도움말을 다시 찾는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW272:의미 보존": {
+      "src": "/v2-content/rw-app-sheet-meaning.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "검토 중인 사실을 확정으로 바꾸면 원뜻이 달라지므로 고치지 않는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW272:사실 유지": {
+      "src": "/v2-content/rw-app-sheet-facts.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원문 날짜 12일을 21일로 바꾼 수정은 사실이 달라져 되돌리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW272:맞춤법": {
+      "src": "/v2-content/rw-app-sheet-spelling.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원래 뜻을 건드리지 않고 할수 있다를 할 수 있다로 고친 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW272:문장 흐름": {
+      "src": "/v2-content/rw-app-sheet-flow.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 시간 표현이 반복되는 문장을 한 번으로 줄인 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW272:말투": {
+      "src": "/v2-content/rw-app-sheet-tone.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 확인 요청을 대화 상대에 맞춰 높임말로 바꾼 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW273:날짜": {
+      "src": "/v2-content/rw-app-sheet-sheet-0.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 지출 기록에서 날짜 열을 강조한 예시: 결제 날짜로 월별 필터 · 편집부 도식",
+      "illustration": true
+    },
+    "RW273:지출 내용": {
+      "src": "/v2-content/rw-app-sheet-sheet-1.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 지출 기록에서 지출 내용 열을 강조한 예시: 품목을 적으면 같은 이름으로 검색 · 편집부 도식",
+      "illustration": true
+    },
+    "RW273:금액": {
+      "src": "/v2-content/rw-app-sheet-sheet-2.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 지출 기록에서 금액 열을 강조한 예시: 금액 칸으로 월 합계 계산 · 편집부 도식",
+      "illustration": true
+    },
+    "RW273:분류": {
+      "src": "/v2-content/rw-app-sheet-sheet-3.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 지출 기록에서 분류 열을 강조한 예시: 분류 칸으로 식비·교통비 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "RW273:결제 수단": {
+      "src": "/v2-content/rw-app-sheet-sheet-4.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 지출 기록에서 결제 수단 열을 강조한 예시: 카드와 현금 결제 구분 · 편집부 도식",
+      "illustration": true
+    },
+    "RW273:메모": {
+      "src": "/v2-content/rw-app-sheet-sheet-5.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 지출 기록에서 메모 열을 강조한 예시: 나중에 기억할 사정만 한 줄 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
