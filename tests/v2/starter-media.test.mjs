@@ -841,3 +841,17 @@ test('sports, childhood rereads and adventure entry points stay distinct',()=>{
   assert.notEqual(detail.RW155['슬램덩크'].description,detail.RW160['슬램덩크'].description)
   for(const k of ['드래곤볼','원피스'])assert.notEqual(detail.RW160[k].description,detail.RW225[k].description)
 })
+
+test('portable, gift and movie snack notes use the intended situations',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW236','편집'],['RW239','편집'],['RW243','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.match(detail.RW236['크래커'].description,/가볍고.*부스러기/)
+  assert.match(detail.RW239['양갱 세트'].description,/포장/)
+  assert.match(detail.RW243['팝콘'].description,/어두운 화면/)
+})
