@@ -2636,6 +2636,110 @@
       "artist": "랭킹위키 편집부",
       "caption": "먼 녹색과 그늘진 녹색을 나눠 같은 다리 주변의 깊이를 만들 수 있는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "음식:부추전": {
+      "src": "/v2-content/rw-recovery-food-dd9d35c0cfd1ce.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Buchujeon%28garlic_chive_pancake%29.jpg",
+      "artist": "akdrhWkd",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "부추를 넣고 부친 한국식 부추전 · 크기 조정"
+    },
+    "음식:동태전": {
+      "src": "/v2-content/rw-recovery-food-767962d354db4a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dongtae-jeon_and_donggeurang-ttaeng.jpg",
+      "artist": "행복한 초록개구리",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "접시 뒤쪽의 넓적한 동태전과 앞쪽의 둥근 동그랑땡 · 크기 조정"
+    },
+    "음식:육전": {
+      "src": "/v2-content/rw-recovery-food-66b11485851072.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_panpake-Yukjeon_2015.jpg",
+      "artist": "Mar del Este",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "얇게 썬 고기를 부쳐 낸 한국식 육전 · 크기 조정"
+    },
+    "음식:연두부": {
+      "src": "/v2-content/rw-recovery-food-b1588cc6b8b1c4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiyayakko3.jpg",
+      "artist": "PhoebeChung",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "연두부를 차갑게 내는 일본식 히야야코의 예시 · 크기 조정"
+    },
+    "음식:두부구이": {
+      "src": "/v2-content/rw-recovery-food-b15ae3d1262220.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Dubu.gui-01.jpg",
+      "artist": "johl",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "caption": "팬에 구운 한국식 두부구이와 곁들임 양념장 · 크기 조정"
+    },
+    "음식:마파두부": {
+      "src": "/v2-content/rw-recovery-food-39f5fa83bd2d8b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg",
+      "artist": "Sichuanfoodlover",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "쓰촨식 마파두부의 예시 · 크기 조정"
+    },
+    "음식:덮밥": {
+      "src": "/v2-content/rw-recovery-food-e81e50eaf2fc7f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyutoro-donburi.jpg",
+      "artist": "moja",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "밥 위에 잘게 썬 소고기와 김을 얹은 일본식 규토로 덮밥 · 크기 조정"
+    },
+    "음식:국수": {
+      "src": "/v2-content/rw-recovery-food-c8a66beecd9fce.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Janchiguksu.jpg",
+      "artist": "?boy from Seoul, Korea",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "국물에 면과 고명을 담아 낸 한국식 잔치국수 · 크기 조정"
+    },
+    "음식:정식": {
+      "src": "/v2-content/rw-recovery-food-e8c82695a57ec3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rotary_Korean_Traditional_Set_Menu.jpg",
+      "artist": "Ina Woo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "밥과 찌개, 여러 반찬을 차려 낸 한국식 정식의 예시 · 크기 조정"
+    },
+    "음식:김밥": {
+      "src": "/v2-content/rw-v2-wake-a4d89ae5a9bb3243.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gimbap_Kimbap_Korean_food_01.jpg",
+      "license": "CC0",
+      "artist": "한국의 멋",
+      "caption": "김과 밥으로 속재료를 싼 김밥의 단면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "음식:라볶이": {
+      "src": "/v2-content/rw-v2-wake-752963478bd8b859.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rabokki_-_SOJU_2024-06-02.jpg",
+      "license": "CC0",
+      "artist": "Andy Li",
+      "caption": "떡과 라면 면발을 함께 익힌 라볶이 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "음식:튀김": {
+      "src": "/v2-content/rw-v2-wake-0605eccb34832105.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Twigim.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "anokarina",
+      "caption": "분식에서 곁들여 먹는 튀김의 예시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "음식:쫄면": {
+      "src": "/v2-content/rw-v2-wake-5e6e5a5180bda7db.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jjolmyeon.jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "artist": "국립국어원",
+      "caption": "쫄깃한 면에 채소와 양념을 곁들인 쫄면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
     }
   },
   "context": {}
