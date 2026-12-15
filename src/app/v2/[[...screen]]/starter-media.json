@@ -5831,6 +5831,96 @@
       "artist": "랭킹위키 편집부",
       "caption": "책상 가장자리에 클립으로 고정하고 종이를 향해 비추는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW309:수하물 규정": {
+      "src": "/v2-content/rw-trip-plan-rules.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가방의 크기와 개수를 함께 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW309:환승 횟수": {
+      "src": "/v2-content/rw-trip-plan-switches.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "짐을 들고 이동 수단을 갈아타는 두 구간을 표시한 가상 노선 · 편집부 도식",
+      "illustration": true
+    },
+    "RW309:출발·도착 위치": {
+      "src": "/v2-content/rw-trip-plan-locations.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "역에 내린 뒤 숙소까지 도보로 이동하는 구간을 따로 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW309:이동 시간": {
+      "src": "/v2-content/rw-trip-plan-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "승차 50분에 대기 15분과 보행 10분을 더하는 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW309:총 비용": {
+      "src": "/v2-content/rw-trip-plan-cost.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "표값 외에 짐 추가 요금과 마지막 교통비가 붙는 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW324:예약 메시지": {
+      "src": "/v2-content/rw-trip-plan-reservation.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 예약 내역에서 출발지와 승차 시간만 골라 저장하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW324:일정표": {
+      "src": "/v2-content/rw-trip-plan-itinerary.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 출발 시각과 방문 시각을 같은 곳에서 찾는 하루 일정표 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW324:지도 즐겨찾기": {
+      "src": "/v2-content/rw-trip-plan-favorites.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "숙소나 목적지의 위치를 지도 위에 표시해 다시 찾는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW324:경로 메모": {
+      "src": "/v2-content/rw-trip-plan-route.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "첫 버스와 환승역, 마지막 도보 순서를 한 줄로 적어 둔 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW324:오프라인 자료": {
+      "src": "/v2-content/rw-trip-plan-offline.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인터넷이 없을 때도 볼 수 있는 저장 파일과 전원이 없을 때 볼 종이 메모를 구분한 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
