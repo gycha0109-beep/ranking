@@ -957,3 +957,23 @@ test('only relevant commute and public transit photos override illustrations and
   }
   for(const k of ['RW308:예상 못한 지연','RW315:안내 방송','RW324:오프라인 자료'])assert.ok(illus[k]?.illustration,k)
 })
+
+test('only relevant botanical observations and repeat photography photos override illustrations and include usable credits',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const items=load('starter-media').items,illus=load('starter-illustrations');
+  for(const id of ['RW529','RW538','RW547']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const k of ['RW538:꽃·열매 여부','RW547:관찰 시점','RW547:식생 변화']){
+    assert.match(items[k].src,/^\/v2-content\/rw-observe-/);
+    assert.match(items[k].source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(items[k].licenseUrl,/creativecommons\.org/);
+    assert.ok(items[k].artist);
+    assert.equal(illus[k],undefined);
+  }
+  for(const k of ['여행·지리:느낀 점','동물·자연:식물 이름','동물·자연:동일 구도'])assert.ok(illus[k]?.illustration,k)
+})

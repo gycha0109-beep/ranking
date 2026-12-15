@@ -20809,7 +20809,10 @@
         "note": "변화 기록"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://help.inaturalist.org/en/support/solutions/articles/151000170805",
+      "https://www.usanpn.org/node/223"
+    ],
     "ai_assisted": true
   },
   {
@@ -21163,7 +21166,10 @@
         "note": "시기별 비교"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.usanpn.org/node/223",
+      "https://commons.wikimedia.org/wiki/Commons:Featured_picture_candidates/Set/Oak_(winter,_spring,_summer,_autumn)"
+    ],
     "ai_assisted": true,
     "id": "RW547"
   },
