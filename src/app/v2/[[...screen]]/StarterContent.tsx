@@ -5,6 +5,7 @@ import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Shar
 import catalog from './starter-content.json'
 import details from './starter-details.json'
 import articleDetails from './starter-article-details.json'
+import workReferences from './starter-work-references.json'
 import {StarterVisual,MediaCredit,starterPhotoFor, starterIllustrationFor,visualFor} from './StarterVisual'
 export type StarterEntry=(typeof catalog)[number]
 export const starterEntries:StarterEntry[]=catalog
@@ -12,6 +13,7 @@ export const starterById=(id?:string)=>starterEntries.find(x=>x.id.toLowerCase()
 type StarterDetails=Record<string,Record<string,{meta:string[];description:string}>>
 const enriched=details as StarterDetails
 const topicDetails=articleDetails as StarterDetails
+const officialReferences=workReferences as Record<string,{publisher:string;url:string}>
 const label=(t:string)=>t==='참여'?'시민 참여 주제':t==='객관'?'객관 데이터':'편집 추천'
 const href=(x:StarterEntry)=>'/v2/starter/'+x.id.toLowerCase()
 const createHref=(x:StarterEntry)=>'/v2/create-starter/'+x.id.toLowerCase()
@@ -28,6 +30,8 @@ export function StarterRelated({id}:{id?:string}){
 }
 function Detail({entry:x}:{entry:StarterEntry}){
  const ordered=x.type!=='참여';let previousValue='',previousRank=0
+ const references=x.items.flatMap(({label})=>{const ref=officialReferences[x.category+':'+label];return ref?[{...ref,name:label}]:[]})
+ const sources=x.sources.filter(url=>!references.some(ref=>ref.url===url))
  const coverLabel=(x.items.find(i=>starterPhotoFor(x.category,i.label,x.id))??x.items.find(i=>starterIllustrationFor(x.category,i.label,x.id)))?.label
  const coverAsset=visualFor(x.category,coverLabel,x.id)
  const intro=x.id==='RW001'?'한국 영화를 처음 접한다면 어디서 시작하면 좋을까요? 익숙한 가족 이야기부터 코미디, 괴수물, 시대극까지 서로 다른 장르의 매력을 만날 수 있는 여섯 편을 골랐습니다. 흥행 순위가 아니라 장르의 다양성과 입문 순서를 기준으로 한 편집 추천입니다.':x.body
@@ -48,7 +52,7 @@ function Detail({entry:x}:{entry:StarterEntry}){
  {info&&item.note&&x.type==='편집'&&<div className="rw-reason"><b>선정 포인트</b> {item.note}</div>}
  {x.type==='참여'&&!info&&<small className="rw-candidate-caption">내 순위의 후보로 선택할 수 있습니다.</small>}
  </div></section>})}</div>
- {x.sources.length>0&&<section className="panel rw-source-panel"><h3>자료 출처</h3>{x.sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">원자료 {i+1} · {new URL(url).hostname} <ArrowUpRight size={14}/></a>)}</section>}
+ {!!(sources.length||references.length)&&<section className="panel rw-source-panel"><h3>자료 출처</h3>{sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">원자료 {i+1} · {new URL(url).hostname} <ArrowUpRight size={14}/></a>)}{!!references.length&&<div aria-label="공식 작품 자료">{references.map(({name,url,publisher})=><a key={name} href={url} target="_blank" rel="noreferrer">{name} · {publisher} <ArrowUpRight size={14}/></a>)}</div>}</section>}
  <p className="rw-ranking-note">{x.type==='참여'?'현재 시민 통합 순위가 없는 참여 주제입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
  <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{related(x).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
 }

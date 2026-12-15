@@ -1,0 +1,126 @@
+{
+  "영화:기생충": {
+    "publisher": "한국영상자료원",
+    "url": "https://www.koreafilm.or.kr/library/search/video/111787"
+  },
+  "영화:극한직업": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20182530"
+  },
+  "영화:괴물": {
+    "publisher": "한국영상자료원",
+    "url": "https://www.koreafilm.or.kr/library/search/video/79397"
+  },
+  "영화:암살": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20148851"
+  },
+  "영화:택시운전사": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20162869"
+  },
+  "영화:명량": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20129370"
+  },
+  "영화:나이브스 아웃": {
+    "publisher": "Lionsgate 공식 예고편",
+    "url": "https://www.youtube.com/watch?v=qGqiHJTsRkQ"
+  },
+  "영화:인터스텔라": {
+    "publisher": "Paramount",
+    "url": "https://www.paramount.com/movies/interstellar"
+  },
+  "영화:12인의 성난 사람들": {
+    "publisher": "The Criterion Collection",
+    "url": "https://www.criterion.com/films/27871-12-angry-men"
+  },
+  "영화:셰이프 오브 워터: 사랑의 모양": {
+    "publisher": "시체스 영화제",
+    "url": "https://sitgesfilmfestival.com/en/film/2017/shape-water"
+  },
+  "드라마:응답하라 1988": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/reply1988/"
+  },
+  "드라마:슬기로운 의사생활": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/doctorlife/"
+  },
+  "드라마:시그널": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/signal/about/"
+  },
+  "드라마:오징어 게임": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/kr/title/81040344"
+  },
+  "드라마:이상한 변호사 우영우": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/kr/title/81518991"
+  },
+  "드라마:이태원 클라쓰": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/kr/title/81193309"
+  },
+  "드라마:더 글로리": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/kr/title/81519223"
+  },
+  "웹툰·만화:미생": {
+    "publisher": "카카오웹툰",
+    "url": "https://webtoon.kakao.com/content/%EB%AF%B8%EC%83%9D/818"
+  },
+  "웹툰·만화:나 혼자만 레벨업": {
+    "publisher": "카카오웹툰",
+    "url": "https://webtoon.kakao.com/content/2320/2320"
+  },
+  "웹툰·만화:마음의 소리": {
+    "publisher": "네이버웹툰",
+    "url": "https://comic.naver.com/webtoon/list?titleId=20853"
+  },
+  "웹툰·만화:유미의 세포들": {
+    "publisher": "네이버웹툰",
+    "url": "https://comic.naver.com/webtoon/list?titleId=651673"
+  },
+  "웹툰·만화:대학일기": {
+    "publisher": "네이버웹툰",
+    "url": "https://comic.naver.com/webtoon/list?titleId=679519"
+  },
+  "웹툰·만화:신의 탑": {
+    "publisher": "네이버웹툰",
+    "url": "https://comic.naver.com/webtoon/list?titleId=183559"
+  },
+  "웹툰·만화:타인은 지옥이다": {
+    "publisher": "네이버웹툰",
+    "url": "https://comic.naver.com/webtoon/list?titleId=708378"
+  },
+  "웹툰·만화:기기괴괴": {
+    "publisher": "네이버웹툰",
+    "url": "https://comic.naver.com/webtoon/list?titleId=557672"
+  },
+  "게임:테트리스": {
+    "publisher": "The Tetris Company",
+    "url": "https://tetris.com/news/the-history-of-tetris"
+  },
+  "게임:포탈": {
+    "publisher": "Valve · Steam",
+    "url": "https://store.steampowered.com/app/400/Portal/"
+  },
+  "게임:포탈 2": {
+    "publisher": "Valve · Steam",
+    "url": "https://store.steampowered.com/app/620/Portal_2/"
+  },
+  "게임:The Witness": {
+    "publisher": "Thekla · Steam",
+    "url": "https://store.steampowered.com/app/210970/The_Witness/"
+  },
+  "게임:Baba Is You": {
+    "publisher": "Hempuli",
+    "url": "https://hempuli.itch.io/baba"
+  },
+  "게임:Return of the Obra Dinn": {
+    "publisher": "Lucas Pope · Steam",
+    "url": "https://store.steampowered.com/app/653530/Return_of_the_Obra_Dinn/"
+  }
+}

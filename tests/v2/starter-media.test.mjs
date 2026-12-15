@@ -59,3 +59,15 @@ test('photo and illustration registry shards merge without allowing duplicate ke
   assert.equal(resolveStarterAsset(merged,'게임','항목','RW102')?.asset,diagram)
   assert.throws(()=>combineStarterMedia(base,{'RW101:항목':diagram}),/duplicate starter media key/)
 })
+
+test('outbound official work references target exact catalog entities and safe hosts',()=>{
+  const folder='../../src/app/v2/[[...screen]]/';
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'));
+  const exact=new Set(load('starter-content').flatMap(entry=>entry.items.map(i=>entry.category+':'+i.label)));
+  const official=new Set(['www.koreafilm.or.kr','www.koreanfilm.or.kr','www.youtube.com','www.paramount.com','www.criterion.com','sitgesfilmfestival.com','tvn.cjenm.com','www.netflix.com','webtoon.kakao.com','comic.naver.com','tetris.com','store.steampowered.com','hempuli.itch.io']);
+  for (const [key,value] of Object.entries(load('starter-work-references'))) {
+    assert.ok(exact.has(key),key)
+    const u=new URL(value.url)
+    assert.ok(value.publisher&&u.protocol==='https:'&&official.has(u.hostname)&&!u.username&&!u.password,key)
+  }
+})
