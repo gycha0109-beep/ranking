@@ -216,3 +216,17 @@ test('sport viewing suggestions distinguish stadium preference and editorial rul
   for(const e of [a,b])assert.deepEqual(Object.keys(details[e.id]),e.items.map(i=>i.label))
   for(const i of b.items.filter(x=>details.RW087[x.label]))assert.notEqual(details.RW087[i.label].description,details.RW095[i.label].description)
 })
+
+test('meal pace and restaurant or cafe seating descriptions follow the exact prompt',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content'),details=load('starter-article-details')
+  for(const id of ['RW207','RW217','RW218','RW224']){
+    const row=entries.find(x=>x.id===id)
+    assert.deepEqual(Object.keys(details[id]),row.items.map(i=>i.label))
+    assert.equal(row.type,id==='RW218'?'편집':'참여')
+    assert.equal(new Set(Object.values(details[id]).map(x=>x.description)).size,row.items.length)
+  }
+  for(const [a,b,same] of [['RW207','RW218',['김밥','햄버거','덮밥']],['RW217','RW224',['창가','바 좌석','소파']]])
+    for(const label of same)assert.notEqual(details[a][label].description,details[b][label].description)
+})
