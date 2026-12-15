@@ -6505,6 +6505,113 @@
       "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
       "caption": "옛 철도 역사인 구 서울역사 · 철도산업정보센터 공개 사진 · 크기 조정",
       "presentation": "contain"
+    },
+    "역사:일기": {
+      "src": "/v2-content/rw-aks-15915549a2c729ff.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0046282",
+      "artist": "국가유산청(당시 문화재청)",
+      "license": "공공누리 제0유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType0.do",
+      "presentation": "contain",
+      "caption": "이순신 난중일기 중 계사일기 원문을 담은 기록 사진 · 출처: [이순신 난중일기 및 서간첩 임진장초 / 계사일기] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:실록": {
+      "src": "/v2-content/rw-aks-391f2079c97d4810.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0013664",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "조선왕조실록 단종실록의 영인본 본문 · 출처: [조선왕조실록 / 단종실록(영인본) 본문] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:공문서": {
+      "src": "/v2-content/rw-aks-1f769359e5fc8106.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0005582",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "조선시대의 공적 발급 문서 예시인 충경공 유백증 교지 · 출처: [충경공 유백증 교지] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:신문": {
+      "src": "/v2-content/rw-aks-56939b021470f401.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0032944",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "1896년에 발간된 독립신문 창간호 · 출처: [독립신문 창간호] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:조선왕릉": {
+      "src": "/v2-content/rw-aks-3a7ced103de241ee.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0063418",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "세계유산 조선왕릉에 속하는 구리 동구릉 숭릉의 능침 · 출처: [구리 동구릉 중 조선 현종과 명성왕후 숭릉 능침 좌측면] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:법률": {
+      "src": "/v2-content/rw-aks-db2205b8a0264d3a.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0031774",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "조선 법전 경국대전의 호전편 중 양천조 · 출처: [경국대전 / 호전편(양천조)] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:여행기": {
+      "src": "/v2-content/rw-aks-04d734dbe1a4f290.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0036994",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "조선 후기 김창업이 청나라에 다녀오며 남긴 노가재연행일기의 한 면 · 출처: [노가재연행일기] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:가야고분군": {
+      "src": "/v2-content/rw-heritage-5e1f8970ee9e5caa.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0003521",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "세계유산 가야고분군의 구성 유적인 고령 지산동 고분군 · 출처: [고령 지산동 고분군 전경] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:남한산성": {
+      "src": "/v2-content/rw-heritage-2a2bb2b55578b393.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=35",
+      "artist": "국가유산청",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "남한산성 서문 우익문 구간 성벽 전경 · 국가유산청 공개 사진 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:반구천의 암각화": {
+      "src": "/v2-content/rw-heritage-ec0d277772273ffc.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=75788",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "울주 대곡리 반구대 암각화 세부 모습 · 한국학중앙연구원 공개 사진 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:한국의 갯벌": {
+      "src": "/v2-content/rw-heritage-b3daf395e25a8eae.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=49537",
+      "artist": "국가유산청",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "세계유산 한국의 갯벌의 구성지인 보성·순천갯벌 중 순천 구역 · 국가유산청 공개 사진 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:제주 화산섬과 용암동굴": {
+      "src": "/v2-content/rw-sixth-421d6f450518da9f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "螺钉",
+      "caption": "제주 화산섬과 용암동굴 세계유산의 구성 유산인 성산일출봉 · 크기 조정"
     }
   },
   "context": {}
