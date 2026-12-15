@@ -462,5 +462,37 @@
   "영화:리틀 포레스트(한국판)": {
     "publisher": "영화진흥위원회",
     "url": "https://www.koreanfilm.or.kr/eng/news/news.jsp?blbdComCd=601006&mode=VIEW&seq=4537"
+  },
+  "영화:허트 로커": {
+    "publisher": "미국 영화예술과학아카데미",
+    "url": "https://www.oscars.org/oscars/ceremonies/2010"
+  },
+  "영화:킹스 스피치": {
+    "publisher": "미국 영화예술과학아카데미",
+    "url": "https://www.oscars.org/oscars/ceremonies/2011"
+  },
+  "영화:아티스트": {
+    "publisher": "미국 영화예술과학아카데미",
+    "url": "https://www.oscars.org/oscars/ceremonies/2012"
+  },
+  "영화:아르고": {
+    "publisher": "미국 영화예술과학아카데미",
+    "url": "https://www.oscars.org/oscars/ceremonies/2013"
+  },
+  "영화:노예 12년": {
+    "publisher": "미국 영화예술과학아카데미",
+    "url": "https://www.oscars.org/oscars/ceremonies/2014"
+  },
+  "영화:아바타": {
+    "publisher": "20th Century Studios",
+    "url": "https://www.20thcenturystudios.com/movies/avatar"
+  },
+  "영화:듄: 파트 2": {
+    "publisher": "Legendary",
+    "url": "https://www.legendary.com/film/dune-part-two/"
+  },
+  "영화:탑건: 매버릭": {
+    "publisher": "Paramount Pictures",
+    "url": "https://www.youtube.com/watch?v=qSqVVswa420"
   }
 }
