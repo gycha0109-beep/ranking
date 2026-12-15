@@ -494,5 +494,41 @@
   "영화:탑건: 매버릭": {
     "publisher": "Paramount Pictures",
     "url": "https://www.youtube.com/watch?v=qSqVVswa420"
+  },
+  "영화:월레스와 그로밋: 거대 토끼의 저주": {
+    "publisher": "Aardman",
+    "url": "https://www.aardman.com/film-tv-games/the-curse-of-the-were-rabbit/"
+  },
+  "영화:코렐라인: 비밀의 문": {
+    "publisher": "Focus Features",
+    "url": "https://www.focusfeatures.com/article/coraline_2017_eighth-anniversary"
+  },
+  "영화:판타스틱 Mr. 폭스": {
+    "publisher": "Criterion Collection",
+    "url": "https://www.criterion.com/films/28565-fantastic-mr-fox"
+  },
+  "영화:쿠보와 전설의 악기": {
+    "publisher": "LAIKA 공식 전시",
+    "url": "https://www.laikahiddenworlds.com/kubo"
+  },
+  "영화:기예르모 델 토로의 피노키오": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/title/80218455"
+  },
+  "영화:스탠 바이 미": {
+    "publisher": "Sony Pictures",
+    "url": "https://www.sonypictures.com/movies/standbyme"
+  },
+  "영화:리틀 미스 선샤인": {
+    "publisher": "Searchlight Pictures",
+    "url": "https://www.searchlightpictures.com/littlemisssunshine"
+  },
+  "영화:델마와 루이스": {
+    "publisher": "Criterion Collection",
+    "url": "https://www.criterion.com/films/29164-thelma-louise"
+  },
+  "영화:모터사이클 다이어리": {
+    "publisher": "Focus Features",
+    "url": "https://www.focusfeatures.com/motorcycle_diaries"
   }
 }
