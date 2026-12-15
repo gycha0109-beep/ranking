@@ -1006,5 +1006,41 @@
   "웹툰·만화:메이저": {
     "publisher": "쇼가쿠칸 · 원작 목록",
     "url": "https://www.shogakukan.co.jp/books/volume/16937"
+  },
+  "영화:밀레니엄 팔콘": {
+    "publisher": "Lucasfilm",
+    "url": "https://www.starwars.com/databank/millennium-falcon"
+  },
+  "영화:USS 엔터프라이즈": {
+    "publisher": "Star Trek 공식",
+    "url": "https://www.startrek.com/news/celebrating-the-ships-of-the-line-enterprise-ncc-1701"
+  },
+  "영화:노스트로모": {
+    "publisher": "20th Century Studios · 에이리언",
+    "url": "https://www.20thcenturystudios.com/movies/alien"
+  },
+  "영화:디스커버리 원": {
+    "publisher": "American Film Institute · 2001 스페이스 오디세이",
+    "url": "https://catalog.afi.com/Film/23399-2001-A-SPACE-ODYSSEy"
+  },
+  "영화:인듀어런스": {
+    "publisher": "Paramount · 인터스텔라",
+    "url": "https://www.paramount.com/movies/interstellar"
+  },
+  "영화:이벤트 호라이즌": {
+    "publisher": "Paramount Pictures",
+    "url": "https://www.paramountpictures.com/movies/event-horizon"
+  },
+  "게임:스타듀 밸리 펠리컨 타운": {
+    "publisher": "ConcernedApe · 게임 소개",
+    "url": "https://www.stardewvalley.net/"
+  },
+  "게임:젤다 카카리코 마을": {
+    "publisher": "Nintendo · 모험 길잡이",
+    "url": "https://www.nintendo.com/jp/zelda/botw/guide/area03.html"
+  },
+  "게임:파이널 판타지 XIV 그리다니아": {
+    "publisher": "Square Enix · 세계 소개",
+    "url": "https://eu.finalfantasyxiv.com/a_realm_reborn/sp/world/cities/gridania/"
   }
 }
