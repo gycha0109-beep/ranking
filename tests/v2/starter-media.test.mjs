@@ -731,3 +731,15 @@ test('a solo afternoon, a travel photo, and a local day stay separate citizen tr
   assert.notEqual(detail.RW518['동네 산책'].description,detail.RW527['동네 산책'].description)
   assert.notEqual(detail.RW518['지역 음식'].description,detail.RW523['지역 음식'].description)
 })
+
+test('rainy meal, dip and one-item snack choices keep their different taste criteria',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW182','RW184','RW197']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const [a,b,k] of [['RW182','RW197','떡볶이'],['RW184','RW197','순대'],['RW184','RW197','어묵']])assert.notEqual(detail[a][k].description,detail[b][k].description)
+})
