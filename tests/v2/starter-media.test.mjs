@@ -151,3 +151,37 @@ test('time travel film picks distinguish a film location or event from a film fr
     assert.match(found.asset.caption,/영화 장면 아님|촬영지 사진/)
   }
 })
+
+test('citizen ranking descriptions are specific without changing editorial counterparts',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content')
+  const shared=load('starter-details')
+  const details=load('starter-article-details')
+  for(const [citizen,editor] of [['RW004','RW001'],['RW108','RW103']]){
+    const c=entries.find(e=>e.id===citizen),e=entries.find(e=>e.id===editor)
+    assert.equal(c.type,'참여')
+    assert.equal(e.type,'편집')
+    assert.equal(details[editor],undefined)
+    assert.deepEqual(Object.keys(details[citizen]),c.items.map(x=>x.label))
+    for(const x of c.items){
+      const original=shared[c.category][x.label], row=details[citizen][x.label]
+      assert.deepEqual(row.meta.slice(0,-1),original.meta)
+      assert.notEqual(row.description,original.description)
+      assert.equal(x.note,'')
+    }
+  }
+})
+
+test('average and maximum lake depth distinguish metrics and keep the documented order',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content')
+  const details=load('starter-article-details')
+  for(const [id,expected] of [['RW498',['147 m','86 m','85 m','59 m','19 m']],['RW501',['406 m','282 m','244 m','229 m','64 m']]]){
+    const row=rows.find(e=>e.id===id)
+    assert.deepEqual(row.items.map(x=>x.note),expected)
+    assert.deepEqual(Object.keys(details[id]),row.items.map(x=>x.label))
+    for(const x of row.items)assert.notEqual(details.RW498[x.label].description,details.RW501[x.label].description)
+  }
+})
