@@ -20199,6 +20199,177 @@
       "artist": "랭킹위키 편집부",
       "caption": "메모에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
       "illustration": true
+    },
+    "RW406:재미": {
+      "src": "/v2-content/rw-distance-406-fun.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "재미을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW406:친구와의 약속": {
+      "src": "/v2-content/rw-distance-406-friend.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "친구와의 약속을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW406:기록 달성": {
+      "src": "/v2-content/rw-distance-406-goal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기록 달성을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW406:기분 전환": {
+      "src": "/v2-content/rw-distance-406-mood.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기분 전환을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW406:일정한 시간": {
+      "src": "/v2-content/rw-distance-406-same.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일정한 시간을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW406:취미 활동": {
+      "src": "/v2-content/rw-distance-406-hobby.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "취미 활동을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW406:시설 접근성": {
+      "src": "/v2-content/rw-distance-406-location.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시설 접근성을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW409:기상 직후": {
+      "src": "/v2-content/rw-distance-409-wake.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기상 직후을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW409:출근 전": {
+      "src": "/v2-content/rw-distance-409-before.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "출근 전을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW409:점심시간": {
+      "src": "/v2-content/rw-distance-409-noon.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "점심시간을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW409:퇴근 직후": {
+      "src": "/v2-content/rw-distance-409-after.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "퇴근 직후을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW409:저녁 식사 전": {
+      "src": "/v2-content/rw-distance-409-dinner.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "저녁 식사 전을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW409:저녁 늦게": {
+      "src": "/v2-content/rw-distance-409-night.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "저녁 늦게을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW416:시간 약속": {
+      "src": "/v2-content/rw-distance-416-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시간 약속을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW416:서로의 속도 존중": {
+      "src": "/v2-content/rw-distance-416-pace.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로의 속도 존중을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW416:응원": {
+      "src": "/v2-content/rw-distance-416-cheer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "응원을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW416:일정 조율": {
+      "src": "/v2-content/rw-distance-416-schedule.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일정 조율을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW416:기록 공유": {
+      "src": "/v2-content/rw-distance-416-record.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기록 공유을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW416:정리 습관": {
+      "src": "/v2-content/rw-distance-416-tidy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정리 습관을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
