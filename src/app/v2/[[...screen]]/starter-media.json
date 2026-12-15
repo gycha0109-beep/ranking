@@ -10371,6 +10371,126 @@
       "caption": "미국 스미스소니언 국립항공우주박물관 소장 아폴로 11호 사령선 컬럼비아 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "presentation": "contain"
+    },
+    "RW185:고추장찌개": {
+      "src": "/v2-content/rw-v2-wake-gochujang-tuna-stew.webp",
+      "source": "https://blog.naver.com/wldud9790/223908029971",
+      "artist": "져미 (wldud9790)",
+      "license": "CC BY-SA 2.0 KR",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/",
+      "caption": "참치와 감자, 두부를 넣어 끓인 고추장찌개 · WebP 변환"
+    },
+    "RW210:치즈볼": {
+      "src": "/v2-content/rw-v2-wake-2c720d5fc9eac7a1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fried_cheese_balls_from_Palki_Indian_Restaurant.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Peachyeung316",
+      "caption": "인도 식당에서 낸 튀긴 치즈볼의 예. 한국 프랜차이즈 치즈볼과 모양이 다름 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW210:콜라": {
+      "src": "/v2-content/rw-v2-wake-44c469e7dfc512b9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_cola.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Corn cheese",
+      "caption": "잔에 담은 청량음료 콜라 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW210:치킨무": {
+      "src": "/v2-content/rw-v2-wake-c7cc45eac520d08d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_1_huraideu.jpg",
+      "license": "CC BY 2.0 kr",
+      "artist": "happy o'ne",
+      "caption": "후라이드 치킨에 곁들인 흰 깍둑썰기 치킨무 · 해당 영역 자름",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en"
+    },
+    "RW210:콘샐러드": {
+      "src": "/v2-content/rw-v2-wake-f5b53d65d10cef84.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sweet_corn_salad.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Jirka Matousek",
+      "caption": "옥수수 알갱이로 만든 콘샐러드의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW210:소떡소떡": {
+      "src": "/v2-content/rw-v2-wake-9a47761b9ebb3579.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sotteok-sotteok.jpg",
+      "license": "CC0",
+      "artist": "Ajumeoni",
+      "caption": "소시지와 떡을 번갈아 꽂은 한국식 소떡소떡 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW210:감자튀김": {
+      "src": "/v2-content/rw-v2-wake-5de189619ee8afc3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:French_fries.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sidg13",
+      "caption": "접시에 담아 낸 감자튀김 · 조리한 모습의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW210:떡볶이": {
+      "src": "/v2-content/rw-third-90fc955542f85c27.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tteokbokki.JPG",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Popo le Chien",
+      "caption": "떡볶이 · 크기 조정"
+    },
+    "RW213:페퍼로니": {
+      "src": "/v2-content/rw-v2-wake-a697b186c473d9df.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pizza_16.jpg",
+      "license": "CC0",
+      "artist": "Kurt Kaiser",
+      "caption": "둥근 페퍼로니를 올려 구운 피자 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW213:고구마": {
+      "src": "/v2-content/rw-v2-wake-208e732c0150c486.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Patatas_bravas_and_sweet_potato_pizza.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Flygklubben",
+      "caption": "고구마를 올린 피자 사례. 옆 접시는 별도 감자 요리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW213:불고기": {
+      "src": "/v2-content/rw-v2-wake-8a56f5d5ddfdd3fe.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bulgogi_pizza_1.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Eric",
+      "caption": "불고기를 올린 한국식 피자의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW213:버섯": {
+      "src": "/v2-content/rw-v2-wake-e2082e02d1f62fdc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pizza_with_mushroom.jpg",
+      "license": "CC0",
+      "artist": "Zuxra.bmr",
+      "caption": "버섯을 토핑으로 올린 피자 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW213:베이컨": {
+      "src": "/v2-content/rw-v2-wake-c1896bb6605372fd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pizza_cu_bacon.jpg",
+      "license": "CC0",
+      "artist": "MagdaBarascu",
+      "caption": "베이컨을 올린 피자의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW213:파인애플": {
+      "src": "/v2-content/rw-v2-wake-e69387761c6546cc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hawaiian_pizza_image.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Elsie Hui",
+      "caption": "파인애플을 토핑으로 올린 하와이안 피자 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW213:올리브": {
+      "src": "/v2-content/rw-v2-wake-afb700a8c1353ee5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_pizza_loaded_topped_with_black_olives_and_jalapenos.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Cloud2225",
+      "caption": "검은 올리브를 토핑으로 올린 치킨 피자 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
