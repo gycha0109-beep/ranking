@@ -19875,6 +19875,330 @@
       "artist": "랭킹위키 편집부",
       "caption": "재구매 편의에서 눈여겨볼 점을 보여 주는 설명 그림: 다음에도 같은 제품을 찾을 수 있는지 · 편집부 도식",
       "illustration": true
+    },
+    "RW405:날짜": {
+      "src": "/v2-content/rw-distance-405-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "날짜에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW405:운동 종류": {
+      "src": "/v2-content/rw-distance-405-kind.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동 종류에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW405:시간": {
+      "src": "/v2-content/rw-distance-405-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시간에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW405:횟수 또는 거리": {
+      "src": "/v2-content/rw-distance-405-count.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "횟수 또는 거리에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW405:주관적 힘듦": {
+      "src": "/v2-content/rw-distance-405-feeling.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주관적 힘듦에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW405:메모": {
+      "src": "/v2-content/rw-distance-405-memo.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "메모에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW407:운동복": {
+      "src": "/v2-content/rw-distance-407-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동복에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW407:운동화": {
+      "src": "/v2-content/rw-distance-407-shoe.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동화에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW407:물병": {
+      "src": "/v2-content/rw-distance-407-bottle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "물병에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW407:수건": {
+      "src": "/v2-content/rw-distance-407-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수건에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW407:락커 용품": {
+      "src": "/v2-content/rw-distance-407-charger.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "락커 용품에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW407:세면도구": {
+      "src": "/v2-content/rw-distance-407-brush.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세면도구에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:거리": {
+      "src": "/v2-content/rw-distance-408-distance.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "거리에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:운영 시간": {
+      "src": "/v2-content/rw-distance-408-hours.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운영 시간에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:혼잡도": {
+      "src": "/v2-content/rw-distance-408-crowd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "혼잡도에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:청결": {
+      "src": "/v2-content/rw-distance-408-clean.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "청결에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:기구 구성": {
+      "src": "/v2-content/rw-distance-408-equipment.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기구 구성에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:샤워 시설": {
+      "src": "/v2-content/rw-distance-408-shower.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샤워 시설에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:가격": {
+      "src": "/v2-content/rw-distance-408-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가격에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW408:분위기": {
+      "src": "/v2-content/rw-distance-408-mood.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "분위기에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW410:날씨": {
+      "src": "/v2-content/rw-distance-410-weather.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "날씨에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW410:이동 경로": {
+      "src": "/v2-content/rw-distance-410-route.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이동 경로에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW410:복장": {
+      "src": "/v2-content/rw-distance-410-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "복장에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW410:개인 준비물": {
+      "src": "/v2-content/rw-distance-410-bottle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "개인 준비물에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW410:휴식 장소": {
+      "src": "/v2-content/rw-distance-410-rest.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴식 장소에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW410:연락 수단": {
+      "src": "/v2-content/rw-distance-410-phone.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "연락 수단에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW412:종이 노트": {
+      "src": "/v2-content/rw-distance-412-notebook.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "종이 노트에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW412:스프레드시트": {
+      "src": "/v2-content/rw-distance-412-sheet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스프레드시트에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW412:메모 앱": {
+      "src": "/v2-content/rw-distance-412-memapp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "메모 앱에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW412:운동 기록 앱": {
+      "src": "/v2-content/rw-distance-412-workapp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동 기록 앱에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW412:웨어러블": {
+      "src": "/v2-content/rw-distance-412-watch.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "웨어러블에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW417:달력": {
+      "src": "/v2-content/rw-distance-417-calendar.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "달력에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW417:체크리스트": {
+      "src": "/v2-content/rw-distance-417-check.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "체크리스트에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW417:시간표": {
+      "src": "/v2-content/rw-distance-417-table.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시간표에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW417:주간 표": {
+      "src": "/v2-content/rw-distance-417-week.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주간 표에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW417:메모": {
+      "src": "/v2-content/rw-distance-417-memo.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "메모에 대해 기록하거나 확인할 부분을 표현한 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
