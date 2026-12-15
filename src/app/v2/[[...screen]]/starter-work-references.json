@@ -122,5 +122,89 @@
   "게임:Return of the Obra Dinn": {
     "publisher": "Lucas Pope · Steam",
     "url": "https://store.steampowered.com/app/653530/Return_of_the_Obra_Dinn/"
+  },
+  "도서·문학:Shuggie Bain": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/shuggie-bain"
+  },
+  "도서·문학:The Promise": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/the-promise"
+  },
+  "도서·문학:The Seven Moons of Maali Almeida": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/the-seven-moons-of-maali-almeida"
+  },
+  "도서·문학:Prophet Song": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/prophet-song"
+  },
+  "도서·문학:Orbital": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/orbital"
+  },
+  "도서·문학:A Brief History of Seven Killings": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/a-brief-history-of-seven-killings"
+  },
+  "도서·문학:The Sellout": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/the-sellout"
+  },
+  "도서·문학:Lincoln in the Bardo": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/lincoln-in-the-bardo"
+  },
+  "도서·문학:Milkman": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/milkman"
+  },
+  "도서·문학:The Testaments": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/the-testaments"
+  },
+  "도서·문학:Girl, Woman, Other": {
+    "publisher": "부커상 공식 자료",
+    "url": "https://thebookerprizes.com/the-booker-library/books/girl-woman-other"
+  },
+  "영화:나를 찾아줘": {
+    "publisher": "20th Century Studios",
+    "url": "https://www.20thcenturystudios.com/movies/gone-girl"
+  },
+  "영화:오리엔트 특급 살인(2017)": {
+    "publisher": "20th Century Studios",
+    "url": "https://www.20thcenturystudios.com/movies/murder-on-the-orient-express"
+  },
+  "영화:마션": {
+    "publisher": "20th Century Studios",
+    "url": "https://www.20thcenturystudios.com/movies/the-martian"
+  },
+  "영화:월-E": {
+    "publisher": "픽사",
+    "url": "https://www.pixar.com/wall-e"
+  },
+  "영화:메멘토": {
+    "publisher": "미국 의회도서관",
+    "url": "https://www.loc.gov/item/prn-17-178/"
+  },
+  "드라마:스토브리그": {
+    "publisher": "SBS",
+    "url": "https://programs.sbs.co.kr/drama/stoveleague/main"
+  },
+  "드라마:옷소매 붉은 끝동": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/redsleeve"
+  },
+  "드라마:나의 해방일지": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/myliberationnotes"
+  },
+  "게임:젤다의 전설: 브레스 오브 더 와일드": {
+    "publisher": "닌텐도",
+    "url": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/"
+  },
+  "게임:모여봐요 동물의 숲": {
+    "publisher": "닌텐도",
+    "url": "https://animalcrossing.nintendo.com/new-horizons/"
   }
 }
