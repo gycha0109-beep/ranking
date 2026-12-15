@@ -197,6 +197,10 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     if (path.length === 1 && path[0] === 'browse') return { name: 'v2_browse', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 24 }, publicRead: true }
     if (path.length === 2 && path[0] === 'items' && path[1] === 'suggest') return { name: 'v2_suggest_items', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 10 }, publicRead: true }
     if (path.length === 2 && path[0] === 'me' && path[1] === 'handle') return { name: 'v2_my_handle', args: {} }
+    if (path.length===3 && path[0]==='topics' && path[2]==='starter-sources') {
+      requireStarterCatalog()
+      return {name:'v2_starter_topic_sources',args:{p_topic:uuid(path[1])},publicRead:true}
+    }
     if (path.length === 3 && path[0] === 'topics' && path[2] === 'labels') return { name: 'v2_topic_item_labels', args: { p_topic: uuid(path[1]) }, publicRead: true }
     if (path.length === 3 && path[0] === 'moderation' && path[1] === 'questions') return { name: 'v2_get_question_review', args: { p_version: uuid(path[2]) } }
     if (path.length === 2 && path[0] === 'topics') return { name: 'v2_get_topic', args: { p_topic: uuid(path[1]) }, publicRead: true }

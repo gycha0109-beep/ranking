@@ -9,7 +9,7 @@ const objective=readStarterSeed().find(row=>row.type==='객관')
 const author='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
 const other='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
 const reviewer='cccccccc-cccc-4ccc-8ccc-cccccccccccc'
-const migrations=['20261212143538_v2_personal_ranking_storage','20261212161310_v2_topic_persistence','20261212170757_v2_community','20261213052733_v2_assisted_review_and_reports','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources','20261215091157_v2_starter_bookmarks','20261215092031_v2_starter_recommendations','20261215092602_v2_starter_comments','20261215092941_v2_starter_citizen_topics']
+const migrations=['20261212143538_v2_personal_ranking_storage','20261212161310_v2_topic_persistence','20261212170757_v2_community','20261213052733_v2_assisted_review_and_reports','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources','20261215091157_v2_starter_bookmarks','20261215092031_v2_starter_recommendations','20261215092602_v2_starter_comments','20261215092941_v2_starter_citizen_topics','20261215094256_v2_starter_citizen_reverse_links']
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
 const scalar=async(tx,sql,args=[]) => (await tx.query(sql,args)).rows[0]?.value
 const call=(tx,f,args)=>scalar(tx,'SELECT public.'+f+'('+args.map((_,i)=>'$'+(i+1)).join(',')+') AS value',args)
@@ -29,7 +29,7 @@ const options=JSON.stringify([
   {item_id:'11111111-1111-4111-8111-111111111111',label:'Game A'},
   {item_id:'22222222-2222-4222-8222-222222222222',label:'Game B'},
 ])
-const publish=(post,visibility,title)=>within(author,async tx=>{
+const publish=(post,visibility,title,actor=author)=>within(actor,async tx=>{
   const rev=await call(tx,'v2_save_draft',[post,0,title,'My criteria','','ko-KR',visibility,options])
   return call(tx,'v2_publish_post',[post,rev])
 })
@@ -112,6 +112,7 @@ try{
   assert.deepEqual(Object.keys(visible).sort(),['created_at','handle','id','slug','title'])
   assert.deepEqual(await origin(post),{id:article.id,title:article.title})
   const citizen=(id=article.id)=>within(null,tx=>call(tx,'v2_starter_citizen_topic',[id]))
+  const citizenSources=tid=>within(null,tx=>call(tx,'v2_starter_topic_sources',[tid]))
   const reviewTopic=(actor,mode,id=article.id,topic=null,reason=null)=>within(actor,tx=>call(tx,'v2_starter_review_citizen_topic',[mode,id,topic,reason]))
   assert.deepEqual(await citizen(),{topic:null})
   assert.deepEqual(await reviewTopic(reviewer,'candidates'),{linked:null,candidates:[]})
@@ -129,6 +130,7 @@ try{
   await reject(reviewTopic(author,'link',article.id,tid,'own source only'),'P0002')
   await db.query('DELETE FROM private.fixture_moderators WHERE user_id=$1',[author])
   assert.equal((await reviewTopic(reviewer,'candidates')).candidates[0].id,tid)
+  assert.deepEqual(await citizenSources(tid),[])
   assert.deepEqual(await citizen(),{topic:null})
   await reject(reviewTopic(reviewer,'link',second.id,tid,'wrong article'),'P0002')
   const before=await within(null,tx=>call(tx,'v2_get_topic',[tid]))
@@ -139,8 +141,27 @@ try{
   assert.equal((await citizen()).topic.id,tid)
   assert.equal((await citizen()).topic.state,'updating')
   assert.equal((await citizen()).topic.rankedAuthors,null)
+  assert.deepEqual(await citizenSources(tid),[{id:article.id,title:article.title}])
+  const inputHash=()=>scalar(db,'SELECT private.v2_topic_input_hash(private.v2_topic_input($1)) AS value',[tid])
+  const topicCount=()=>scalar(db,'SELECT count(*) AS value FROM private.v2_topics')
+  const originalHash=await inputHash(), originalTopics=await topicCount()
+  await within(other,tx=>call(tx,'v2_set_author_handle',['linked-author-b']))
+  const probe=await create(article.id,'transient-browser-source','transient-browser-source',other)
+  const probeResult=await publish(probe,'public','Transient browser source',other)
+  if(probeResult.decision==='pending')await approve(probeResult.version_id)
+  assert.equal(await within(reviewer,tx=>call(tx,'v2_confirm_question',[probeResult.version_id,JSON.stringify(question)])),tid)
+  assert.equal(await topicCount(),originalTopics)
+  await within(other,tx=>call(tx,'v2_select_topic_post',[tid,probe]))
+  assert.notEqual(await inputHash(),originalHash)
+  await within(other,tx=>call(tx,'v2_select_topic_post',[tid,null]))
+  await within(reviewer,tx=>call(tx,'v2_revoke_question',[probeResult.version_id,'Remove transient test membership']))
+  await within(other,tx=>call(tx,'v2_hide_post',[probe]))
+  assert.equal(await inputHash(),originalHash)
+  assert.equal(await topicCount(),originalTopics)
+
   await choose(null)
   assert.deepEqual(await citizen(),{topic:null})
+  assert.deepEqual(await citizenSources(tid),[])
   assert.equal((await reviewTopic(reviewer,'candidates')).linked,tid)
   await reject(reviewTopic(reviewer,'unlink',article.id,'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','stale input'),'40001')
   assert.deepEqual(await reviewTopic(reviewer,'unlink',article.id,tid,'scope review'),{linked:null})
@@ -152,7 +173,7 @@ try{
   const mine=()=>within(author,tx=>call(tx,'v2_starter_actor_comments',['mine',article.id,null,null]))
   const authorReport=(who,id)=>within(who,tx=>call(tx,'v2_submit_report',['comment',id,'spam','fixture']))
   await reject(createComment(null,article.id,'anonymous','z'),'42501')
-  await reject(createComment(other,article.id,'needs a handle','no-handle'),'42501')
+  await reject(createComment(reviewer,article.id,'needs a handle','no-handle'),'42501')
   assert.deepEqual(await publicComments(),[])
   const sc=(await createComment(author,article.id,'   article comment   ','sc-one')).id
   assert.equal((await mine())[0].state,'pending')
