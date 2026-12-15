@@ -103,3 +103,21 @@ for (const [kind,ids,total] of [
   }
   assert.equal([...map.values()].reduce((n,x)=>n+x.size,0),total)
 })
+
+test('Nintendo release chronology and dated global hardware snapshot are distinct',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content')
+  const details=load('starter-article-details')
+  const release=entries.find(x=>x.id==='RW104')
+  const sales=entries.find(x=>x.id==='RW110')
+  assert.match(release.criteria,/최초 발매 연도/)
+  assert.match(sales.criteria,/2026년 9월 30일/)
+  assert.deepEqual(release.items.map(x=>x.note),['1983년','1990년','1996년','2001년','2006년','2012년','2017년','2025년'])
+  assert.deepEqual(sales.items.map(x=>x.note),['157.20백만 대','101.63백만 대','61.91백만 대','49.10백만 대','32.93백만 대','26.35백만 대','21.74백만 대'])
+  for(const entry of [release,sales]){
+    assert.deepEqual(Object.keys(details[entry.id]),entry.items.map(x=>x.label))
+    assert.equal(new Set(Object.values(details[entry.id]).map(x=>x.description)).size,entry.items.length)
+  }
+  assert.notEqual(details.RW104.Wii.description,details.RW110.Wii.description)
+})
