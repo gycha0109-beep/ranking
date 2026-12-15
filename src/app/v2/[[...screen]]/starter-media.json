@@ -6451,6 +6451,60 @@
       "license": "공공누리 제1유형",
       "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
       "caption": "세계유산을 구성하는 양동마을의 한 가옥인 송첨종택(서백당) · 출처: [경주 양동마을 서백당] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:서원": {
+      "src": "/v2-content/rw-aks-1474ff9f528dec3a.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0013025",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "조선시대 교육 공간의 예인 논산 돈암서원 강학공간 · 출처: [논산 돈암서원 전경] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:한국의 서원": {
+      "src": "/v2-content/rw-aks-1474ff9f528dec3a.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0013025",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "세계유산 한국의 서원에 포함되는 논산 돈암서원 강학공간 · 출처: [논산 돈암서원 전경] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:사찰": {
+      "src": "/v2-content/rw-aks-2b9ac9305a20dfd3.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0024299",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "영주 부석사의 불전인 무량수전 정면 · 출처: [영주 부석사 무량수전 정면] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:산사, 한국의 산지승원": {
+      "src": "/v2-content/rw-aks-2b9ac9305a20dfd3.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0024299",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "세계유산 산사에 포함되는 영주 부석사의 무량수전 정면 · 출처: [영주 부석사 무량수전 정면] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:고분": {
+      "src": "/v2-content/rw-aks-d4052910f7d044ae.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0002881",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "경주 대릉원 일원의 봉황대 고분 외부 · 출처: [경주 대릉원 일원 중 봉황대 고분] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:옛 교통 시설": {
+      "src": "/v2-content/rw-kogl-63d60f6dceadee12.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=64710",
+      "artist": "철도산업정보센터",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "옛 철도 역사인 구 서울역사 · 철도산업정보센터 공개 사진 · 크기 조정",
+      "presentation": "contain"
     }
   },
   "context": {}
