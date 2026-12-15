@@ -4149,6 +4149,150 @@
       "artist": "랭킹위키 편집부",
       "caption": "메뉴 12,000원, 옵션 1,000원, 배달비 2,000원에서 쿠폰 1,000원을 뺀 가상 결제 예시 · 편집부 도식",
       "illustration": true
+    },
+    "식품·간식:순중량": {
+      "src": "/v2-content/rw-food-label-net.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "포장 무게를 제외한 내용물의 중량을 확인하는 가상 표시 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:나트륨": {
+      "src": "/v2-content/rw-food-label-sodium.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "80g에 나트륨 1,200mg이라고 적힌 가상 제품을 100g당 1,500mg으로 환산한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:열량": {
+      "src": "/v2-content/rw-food-label-energy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "60g 1회분이 250kcal이고 한 포장이 2회분인 가상 예시: 한 포장에는 500kcal · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:포화지방": {
+      "src": "/v2-content/rw-food-label-fat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "100g당 포화지방 5g과 7g을 같은 표시 단위에서 비교한 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:단백질": {
+      "src": "/v2-content/rw-food-label-protein.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 봉지 기준 단백질 9g을 다른 영양 항목과 함께 읽는 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:판매 가격": {
+      "src": "/v2-content/rw-food-label-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 제품 120g이 2,400원일 때 100g당 2,000원으로 맞추어 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:원재료명": {
+      "src": "/v2-content/rw-food-label-ingredients.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "제품에 무엇이 들어가는지 확인하기 위해 원재료 목록부터 찾는 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:알레르기 표시": {
+      "src": "/v2-content/rw-food-label-allergens.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원재료 목록과 별도로 찾을 수 있는 알레르기 표시를 강조한 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:영양성분": {
+      "src": "/v2-content/rw-food-label-nutrition.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "영양성분표의 값뿐 아니라 얼마나 먹었을 때의 값인지 표시 단위를 함께 찾는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:보관 방법": {
+      "src": "/v2-content/rw-food-label-storage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "개봉 전 보관 방법과 개봉 후 안내가 구분되어 있는 가상의 표시 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:한 페이지 큰 그림": {
+      "src": "/v2-content/rw-comic-panels-splash.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "등대가 처음 보이는 순간을 가로 세로 여백까지 크게 써서 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:작은 컷 연속": {
+      "src": "/v2-content/rw-comic-panels-small.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문을 열고 손을 멈췄다가 등대를 발견하기까지, 행동을 세 컷으로 나눈 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:무대사 장면": {
+      "src": "/v2-content/rw-comic-panels-silent.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물의 눈길과 대상을 나란히 배치하고 말풍선을 빼서 감정을 전달하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:긴 세로 스크롤": {
+      "src": "/v2-content/rw-comic-panels-scroll.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세로 화면에서 문을 연 뒤 큰 여백을 지나서야 등대가 드러나는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:표정 클로즈업": {
+      "src": "/v2-content/rw-comic-panels-close.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "등대를 발견한 인물의 눈썹과 입매가 크게 보이도록 한 컷을 잡은 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:장면 전환": {
+      "src": "/v2-content/rw-comic-panels-cut.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문이 열리는 실내에서 같은 색을 가진 멀리 있는 등대로 곧바로 시점을 바꾼 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
