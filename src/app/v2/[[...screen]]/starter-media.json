@@ -3409,6 +3409,108 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "caption": "설악산 국립공원의 바위 사이로 흐르는 계곡물 · 크기 조정"
+    },
+    "동물·자연:빗소리": {
+      "src": "/v2-content/rw-v2-wake-1c6a1c2cf84322a1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Raindrops_in_a_Puddle.jpg",
+      "license": "CC0",
+      "artist": "Paul The Writer",
+      "caption": "웅덩이에 떨어져 파문을 만드는 빗방울 사진 (녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "동물·자연:파도": {
+      "src": "/v2-content/rw-v2-wake-23b4243365bdb907.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Breaking_water_waves_at_beach.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Alex Janu",
+      "caption": "해변에 닿아 흰 포말을 만드는 파도 사진 (녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "동물·자연:새소리": {
+      "src": "/v2-content/rw-v2-wake-a84bd7d6f46afc23.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:European_Robin_singing.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Pavel Sirotkin",
+      "caption": "가지에서 부리를 벌리고 지저귀는 유럽울새 사진 (녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:바람": {
+      "src": "/v2-content/rw-v2-wake-a440657a5c9cb58b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Grass_blowing_in_the_wind_-_geograph.org.uk_-_6240623.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Trevor Littlewood",
+      "caption": "바람에 한쪽으로 기우는 풀 사진 (녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "동물·자연:시냇물": {
+      "src": "/v2-content/rw-v2-wake-2232be7b92644bce.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_of_a_small_stream_flows_over_rocks_in_the_Aowanda_forest.jpg",
+      "license": "CC BY 2.0",
+      "artist": "ixmatex wu",
+      "caption": "돌 사이를 흐르는 작은 시내 사진 (녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "동물·자연:곤충 소리": {
+      "src": "/v2-content/rw-v2-wake-c026f7a1d3f1e2ce.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Walkers_cicada.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Yakkam255",
+      "caption": "매미 소리를 내는 종류인 워커매미 수컷의 사진 (녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "동물·자연:장소 선택": {
+      "src": "/v2-content/rw-same-view-place.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다시 찾을 수 있는 길과 촬영 지점을 지도에 남긴 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:관찰 시점": {
+      "src": "/v2-content/rw-same-view-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 자리에서 계절별로 돌아와 기록하는 시점을 나란히 둔 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:동일 구도": {
+      "src": "/v2-content/rw-same-view-angle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "피사체의 기준점을 화면 같은 위치에 맞춘 두 계절의 비교 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:식생 변화": {
+      "src": "/v2-content/rw-same-view-plants.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 나무에서 잎이 늘어나는 모습과 떨어진 뒤의 가지를 비교한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:기상 상태": {
+      "src": "/v2-content/rw-same-view-weather.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 계절과 구도라도 맑은 날과 흐린 날의 빛 차이를 적는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:기록 정리": {
+      "src": "/v2-content/rw-same-view-log.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "날짜별 사진과 짧은 관찰 메모를 같은 줄로 정리한 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
