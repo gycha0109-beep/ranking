@@ -17117,6 +17117,456 @@
       "artist": "랭킹위키 편집부",
       "caption": "식기의 형태와 활용을 주제에 맞게 표현한 원본 설명 그림 · 편집부 도식",
       "illustration": true
+    },
+    "RW387:출입 수단 확인": {
+      "src": "/v2-content/rw-distance-387-entry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "출입 수단 확인의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW387:전기·수도 사용 확인": {
+      "src": "/v2-content/rw-distance-387-light.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전기·수도 사용 확인의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW387:침구 정리": {
+      "src": "/v2-content/rw-distance-387-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침구 정리의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW387:욕실 용품 배치": {
+      "src": "/v2-content/rw-distance-387-bath.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "욕실 용품 배치의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW387:충전 공간 정리": {
+      "src": "/v2-content/rw-distance-387-charger.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "충전 공간 정리의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW387:주방 도구 정리": {
+      "src": "/v2-content/rw-distance-387-kitchen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주방 도구 정리의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW388:침실": {
+      "src": "/v2-content/rw-distance-388-bed.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침실의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW388:거실": {
+      "src": "/v2-content/rw-distance-388-living.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "거실의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW388:서재": {
+      "src": "/v2-content/rw-distance-388-study.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서재의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW388:주방": {
+      "src": "/v2-content/rw-distance-388-kitchen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주방의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW388:베란다": {
+      "src": "/v2-content/rw-distance-388-balcony.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "베란다의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW388:작업실": {
+      "src": "/v2-content/rw-distance-388-work.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작업실의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW388:취미 공간": {
+      "src": "/v2-content/rw-distance-388-hobby.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "취미 공간의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:커튼": {
+      "src": "/v2-content/rw-distance-390-curtain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "커튼의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:러그": {
+      "src": "/v2-content/rw-distance-390-rug.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "러그의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:조명": {
+      "src": "/v2-content/rw-distance-390-lamp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조명의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:식물": {
+      "src": "/v2-content/rw-distance-390-plant.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "식물의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:포스터": {
+      "src": "/v2-content/rw-distance-390-poster.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "포스터의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:침구": {
+      "src": "/v2-content/rw-distance-390-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침구의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:거울": {
+      "src": "/v2-content/rw-distance-390-mirror.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "거울의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW390:쿠션": {
+      "src": "/v2-content/rw-distance-390-cushion.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "쿠션의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:홈시어터": {
+      "src": "/v2-content/rw-distance-391-cinema.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "홈시어터의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:서재": {
+      "src": "/v2-content/rw-distance-391-study.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서재의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:운동 공간": {
+      "src": "/v2-content/rw-distance-391-gym.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동 공간의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:정원": {
+      "src": "/v2-content/rw-distance-391-garden.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정원의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:드레스룸": {
+      "src": "/v2-content/rw-distance-391-closet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "드레스룸의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:작업실": {
+      "src": "/v2-content/rw-distance-391-work.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작업실의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:큰 주방": {
+      "src": "/v2-content/rw-distance-391-kitchen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "큰 주방의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW391:테라스": {
+      "src": "/v2-content/rw-distance-391-balcony.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "테라스의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW393:완전한 정적": {
+      "src": "/v2-content/rw-distance-393-silent.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "완전한 정적의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW393:빗소리": {
+      "src": "/v2-content/rw-distance-393-rain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빗소리의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW393:바람 소리": {
+      "src": "/v2-content/rw-distance-393-wind.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바람 소리의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW393:생활 백색소음": {
+      "src": "/v2-content/rw-distance-393-white.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "생활 백색소음의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW393:새소리": {
+      "src": "/v2-content/rw-distance-393-bird.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "새소리의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW393:잔잔한 음악": {
+      "src": "/v2-content/rw-distance-393-music.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잔잔한 음악의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW393:도시의 먼 소리": {
+      "src": "/v2-content/rw-distance-393-city.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도시의 먼 소리의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW400:나무": {
+      "src": "/v2-content/rw-distance-400-tree.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "나무의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW400:강": {
+      "src": "/v2-content/rw-distance-400-river.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "강의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW400:바다": {
+      "src": "/v2-content/rw-distance-400-sea.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바다의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW400:산": {
+      "src": "/v2-content/rw-distance-400-mountain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "산의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW400:도시 야경": {
+      "src": "/v2-content/rw-distance-400-night.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도시 야경의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW400:조용한 골목": {
+      "src": "/v2-content/rw-distance-400-alley.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조용한 골목의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW400:하늘": {
+      "src": "/v2-content/rw-distance-400-sky.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "하늘의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW401:주방": {
+      "src": "/v2-content/rw-distance-401-kitchen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주방의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW401:욕실": {
+      "src": "/v2-content/rw-distance-401-bath.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "욕실의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW401:침실": {
+      "src": "/v2-content/rw-distance-401-bed.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침실의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW401:거실": {
+      "src": "/v2-content/rw-distance-401-living.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "거실의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW401:현관": {
+      "src": "/v2-content/rw-distance-401-entry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현관의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW401:작업 공간": {
+      "src": "/v2-content/rw-distance-401-work.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작업 공간의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW401:수납장": {
+      "src": "/v2-content/rw-distance-401-wall.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수납장의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
