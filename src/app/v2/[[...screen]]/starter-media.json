@@ -13063,6 +13063,139 @@
       "artist": "랭킹위키 편집부",
       "caption": "도로 위에서 갈림길을 골라 이동하는 자동차 장면의 예 · 편집부 도식",
       "illustration": true
+    },
+    "RW119:Wii Sports": {
+      "src": "/v2-content/rw-v2-wake-b63487e1582fb4e2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Person_playing_Wii_Sports_Boxing.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Candeadly",
+      "caption": "Wii Sports의 복싱을 플레이하는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW119:Wii Sports Resort": {
+      "src": "/v2-content/rw-v2-wake-a35c7802fbff4a18.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wii_Sports_Resort_-_E3_2009_(3601832675).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Antonio Fucito from Terni, Italia",
+      "caption": "2009년 E3의 Wii Sports Resort 시연 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW119:Mario Kart Wii": {
+      "src": "/v2-content/rw-v2-wake-2e34e4bf50eb6783.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wii-Wheel.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "마리오 카트 Wii에 함께 제공됐던 조작용 Wii 휠. 게임 화면은 아님 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW227:보물섬": {
+      "src": "/v2-content/rw-v2-wake-9ab7e30610ae1218.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Treasure_Island_(title_page,_1883).webp",
+      "license": "Public domain",
+      "artist": "Robert Louis Stevenson",
+      "caption": "1883년에 나온 로버트 루이스 스티븐슨의 보물섬 표제지 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW227:로빈슨 크루소": {
+      "src": "/v2-content/rw-v2-wake-67501af3021a4422.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Robinson_Crusoe_1719_1st_edition.jpg",
+      "license": "Public domain",
+      "artist": "삽화 작가 미상 / 판각 John Clark 및 John Pine",
+      "caption": "1719년 출간된 로빈슨 크루소 초기 영문판 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW227:해저 2만 리": {
+      "src": "/v2-content/rw-v2-wake-165faff5b53a6d66.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%27Twenty_Thousand_Leagues_Under_the_Sea%27_by_Neuville_and_Riou_050.jpg",
+      "license": "Public domain",
+      "artist": "Alphonse de Neuville / Henri Théophile Hildibrand",
+      "caption": "해저 2만 리 초기 삽화판에 실린 삽화 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW227:삼총사": {
+      "src": "/v2-content/rw-v2-wake-2b4910144bd2c9fd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mousquetaires1844.jpg",
+      "license": "Public domain",
+      "artist": "Alexandre Dumas",
+      "caption": "1844년 프랑스 신문 르 시에클에 처음 연재된 삼총사 머리부분 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW227:몬테크리스토 백작": {
+      "src": "/v2-content/rw-v2-wake-738210ffa316090a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Le_comte_de_Monte-Christo._P._1_1860_(151595995).jpg",
+      "license": "Public domain",
+      "artist": "Alexandre Dumas",
+      "caption": "1860년경 프랑스어판 몬테크리스토 백작의 삽화가 든 첫 장 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW171:1인칭 회고": {
+      "src": "/v2-content/rw-distance-171-memory.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현재에 있는 화자가 과거의 자신을 되돌아보는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW171:3인칭 관찰": {
+      "src": "/v2-content/rw-distance-171-observer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "말하는 사람이 인물이 아니라 인물의 행동을 관찰하는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW171:여러 화자 교차": {
+      "src": "/v2-content/rw-distance-171-voices.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 화자가 차례로 등장해 사건을 다른 시점에서 말하는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW171:편지 형식": {
+      "src": "/v2-content/rw-distance-171-letters.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "편지를 보내는 인물과 그 편지를 받는 인물이 있는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW171:일기 형식": {
+      "src": "/v2-content/rw-distance-171-diary.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "날짜가 붙은 인물의 기록을 차례대로 읽는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW171:시간 역순": {
+      "src": "/v2-content/rw-distance-171-reverse.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "결과를 먼저 보고 중간과 시작을 거꾸로 따라가는 구성 · 편집부 도식",
+      "illustration": true
+    },
+    "RW171:액자식 구성": {
+      "src": "/v2-content/rw-distance-171-frame.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바깥 이야기의 인물이 또 다른 이야기를 들려주는 구성 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
