@@ -1152,3 +1152,19 @@ test('snack textures use exact examples and uncooked pizza remains scoped to fre
   assert.equal(m['RW246:피자'].artist,'Amin')
   assert.match(m['RW246:피자'].src,/rw-frozen-pizza/)
 })
+
+test('holiday, jeon and snack notes retain editorial scope and exact visual distinctions',()=>{
+  const load=n=>JSON.parse(readFileSync(new URL('../../src/app/v2/[[...screen]]/'+n+'.json',import.meta.url),'utf8'))
+  const content=load('starter-content'), detail=load('starter-article-details')
+  for(const id of ['RW190','RW196','RW230','RW232']){
+    const row=content.find(r=>r.id===id)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    for(const v of Object.values(detail[id])) assert.ok(v.meta.every(x=>typeof x==='string'))
+    assert.ok(row.sources.some(x=>x.startsWith('https://english.visitkorea.or.kr/')),id)
+  }
+  const illustrations=load('starter-illustrations')
+  for(const key of ['RW232:컵떡볶이','RW232:피카츄 돈가스','RW230:컵라면+삼각김밥','RW230:김밥+어묵']) assert.ok(illustrations[key]?.illustration,key)
+  assert.match(detail.RW190['송편'].description,/추석/)
+  assert.match(detail.RW190['떡국'].description,/설날/)
+  assert.match(detail.RW232['컵떡볶이'].description,/작은 컵/)
+})

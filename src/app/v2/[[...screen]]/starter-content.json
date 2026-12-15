@@ -7206,7 +7206,10 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=231916",
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=220321"
+    ],
     "ai_assisted": true
   },
   {
@@ -7444,7 +7447,9 @@
         "note": "고기"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=178905"
+    ],
     "ai_assisted": true,
     "id": "RW196"
   },
@@ -8777,7 +8782,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=132&menuSn=929&vcontsId=1597173"
+    ],
     "ai_assisted": true
   },
   {
@@ -8857,7 +8864,10 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=188184",
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=231383"
+    ],
     "ai_assisted": true
   },
   {
