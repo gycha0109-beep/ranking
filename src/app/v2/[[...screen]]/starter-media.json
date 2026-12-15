@@ -3775,6 +3775,54 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "caption": "유럽단풍나무 잎의 갈라진 가장자리와 뾰족한 끝 · 크기 조정"
+    },
+    "동물·자연:깃털 색": {
+      "src": "/v2-content/rw-v2-wake-69be5d7cf9c8d6cf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilac-Breasted_Roller.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gareth Rasberry",
+      "caption": "파랑새 가슴과 날개에 다른 깃 색이 나타나는 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "동물·자연:부리 모양": {
+      "src": "/v2-content/rw-v2-wake-ba541abc783c8404.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toco_toucan_(Ramphastos_toco)_close-up.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "AntanO",
+      "caption": "옆에서 본 토코투칸의 길고 두꺼운 부리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:울음소리": {
+      "src": "/v2-content/rw-v2-wake-a84bd7d6f46afc23.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:European_Robin_singing.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Pavel Sirotkin",
+      "caption": "노래할 때 부리를 벌린 유럽울새 사진 (녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:이동 행동": {
+      "src": "/v2-content/rw-v2-wake-f20dff5370343d86.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Magpie_2023-10-16_01.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Alexis Lours",
+      "caption": "까치가 바위에서 날아오르는 장면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "동물·자연:몸 크기": {
+      "src": "/v2-content/rw-recovery-food-6eb67ac964f0e1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mallard_Duck_and_Moorhen_at_Newport_Wetlands_RSPB_Reserve_Visitor_Centre.PNG",
+      "artist": "Theimagebot",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "뉴포트 습지에서 먹이를 찾는 청둥오리와 쇠물닭을 한 화면에서 본 예시 · 크기 조정"
+    },
+    "동물·자연:관찰 환경": {
+      "src": "/v2-content/rw-recovery-food-ba76c06150ea8d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ingrebourne_Marshes%2C_Mallard_ducks_on_Berwick_Pond.JPG",
+      "artist": "Dudley Miles",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "잉그레번 습지의 버윅 연못에서 청둥오리와 주변 물가를 함께 담은 장면 · 크기 조정"
     }
   },
   "context": {}
