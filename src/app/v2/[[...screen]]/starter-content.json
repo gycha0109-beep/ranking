@@ -13166,7 +13166,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.ginetex.net/GB/labelling/care-symbols.asp"
+    ],
     "ai_assisted": true
   },
   {
@@ -13359,7 +13361,9 @@
       }
     ],
     "sources": [
-      "https://www.ginetex.net/share/article/4201/care-symbols#page=1"
+      "https://www.ginetex.net/share/article/4201/care-symbols#page=1",
+      "https://www.ginetex.net/GB/labelling/care-symbols.asp",
+      "https://www.woolmark.com/ko/care/washing-instruction-symbols-explained/"
     ],
     "ai_assisted": true
   },
@@ -13589,7 +13593,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.levi.com/GB/en_GB/features/men-jeans-guide"
+    ],
     "ai_assisted": true,
     "id": "RW360"
   },

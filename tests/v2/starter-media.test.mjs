@@ -488,3 +488,20 @@ test('classics use a different close reading for each editorial question',()=>{
   for(const [label,ids] of [['어린 왕자',['RW165','RW172','RW176','RW178']],['동물농장',['RW164','RW165','RW176']]])
     assert.equal(new Set(ids.map(id=>detail[id][label].description)).size,ids.length)
 })
+
+test('fabric care and denim fit preserve article types and photo scope',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'), media=load('starter-media').items
+  for(const [id,type] of [['RW349','참여'],['RW354','편집'],['RW360','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length)
+  }
+  for(const [key,artist] of [['RW354:울','Elkagye'],['RW349:세탁 편의','Mk2010']]){
+    assert.equal(media[key].artist,artist)
+    assert.ok(media[key].caption.includes('한 벌'))
+    assert.equal(load('starter-illustrations')[key],undefined)
+  }
+})
