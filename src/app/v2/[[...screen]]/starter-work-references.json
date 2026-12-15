@@ -326,5 +326,21 @@
   "도서·문학:메밀꽃 필 무렵": {
     "publisher": "한국문학번역원 · 작품 소개",
     "url": "https://library.ltikorea.or.kr/originalworks/101038?currentLanguageCd=CO-LAN-ENG"
+  },
+  "영화:건축학개론": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20124074"
+  },
+  "영화:국가대표": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20090307"
+  },
+  "영화:광해, 왕이 된 남자": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20124079"
+  },
+  "영화:리틀 포레스트": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/news/news.jsp?blbdComCd=601006&mode=VIEW&seq=4537"
   }
 }
