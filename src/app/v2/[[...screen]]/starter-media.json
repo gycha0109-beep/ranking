@@ -8678,6 +8678,114 @@
       "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
       "caption": "옛 인천 개항장의 구 인천 일본 제1은행 지점. 1985년 전 촬영한 기록 사진 · 출처: [인천 구 인천 일본제1은행 지점 정측면] 한국민족문화대백과사전 · 크기 조정",
       "presentation": "contain"
+    },
+    "RW265:스마트폰": {
+      "src": "/v2-content/rw-v2-wake-cfe303fde157b34b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hand_holding_smartphone_with_blank_white_screen.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Santeri Viinamäki",
+      "caption": "손으로 들고 가까이에서 보는 스마트폰 화면의 예 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW265:태블릿": {
+      "src": "/v2-content/rw-v2-wake-2317adde589e0466.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_silver_iPad_Pro_with_black_screen_bezzles.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Kskhh",
+      "caption": "가로로 놓은 태블릿 앞면 · 사진 속 화면 내용은 불투명 색으로 가림 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW265:노트북": {
+      "src": "/v2-content/rw-macbook-m4-display-size.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",
+      "license": "CC0",
+      "artist": "AzureSaturn",
+      "caption": "화면과 키보드가 한 본체에 붙은 노트북의 본체 사진 · 사진 속 화면 내용은 불투명 색으로 가림 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW265:TV": {
+      "src": "/v2-content/rw-v2-wake-64ef8f7f320101a8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:32%27_Inch_Samung_TV.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "RENATO20303",
+      "caption": "벽에 설치한 평면 TV의 예 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW265:데스크톱 모니터": {
+      "src": "/v2-content/rw-v2-wake-2732143a243ea424.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg",
+      "license": "Public domain",
+      "artist": "Zzubnik",
+      "caption": "데스크톱에서 책상 앞에 두고 보는 독립형 LCD 모니터 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW541:집 짓기": {
+      "src": "/v2-content/rw-v2-wake-e2c339d3bd5b1470.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Baya-Weaver.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mildeep",
+      "caption": "가지 사이에 풀잎을 엮은 바야위버(Ploceus philippinus)의 둥지와 그 옆의 개체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW541:새끼 돌보기": {
+      "src": "/v2-content/rw-v2-wake-57e7dcde801abe86.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Penguin_parent_feeding_its_chick_at_Boulders_Beach_(43841670095).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Ken and Nyetta",
+      "caption": "볼더스 해변에서 새끼에게 먹이를 주는 펭귄 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW541:계절 이동": {
+      "src": "/v2-content/rw-v2-wake-2abf50cdea6529f1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Snow_Geese_Migrating_(25328809192).jpg",
+      "license": "Public domain",
+      "artist": "Jessica Bolser / U.S. Fish and Wildlife Service",
+      "caption": "포트 루이자 야생동물보호구역을 지나는 계절 이동 철의 흰기러기 무리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW541:놀이": {
+      "src": "/v2-content/rw-v2-wake-0a26cc5c98b97e0e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephants_playing_in_the_Yala_National_Park.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Manelka Jayasundara",
+      "caption": "스리랑카 얄라 국립공원에서 함께 노는 어린 코끼리들 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW541:무리 생활": {
+      "src": "/v2-content/rw-marine-c492e6302cec4246.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Anim1072_-_Flickr_-_NOAA_Photo_Library.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "artist": "NOAA Photo Library",
+      "caption": "큰돌고래들이 함께 헤엄치는 바닷속 장면 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW541:먹이 찾기": {
+      "src": "/v2-content/rw-recovery-food-6eb67ac964f0e1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mallard_Duck_and_Moorhen_at_Newport_Wetlands_RSPB_Reserve_Visitor_Centre.PNG",
+      "artist": "Theimagebot",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "습지에서 먹이를 찾는 청둥오리와 쇠물닭 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW541:의사소통": {
+      "src": "/v2-content/rw-v2-wake-a84bd7d6f46afc23.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:European_Robin_singing.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Pavel Sirotkin",
+      "caption": "가지 위에서 부리를 벌리고 지저귀는 유럽울새 (사진이며 녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
     }
   },
   "context": {}
