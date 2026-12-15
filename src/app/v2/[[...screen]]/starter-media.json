@@ -5478,6 +5478,107 @@
       "artist": "Revital Salomon",
       "caption": "식빵 사이에 델리 고기를 끼워 삼각형으로 자른 샌드위치 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "음식:이탈리아 음식": {
+      "src": "/v2-content/rw-v2-wake-6e3ed248311f5bc4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Margherita_pizza_(5209912131).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "mroach from Malmö, Sweden",
+      "caption": "이탈리아식 마르게리타 피자의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "음식:멕시코 음식": {
+      "src": "/v2-content/rw-v2-wake-a8ddffdd1d8297a7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tacos_al_pastor_(5469948302).jpg",
+      "license": "CC BY 2.0",
+      "artist": "LWYang from USA",
+      "caption": "멕시코시티 길거리 가판대에서 타코 알 파스토르에 넣을 고기를 굽는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "음식:인도 음식": {
+      "src": "/v2-content/rw-v2-wake-cfa8033c506ca667.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_Biryani_from_the_streets_of_Hyderabad.JPG",
+      "license": "CC BY-SA 4.0",
+      "artist": "FoodPlate",
+      "caption": "인도 하이데라바드의 닭고기 비리야니 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "외식·프랜차이즈:별실": {
+      "src": "/v2-content/rw-v2-wake-8ee79d070366a5b0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jump_Restaurant_Private_Dining_Room_(9160005659).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Richie Diesterheft from Santa Barbara, CA, USA",
+      "caption": "캐나다 토론토 점프 레스토랑의 홀에서 분리된 별실 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "외식·프랜차이즈:야외 테라스": {
+      "src": "/v2-content/rw-v2-wake-0a58a8656772339f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Terrasse_Sensing.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Loking",
+      "caption": "프랑스 파리의 식당 앞 보도에 마련한 야외 테라스 좌석 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "식품·간식:그래놀라": {
+      "src": "/v2-content/rw-cereal-fc6ef46a8542a6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Granola_%285532501690%29.jpg",
+      "artist": "Alec Perkins",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "구워 바삭한 귀리 덩어리가 보이는 그래놀라 · 크기 조정"
+    },
+    "식품·간식:콘플레이크": {
+      "src": "/v2-content/rw-cereal-d096588b71a8c4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Corn_flakes.jpg",
+      "artist": "Gaurav Dhwaj Khadka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "꿀과 우유를 곁들인 옥수수 콘플레이크 · 크기 조정"
+    },
+    "RW267:페트병": {
+      "src": "/v2-content/rw-drink-pack-plastic.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "마신 뒤에 나사식 뚜껑을 다시 닫을 수 있는 페트병의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW267:캔": {
+      "src": "/v2-content/rw-drink-pack-can.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "당김 고리를 열어 바로 마시고 일반적으로 다시 닫지 않는 음료 캔의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW267:종이팩": {
+      "src": "/v2-content/rw-drink-pack-carton.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "각진 몸체라 나란히 세우기 쉽지만 뚜껑 형태는 제품마다 다른 종이팩의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW267:유리병": {
+      "src": "/v2-content/rw-drink-pack-glass.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "유리 재질의 몸체와 파손을 막기 위한 별도 포장 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW267:파우치": {
+      "src": "/v2-content/rw-drink-pack-pouch.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용 전후 모양이 달라질 수 있는 유연한 포장과 마개 위치의 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
