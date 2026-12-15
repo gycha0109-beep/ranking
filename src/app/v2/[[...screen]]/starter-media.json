@@ -12095,6 +12095,177 @@
       "artist": "랭킹위키 편집부",
       "caption": "400m 세계기록 43.03초의 평균속도는 약 33.47km/h. 0~40km/h 공통 기준으로 세 종목을 비교 · 편집부 도식",
       "illustration": true
+    },
+    "RW124:점수판": {
+      "src": "/v2-content/rw-distance-124-score.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 팀의 점수와 어느 쪽이 홈인지 함께 보는 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW124:남은 시간": {
+      "src": "/v2-content/rw-distance-124-clock.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "4쿼터가 얼마나 남았고 시계가 멈췄는지 확인하는 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW124:선수 기록": {
+      "src": "/v2-content/rw-distance-124-record.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이번 경기의 선수 기록을 시즌 기록과 구분한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW124:경기 지도": {
+      "src": "/v2-content/rw-distance-124-map.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "경기장 위에 선수 위치와 이동 경로를 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW124:느린 화면": {
+      "src": "/v2-content/rw-distance-124-replay.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "리플레이를 느린 속도로 다시 보여 주는 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW124:교체 정보": {
+      "src": "/v2-content/rw-distance-124-sub.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "교체로 들어오는 선수와 나오는 선수의 구분 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW124:해설 그래픽": {
+      "src": "/v2-content/rw-distance-124-key.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전술 해설과 함께 공이 연결된 방향을 화살표로 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW084:후반 추격": {
+      "src": "/v2-content/rw-distance-084-late.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "후반에 격차를 줄여 동점까지 따라잡는 흐름 · 편집부 도식",
+      "illustration": true
+    },
+    "RW084:연장전 승리": {
+      "src": "/v2-content/rw-distance-084-extra.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정규 시간 동점 이후 연장전에서 승리하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW084:세트 스코어 역전": {
+      "src": "/v2-content/rw-distance-084-sets.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앞선 세트를 내주고 남은 세트를 잡은 경기의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW084:마지막 한 점": {
+      "src": "/v2-content/rw-distance-084-point.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 점 차이로 경기가 마무리되는 가상 장면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW084:개인 기록 경신": {
+      "src": "/v2-content/rw-distance-084-pb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "선수 본인의 이전 기록을 더 짧은 시간으로 바꾼 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW084:예상 밖의 승리": {
+      "src": "/v2-content/rw-distance-084-upset.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사전 예상과 경기 최종 결과가 반대로 나온 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW098:득점원": {
+      "src": "/v2-content/rw-distance-098-score.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동료의 연결 끝에 마지막 위치에서 득점을 노리는 역할 · 편집부 도식",
+      "illustration": true
+    },
+    "RW098:수비 중심": {
+      "src": "/v2-content/rw-distance-098-def.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다른 선수의 접근을 막고 수비 위치를 유지하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW098:경기 조율": {
+      "src": "/v2-content/rw-distance-098-plan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 방향에 있는 동료에게 공을 연결하는 조율 역할 · 편집부 도식",
+      "illustration": true
+    },
+    "RW098:후반 교체 선수": {
+      "src": "/v2-content/rw-distance-098-bench.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "후반에 교체로 들어가 다른 위치를 맡는 선수의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW098:주장": {
+      "src": "/v2-content/rw-distance-098-capt.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동료가 모인 곳에서 위치와 경기 상황을 전달하는 주장 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW098:다재다능한 선수": {
+      "src": "/v2-content/rw-distance-098-all.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "상황에 맞게 다른 지역의 역할을 채워 주는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
