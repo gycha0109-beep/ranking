@@ -407,3 +407,16 @@ test('drama openings, investigation and legal story recommendations deliberately
   }
   for(const label of ['비밀의 숲','시그널'])assert.equal(new Set(['RW025','RW027','RW034'].map(id=>detail[id][label].description)).size,3)
 })
+
+test('four distinct citizen questions and the drama guides preserve the intended types',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW026','편집'],['RW028','참여'],['RW031','편집'],['RW439','참여'],['RW454','참여'],['RW560','참여'],['RW570','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const [a,b] of [['RW026','RW028'],['RW028','RW031'],['RW439','RW454'],['RW560','RW570']])
+    for(const label of Object.keys(detail[a]).filter(k=>detail[b][k]))assert.notEqual(detail[a][label].description,detail[b][label].description)
+})
