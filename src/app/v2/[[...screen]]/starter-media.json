@@ -5999,6 +5999,60 @@
       "artist": "랭킹위키 편집부",
       "caption": "윗부분으로 꺼내는 방식과 앞면 전체를 펼치는 입구의 차이를 보여주는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW348:봄 파스텔": {
+      "src": "/v2-content/rw-style-color-spring.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "연한 하늘색과 분홍, 크림을 옷과 배색 칩에 적용한 가상의 조합 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW348:여름 흰색": {
+      "src": "/v2-content/rw-style-color-summer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "흰색과 시원한 푸른 회색을 옷과 배색 칩에 적용한 가상의 조합 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW348:가을 브라운": {
+      "src": "/v2-content/rw-style-color-fall.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "갈색과 낮은 채도의 황토을 옷과 배색 칩에 적용한 가상의 조합 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW348:겨울 차콜": {
+      "src": "/v2-content/rw-style-color-winter.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "차콜과 차가운 회색, 밝은 회색을 옷과 배색 칩에 적용한 가상의 조합 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW348:사계절 네이비": {
+      "src": "/v2-content/rw-style-color-navy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "짙은 네이비와 흐린 청회색을 옷과 배색 칩에 적용한 가상의 조합 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW348:올리브 톤": {
+      "src": "/v2-content/rw-style-color-olive.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "올리브와 흐린 녹색, 베이지을 옷과 배색 칩에 적용한 가상의 조합 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
