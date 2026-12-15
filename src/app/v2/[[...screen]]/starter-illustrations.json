@@ -338,7 +338,6 @@
   "RW264:음악 제어": {"src":"/v2-content/rw-watch-use-music.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"재생을 멈추거나 다음 곡으로 넘기는 가상 시계 화면 · 편집부 도식","illustration":true},
   "RW264:일정": {"src":"/v2-content/rw-watch-use-calendar.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"가까운 다음 시간에 무엇을 할지 먼저 보는 가상 시계 화면 · 편집부 도식","illustration":true},
   "RW264:날씨": {"src":"/v2-content/rw-watch-use-weather.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"현재 조건과 외출 전 날씨를 훑는 가상 시계 화면 · 편집부 도식","illustration":true},
-  "RW269:팝업": {"src":"/v2-content/rw-app-friction-popup.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"본문 위를 가리는 여러 창을 연달아 닫아야 하는 가상 앱 화면 · 편집부 도식","illustration":true},
   "RW269:작은 글씨": {"src":"/v2-content/rw-app-friction-tiny.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"글자 크기와 줄 간격이 지나치게 작은 경우를 비교한 가상 화면 · 편집부 도식","illustration":true},
   "RW269:숨은 메뉴": {"src":"/v2-content/rw-app-friction-menu.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"여러 화면을 거쳐야 겨우 보이는 주요 메뉴를 나타낸 예시 · 편집부 도식","illustration":true},
   "RW269:복잡한 가입": {"src":"/v2-content/rw-app-friction-join.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"콘텐츠에 접근하려면 길고 반복적인 가입 단계를 거치는 화면의 예 · 편집부 도식","illustration":true},
