@@ -5438,6 +5438,46 @@
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "caption": "튀긴 돼지고기 커틀릿을 담은 한국식 돈가스의 예시 · 크기 조정"
+    },
+    "외식·프랜차이즈:파스타": {
+      "src": "/v2-content/rw-noodle-out-4d2b8532b3eb76.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_al_Pomodoro.JPG",
+      "artist": "Benreis",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "caption": "이탈리아 남티롤에서 담아 낸 토마토소스 스파게티 · 크기 조정"
+    },
+    "외식·프랜차이즈:라멘": {
+      "src": "/v2-content/rw-noodle-out-f5417356af8758.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_miso_ramen.jpg",
+      "artist": "Douglas Perkins",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "일본 도치기현 나스시오바라에서 담아 낸 미소 라멘 · 크기 조정"
+    },
+    "외식·프랜차이즈:우동": {
+      "src": "/v2-content/rw-v2-wake-90d6c6fdd955954d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Kitsune_Udon.jpg",
+      "license": "CC0",
+      "artist": "LingLass",
+      "caption": "일본식 키츠네 우동 한 그릇 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "외식·프랜차이즈:샤브샤브": {
+      "src": "/v2-content/rw-v2-wake-c56f963cdc9cb6d0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Shabu-shabu-01.jpg",
+      "license": "CC BY 2.0",
+      "artist": "jimg944",
+      "caption": "일본 교토의 식당에서 쇠고기를 곁들여 차린 샤브샤브 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "외식·프랜차이즈:샌드위치": {
+      "src": "/v2-content/rw-v2-wake-a22ebcb340cc453a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sandwich_on_a_cutting_board.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Revital Salomon",
+      "caption": "식빵 사이에 델리 고기를 끼워 삼각형으로 자른 샌드위치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
