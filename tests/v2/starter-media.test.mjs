@@ -855,3 +855,17 @@ test('portable, gift and movie snack notes use the intended situations',()=>{
   assert.match(detail.RW239['양갱 세트'].description,/포장/)
   assert.match(detail.RW243['팝콘'].description,/어두운 화면/)
 })
+
+test('egg, breakfast and potato notes use the intended situations',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW189','편집'],['RW192','참여'],['RW200','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.match(detail.RW189['계란찜'].description,/육수/)
+  assert.match(detail.RW192['국밥'].description,/국물/)
+  assert.match(detail.RW200['감자전'].description,/쫀득한.*바삭한/)
+})
