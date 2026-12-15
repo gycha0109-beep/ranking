@@ -8275,6 +8275,186 @@
       "artist": "랭킹위키 편집부",
       "caption": "무엇이 진행되고 무엇이 취소되는지 적혀 있지 않은 버튼 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW307:서울": {
+      "src": "/v2-content/rw-v2-wake-66d8fe02d3694ee8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_Metro_Line_1_train_at_Yongsan.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mtattrain",
+      "caption": "서울 용산역의 수도권 전철 1호선 차량 · 크기 조정 · 통계와 별개의 자료 사진",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW307:부산": {
+      "src": "/v2-content/rw-v2-wake-ca4d2e67f00efd92.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Busan_subway_line_1_train_at_Dongnae_station.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sz1161 from kowiki",
+      "caption": "부산 도시철도 1호선 동래역의 전동차 외관 · 크기 조정 · 통계와 별개의 자료 사진",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "presentation": "contain"
+    },
+    "RW307:인천": {
+      "src": "/v2-content/rw-v2-wake-86e2988504ebecf5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:IRTC_Incheon_Subway_Line_1_Incheon_Bus_Terminal_Station_Platform.jpg",
+      "license": "CC BY 3.0",
+      "artist": "G43",
+      "caption": "인천 도시철도 1호선 인천터미널역의 승강장 기록 · 크기 조정 · 통계와 별개의 자료 사진",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "presentation": "contain"
+    },
+    "RW307:대구": {
+      "src": "/v2-content/rw-v2-wake-5d5a3df19fc9b08c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Daegu_subway_line1.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "VK railfan",
+      "caption": "대구 도시철도 1호선 전동차가 있는 월배 차량기지 · 크기 조정 · 통계와 별개의 자료 사진",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW307:대전": {
+      "src": "/v2-content/rw-v2-wake-699e4107de6b4b5f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Government_Complex_Daejeon_Station-DJET1.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "G43",
+      "caption": "대전 도시철도 1호선 정부청사역의 모습 · 크기 조정 · 통계와 별개의 자료 사진",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "presentation": "contain"
+    },
+    "RW307:광주": {
+      "src": "/v2-content/rw-v2-wake-5be9b85eb3595ee4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gwangju-metro-117-Gwangju-songjeong-station-platform-20190520-195714.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "LERK",
+      "caption": "광주 도시철도 1호선 광주송정역의 승강장 기록 · 크기 조정 · 통계와 별개의 자료 사진",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW282:검색": {
+      "src": "/v2-content/rw-chat-ai-282-find.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대화에서 지난주에 공유한 장소를 검색어로 다시 찾는 모습 · 편집부 도식",
+      "illustration": true
+    },
+    "RW282:답장": {
+      "src": "/v2-content/rw-chat-ai-282-reply.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바로 위가 아닌 이전 메시지에 답장을 달아 어떤 일정의 답인지 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW282:파일 전송": {
+      "src": "/v2-content/rw-chat-ai-282-file.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "첨부한 파일의 이름과 다운로드 동작을 구별한 가상 메시지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW282:고정 메시지": {
+      "src": "/v2-content/rw-chat-ai-282-pin.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "팀 대화 상단에 한 번만 약속 장소를 붙여 놓는 모습 · 편집부 도식",
+      "illustration": true
+    },
+    "RW282:음성 메시지": {
+      "src": "/v2-content/rw-chat-ai-282-voice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문자 대신 남긴 목소리를 재생 시간과 함께 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW282:화상 통화": {
+      "src": "/v2-content/rw-chat-ai-282-video.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동시에 접속해 얼굴과 표정을 확인하는 가상 통화 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW282:예약 메시지": {
+      "src": "/v2-content/rw-chat-ai-282-schedule.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "미리 적은 메시지에 다음날 전송할 시간을 설정하는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW287:정확성": {
+      "src": "/v2-content/rw-chat-ai-287-accuracy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문장에 적힌 값과 원 자료의 값을 확인해 불일치를 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW287:간결함": {
+      "src": "/v2-content/rw-chat-ai-287-concise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "긴 설명을 결론과 필요한 조건 두 줄로 압축한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW287:예시": {
+      "src": "/v2-content/rw-chat-ai-287-example.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "낯선 개념에 필요한 입력과 결과를 짧은 예로 보여주는 경우 · 편집부 도식",
+      "illustration": true
+    },
+    "RW287:창의성": {
+      "src": "/v2-content/rw-chat-ai-287-creative.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 주제에 접근법이 서로 다른 후보 두 종류를 놓는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW287:출처": {
+      "src": "/v2-content/rw-chat-ai-287-source.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "답의 주장 옆에 근거 자료를 짝지어 표시하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW287:빠른 응답": {
+      "src": "/v2-content/rw-chat-ai-287-fast.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시간이 짧을 때 확정된 답과 진행 중인 부분을 나누는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW287:맥락 유지": {
+      "src": "/v2-content/rw-chat-ai-287-context.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앞에서 고른 조건을 지키면서 다음 답을 수정하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
