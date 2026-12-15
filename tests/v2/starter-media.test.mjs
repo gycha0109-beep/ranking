@@ -1098,3 +1098,22 @@ test('Booker awards preserve exact years and the 2019 tie, separate from editori
   assert.deepEqual(rows.find(x=>x.id==='RW168').items.map(i=>i.note),['2020년','2021년','2022년','2023년','2024년'])
   assert.deepEqual(rows.find(x=>x.id==='RW173').items.map(i=>i.note),['2015년','2016년','2017년','2018년','2019년','2019년'])
 })
+
+test('cafe and toast guides retain exact menu order and credit toast rather than a bagel',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),d=load('starter-article-details'),m=load('starter-media')
+  for(const id of ['RW212','RW214','RW244']){
+    const r=rows.find(x=>x.id===id)
+    assert.equal(r.type,'편집')
+    assert.deepEqual(Object.keys(d[id]),r.items.map(i=>i.label))
+  }
+  assert.match(d.RW212['카푸치노'].description,/거품/)
+  assert.match(d.RW214['파니니'].description,/눌러/)
+  assert.match(d.RW244['버터'].description,/스며/)
+  const image=m.items['RW244:크림치즈']
+  assert.equal(image.src,'/v2-content/rw-cafe-cream-cheese-toast.webp')
+  assert.equal(image.artist,'Zepplin jasian')
+  assert.match(image.caption,/블루베리잼/)
+  assert.equal(image.licenseUrl,'https://creativecommons.org/publicdomain/zero/1.0/')
+})

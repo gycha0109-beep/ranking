@@ -8084,7 +8084,11 @@
         "note": "초콜릿 풍미 추가"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://about.starbucks.com/stories/2025/espresso-explained/",
+      "https://www.starbucks.com/menu/product/407/hot",
+      "https://www.starbucks.com/menu/product/408/hot"
+    ],
     "ai_assisted": true
   },
   {
