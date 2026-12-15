@@ -4095,6 +4095,60 @@
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "caption": "투명 장식을 달아 쓸 수 있는 금속 열쇠고리의 예시 · 크기 조정"
+    },
+    "외식·프랜차이즈:메뉴 기본가격": {
+      "src": "/v2-content/rw-delivery-cost-menu.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "메뉴 기본가격 12,000원과 옵션 추가금을 분리한 가상 주문 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "외식·프랜차이즈:옵션 추가금": {
+      "src": "/v2-content/rw-delivery-cost-options.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "선택한 옵션 1,000원이 기본가격에 더해지는 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "외식·프랜차이즈:배달비": {
+      "src": "/v2-content/rw-delivery-cost-courier.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "상품값과 별도인 배달비 2,000원을 표시한 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "외식·프랜차이즈:최소 주문금액": {
+      "src": "/v2-content/rw-delivery-cost-minimum.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주문 가능 기준 12,000원은 결제액에 더하는 비용이 아님을 표시한 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "외식·프랜차이즈:할인 쿠폰": {
+      "src": "/v2-content/rw-delivery-cost-coupon.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "적용 가능한 쿠폰 1,000원이 결제액에서 빠지는 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "외식·프랜차이즈:최종 결제액": {
+      "src": "/v2-content/rw-delivery-cost-total.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "메뉴 12,000원, 옵션 1,000원, 배달비 2,000원에서 쿠폰 1,000원을 뺀 가상 결제 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
