@@ -11836,6 +11836,62 @@
       "artist": "poeloq",
       "caption": "2008년 하계 올림픽 크로아티아와 스페인의 핸드볼 경기 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW087:아이스하키": {
+      "src": "/v2-content/rw-v2-wake-2e7b08fc99ad5704.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Olympic_Hockey_at_UBC.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "balleyne",
+      "caption": "2010년 밴쿠버 동계 올림픽 아이스하키 경기의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW087:육상": {
+      "src": "/v2-content/rw-v2-wake-93d185e4c0a62035.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:London_2012_Olympic_100m_final_start.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Darren Wilkinson from Chester-le-Street, England",
+      "caption": "2012년 런던 올림픽 육상 100m 결승의 출발 장면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW087:축구": {
+      "src": "/v2-content/rw-v2-wake-5e27646d81421d97.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Women%27s_Professional_Soccer_-_2011_Championship_-_Flash_vs_Independence.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "LtPowers",
+      "caption": "여자 프로축구 2011년 결승 경기의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW087:야구": {
+      "src": "/v2-content/rw-v2-wake-9d845b5c66cfd619.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:The_pitch.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Ed Schipul (eschipul) from Houston, TX, US",
+      "caption": "투수가 타자에게 공을 던지는 야구 경기 장면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW087:농구": {
+      "src": "/v2-content/rw-v2-wake-24df4297fc61d590.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_vs_Yao_Ming_-_Olympics_2008.jpg",
+      "license": "Public domain",
+      "artist": "White House photo by Eric Draper",
+      "caption": "2008년 베이징 올림픽 농구 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW087:배구": {
+      "src": "/v2-content/rw-v2-wake-3885efb295f0dfc5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Olympic_volleyball_at_Earls_Court.JPG",
+      "license": "CC BY 3.0",
+      "artist": "Tbmurray",
+      "caption": "2012년 런던 올림픽 실내 배구 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "RW087:테니스": {
+      "src": "/v2-content/rw-v2-wake-fd2bbdfd86d46f0c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Roger_Federer_serve_in_Wimbledon_2012.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Nick Webb",
+      "caption": "2012년 윔블던에서 서브하는 로저 페더러 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   },
   "context": {}
