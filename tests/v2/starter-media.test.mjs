@@ -81,6 +81,7 @@ test('outbound official work references target exact catalog entities and safe h
 for (const [kind,ids,total] of [
   ['planet',['RW493','RW494','RW496','RW497','RW502','RW503','RW504','RW508'],60],
   ['Great Lakes',['RW515','RW516','RW520','RW521'],20],
+  ['U.S. coin',['RW462','RW463','RW467'],17],
 ]) test('objective '+kind+' comparisons give shared subjects criterion-specific context',()=>{
   const folder='../../src/app/v2/[[...screen]]/'
   const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
