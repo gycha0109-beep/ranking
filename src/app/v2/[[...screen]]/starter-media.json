@@ -8579,6 +8579,105 @@
       "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
       "presentation": "contain",
       "caption": "고려 왕궁터인 개성 만월대 전경의 옛 기록 사진. 출처: 국립중앙박물관 「경기 개성 만월대 전경」(원판번호 無210130) · 크기 조정"
+    },
+    "RW335:인스턴트 커피": {
+      "src": "/v2-content/rw-v2-wake-b835e30466fbe3f9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Instant_coffee_in_cup.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Corn cheese",
+      "caption": "컵에 넣고 물에 녹여 마시는 인스턴트 커피의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW335:드립백": {
+      "src": "/v2-content/rw-v2-wake-1a685104c5578d3d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Drip_filter_coffee_Before_pouring_water.jpg",
+      "license": "CC0",
+      "artist": "Suginami",
+      "caption": "컵 가장자리에 거는 일회용 드립백의 사용 전 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW335:프렌치프레스": {
+      "src": "/v2-content/rw-v2-wake-a35444cdeaa9af9f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:French_press_with_coffee.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Corn cheese",
+      "caption": "추출한 커피가 들어 있는 프렌치프레스 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW335:핸드드립": {
+      "src": "/v2-content/rw-v2-wake-d4c621709a14bb03.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Coffee_Pour_Over_Setup.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Cerebral726",
+      "caption": "컵 위의 필터에 뜨거운 물을 부어 내리는 핸드드립 구성 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW335:에스프레소 머신": {
+      "src": "/v2-content/rw-v2-wake-094af24eec46abb0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Coffee-Krups-Espressomachine.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Paul Fenwick",
+      "caption": "포터필터를 사용해 추출하는 에스프레소 머신의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "presentation": "contain"
+    },
+    "RW335:캡슐 머신": {
+      "src": "/v2-content/rw-v2-wake-a59305a92ea01adb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nespresso_coffee_machine_and_coffee_capsules_on_kitchen_counter_during_midday.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Shixart1985",
+      "caption": "캡슐로 추출하는 가정용 머신과 커피 캡슐 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW480:일상 도구": {
+      "src": "/v2-content/rw-place-3678bd61afc49f3a07.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=81917",
+      "artist": "국립해양유산연구소",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "천을 매끄럽게 다듬는 데 썼던 다듬잇돌 실물 · 출처: 국립해양유산연구소 [공공누리 다듬잇돌] · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW480:공공 건축": {
+      "src": "/v2-content/rw-place-c28fd2017de44d10d7.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=48487",
+      "artist": "국가유산청",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "조선시대 고을의 공무를 처리하던 보은 동헌 · 출처: 국가유산청 [공공누리 보은동헌_35] · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW480:교역품": {
+      "src": "/v2-content/rw-place-dd751fdfd5d6533430.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=173793",
+      "artist": "한석홍 / 국립해양유산연구소",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "해상 교역선에서 건져 올린 신안 해저유물 청자 주자(1980년대 촬영: 한석홍). 출처: 국립해양유산연구소 [공공누리 한140-靑磁注子] · WebP 변환"
+    },
+    "RW481:조선 한양 시장": {
+      "src": "/v2-content/rw-place-3542916b482294b4e3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_shops_or_market_stalls,_in_Korea._Photograph,_ca.1900._Wellcome_V0048609.jpg",
+      "artist": "Wellcome Library, London",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "presentation": "contain",
+      "caption": "조선 후기 상점의 모습을 이어 간 대한제국기 서울의 시가 상점(1900년대 초 추정) · Wellcome Library, London V0048609 · 크기 조정"
+    },
+    "RW481:옛 인천 개항장": {
+      "src": "/v2-content/rw-place-283fe27e48cf4a3531.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0005988",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "옛 인천 개항장의 구 인천 일본 제1은행 지점. 1985년 전 촬영한 기록 사진 · 출처: [인천 구 인천 일본제1은행 지점 정측면] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
     }
   },
   "context": {}
