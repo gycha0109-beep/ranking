@@ -937,3 +937,23 @@ test('first car, automotive styling, and comfort notes use the intended situatio
   assert.match(detail.RW290['헤드램프'].description,/켜지는 빛/)
   assert.match(detail.RW297['후방 카메라'].description,/화면만 보고/)
 })
+
+test('only relevant commute and public transit photos override illustrations and include usable credits',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const items=load('starter-media').items,illus=load('starter-illustrations');
+  for(const id of ['RW308','RW315','RW324']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,id==='RW324'?'편집':'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const k of ['RW308:악천후','RW315:실시간 도착 정보','RW315:접근성']){
+    assert.match(items[k].src,/^\/v2-content\/rw-commute-/);
+    assert.match(items[k].source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(items[k].licenseUrl,/creativecommons\.org/);
+    assert.ok(items[k].artist);
+    assert.equal(illus[k],undefined);
+  }
+  for(const k of ['RW308:예상 못한 지연','RW315:안내 방송','RW324:오프라인 자료'])assert.ok(illus[k]?.illustration,k)
+})
