@@ -247,3 +247,39 @@ test('exterior paint references are eight credited car photos, not interior swat
     if(details.RW306[i.label])assert.notEqual(details.RW302[i.label].description,details.RW306[i.label].description)
   }
 })
+
+test('cabin paint shows the exact qualified example or retains an honest illustration',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content'), assets=combineStarterMedia(load('starter-media'),load('starter-illustrations'))
+  const topic=entries.find(x=>x.id==='RW306')
+  assert.equal(topic.type,'참여')
+  assert.equal(topic.items.length,7)
+  for(const i of topic.items){
+    const hit=resolveStarterAsset(assets,topic.category,i.label,topic.id)
+    assert.equal(hit.key,'RW306:'+i.label)
+    assert.ok(hit.asset.caption)
+    if(hit.asset.illustration)assert.ok(!hit.asset.source&&!hit.asset.license)
+    else assert.ok(hit.asset.source&&hit.asset.artist&&hit.asset.licenseUrl&&!hit.asset.previewOnly)
+  }
+  const photos=topic.items.map(i=>resolveStarterAsset(assets,topic.category,i.label,topic.id).asset).filter(x=>!x.illustration)
+  assert.ok(photos.length>=5&&photos.length<=7)
+})
+
+test('webtoon re-reading, endings and growth pitches differ for the same works',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content'), details=load('starter-article-details'), shared=load('starter-details')['웹툰·만화']
+  for(const [id,type] of [['RW147','참여'],['RW149','참여'],['RW156','편집']]){
+    const row=entries.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(details[id]),row.items.map(x=>x.label))
+    for(const x of row.items){
+      const local=details[id][x.label]
+      assert.notEqual(local.description,shared[x.label].description)
+      assert.deepEqual(local.meta.slice(0,-1),shared[x.label].meta)
+      if(type==='참여')assert.equal(x.note,'')
+    }
+  }
+  assert.equal(new Set(['RW147','RW149','RW156'].map(id=>details[id]['유미의 세포들'].description)).size,3)
+})
