@@ -10155,6 +10155,222 @@
       "artist": "랭킹위키 편집부",
       "caption": "같은 음식이더라도 조용한 자리와 시끌벅적한 공간을 구분하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW188:단무지": {
+      "src": "/v2-content/rw-v2-wake-ec262c2062c172bf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gimbap_and_danmuji.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "bryan... from Taipei, Taiwan",
+      "caption": "김밥과 함께 나온 노란 단무지 · 오른쪽 뒤 접시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "presentation": "contain"
+    },
+    "RW188:참치": {
+      "src": "/v2-content/rw-v2-wake-301a77626cb620b1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chamchigimbap_at_Hana_Restaurant,_Milan,_2023.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Chiyako92",
+      "caption": "참치와 마요네즈를 넣은 참치김밥의 실제 단면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW188:우엉": {
+      "src": "/v2-content/rw-v2-wake-e993dfc96636c8a4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Burdockgobo.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "ayustety from Tokyo, Japan",
+      "caption": "우엉을 채 썰어 익힌 일본식 킨피라 고보 · 우엉 조리 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "presentation": "contain"
+    },
+    "RW188:햄": {
+      "src": "/v2-content/rw-v2-wake-3826b33fe5ef1983.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sliced_cooked_ham.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Anna.Massini",
+      "caption": "얇게 썬 익힌 햄의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW188:치즈": {
+      "src": "/v2-content/rw-v2-wake-40484d64b7f20a00.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sinjeon_cheese_Gimbap.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Pkccccj",
+      "caption": "치즈를 넣은 한국식 김밥의 실제 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW188:시금치": {
+      "src": "/v2-content/rw-v2-wake-6d2d59462d04dfe9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sigeumchi-namul.jpg",
+      "license": "CC BY 4.0",
+      "artist": "쑤기언니",
+      "caption": "데쳐 양념한 시금치의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW188:당근": {
+      "src": "/v2-content/rw-v2-wake-8a65a8a4a5428e8f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Carrots_Julienne.jpg",
+      "license": "CC BY 2.0",
+      "artist": "frank wouters from antwerpen, belgium",
+      "caption": "가늘고 길게 채 썬 당근 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW188:계란": {
+      "src": "/v2-content/rw-v2-wake-4a89e34283dab23f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jidan_(egg_garnish).jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "artist": "국립국어원",
+      "caption": "달걀을 얇게 부쳐 채를 낸 지단 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+      "presentation": "contain"
+    },
+    "RW194:달걀": {
+      "src": "/v2-content/rw-v2-wake-7c565f0a77ef4dbe.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ramen_with_eggs.jpg",
+      "license": "CC0",
+      "artist": "Douglas Paul Perkins",
+      "caption": "반으로 자른 삶은 달걀을 곁들인 라멘의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW194:파": {
+      "src": "/v2-content/rw-v2-wake-b39a5f661edf524f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopped_scallions.jpg",
+      "license": "CC BY 2.0",
+      "artist": "chomjong",
+      "caption": "면이나 국물에 넣기 좋도록 잘게 썬 파 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW194:치즈": {
+      "src": "/v2-content/rw-v2-wake-3e30ef8428a05634.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Single_wrapped_slice_of_processed_cheese.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Amin",
+      "caption": "한 장씩 포장한 슬라이스 치즈의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW194:숙주": {
+      "src": "/v2-content/rw-v2-wake-92bf7909903f96a3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "artist": "국립국어원",
+      "caption": "녹두에서 싹이 난 숙주나물 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+      "presentation": "contain"
+    },
+    "RW194:콩나물": {
+      "src": "/v2-content/rw-v2-wake-b5773ef2111036ab.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kongnamul-muchim.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Dr 방원장",
+      "caption": "노란 콩 머리가 보이는 콩나물의 조리 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW194:김": {
+      "src": "/v2-content/rw-v2-wake-fb06ff558751f896.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jomi-gim.jpg",
+      "license": "CC0",
+      "artist": "김아름",
+      "caption": "라면 위에 잘라 올릴 수 있는 조미김 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW194:떡": {
+      "src": "/v2-content/rw-v2-wake-752963478bd8b859.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rabokki_-_SOJU_2024-06-02.jpg",
+      "license": "CC0",
+      "artist": "Andy Li",
+      "caption": "떡과 라면 면발을 함께 넣어 익힌 라볶이의 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW194:만두": {
+      "src": "/v2-content/rw-v2-wake-97e7437358d8f810.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mandu_in_Korean_restaurant.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Lionel Allorge",
+      "caption": "면에 넣거나 곁들이기 좋은 한국식 만두를 익혀 담은 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "presentation": "contain"
+    },
+    "RW500:공룡": {
+      "src": "/v2-content/rw-v2-wake-db4705ccfe83d5ff.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sue!_(6065861735).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Thad Zajdowicz from Altadena, California, USA",
+      "caption": "미국 시카고 필드 자연사박물관에서 촬영한 티라노사우루스 수(SUE)의 골격 전시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW500:인체": {
+      "src": "/v2-content/rw-v2-wake-d6bba881732cb733.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Transparent_Anatomical_Manikin_(TAM).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Nick Fujii",
+      "caption": "미국 시카고 과학산업박물관의 투명 인체 모형(TAM) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW500:전기": {
+      "src": "/v2-content/rw-v2-wake-b0b5dfd46e588fa4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tesla_coil_for_teaching,_c._1890-1900_-_Museum_of_Science_and_Industry_(Chicago)_-_DSC06565.JPG",
+      "license": "CC0",
+      "artist": "Daderot",
+      "caption": "미국 시카고 과학산업박물관에 전시된 교육용 테슬라 코일 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "presentation": "contain"
+    },
+    "RW500:로봇": {
+      "src": "/v2-content/rw-v2-wake-349a7a78122e2df0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:SRI_Shakey_robot,_1969,_Computer_History_Museum.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "The wub",
+      "caption": "미국 컴퓨터 역사박물관에 전시된 초기 자율 이동 로봇 셰이키 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW500:빛과 색": {
+      "src": "/v2-content/rw-v2-wake-be37514c88949748.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Six-prism_solar_spectroscope,_World_Museum_Liverpool.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Reptonix free Creative Commons licensed photos",
+      "caption": "영국 리버풀 월드 뮤지엄에 전시된 6프리즘 태양 분광기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "presentation": "contain"
+    },
+    "RW500:소리": {
+      "src": "/v2-content/rw-v2-wake-1cbc59c0e8273f07.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tinfoil_phonograph,_1878,_invented_by_Thomas_Alva_Edison_-_National_Museum_of_American_History_-_DSC06217.JPG",
+      "license": "CC0",
+      "artist": "Daderot",
+      "caption": "미국 스미스소니언 국립미국사박물관에 전시된 1878년 에디슨의 주석박 축음기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "presentation": "contain"
+    },
+    "RW500:지구와 기후": {
+      "src": "/v2-content/rw-v2-wake-5a1b1ddc325e6a24.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Moving_globe_with_climate_change_projection_at_American_Museum_of_Natural_History.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Vicpeters",
+      "caption": "미국 뉴욕 자연사박물관에서 구형 스크린에 비춘 기후변화 전시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW500:우주": {
+      "src": "/v2-content/rw-v2-wake-50a8c2182c4863cf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Command_Module_Columbia_(NASM2016-04273).jpg",
+      "license": "CC0",
+      "artist": "Smithsonian Institution/Eric Long",
+      "caption": "미국 스미스소니언 국립항공우주박물관 소장 아폴로 11호 사령선 컬럼비아 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "presentation": "contain"
     }
   },
   "context": {}
