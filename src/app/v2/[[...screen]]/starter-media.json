@@ -2740,6 +2740,69 @@
       "artist": "국립국어원",
       "caption": "쫄깃한 면에 채소와 양념을 곁들인 쫄면 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+    },
+    "웹툰·만화:제목 글꼴": {
+      "src": "/v2-content/rw-v2-cover-typography.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 제목에 큰 굵은 글자와 가는 글줄을 써서 눈에 먼저 들어오는 부분을 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:주인공 표정": {
+      "src": "/v2-content/rw-v2-cover-expression.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 구도에서 입과 눈의 모양만 바꿔 긴장과 미소를 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:색상": {
+      "src": "/v2-content/rw-v2-cover-color.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주황 계열과 파랑 계열로 같은 인물의 분위기를 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:구도": {
+      "src": "/v2-content/rw-v2-cover-composition.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "제목과 인물을 가운데에 배치한 표지와 대각선으로 배치한 표지를 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:배경": {
+      "src": "/v2-content/rw-v2-cover-setting.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도시와 숲을 각각 배경으로 둬 같은 인물의 이야기를 다르게 예상하게 하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:장르 표현": {
+      "src": "/v2-content/rw-v2-cover-genre.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "단서의 연결과 마법의 궤도를 같은 주인공 주위에 배치한 표지를 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "웹툰·만화:간결함": {
+      "src": "/v2-content/rw-v2-cover-simple.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보조 글줄과 인물을 덜어냈을 때 중심 요소가 얼마나 명료하게 보이는지 비교 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
