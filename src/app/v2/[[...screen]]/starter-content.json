@@ -3822,7 +3822,13 @@
         "note": "대화와 선택 중심의 역할 수행"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://store.steampowered.com/app/359870/FINAL_FANTASY_XX2_HD_Remaster/",
+      "https://atlus.com/atlus-titles/p5r/",
+      "https://www.thewitcher.com/us/en/witcher3",
+      "https://store.steampowered.com/app/524220/NieRAutomata/",
+      "https://baldursgate3.game/about"
+    ],
     "ai_assisted": true
   },
   {
@@ -3906,7 +3912,14 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://store.steampowered.com/app/620/Portal_2/",
+      "https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/",
+      "https://store.steampowered.com/app/391540/Undertale/",
+      "https://www.thewitcher.com/us/en/witcher3",
+      "https://www.bandainamcoent.com/games/elden-ring",
+      "https://www.rockstargames.com/reddeadredemption2"
+    ],
     "ai_assisted": true
   },
   {
@@ -3939,7 +3952,13 @@
         "note": "공동 농장 운영"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.ea.com/en/games/it-takes-two/it-takes-two",
+      "https://www.ea.com/games/unravel/unravel-two",
+      "https://store.steampowered.com/app/620/Portal_2/",
+      "https://www.team17.com/news/introducing-overcooked-2",
+      "https://www.stardewvalley.net/about/"
+    ],
     "ai_assisted": true
   },
   {
@@ -4255,7 +4274,13 @@
         "note": "제작과 마을"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://animalcrossing.nintendo.com/new-horizons/",
+      "https://www.stardewvalley.net/about/",
+      "https://marvelous-usa.com/product/friends-of-mineral-town/",
+      "https://www.nintendo.com/store/products/rune-factory-4-special-switch/",
+      "https://store.steampowered.com/app/666140/My_Time_at_Portia/"
+    ],
     "ai_assisted": true,
     "id": "RW115"
   },

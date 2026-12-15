@@ -163,7 +163,11 @@ test('citizen ranking descriptions are specific without changing editorial count
     const c=entries.find(e=>e.id===citizen),e=entries.find(e=>e.id===editor)
     assert.equal(c.type,'참여')
     assert.equal(e.type,'편집')
-    assert.equal(details[editor],undefined)
+    if(editor==='RW001')assert.equal(details[editor],undefined)
+    else if(details[editor]) {
+      assert.deepEqual(Object.keys(details[editor]),e.items.map(x=>x.label))
+      for(const x of e.items)assert.deepEqual(details[editor][x.label].meta,shared[e.category][x.label].meta)
+    }
     assert.deepEqual(Object.keys(details[citizen]),c.items.map(x=>x.label))
     for(const x of c.items){
       const original=shared[c.category][x.label], row=details[citizen][x.label]
@@ -639,4 +643,27 @@ test('travel packing and lip finishes describe distinct uses without implying pr
   assert.equal(new Set(ks.map(k=>media[k].src)).size,1)
   assert.equal(new Set(ks.map(k=>media[k].caption)).size,3)
   for(const k of [...ks,'RW378:립스틱','RW378:립글로스'])assert.ok(media[k].artist&&media[k].licenseUrl)
+})
+
+test('game stories, replay memories, co-op and farm life keep distinct editorial intent',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW103','편집'],['RW105','참여'],['RW106','편집'],['RW115','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=row.items.length)
+  }
+  for(const [a,b,k] of [['RW103','RW105','위쳐 3: 와일드 헌트'],['RW105','RW106','포탈 2'],['RW106','RW115','스타듀 밸리']])assert.notEqual(detail[a][k].description,detail[b][k].description)
+})
+
+test('an article-specific description retains default editorial metadata when it exists',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),details=load('starter-article-details'),shared=load('starter-details')
+  for(const row of rows) for(const [label,detail] of Object.entries(details[row.id]??{})){
+    const baseline=shared[row.category]?.[label]?.meta??[]
+    if(baseline.length)assert.ok(detail.meta.length,row.id+':'+label+' drops the common metadata')
+  }
 })
