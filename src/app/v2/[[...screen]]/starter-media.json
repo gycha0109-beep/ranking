@@ -7740,6 +7740,150 @@
       "artist": "랭킹위키 편집부",
       "caption": "같은 상황에서 얼굴이나 손가락으로 잠금을 풀기 쉬운지 비교하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW254:MacBook Air 13(M4)": {
+      "src": "/v2-content/rw-v2-wake-61c550061768b80c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",
+      "license": "CC0",
+      "artist": "AzureSaturn",
+      "caption": "M4 맥북 에어 13형 실버의 실제 키보드와 본체 하판 · 화면과 주변을 제외하고 배경색 적용 · 두 사진 간 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW254:MacBook Air 15(M4)": {
+      "src": "/v2-content/rw-v2-wake-855bf972e45cc1ea.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MacBook_Air_(15-inch,_M4,_Silver).jpg",
+      "license": "CC0",
+      "artist": "AzureSaturn",
+      "caption": "M4 맥북 에어 15형 실버의 실제 키보드와 본체 하판 · 화면과 주변을 제외하고 배경색 적용 · 두 사진 간 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW248:스마트워치": {
+      "src": "/v2-content/rw-v2-wake-aa34942e1b375be9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Garmin_Venu_3_(b).JPG",
+      "license": "CC BY-SA 4.0",
+      "artist": "C.Stadler/Bwag",
+      "caption": "손목에서 운동 기록과 알림을 확인하는 스마트워치의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW248:무선 이어폰": {
+      "src": "/v2-content/rw-v2-wake-7518f223cd162e6e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:AirPods_4_ANC_and_case.jpg",
+      "license": "CC0",
+      "artist": "SimplyPops",
+      "caption": "충전 케이스를 함께 사용하는 무선 이어폰 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW248:전자책 리더": {
+      "src": "/v2-content/rw-v2-wake-7a209bb3a7e5df0e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kobo_Clara_HD.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "DYVER",
+      "caption": "전자종이 화면을 사용하는 코보 전자책 리더 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW248:휴대용 게임기": {
+      "src": "/v2-content/rw-v2-wake-2dfa4db469f4f502.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_Lite_(turquoise)_-_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "KKPCW",
+      "caption": "화면과 조작부가 붙어 있는 휴대용 게임기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW248:태블릿": {
+      "src": "/v2-content/rw-v2-wake-ef6cecfd976b09b6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:IPad_Air_11-inch_(M3)_backside.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "茅野ふたば",
+      "caption": "휴대하며 문서나 영상에 쓰는 11형 태블릿의 후면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW248:보조배터리": {
+      "src": "/v2-content/rw-v2-wake-b4b75c5881e71d09.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Powerbank_Xiaomi,_2.jpg",
+      "license": "CC0",
+      "artist": "Cybularny",
+      "caption": "휴대용 보조배터리의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW248:로봇청소기": {
+      "src": "/v2-content/rw-v2-wake-b70055c8a9c9227c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:XiaomiMiRobotVacuumCleanerRobot.jpg",
+      "license": "CC0",
+      "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "caption": "바닥을 돌아다니며 청소하는 원형 로봇청소기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW256:키보드": {
+      "src": "/v2-content/rw-v2-wake-6e3c6f91f9920259.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mechanical_keyboard_example.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Thanasis Termitzoglou",
+      "caption": "책상용 기계식 키보드의 배열 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW256:마우스": {
+      "src": "/v2-content/rw-v2-wake-9e536dd4ff2fe8c8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:ComputerMouseCloseup5.jpg",
+      "license": "CC0",
+      "artist": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "caption": "유선 광학 마우스의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW256:스피커": {
+      "src": "/v2-content/rw-v2-wake-84b95c96d1ff20b7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Logitech-usb-speakers.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "컴퓨터와 연결하는 한 쌍의 USB 스피커 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW256:웹캠": {
+      "src": "/v2-content/rw-v2-wake-c4cb8fa627e2c983.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Webcam_on_computer_screen.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Peterhcharlton",
+      "caption": "모니터 상단에 올린 외장 웹캠 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW256:헤드폰": {
+      "src": "/v2-content/rw-v2-wake-eb0c0809a12d6256.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Headphones_on_desk.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Lirazelf",
+      "caption": "책상 위에 둔 헤드폰 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "presentation": "contain"
+    },
+    "RW256:충전 스탠드": {
+      "src": "/v2-content/rw-v2-wake-b50ae7c4cbcfe844.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:JUPW1107NP_MagSafe_15W_Wireless_Charging_Stand.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "KKPCW（Kyu3）",
+      "caption": "세워서 충전하는 무선 충전 스탠드의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW256:모니터": {
+      "src": "/v2-content/rw-v2-wake-2732143a243ea424.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg",
+      "license": "Public domain",
+      "artist": "Zzubnik",
+      "caption": "책상 위에서 사용하는 독립형 모니터의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
     }
   },
   "context": {}
