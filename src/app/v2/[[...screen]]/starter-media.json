@@ -11756,6 +11756,46 @@
       "artist": "Антон Зайцев",
       "caption": "2018년에 촬영한 프랑스의 킬리안 음바페 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW102:복싱": {
+      "src": "/v2-content/rw-v2-wake-5c894b763fc0762a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Boxing_at_2016_summer_Olympic_Games_in_Rio.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Mohammad Hasanzadeh/Tasnimnews",
+      "caption": "2016년 리우 올림픽 복싱 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW102:태권도": {
+      "src": "/v2-content/rw-v2-wake-e305d7f64a02a77b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Taekwondo_at_the_2016_Summer_Olympics1.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Javid Nikpour/Tasnim",
+      "caption": "2016년 리우 올림픽 태권도 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW102:펜싱": {
+      "src": "/v2-content/rw-v2-wake-7763b821cb0d12f3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fencing_at_the_2012_Summer_Olympics_%E2%80%93_Men%27s_%C3%A9p%C3%A9e,_semi_final.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sander.v.Ginkel",
+      "caption": "2012년 런던 올림픽 남자 펜싱 에페 준결승 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW102:유도": {
+      "src": "/v2-content/rw-v2-wake-0cbdca45166725e3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rio_2016_Judo_1036128-090816judo01775.jpg",
+      "license": "CC BY 3.0 br",
+      "artist": "Fernando Frazão/Agência Brasil",
+      "caption": "2016년 리우 올림픽 유도 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+    },
+    "RW102:레슬링": {
+      "src": "/v2-content/rw-v2-wake-cc8441489598cbca.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:YOG_Wrestling_Freestyle_110kg_Bronze_Medal_-_Ahmed_Mahmoud_Khalil_vs_Luis_Orozco_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Gastón Cuello",
+      "caption": "청소년 올림픽 자유형 레슬링 110kg 동메달 결정전 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
