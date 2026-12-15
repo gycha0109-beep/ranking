@@ -18561,6 +18561,303 @@
       "artist": "랭킹위키 편집부",
       "caption": "추가 코디을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
       "illustration": true
+    },
+    "RW351:사이즈와 발볼": {
+      "src": "/v2-content/rw-distance-351-toe.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사이즈와 발볼의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW351:발뒤꿈치 고정감": {
+      "src": "/v2-content/rw-distance-351-heel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "발뒤꿈치 고정감의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW351:밑창 형태": {
+      "src": "/v2-content/rw-distance-351-sole.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "밑창 형태의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW351:무게": {
+      "src": "/v2-content/rw-distance-351-mass.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "무게의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW351:관리 편의": {
+      "src": "/v2-content/rw-distance-351-care.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "관리 편의의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW351:가격": {
+      "src": "/v2-content/rw-distance-351-cost.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가격의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:모자": {
+      "src": "/v2-content/rw-distance-362-hat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모자의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:시계": {
+      "src": "/v2-content/rw-distance-362-watch.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시계의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:벨트": {
+      "src": "/v2-content/rw-distance-362-belt.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "벨트의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:반지": {
+      "src": "/v2-content/rw-distance-362-ring.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반지의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:목걸이": {
+      "src": "/v2-content/rw-distance-362-neck.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "목걸이의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:안경": {
+      "src": "/v2-content/rw-distance-362-glasses.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "안경의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:가방": {
+      "src": "/v2-content/rw-distance-362-bag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가방의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW362:스카프": {
+      "src": "/v2-content/rw-distance-362-scarf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스카프의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW363:봄 재킷": {
+      "src": "/v2-content/rw-distance-363-denim.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "봄 재킷의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW363:여름 셔츠": {
+      "src": "/v2-content/rw-distance-363-tee.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여름 셔츠의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW363:가을 니트": {
+      "src": "/v2-content/rw-distance-363-cardigan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가을 니트의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW363:겨울 코트": {
+      "src": "/v2-content/rw-distance-363-coat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "겨울 코트의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW363:여름 반팔": {
+      "src": "/v2-content/rw-distance-363-short.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여름 반팔의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW363:겨울 패딩": {
+      "src": "/v2-content/rw-distance-363-padding.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "겨울 패딩의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW365:데님 캐주얼": {
+      "src": "/v2-content/rw-distance-365-denim.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "데님 캐주얼의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW365:린넨 셔츠": {
+      "src": "/v2-content/rw-distance-365-linen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "린넨 셔츠의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW365:운동복 스타일": {
+      "src": "/v2-content/rw-distance-365-wind.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동복 스타일의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW365:미니멀 모노톤": {
+      "src": "/v2-content/rw-distance-365-mono.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "미니멀 모노톤의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW365:빈티지": {
+      "src": "/v2-content/rw-distance-365-classic.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빈티지의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW365:컬러 포인트": {
+      "src": "/v2-content/rw-distance-365-pop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "컬러 포인트의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW366:목도리": {
+      "src": "/v2-content/rw-distance-366-scarf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "목도리의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW366:장갑": {
+      "src": "/v2-content/rw-distance-366-glove.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "장갑의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW366:비니": {
+      "src": "/v2-content/rw-distance-366-beanie.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "비니의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW366:귀마개": {
+      "src": "/v2-content/rw-distance-366-ears.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "귀마개의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW366:넥워머": {
+      "src": "/v2-content/rw-distance-366-gaiter.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "넥워머의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW366:두꺼운 양말": {
+      "src": "/v2-content/rw-distance-366-sock.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두꺼운 양말의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW366:모자": {
+      "src": "/v2-content/rw-distance-366-hat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모자의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
