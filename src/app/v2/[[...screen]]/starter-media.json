@@ -3511,6 +3511,116 @@
       "artist": "랭킹위키 편집부",
       "caption": "날짜별 사진과 짧은 관찰 메모를 같은 줄로 정리한 예시 · 편집부 도식",
       "illustration": true
+    },
+    "과학:구름": {
+      "src": "/v2-content/rw-weather-notes-cloud.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "관찰 시각과 하늘을 덮은 정도를 함께 기록한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "과학:강수": {
+      "src": "/v2-content/rw-weather-notes-rain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정해진 관찰 기간에 잰 빗물 깊이를 밀리미터로 기록한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "과학:바람": {
+      "src": "/v2-content/rw-weather-notes-wind.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "풍향과 세기를 나눠 적는 관찰 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "과학:기온": {
+      "src": "/v2-content/rw-weather-notes-temp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "직사광선을 피한 곳에서 잰 온도를 시각과 함께 기록한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "과학:습도": {
+      "src": "/v2-content/rw-weather-notes-humid.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현재 기온에서 공기가 머금을 수 있는 수증기량 대비 비율을 기록한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "과학:기압": {
+      "src": "/v2-content/rw-weather-notes-press.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현지 관측값의 단위와 변화를 다음 관찰 시각과 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "동물·자연:긴 꼬리": {
+      "src": "/v2-content/rw-v2-wake-f20dff5370343d86.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Magpie_2023-10-16_01.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Alexis Lours",
+      "caption": "날아오르며 길게 뻗은 까치의 꼬리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "동물·자연:넓은 날개": {
+      "src": "/v2-content/rw-v2-wake-3bee2c395cfd9569.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:American_Bald_Eagle,_landing.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Joost Assink",
+      "caption": "착지 직전 양쪽으로 크게 펼친 흰머리수리의 날개 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "동물·자연:다채로운 깃털": {
+      "src": "/v2-content/rw-v2-wake-69be5d7cf9c8d6cf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilac-Breasted_Roller.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Gareth Rasberry",
+      "caption": "보라·하늘색·녹색 깃이 서로 대비되는 라일락가슴파랑새 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "동물·자연:둥근 몸": {
+      "src": "/v2-content/rw-v2-wake-4ddd7739d39d0c22.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Puffed-Up_Winter_Robin.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Miles",
+      "caption": "추운 계절에 깃을 부풀려 둥글게 보이는 유럽울새 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "동물·자연:큰 부리": {
+      "src": "/v2-content/rw-v2-wake-ba541abc783c8404.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toco_toucan_(Ramphastos_toco)_close-up.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "AntanO",
+      "caption": "큼직한 주황색 부리가 두드러지는 토코투칸의 근접 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:머리 깃": {
+      "src": "/v2-content/rw-v2-wake-68d24b5ed4c32b16.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Hoopoe_(%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%A8%E0%A6%9A%E0%A7%82%E0%A6%A1%E0%A6%BC%E0%A6%BE).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "CHINMOY79",
+      "caption": "머리 위에 부채 모양 깃을 세운 후투티 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:긴 다리": {
+      "src": "/v2-content/rw-v2-wake-815f2081c0e0c56e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Himantopus_himantopus_-_Black-winged_Stilt_12.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Zeynel Cebeci",
+      "caption": "날 때 몸 뒤로 길고 가는 다리를 뻗는 장다리물떼새 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
