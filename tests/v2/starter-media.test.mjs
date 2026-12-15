@@ -903,3 +903,23 @@ test('cafe desserts, functional bread picks, and nostalgic breads stay distinct'
   assert.notEqual(d.RW216['크루아상'].description,d.RW220['크루아상'].description)
   assert.notEqual(d.RW220['단팥빵'].description,d.RW268['단팥빵'].description)
 })
+
+test('only relevant train and transfer photos override illustrations and include usable credits',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const items=load('starter-media').items,illus=load('starter-illustrations');
+  for(const id of ['RW312','RW320','RW323']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const k of ['RW312:창가','RW320:승강장 도착','RW320:창밖 풍경','RW323:명확한 안내','RW323:에스컬레이터']){
+    assert.match(items[k].src,/^\/v2-content\/rw-train-day-/);
+    assert.match(items[k].source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(items[k].licenseUrl,/creativecommons\.org/);
+    assert.ok(items[k].artist);
+    assert.equal(illus[k],undefined);
+  }
+  for(const k of ['RW312:역방향 좌석','RW320:목적지 도착','RW323:엘리베이터'])assert.ok(illus[k]?.illustration,k)
+})
