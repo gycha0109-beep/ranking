@@ -9574,6 +9574,258 @@
       "artist": "랭킹위키 편집부",
       "caption": "좋아요·팔로우처럼 개별 반응이 연달아 오는 가상 알림 · 편집부 도식",
       "illustration": true
+    },
+    "RW271:메일 분류": {
+      "src": "/v2-content/rw-ai-finish-271-mail.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "받은 메일에서 요청과 안내를 구분하고 답장할 후보를 따로 표시하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW271:문서 요약": {
+      "src": "/v2-content/rw-ai-finish-271-summary.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "긴 문서의 결정 사항과 나중에 확인할 부분을 구별해 요약하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW271:회의 기록": {
+      "src": "/v2-content/rw-ai-finish-271-meet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "발언을 받아 적은 뒤 결정과 후속 요청을 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW271:일정 정리": {
+      "src": "/v2-content/rw-ai-finish-271-schedule.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 일정을 한눈에 놓고 시간이 겹치는 부분을 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW271:자료 검색": {
+      "src": "/v2-content/rw-ai-finish-271-search.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "질문과 관련 있는 자료를 출처와 함께 추리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW271:파일 이름 정리": {
+      "src": "/v2-content/rw-ai-finish-271-rename.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 다른 이름의 자료를 날짜와 주제가 보이도록 통일하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW271:초안 작성": {
+      "src": "/v2-content/rw-ai-finish-271-draft.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "메모를 보고 글의 첫 문장과 필요한 사실을 따로 표시하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:웹 브라우저": {
+      "src": "/v2-content/rw-ai-finish-274-web.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인터넷 문서를 열어 주소와 탭을 확인하는 가상 프로그램 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:문서 편집기": {
+      "src": "/v2-content/rw-ai-finish-274-docs.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "제목과 문단을 편집하고 저장하는 가상 프로그램 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:메신저": {
+      "src": "/v2-content/rw-ai-finish-274-talk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대화방에서 짧은 메시지와 받은 답장을 확인하는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:압축 프로그램": {
+      "src": "/v2-content/rw-ai-finish-274-zip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "파일 여러 개를 압축 파일 하나로 묶는 가상 작업 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:미디어 플레이어": {
+      "src": "/v2-content/rw-ai-finish-274-player.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "영상이나 소리를 재생하고 위치를 움직이는 가상 프로그램 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:코드 편집기": {
+      "src": "/v2-content/rw-ai-finish-274-code.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "파일 트리와 코드 영역이 나뉘어 있는 가상 프로그램 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:이미지 편집기": {
+      "src": "/v2-content/rw-ai-finish-274-image.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사진 일부를 잘라 새 크기로 편집하는 가상 프로그램 · 편집부 도식",
+      "illustration": true
+    },
+    "RW274:클라우드 동기화": {
+      "src": "/v2-content/rw-ai-finish-274-cloud.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 기기에 같은 폴더를 보이게 하는 가상 프로그램 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:설거지": {
+      "src": "/v2-content/rw-ai-finish-276-dishes.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "쌓인 식기를 물에서 꺼내 건조대로 옮기는 상상 자동화 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:빨래 개기": {
+      "src": "/v2-content/rw-ai-finish-276-fold.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "펼친 천이 접힌 더미로 바뀌는 상상 자동화 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:청소": {
+      "src": "/v2-content/rw-ai-finish-276-clean.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "방 바닥에서 먼지가 많은 자리부터 청소하는 가상의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:분리수거": {
+      "src": "/v2-content/rw-ai-finish-276-recycle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "버리는 물건을 종류별로 나누어 놓는 상상 자동화 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:식재료 정리": {
+      "src": "/v2-content/rw-ai-finish-276-groceries.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "먼저 먹을 재료를 냉장고 문 앞쪽에 두는 가상 배치 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:장보기 계획": {
+      "src": "/v2-content/rw-ai-finish-276-shopping.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "집에 남은 재료와 새로 살 것을 나누는 상상 목록 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:침구 정리": {
+      "src": "/v2-content/rw-ai-finish-276-bed.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침대 위에 흩어진 이불을 벽 쪽으로 정리하는 가상 동선 · 편집부 도식",
+      "illustration": true
+    },
+    "RW276:욕실 청소": {
+      "src": "/v2-content/rw-ai-finish-276-bath.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수분이 남는 샤워 쪽과 세면대 쪽을 따로 관리하는 가상 욕실 · 편집부 도식",
+      "illustration": true
+    },
+    "RW214:크루아상 샌드위치": {
+      "src": "/v2-content/rw-v2-wake-2648e1c58ac876a9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ham_and_cheese_croissant_sandwich.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Geoffreyrabbit",
+      "caption": "겹이 살아 있는 크루아상에 햄과 치즈를 넣은 샌드위치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW214:바게트 샌드위치": {
+      "src": "/v2-content/rw-v2-wake-6a15681eacf9e797.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Baguette_sandwich.jpg",
+      "license": "CC BY 2.0",
+      "artist": "jules:stonesoup",
+      "caption": "길게 가른 바게트에 속을 채운 샌드위치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW214:파니니": {
+      "src": "/v2-content/rw-v2-wake-d44244763fb172a6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Panini_sandwich_in_a_restaurant.JPG",
+      "license": "CC0",
+      "artist": "Tomwsulcer",
+      "caption": "반으로 나누어 빵과 속을 함께 볼 수 있는 파니니의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW214:클럽 샌드위치": {
+      "src": "/v2-content/rw-v2-wake-060f9b8403837e0e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Club_sandwich(including_egg,_ham,_chicken).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Pauloleong2002",
+      "caption": "식빵 사이에 달걀·햄·닭고기를 겹친 클럽 샌드위치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW214:토스트 샌드위치": {
+      "src": "/v2-content/rw-v2-wake-431efbcb7ff37944.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Grilled_cheese_sandwich.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Maggie Hoffman",
+      "caption": "식빵에 치즈를 넣고 노릇하게 구운 샌드위치의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
     }
   },
   "context": {}
