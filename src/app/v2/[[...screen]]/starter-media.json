@@ -1913,6 +1913,189 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "W.carter",
       "caption": "공사 소음을 낼 수 있는 현장의 공구 사용 예시. 소리 녹음이 아닙니다 · 크기 조정"
+    },
+    "도서·문학:1인칭 회고": {
+      "src": "/v2-content/rw-narrative-memoir.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현재의 화자가 자기 과거 장면을 돌아보며 들려주는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "도서·문학:3인칭 관찰": {
+      "src": "/v2-content/rw-narrative-third-person.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "화자가 이야기 바깥에서 같은 장면에 있는 인물들을 관찰하는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "도서·문학:여러 화자 교차": {
+      "src": "/v2-content/rw-narrative-multi.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 사건을 각기 다른 화자가 다른 관점으로 비추는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "도서·문학:편지 형식": {
+      "src": "/v2-content/rw-narrative-letters.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보낸 사람과 받은 사람 사이의 편지가 관계와 시간의 변화를 드러내는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "도서·문학:일기 형식": {
+      "src": "/v2-content/rw-narrative-diary.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "날짜마다 나뉜 기록에 그날의 감정과 시점이 남는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "도서·문학:시간 역순": {
+      "src": "/v2-content/rw-narrative-reverse.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가장 최근 사건에서 출발해 그에 앞선 원인을 거슬러 올라가는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "도서·문학:액자식 구성": {
+      "src": "/v2-content/rw-narrative-frame.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바깥의 이야기 안에서 별개의 사건을 다시 들려주는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "여행·지리:미시간호": {
+      "src": "/v2-content/rw-lakes-201fefa1af3ce73c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Michigan_viewed_from_beach.jpeg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "BenLinus1214",
+      "caption": "호반에서 바라본 미시간호 · 크기 조정"
+    },
+    "과학:미시간호": {
+      "src": "/v2-content/rw-lakes-201fefa1af3ce73c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Michigan_viewed_from_beach.jpeg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "BenLinus1214",
+      "caption": "호반에서 바라본 미시간호 · 크기 조정"
+    },
+    "여행·지리:휴런호": {
+      "src": "/v2-content/rw-lakes-52d466199d181f70.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Huron_viewed_from_MacGregor_Point_Provincial_Park_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Ryan Hodnett",
+      "caption": "캐나다 맥그리거 포인트 주립공원에서 바라본 휴런호 · 크기 조정"
+    },
+    "과학:휴런호": {
+      "src": "/v2-content/rw-lakes-52d466199d181f70.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Huron_viewed_from_MacGregor_Point_Provincial_Park_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Ryan Hodnett",
+      "caption": "캐나다 맥그리거 포인트 주립공원에서 바라본 휴런호 · 크기 조정"
+    },
+    "여행·지리:슈피리어호": {
+      "src": "/v2-content/rw-lakes-0ad0531416416530.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Superior_(53836610176).jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "artist": "Courtney Celley / USFWS",
+      "caption": "슈피리어호를 바라본 미국 미네소타의 호안 · 크기 조정"
+    },
+    "과학:슈피리어호": {
+      "src": "/v2-content/rw-lakes-0ad0531416416530.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Superior_(53836610176).jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "artist": "Courtney Celley / USFWS",
+      "caption": "슈피리어호를 바라본 미국 미네소타의 호안 · 크기 조정"
+    },
+    "여행·지리:온타리오호": {
+      "src": "/v2-content/rw-lakes-0a10f9819e2656f9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Ontario_Shoreline.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "SAF1999",
+      "caption": "온타리오호의 호안 · 크기 조정"
+    },
+    "과학:온타리오호": {
+      "src": "/v2-content/rw-lakes-0a10f9819e2656f9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Ontario_Shoreline.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "SAF1999",
+      "caption": "온타리오호의 호안 · 크기 조정"
+    },
+    "여행·지리:빅토리아호": {
+      "src": "/v2-content/rw-lakes-f081fb30a6585263.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Aeroshot1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Tsaubah",
+      "caption": "엔테베에서 이륙하며 내려다본 빅토리아호의 호안 · 크기 조정"
+    },
+    "여행·지리:이리호": {
+      "src": "/v2-content/rw-lakes-ed4327f1b49ab3f4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Erie_Lookout_at_Erie_Beach_(Chatham-Kent).jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Rub-a-dub Hedgehog",
+      "caption": "캐나다 온타리오주 채텀켄트에서 바라본 이리호 · 크기 조정"
+    },
+    "과학:이리호": {
+      "src": "/v2-content/rw-lakes-ed4327f1b49ab3f4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_Erie_Lookout_at_Erie_Beach_(Chatham-Kent).jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Rub-a-dub Hedgehog",
+      "caption": "캐나다 온타리오주 채텀켄트에서 바라본 이리호 · 크기 조정"
+    },
+    "여행·지리:탕가니카호": {
+      "src": "/v2-content/rw-lakes-0f663ade85c79afc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:RD_Congo_-_Vue_a%C3%A9rienne_des_berges_du_lac_Tanganyika._(24394699700).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Abel Kavanagh / MONUSCO",
+      "caption": "콩고민주공화국 쪽 탕가니카호 호안의 항공 사진 · 크기 조정"
+    },
+    "음식:포도": {
+      "src": "/v2-content/rw-gap-a8cdc44cf8ec8b13.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:DFC_3937_Bunches_of_plump_juicy_red_grapes_piled_together_ready_to_snack_on.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "PattayaPatrol",
+      "caption": "송이째 담긴 신선한 생포도 · 크기 조정"
+    },
+    "음식:멜론": {
+      "src": "/v2-content/rw-gap-1176d9411f57dc60.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantaloupe_cut_and_whole.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "artist": "Atomicbre at English Wikipedia (Bill Ebbesen)",
+      "caption": "그물무늬 껍질이 있는 머스크멜론의 예시 · 크기 조정"
+    },
+    "자동차:세단 트렁크": {
+      "src": "/v2-content/rw-gap-1df43038c40330d1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Honda_City_Hybrid_(56).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Bindydad123",
+      "caption": "뒷유리와 따로 열리는 혼다 시티 하이브리드 세단의 트렁크 · 크기 조정"
     }
   },
   "context": {}
