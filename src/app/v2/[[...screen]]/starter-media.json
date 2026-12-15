@@ -7086,6 +7086,78 @@
       "artist": "랭킹위키 편집부",
       "caption": "백색광이 유리 프리즘을 통과하며 색마다 다른 방향으로 나오는 도식 · 편집부 도식",
       "illustration": true
+    },
+    "과학:수성": {
+      "src": "/v2-content/rw-nasa-planet-0.webp",
+      "source": "https://science.nasa.gov/photojournal/mercury-at-first-encounter-closest-approach/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA/JPL",
+      "caption": "매리너 10호가 수성에 처음 가까이 접근했을 때 얻은 관측 영상 · 표면 확대 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
+    },
+    "과학:금성": {
+      "src": "/v2-content/rw-nasa-planet-1.webp",
+      "source": "https://science.nasa.gov/photojournal/venus-computer-simulated-global-view-centered-at-180-degrees-east-longitude/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA/JPL",
+      "caption": "마젤란호 레이더 관측을 바탕으로 재구성한 금성 표면 · 가시광선 사진 아님 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
+    },
+    "과학:지구": {
+      "src": "/v2-content/rw-nasa-planet-2.webp",
+      "source": "https://science.nasa.gov/resource/the-blue-marble/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA Johnson Space Center Gateway to Astronaut Photography of Earth",
+      "caption": "아폴로 17호 승무원이 촬영한 지구 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
+    },
+    "과학:화성": {
+      "src": "/v2-content/rw-nasa-planet-3.webp",
+      "source": "https://science.nasa.gov/photojournal/global-color-views-of-mars/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA/JPL/USGS",
+      "caption": "바이킹 1호 궤도선이 촬영한 화성의 전구 영상 · 색 대비 보정 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
+    },
+    "과학:목성": {
+      "src": "/v2-content/rw-nasa-planet-4.webp",
+      "source": "https://science.nasa.gov/photojournal/jupiter/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA/JPL/USGS",
+      "caption": "보이저 1호 관측에 기반한 목성 전구 영상 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
+    },
+    "과학:토성": {
+      "src": "/v2-content/rw-nasa-planet-5.webp",
+      "source": "https://science.nasa.gov/photojournal/saturn-with-rhea-and-dione-true-color/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA/JPL",
+      "caption": "보이저 2호가 촬영한 토성과 고리 · 레아와 디오네가 함께 보이는 영상 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
+    },
+    "과학:천왕성": {
+      "src": "/v2-content/rw-nasa-planet-6.webp",
+      "source": "https://science.nasa.gov/photojournal/uranus-as-seen-by-nasas-voyager-2/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA/JPL-Caltech",
+      "caption": "1986년 보이저 2호가 촬영한 천왕성의 원반 모습 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
+    },
+    "과학:해왕성": {
+      "src": "/v2-content/rw-nasa-planet-7.webp",
+      "source": "https://science.nasa.gov/photojournal/neptune-full-disk-view/",
+      "license": "NASA 자료 이용 지침",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "artist": "NASA/JPL",
+      "caption": "보이저 2호의 필터 촬영 자료를 조합한 해왕성의 원반 영상 · 크기 조정 · 행성 간 비교 축척 아님",
+      "presentation": "contain"
     }
   },
   "context": {}
