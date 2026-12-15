@@ -6612,6 +6612,177 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "artist": "螺钉",
       "caption": "제주 화산섬과 용암동굴 세계유산의 구성 유산인 성산일출봉 · 크기 조정"
+    },
+    "RW597:모형": {
+      "src": "/v2-content/rw-civic-example-museum-model.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작은 모형을 내려다보며 건물 사이의 관계를 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW597:영상": {
+      "src": "/v2-content/rw-civic-example-museum-video.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정지된 유물과 달리 과정의 순서를 세 장면으로 이어 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW597:디지털 복원": {
+      "src": "/v2-content/rw-civic-example-museum-digital.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "파편을 바탕으로 복원한 화면에서 남은 부분과 추정 부분을 다른 색으로 구분한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW597:생활 공간 재현": {
+      "src": "/v2-content/rw-civic-example-museum-space.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실물 크기에 가까운 방을 꾸며 쓰던 공간 안을 걸어보는 방식의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW597:음성 안내": {
+      "src": "/v2-content/rw-civic-example-museum-audio.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전시 유물을 보며 음성 설명을 듣는 방식의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW323:짧은 통로": {
+      "src": "/v2-content/rw-civic-example-station-hall.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "환승 출구까지 길게 돌아가지 않는 통로를 비교한 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW323:명확한 안내": {
+      "src": "/v2-content/rw-civic-example-station-sign.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현재 위치에서 갈아탈 노선과 화살표가 함께 보이는 가상 안내판 · 편집부 도식",
+      "illustration": true
+    },
+    "RW323:에스컬레이터": {
+      "src": "/v2-content/rw-civic-example-station-escalator.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "계단과 나란히 움직이는 에스컬레이터의 방향을 따로 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW323:엘리베이터": {
+      "src": "/v2-content/rw-civic-example-station-lift.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "계단을 쓰지 않고 층을 바꾸는 가상의 엘리베이터 출입구 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW323:적은 혼잡": {
+      "src": "/v2-content/rw-civic-example-station-crowd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "좁은 환승점 대신 중앙 통로와 대기 위치가 분리된 가상 동선 · 편집부 도식",
+      "illustration": true
+    },
+    "RW323:대기 공간": {
+      "src": "/v2-content/rw-civic-example-station-wait.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "통행 구역을 막지 않는 벤치와 별도 대기 구역 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW308:혼잡한 차량": {
+      "src": "/v2-content/rw-civic-example-commute-packed.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 객실 안에 승객이 몰려 이동 여유가 줄어드는 상황 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW308:잦은 환승": {
+      "src": "/v2-content/rw-civic-example-commute-switch.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "노선이 두 번 바뀌는 가상 출퇴근 경로를 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW308:긴 배차 간격": {
+      "src": "/v2-content/rw-civic-example-commute-interval.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다음 차를 타기까지 20분이 비어 있는 가상 전광판 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW308:정류장까지 긴 이동": {
+      "src": "/v2-content/rw-civic-example-commute-walk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현관에서 정류장까지 걷는 구간을 따로 강조한 가상의 지도 · 편집부 도식",
+      "illustration": true
+    },
+    "RW308:악천후": {
+      "src": "/v2-content/rw-civic-example-commute-rain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "우산을 든 채 정류장까지 걸어가는 가상 상황 · 편집부 도식",
+      "illustration": true
+    },
+    "RW308:좌석 부족": {
+      "src": "/v2-content/rw-civic-example-commute-seat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 차량 좌석이 모두 차서 한 승객이 서서 이동하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW308:예상 못한 지연": {
+      "src": "/v2-content/rw-civic-example-commute-delay.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "평소 일정에 가상 지연 15분이 더해진 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW597:실물 유물": {
+      "src": "/v2-content/rw-met-913ad0741183eb9b.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/322004",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "작자 미상 / The Metropolitan Museum of Art",
+      "caption": "실물 유물 예시: 설형문자로 보리와 밀에 대한 지급 약속을 새긴 점토판 · 크기 조정",
+      "presentation": "contain"
     }
   },
   "context": {}
