@@ -778,5 +778,53 @@
   "애니메이션:바람이 강하게 불고 있다": {
     "publisher": "Nippon TV",
     "url": "https://www.ntv.co.jp/english/pc/2018/08/run-with-the-wind.html"
+  },
+  "예능·연예:맛있는 녀석들": {
+    "publisher": "iHQ",
+    "url": "https://ihq.co.kr/show/program_s/%EB%A7%9B%EC%9E%88%EB%8A%94-%EB%85%80%EC%84%9D%EB%93%A4/"
+  },
+  "예능·연예:백종원의 골목식당": {
+    "publisher": "SBS",
+    "url": "https://programs.sbs.co.kr/enter/street/main"
+  },
+  "예능·연예:슈퍼맨이 돌아왔다": {
+    "publisher": "KBS",
+    "url": "https://program.kbs.co.kr/2tv/enter/superman/mobile/list.html?smenu=c2cc5a"
+  },
+  "예능·연예:삼시세끼": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/3bob/"
+  },
+  "예능·연예:효리네 민박": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/hyolee/"
+  },
+  "예능·연예:냉장고를 부탁해": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/janggosince2014"
+  },
+  "예능·연예:흑백요리사": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/title/81728365"
+  },
+  "예능·연예:유희열의 스케치북": {
+    "publisher": "KBS",
+    "url": "https://program.kbs.co.kr/2tv/enter/sketchbook/pc"
+  },
+  "예능·연예:비긴어게인": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/plan/pr10011068"
+  },
+  "예능·연예:복면가왕": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/sundaynight"
+  },
+  "예능·연예:불후의 명곡": {
+    "publisher": "KBS",
+    "url": "https://program.kbs.co.kr/2tv/enter/satfreedom/mobile/board.html?bbs_loc=T2011-0781-02-45446%2Clist%2Cnone%2C1%2C0&smenu=4cb94c"
+  },
+  "예능·연예:싱어게인": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/replay/pr10011199/pm10060982"
   }
 }
