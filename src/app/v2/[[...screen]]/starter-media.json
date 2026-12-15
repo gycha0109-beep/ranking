@@ -3926,6 +3926,62 @@
       "artist": "랭킹위키 편집부",
       "caption": "필수품을 다 담고 남은 공간에만 얇은 책을 더하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "여행·지리:시장 장보기": {
+      "src": "/v2-content/rw-recovery-food-9604ab95bba9a1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Busy_Vegetable_Section_at_Kilombero_Market.jpg",
+      "artist": "Adamshaha2030",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "탄자니아 아루샤의 킬롬베로 시장에서 채소를 사고파는 모습 · 크기 조정"
+    },
+    "여행·지리:동네 산책": {
+      "src": "/v2-content/rw-recovery-food-fc3336926cf960.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:People_walking_on_a_street_in_Copenhagen.jpg",
+      "artist": "Øyvind Holmstad",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "덴마크 코펜하겐의 거리를 걸어가는 사람들 · 크기 조정"
+    },
+    "여행·지리:현지 음식 만들기": {
+      "src": "/v2-content/rw-recovery-food-416da7c9fcf3d8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Haciendo_tortillas_a_mano.jpg",
+      "artist": "ElsaAFlores",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "멕시코 치아파스의 시나칸탄에서 손으로 토르티야를 만드는 장면 · 크기 조정"
+    },
+    "여행·지리:대중교통 타기": {
+      "src": "/v2-content/rw-recovery-food-d0664474ff4205.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:POV_of_a_local_bus_passenger.jpg",
+      "artist": "Shadowhunterr1",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "방글라데시 다카에서 버스를 탄 승객의 시야 · 크기 조정"
+    },
+    "여행·지리:책방 방문": {
+      "src": "/v2-content/rw-recovery-food-dabeed1d1d519b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Paperback_Bookshop_May_2023.jpg",
+      "artist": "Nick-D",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "페이퍼백 북숍 안에서 볼 수 있는 책 진열대 · 크기 조정"
+    },
+    "여행·지리:공원 휴식": {
+      "src": "/v2-content/rw-recovery-food-d9a62783ca9d8f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:People_relaxing_while_sitting_on_a_park_bench_%2848055089558%29.jpg",
+      "artist": "Ivan Radic",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "공원 벤치에 앉아 쉬는 사람들 · 크기 조정"
+    },
+    "여행·지리:지역 행사": {
+      "src": "/v2-content/rw-recovery-food-ec554386bd373e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Parade_from_%22Kate%22_festival_of_Cham_people%2C_Central_Vietnam.jpg",
+      "artist": "DTH-BD-NVT",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "베트남 중부 참족의 카테 축제에서 열리는 행렬 · 크기 조정"
     }
   },
   "context": {}
