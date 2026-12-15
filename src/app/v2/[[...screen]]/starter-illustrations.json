@@ -411,7 +411,6 @@
   "RW266:넓은 저장공간": {"src":"/v2-content/rw-device-upgrade-space.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"안 지워도 되는 파일의 자리가 늘어나는 모습을 본 예시 · 편집부 도식","illustration":true},
   "RW266:좋은 화면": {"src":"/v2-content/rw-device-upgrade-view.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"작업 공간과 글자 크기가 실제 읽기에 어떻게 보이는지 비교하는 예시 · 편집부 도식","illustration":true},
   "RW389:문·창문 위치": {"src":"/v2-content/rw-home-layout-389-openings.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"작은 방에서 문이 열리는 범위와 창문 위치를 먼저 표시한 가상 평면 · 편집부 도식","illustration":true},
-  "RW389:침대 위치": {"src":"/v2-content/rw-home-layout-389-bed.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"벽에 붙인 침대와 문에서 침대 옆으로 가는 가상 동선 · 편집부 도식","illustration":true},
   "RW389:책상 위치": {"src":"/v2-content/rw-home-layout-389-desk.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"창 옆 책상과 의자를 뒤로 뺄 자리를 구분한 가상 평면 · 편집부 도식","illustration":true},
   "RW389:수납 가구": {"src":"/v2-content/rw-home-layout-389-storage.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"문을 열거나 서랍을 빼야 하는 공간까지 그린 가상 평면 · 편집부 도식","illustration":true},
   "RW389:통로": {"src":"/v2-content/rw-home-layout-389-walk.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"침대와 책상 사이에서 사람이 걸을 길을 연결한 가상 평면 · 편집부 도식","illustration":true},

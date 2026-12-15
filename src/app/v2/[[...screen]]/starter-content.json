@@ -14929,7 +14929,10 @@
         "note": "책 주변"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/strategy_guideline_high_perf_lighting.pdf#page=50",
+      "https://www.yourhome.gov.au/energy/lighting"
+    ],
     "ai_assisted": true,
     "id": "RW394"
   },

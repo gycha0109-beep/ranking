@@ -542,3 +542,19 @@ test('packaging articles compare consistent units and keep example photo credits
     assert.equal(load('starter-illustrations')[key],undefined)
   }
 })
+
+test('room layout and bedside light use distinct explained photo angles without changing editorial order',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'),media=load('starter-media').items
+  for(const id of ['RW389','RW394']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  const ks=['RW389:침대 위치','RW394:침대 옆 조명','RW394:독서등']
+  assert.equal(new Set(ks.map(k=>media[k].src)).size,3)
+  assert.equal(media[ks[0]].source,media[ks[1]].source)
+  assert.notEqual(media[ks[1]].source,media[ks[2]].source)
+  for(const k of ks)assert.equal(load('starter-illustrations')[k],undefined)
+})
