@@ -12748,6 +12748,321 @@
       "caption": "닌텐도 게임큐브 본체 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "presentation": "contain"
+    },
+    "RW107:레벨 상승": {
+      "src": "/v2-content/rw-distance-107-level.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "플레이를 통해 경험치를 얻고 다음 레벨이 열리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW107:장비 수집": {
+      "src": "/v2-content/rw-distance-107-gear.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 다른 장비를 모아 장비창의 빈 칸을 채우는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW107:스킬 트리": {
+      "src": "/v2-content/rw-distance-107-skills.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "초기 스킬에서 서로 다른 두 갈래로 확장되는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW107:캐릭터 영입": {
+      "src": "/v2-content/rw-distance-107-recruit.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 다른 구성원을 영입해 파티 선택지가 넓어지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW107:기지 확장": {
+      "src": "/v2-content/rw-distance-107-base.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기존 시설 옆에 새 공간을 추가하며 기지를 확장하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW107:조작 실력 향상": {
+      "src": "/v2-content/rw-distance-107-practice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 이동 구간을 다시 시도하며 조작이 익숙해지는 모습 · 편집부 도식",
+      "illustration": true
+    },
+    "RW107:제작과 강화": {
+      "src": "/v2-content/rw-distance-107-craft.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모은 재료로 새 물건을 만들거나 기존 장비를 강화하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW113:도감": {
+      "src": "/v2-content/rw-distance-113-index.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "발견한 항목과 아직 만나지 못한 항목을 나눠 보여 주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW113:장비": {
+      "src": "/v2-content/rw-distance-113-gear.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수집한 장비를 용도와 보유 여부에 따라 나눠 살펴보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW113:캐릭터": {
+      "src": "/v2-content/rw-distance-113-party.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "각자 생김새와 역할이 다른 캐릭터를 명단에서 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW113:칭호": {
+      "src": "/v2-content/rw-distance-113-title.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "행동 조건을 채운 뒤 이전과 다른 칭호를 기록하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW113:숨겨진 이야기": {
+      "src": "/v2-content/rw-distance-113-lore.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "곳곳에서 얻은 단서가 숨겨진 이야기에 이어지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW113:외형 스킨": {
+      "src": "/v2-content/rw-distance-113-skin.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 아이템에서 모은 외형 스킨을 바꾸는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW113:가구와 장식": {
+      "src": "/v2-content/rw-distance-113-decor.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가구와 장식을 모아 기존 공간을 다르게 배치하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW121:새 장비": {
+      "src": "/v2-content/rw-distance-121-gear.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "얻은 장비로 다음 플레이의 방식이 달라지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW121:새 지역": {
+      "src": "/v2-content/rw-distance-121-route.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잠겨 있던 길이 열려 이전에 갈 수 없던 지역으로 이어지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW121:캐릭터 성장": {
+      "src": "/v2-content/rw-distance-121-growth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "성장 이후 이전에는 고를 수 없던 선택지가 열리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW121:새 이야기": {
+      "src": "/v2-content/rw-distance-121-story.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이전 사건을 마친 뒤 새 이야기 장을 여는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW121:수집품": {
+      "src": "/v2-content/rw-distance-121-collect.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모은 수집품이 목록 한쪽을 새로 채우는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW121:외형 아이템": {
+      "src": "/v2-content/rw-distance-121-style.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원래 모습에 새로운 외형 아이템을 적용하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW121:성취 칭호": {
+      "src": "/v2-content/rw-distance-121-badge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기억할 만한 성취를 칭호로 보여 주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW123:상인": {
+      "src": "/v2-content/rw-distance-123-trader.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "아이템 구매와 판매 선택을 보여 주는 상인 화면의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW123:동료": {
+      "src": "/v2-content/rw-distance-123-friend.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대화 뒤 파티에 합류할 수 있는 동료를 보여 주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW123:대장장이": {
+      "src": "/v2-content/rw-distance-123-smith.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "장비를 만들거나 수리하는 대장장이와 대화하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW123:여관 주인": {
+      "src": "/v2-content/rw-distance-123-inn.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여관에서 쉬는 선택과 숙박 조건을 알려 주는 인물의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW123:안내자": {
+      "src": "/v2-content/rw-distance-123-guide.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음 방문한 장소에서 목적지와 시작 방법을 안내하는 역할 · 편집부 도식",
+      "illustration": true
+    },
+    "RW123:퀘스트 제공자": {
+      "src": "/v2-content/rw-distance-123-quest.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "해야 할 일과 완료 뒤 돌아올 곳을 알려 주는 의뢰 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW123:유머 담당": {
+      "src": "/v2-content/rw-distance-123-fun.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "진행 방법이 아닌 농담으로 분위기를 바꾸는 대화 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW118:말 타기": {
+      "src": "/v2-content/rw-distance-118-horse.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "말을 타고 지면을 따라 이동하는 가상 장면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW118:글라이더": {
+      "src": "/v2-content/rw-distance-118-glide.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 높은 지점에서 낮은 곳으로 활공하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW118:순간이동": {
+      "src": "/v2-content/rw-distance-118-jump.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "지도에서 출발지와 목적지 사이의 경로를 건너뛰는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW118:우주선": {
+      "src": "/v2-content/rw-distance-118-space.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "우주선을 이용해 멀리 이동하는 게임 상황의 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW118:보트": {
+      "src": "/v2-content/rw-distance-118-boat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보트를 이용해 물 위를 이동하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW118:기차": {
+      "src": "/v2-content/rw-distance-118-train.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정해진 길을 따라 이어지는 기차 이동의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW118:자동차": {
+      "src": "/v2-content/rw-distance-118-car.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도로 위에서 갈림길을 골라 이동하는 자동차 장면의 예 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
