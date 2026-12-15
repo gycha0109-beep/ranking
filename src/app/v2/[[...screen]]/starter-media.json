@@ -10763,6 +10763,70 @@
       "artist": "The Metropolitan Museum of Art",
       "caption": "18~19세기 조선의 백자 그릇. 당대 식생활을 살필 수 있는 유물이며 아침 식단의 기록은 아님 · 크기 조정",
       "presentation": "contain"
+    },
+    "RW222:초밥": {
+      "src": "/v2-content/rw-v2-wake-1b38c252d34d0eff.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tuna_nigiri_on_a_plate,_Kanazawa.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "NevinThompson",
+      "caption": "접시에 담은 참치 쥠초밥의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW222:구이": {
+      "src": "/v2-content/rw-v2-wake-ac8dedb728095787.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Grilled_steak_on_black_slate_with_herbs_ready_for_serving.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Shixart1985",
+      "caption": "고기를 구워 내는 구이 메뉴의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW222:중식": {
+      "src": "/v2-content/rw-v2-wake-c1ed8fa09104faeb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Homemade_Mapo_doufu.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Rezwalker",
+      "caption": "중식의 한 예인 마파두부 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW222:디저트": {
+      "src": "/v2-content/rw-v2-wake-d9023356d302ca36.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dessert_Tiramisu.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Javier Lastras",
+      "caption": "크림과 코코아가 보이는 티라미수 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW222:샐러드": {
+      "src": "/v2-content/rw-v2-wake-a3d31d2fde6fb9f6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Composed_salad.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Jim Heaphy (Cullen328)",
+      "caption": "시금치와 토마토 등 채소를 담은 샐러드의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW222:빵": {
+      "src": "/v2-content/rw-v2-wake-a896fce76934b9b9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Croissant,_whole.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "SKopp",
+      "caption": "겉에서 얇은 결이 보이는 크루아상. 뷔페 빵 코너에 나올 수 있는 빵의 한 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW208:bhc": {
+      "src": "/v2-content/rw-v2-wake-8ca65e9b01075529.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yangnyeom_ban,_huraideu_ban_bhcChicken.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jirangmoon",
+      "caption": "bhc 브랜드의 양념과 후라이드 반반 치킨 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW208:교촌치킨": {
+      "src": "/v2-content/rw-v2-wake-b38bc326e83c999e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyochon_Honey_Combo_Chicken_20200717_004.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mobius6",
+      "caption": "교촌치킨 허니콤보 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
