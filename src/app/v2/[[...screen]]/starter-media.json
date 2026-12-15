@@ -5044,6 +5044,177 @@
       "artist": "랭킹위키 편집부",
       "caption": "1 EiB는 1,152,921,504,606,846,976바이트이고, 1 EB는 1,000,000,000,000,000,000바이트임을 비교한 도식 · 편집부 도식",
       "illustration": true
+    },
+    "RW281:중복과 불필요 파일 분리": {
+      "src": "/v2-content/rw-file-home-duplicates.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "중복 후보를 먼저 확인용 폴더로 옮기고 원본은 바로 삭제하지 않는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW281:목적별 폴더": {
+      "src": "/v2-content/rw-file-home-purpose.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문서와 사진처럼 나중에 찾는 목적에 맞춰 폴더를 나누는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW281:일관된 이름": {
+      "src": "/v2-content/rw-file-home-name.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "막연한 새 파일 대신 업무명과 버전을 파일 이름으로 붙이는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW281:날짜 표기": {
+      "src": "/v2-content/rw-file-home-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 연도-월-일 순서로 붙여 이름순 정렬에서 날짜 흐름이 보이는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW281:보관용 폴더": {
+      "src": "/v2-content/rw-file-home-archive.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "끝난 일의 결과를 진행 중인 파일과 분리하여 보관하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW281:백업": {
+      "src": "/v2-content/rw-file-home-backup.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정리 전 원본과 같은 내용의 복사본을 별도 위치에서 열어 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW283:사이트 이름": {
+      "src": "/v2-content/rw-file-home-home-identity.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 포트폴리오에서 누구의 사이트인지 보여주는 이름 영역를 강조한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW283:짧은 소개": {
+      "src": "/v2-content/rw-file-home-home-intro.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 포트폴리오에서 무슨 일을 하는지 알려주는 한 줄를 강조한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW283:주요 작업": {
+      "src": "/v2-content/rw-file-home-home-projects.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음 들어온 사람에게 먼저 보여줄 대표 작업 카드 두 개를 강조한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW283:탐색 메뉴": {
+      "src": "/v2-content/rw-file-home-home-nav.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "홈과 작업 목록, 연락 페이지로 이동할 수 있는 메뉴를 강조한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW283:연락 방법": {
+      "src": "/v2-content/rw-file-home-home-contact.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "방문자가 작업 문의 경로를 찾을 수 있도록 표시한 연락 버튼를 강조한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW275:TXT": {
+      "src": "/v2-content/rw-file-home-format-txt.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "장식 없이 줄바꿈과 글자만 저장하는 텍스트 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW275:Markdown": {
+      "src": "/v2-content/rw-file-home-format-markdown.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원본의 제목 및 목록 기호가 화면에서 구조로 해석되는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW275:DOCX": {
+      "src": "/v2-content/rw-file-home-format-docx.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "글자 스타일과 표를 편집할 수 있는 워드 문서 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW275:ODT": {
+      "src": "/v2-content/rw-file-home-format-odt.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "열어서 편집할 수 있는 오픈도큐먼트 문서 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW275:PDF": {
+      "src": "/v2-content/rw-file-home-format-pdf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "받는 사람도 같은 쪽 배치를 보는 최종 문서 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:iPhone 16 Plus": {
+      "src": "/v2-content/rw-iphone16-637018e1c50d4d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_of_iPhone_16_Plus.jpg",
+      "artist": "Kyu3a",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "매장 전시용 아이폰 16 플러스 핑크 모델의 뒷면 · 크기 조정",
+      "presentation": "contain"
+    },
+    "전자기기:iPhone 16 Pro Max": {
+      "src": "/v2-content/rw-iphone16-43e43b65ab45f8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg",
+      "artist": "メイド理世",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "매장 전시용 아이폰 16 프로 맥스의 뒷면 · 크기 조정",
+      "presentation": "contain"
+    },
+    "전자기기:iPhone 16": {
+      "src": "/v2-content/rw-iphone16-d17b356c4040e7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_of_iPhone_16_-_2.jpg",
+      "artist": "Kyu3a",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "아이폰 16 기본형의 뒷면 · 크기 조정",
+      "presentation": "contain"
     }
   },
   "context": {}
