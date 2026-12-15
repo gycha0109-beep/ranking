@@ -12541,6 +12541,213 @@
       "artist": "국립민속박물관 민속아카이브 (문덕관 기증)",
       "caption": "2002년 월드컵 한국과 스페인의 8강전 중 촬영한 광주월드컵경기장 전경 · 크기 조정",
       "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do"
+    },
+    "RW104:패밀리 컴퓨터": {
+      "src": "/v2-content/rw-v2-wake-2878c7c05da82e8b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "일본에서 출시된 패밀리 컴퓨터 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW104:슈퍼 패미컴": {
+      "src": "/v2-content/rw-v2-wake-8d06921234bdc51c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Console-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "일본판 슈퍼 패미컴 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW104:닌텐도 64": {
+      "src": "/v2-content/rw-v2-wake-2f2114600d9528d9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-64-Console-FL.png",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 64 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW104:게임큐브": {
+      "src": "/v2-content/rw-v2-wake-c7ce1b18a1281055.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-GameCube-Console-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 게임큐브 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW104:Wii": {
+      "src": "/v2-content/rw-v2-wake-34d629279debeef8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wii-console.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 Wii 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW104:Wii U": {
+      "src": "/v2-content/rw-v2-wake-8fbda850edf463a8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wii_U_Console_and_Gamepad.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Takimata",
+      "caption": "Wii U 본체와 화면이 달린 게임패드 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "presentation": "contain"
+    },
+    "RW104:Nintendo Switch": {
+      "src": "/v2-content/rw-v2-wake-955026f2e64d40e2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "파란색과 빨간색 조이콘을 본체 양옆에 끼운 닌텐도 스위치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW104:Nintendo Switch 2": {
+      "src": "/v2-content/rw-v2-wake-71cbabcc7691cd96.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_%E2%80%93_Tischmodus_20250606.png",
+      "license": "CC BY 4.0",
+      "artist": "PantheraLeo1359531",
+      "caption": "받침대를 세워 테이블 모드에 둔 닌텐도 스위치 2 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW109:Nintendo DS": {
+      "src": "/v2-content/rw-v2-wake-6ab1d1522b126419.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "초기 닌텐도 DS 본체. 비교 숫자는 판매량 집계 기준을 따름 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW109:Game Boy": {
+      "src": "/v2-content/rw-v2-wake-eafb82f571078a29.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Game-Boy-Original.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "게임보이 초기 모델. 판매량에는 기사에 명시된 기기군을 집계 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW109:Game Boy Advance": {
+      "src": "/v2-content/rw-v2-wake-78f299f085126388.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Black-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "게임보이 어드밴스 초기 모델 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW109:Nintendo 3DS": {
+      "src": "/v2-content/rw-v2-wake-a6378f112c34a549.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-3DS-AquaOpen.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 3DS 초기 모델의 열린 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW111:Nintendo DS": {
+      "src": "/v2-content/rw-v2-wake-6ab1d1522b126419.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "초기 닌텐도 DS 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW111:Game Boy": {
+      "src": "/v2-content/rw-v2-wake-eafb82f571078a29.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Game-Boy-Original.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "게임보이 초기 모델 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW111:Game Boy Advance": {
+      "src": "/v2-content/rw-v2-wake-78f299f085126388.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Black-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "게임보이 어드밴스 초기 모델 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW111:Nintendo 3DS": {
+      "src": "/v2-content/rw-v2-wake-a6378f112c34a549.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-3DS-AquaOpen.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 3DS 초기 모델의 열린 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW110:Nintendo Switch": {
+      "src": "/v2-content/rw-v2-wake-955026f2e64d40e2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "파란색과 빨간색 조이콘을 본체 양옆에 끼운 닌텐도 스위치 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW110:Wii": {
+      "src": "/v2-content/rw-v2-wake-34d629279debeef8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wii-console.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 Wii 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW110:패밀리 컴퓨터/NES": {
+      "src": "/v2-content/rw-v2-wake-2878c7c05da82e8b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "판매량 집계에 포함되는 일본판 패밀리 컴퓨터 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW110:슈퍼 패미컴/SNES": {
+      "src": "/v2-content/rw-v2-wake-8d06921234bdc51c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Console-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "판매량 집계에 포함되는 일본판 슈퍼 패미컴 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW110:Nintendo 64": {
+      "src": "/v2-content/rw-v2-wake-2f2114600d9528d9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-64-Console-FL.png",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 64 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW110:Nintendo Switch 2": {
+      "src": "/v2-content/rw-v2-wake-71cbabcc7691cd96.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_%E2%80%93_Tischmodus_20250606.png",
+      "license": "CC BY 4.0",
+      "artist": "PantheraLeo1359531",
+      "caption": "받침대를 세워 테이블 모드에 둔 닌텐도 스위치 2 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW110:GameCube": {
+      "src": "/v2-content/rw-v2-wake-c7ce1b18a1281055.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nintendo-GameCube-Console-FL.jpg",
+      "license": "Public domain",
+      "artist": "Evan-Amos",
+      "caption": "닌텐도 게임큐브 본체 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
     }
   },
   "context": {}
