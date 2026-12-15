@@ -134,3 +134,20 @@ test('cookware picks show six credited examples and reuse the matching storage p
   assert.deepEqual(same,photos[5])
   assert.notEqual(resolveStarterAsset(media,entry.category,'밀폐용기','RW325')?.asset?.src,same.src)
 })
+
+test('time travel film picks distinguish a film location or event from a film frame',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const media=combineStarterMedia(load('starter-media'),load('starter-illustrations'))
+  const original=load('starter-details')['영화']
+  const specific=load('starter-article-details').RW018
+  const row=load('starter-content').find(x=>x.id==='RW018')
+  for(const entry of row.items){
+    const label=entry.label, found=resolveStarterAsset(media,row.category,label,row.id)
+    assert.deepEqual(specific[label].meta.slice(0,3),original[label].meta)
+    if(label==='프라이머'){assert.equal(found.asset.illustration,true);continue}
+    assert.equal(found.key,'RW018:'+label)
+    assert.ok(!found.asset.illustration&&found.asset.artist&&found.asset.license&&found.asset.licenseUrl)
+    assert.match(found.asset.caption,/영화 장면 아님|촬영지 사진/)
+  }
+})

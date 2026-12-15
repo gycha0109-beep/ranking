@@ -634,10 +634,10 @@
   {
     "category": "영화",
     "type": "편집",
-    "title": "시간 여행 영화의 서로 다른 이야기 방식",
+    "title": "과거를 바꾸거나 같은 날을 반복하거나: 시간 여행 영화 5편",
     "criteria": "단순한 시간 이동에서 반복과 복잡한 인과관계로 확장",
     "scope": "선정 영화 5편",
-    "body": "시간을 소재로 삼는 방식에 따른 편집 추천입니다.",
+    "body": "같은 시간 여행이라도 어떤 영화에선 어제의 선택이 내일을 바꾸고, 어떤 영화에선 주인공만 어제를 기억합니다. 과거에 한 번 도착하는 모험부터 반복과 여러 시간선이 겹치는 이야기까지, 결말을 밝히지 않고 비교했습니다.",
     "items": [
       {
         "label": "백 투 더 퓨처",
@@ -660,7 +660,15 @@
         "note": "복잡한 시간 구조"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.universalpicturesathome.com/movies/back-to-the-future",
+      "https://www.sonypictures.com/movies/groundhogday",
+      "https://www.universalpicturesathome.com/movies/about-time",
+      "https://www.warnerbros.com/movies/edge-tomorrow",
+      "https://visitfilms.com/primer",
+      "https://www.woodstockil.gov/Calendar.aspx?EID=1611",
+      "https://cfylm.co.uk/event/about-time-millennium-house-pensilva/"
+    ],
     "ai_assisted": true,
     "id": "RW018"
   },
