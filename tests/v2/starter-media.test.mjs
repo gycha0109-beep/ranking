@@ -613,3 +613,15 @@ test('reader, camera and display guides compare different uses of the same mobil
   }
   assert.equal(new Set(['RW255','RW263','RW265'].map(id=>detail[id]['스마트폰'].description)).size,3)
 })
+
+test('noodles, pizza sides and buffets explain different reasons to choose the same dish',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW215','편집'],['RW219','참여'],['RW222','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.equal(new Set(['RW215','RW219','RW222'].map(id=>detail[id]['파스타'].description)).size,3)
+})
