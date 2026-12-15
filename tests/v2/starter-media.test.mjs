@@ -461,3 +461,16 @@ test('anime worlds and first watches use distinct rationales and ranking modes',
   }
   for(const label of ['장송의 프리렌','강철의 연금술사 BROTHERHOOD'])assert.notEqual(detail.RW127[label].description,detail.RW133[label].description)
 })
+
+test('commute listening and crowd singing are distinct, unranked music discussions',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW062','RW069']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=row.items.length)
+  }
+  for(const label of ['윤하 - 사건의 지평선','DAY6 - 한 페이지가 될 수 있게'])assert.notEqual(detail.RW062[label].description,detail.RW069[label].description)
+})
