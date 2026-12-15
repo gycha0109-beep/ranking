@@ -14284,6 +14284,321 @@
       "artist": "랭킹위키 편집부",
       "caption": "이야기 흐름과 다른 반응을 보여 주면서 웃음을 만드는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW073:바이올린": {
+      "src": "/v2-content/rw-v2-wake-414778bb378c8917.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rautmann_Violin_Front.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Matteo",
+      "caption": "라우트만이 제작한 바이올린의 앞면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW073:비올라": {
+      "src": "/v2-content/rw-v2-wake-a7f01a4879ca0276.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Viola_(AM_1998.60.62-1).jpg",
+      "license": "CC BY 4.0",
+      "artist": "촬영자 미상 / Auckland War Memorial Museum (1998.60.62)",
+      "caption": "오클랜드 전쟁기념박물관이 소장한 비올라 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW073:첼로": {
+      "src": "/v2-content/rw-v2-wake-93858550ba308884.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cello_front_side.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Georg Feitscher",
+      "caption": "첼로의 정면. 몸통과 아래의 엔드핀이 보이는 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "presentation": "contain"
+    },
+    "RW073:더블베이스": {
+      "src": "/v2-content/rw-v2-wake-7b0b8928fbb52ea0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Double_Bass_MET_231788.jpg",
+      "license": "CC0",
+      "artist": "Johann Ulrich Eberle (제작) / The Metropolitan Museum of Art",
+      "caption": "메트로폴리탄미술관 악기 소장의 더블베이스 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW079:일렉트릭 기타": {
+      "src": "/v2-content/rw-v2-wake-8a543d082c12e7c4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fender_strat.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Joachim Hensel-Losch",
+      "caption": "일렉트릭 기타의 예인 펜더 스트라토캐스터 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "presentation": "contain"
+    },
+    "RW079:베이스 기타": {
+      "src": "/v2-content/rw-v2-wake-b31facfe72c3f2ae.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bass_guitar_(instrument).jpg",
+      "license": "CC0",
+      "artist": "Ziongarage",
+      "caption": "밴드에서 사용하는 전기 베이스 기타의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW079:드럼": {
+      "src": "/v2-content/rw-v2-wake-0eb19f67756d7a53.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Drumskit.jpg",
+      "license": "Public domain",
+      "artist": "Poecus",
+      "caption": "드럼과 심벌을 한 사람이 연주할 수 있게 배치한 드럼 세트 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW079:키보드": {
+      "src": "/v2-content/rw-v2-wake-e5ab675ac04c1603.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_P150_stage_piano.jpg",
+      "license": "CC BY 2.0",
+      "artist": "mmilin32",
+      "caption": "무대 연주용 디지털 키보드의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW079:어쿠스틱 기타": {
+      "src": "/v2-content/rw-v2-wake-70bb0e215e4566bb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Steel-string-acoustic-guitar.JPG",
+      "license": "CC BY-SA 4.0",
+      "artist": "Trude Bergheim Mikkelsen",
+      "caption": "철현 어쿠스틱 기타의 몸통과 줄 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW079:색소폰": {
+      "src": "/v2-content/rw-v2-wake-2441b4cbc5473fb7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_YTS-23_TenorSaxophone.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Nabokov at English Wikipedia",
+      "caption": "색소폰 중 테너 색소폰의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "presentation": "contain"
+    },
+    "RW067:Bill Evans - Waltz for Debby": {
+      "src": "/v2-content/rw-v2-wake-b5a55921147d8378.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bill_Evans_(1961_publicity_photo_by_Steve_Schapiro).jpg",
+      "license": "Public domain",
+      "artist": "Steve Schapiro",
+      "caption": "1961년에 촬영된 재즈 피아니스트 빌 에번스. 해당 곡 녹음 장면은 아님 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW067:Dave Brubeck Quartet - Take Five": {
+      "src": "/v2-content/rw-v2-wake-bebcd909ae144702.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dave_Brubeck_Quartet_1962.jpg",
+      "license": "Public domain",
+      "artist": "Associated Booking Corporation (management)",
+      "caption": "1962년 데이브 브루벡 콰르텟. 해당 곡 연주 장면은 아님 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW067:Miles Davis - So What": {
+      "src": "/v2-content/rw-v2-wake-ca3b41f69eaf8ff1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Miles-Davis-1964-Helsinki.jpg",
+      "license": "Public domain",
+      "artist": "Reijo Koskinen / Lehtikuva",
+      "caption": "1964년 헬싱키 공연에서 트럼펫을 든 마일스 데이비스. 해당 곡 녹음 장면은 아님 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW067:John Coltrane - Naima": {
+      "src": "/v2-content/rw-v2-wake-f984153f805aa7a5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Coltrane_playing_sax.jpg",
+      "license": "Public domain",
+      "artist": "Distributed by Impulse! Records",
+      "caption": "색소폰을 연주하는 존 콜트레인. 해당 곡 연주 장면은 아님 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW067:Duke Ellington - Take the A Train": {
+      "src": "/v2-content/rw-v2-wake-4200febbeb76d41e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jazz_musician_Duke_Ellington.JPEG",
+      "license": "Public domain",
+      "artist": "촬영자 미상 / Fitzsimons Army Medical Center",
+      "caption": "듀크 엘링턴의 기록 사진. 해당 곡 연주 장면은 아님 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW071:보컬 음색": {
+      "src": "/v2-content/rw-distance-071-voice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 음 높이에서도 보컬의 소리 인상이 다르게 느껴지는 경우 · 편집부 도식",
+      "illustration": true
+    },
+    "RW071:멜로디": {
+      "src": "/v2-content/rw-distance-071-melody.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "음이 높은 곳과 낮은 곳으로 이어지는 흐름을 나타낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW071:가사": {
+      "src": "/v2-content/rw-distance-071-lyrics.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가사가 어떤 말을 담고 음악에 어떻게 붙는지 나눠 듣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW071:베이스": {
+      "src": "/v2-content/rw-distance-071-bass.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다른 소리보다 낮은 음으로 곡의 진행을 받치는 베이스 흐름의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW071:드럼": {
+      "src": "/v2-content/rw-distance-071-drum.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "드럼이 반복해서 만드는 박과 강하게 치는 곳의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW071:화음": {
+      "src": "/v2-content/rw-distance-071-chord.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 다른 높이의 음이 동시에 나는 화음을 그림으로 나타낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW071:악기 편곡": {
+      "src": "/v2-content/rw-distance-071-mix.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "곡에 다른 악기가 어떤 비중으로 배치되는지 살펴보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW076:앨범 처음부터 끝까지": {
+      "src": "/v2-content/rw-distance-076-order.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앨범에 실린 순서대로 첫 곡부터 마지막 곡까지 듣는 방식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW076:좋아하는 곡 반복": {
+      "src": "/v2-content/rw-distance-076-repeat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "즐겨 듣는 한 곡을 되풀이해서 들으며 다른 악기 소리를 알아차리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW076:랜덤 재생": {
+      "src": "/v2-content/rw-distance-076-random.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 곡들을 앨범에 실린 순서와 다르게 섞어 듣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW076:라이브 버전": {
+      "src": "/v2-content/rw-distance-076-live.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 곡을 현장에서의 소리와 연주가 담긴 버전으로 듣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW076:가사 읽으며 감상": {
+      "src": "/v2-content/rw-distance-076-words.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가사를 따라 읽으면서 소리와 말이 어떻게 연결되는지 살피는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW076:악기별 집중 감상": {
+      "src": "/v2-content/rw-distance-076-tracks.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 곡에서 한번은 베이스, 다른 때는 드럼에 귀를 기울이는 감상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW081:음향": {
+      "src": "/v2-content/rw-distance-081-sound.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 공연장에서 보컬과 악기 소리가 서로 가리지 않는지 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW081:곡 구성": {
+      "src": "/v2-content/rw-distance-081-set.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공연에서 초반부터 마지막까지 곡의 변화가 이어지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW081:무대 연출": {
+      "src": "/v2-content/rw-distance-081-stage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "무대 위 빛이 음악에 맞춰 달라지는 모습의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW081:관객 분위기": {
+      "src": "/v2-content/rw-distance-081-crowd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "객석에서 반응이 이어져 공연의 느낌이 달라지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW081:시야": {
+      "src": "/v2-content/rw-distance-081-view.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 다른 자리에 앉았을 때 무대가 보이는 방향의 차이를 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW081:가수와의 소통": {
+      "src": "/v2-content/rw-distance-081-talk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가수가 말을 하고 객석 반응을 받아 다음 이야기로 이어가는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW081:공연 시간": {
+      "src": "/v2-content/rw-distance-081-length.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공연 시간과 중간 휴식, 종료 뒤 일정을 따로 확인하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
