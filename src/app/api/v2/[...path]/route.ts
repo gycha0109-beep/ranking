@@ -96,10 +96,13 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
-    if (path[0] === 'starter' && path.length <= 2) {
+    if (path[0] === 'starter') {
       if (process.env.RW_V2_STARTER_PREVIEW !== '1' || process.env.RW_V2_STARTER_DB_READS !== '1')
         throw new HttpError(404, 'NOT_FOUND')
+      if (path.length === 3 && path[1] === 'origin') return { name:'v2_starter_post_origin', args:{ p_post:uuid(path[2]) }, publicRead:true }
+      if (path.length === 3 && path[2] === 'posts') return { name:'v2_starter_reader_posts', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }
       if (path.length === 2) return { name:'v2_starter_get', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }
+      if (path.length !== 1) throw new HttpError(404, 'NOT_FOUND')
       const query=new URL(request.url).searchParams
       return { name:'v2_starter_search', args:{
         p_query:text(query.get('q')??'',200),
@@ -227,7 +230,12 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
   }
   if (method === 'POST' && path.length === 1 && path[0] === 'posts') {
     const b = await jsonBody(request)
-    return { name: 'v2_create_post', args: { p_slug: text(b.slug, 80, SLUG), p_request_key: requestKey(request), p_fork_version: null }, created: true }
+    const args={p_slug:text(b.slug,80,SLUG),p_request_key:requestKey(request)}
+    if(b.starter_id!==undefined){
+      if(process.env.RW_V2_STARTER_PREVIEW!=='1'||process.env.RW_V2_STARTER_DB_READS!=='1')throw new HttpError(404,'NOT_FOUND')
+      return {name:'v2_starter_create_post',args:{...args,p_id:text(b.starter_id,5,/^rw[0-9]{3}$/i)},created:true}
+    }
+    return {name:'v2_create_post',args:{...args,p_fork_version:null},created:true}
   }
   if (path[0] === 'posts' && path.length === 3) {
     const post = uuid(path[1])

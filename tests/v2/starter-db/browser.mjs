@@ -7,12 +7,22 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {PGlite} from '@electric-sql/pglite'
-import {seedStarterTransaction} from '../../../scripts/v2-starter-catalog-seed.mjs'
+import {readStarterSeed,seedStarterTransaction} from '../../../scripts/v2-starter-catalog-seed.mjs'
 
 const browser=process.env.RW_STARTER_CHROMIUM
 assert(browser&&existsSync(browser),'Set RW_STARTER_CHROMIUM to the path of a local Chromium executable')
 const root=fileURLToPath(new URL('../../../',import.meta.url))
-const migration=new URL('../../../supabase/migrations/20261215081343_v2_starter_catalog.sql',import.meta.url)
+const migrations=['20261212143538_v2_personal_ranking_storage','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources']
+const sourceArticle=readStarterSeed().find(row=>row.type==='참여')
+const sourcePath=sourceArticle.id.toLowerCase()
+const testAuthor='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+const testModerator='cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+let publicPost,pendingPost
+const fixtureActor=(actor,fn)=>db.transaction(async tx=>{
+ await tx.exec('SET LOCAL ROLE authenticated')
+ await tx.query("SELECT set_config('request.jwt.claim.sub',$1,true)",[actor])
+ return fn(tx)
+})
 const db=new PGlite()
 const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms))
 const timeout=(promise,ms)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(Error('timed out')),ms).unref())])
@@ -27,18 +37,39 @@ const query=async(endpoint,args)=>db.transaction(async tx=>{
  await tx.exec('SET LOCAL ROLE anon')
  const result=endpoint==='v2_starter_get'
   ?await tx.query('SELECT public.v2_starter_get($1) AS value',[args.p_id])
+  :endpoint==='v2_starter_reader_posts'
+  ?await tx.query('SELECT public.v2_starter_reader_posts($1) AS value',[args.p_id])
+  :endpoint==='v2_starter_post_origin'
+  ?await tx.query('SELECT public.v2_starter_post_origin($1) AS value',[args.p_post])
   :await tx.query('SELECT public.v2_starter_search($1,$2,$3,$4,$5) AS value',
    [args.p_query,args.p_category,args.p_kind,args.p_offset,args.p_limit])
  return result.rows[0]?.value??null
 })
-const rpcNames=new Set(['v2_starter_search','v2_starter_get'])
+const rpcNames=new Set(['v2_starter_search','v2_starter_get','v2_starter_reader_posts','v2_starter_post_origin'])
 const hits=[]
 try{
- await db.exec('CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN;')
- await db.exec(readFileSync(migration,'utf8'))
+ await db.exec(readFileSync(new URL('../storage_fixture.sql',import.meta.url),'utf8'))
+ for(const migration of migrations) await db.exec(readFileSync(new URL('../../../supabase/migrations/'+migration+'.sql',import.meta.url),'utf8'))
  await db.transaction(seedStarterTransaction)
  await db.exec("UPDATE v2_starter.read_gate SET enabled=true; UPDATE v2_starter.documents SET title='격리시험 전용 표식' WHERE id='RW001'")
- // Loopback adapter emulates only the two read RPC transports. Both invoke the
+ await db.exec('UPDATE private.v2_feature_gate SET enabled=true')
+ const versions=await fixtureActor(testAuthor,async tx=>{
+  await tx.query("SELECT public.v2_set_author_handle('author-a')")
+  const result=[]
+  for(const slug of ['published-demo','pending-demo']){
+   const post=(await tx.query('SELECT public.v2_starter_create_post($1,$2,$2) AS value',[sourceArticle.id,slug])).rows[0].value
+   const rev=(await tx.query("SELECT public.v2_save_draft($1,0,$2,'Fixture criteria','','ko-KR','public',$3) AS value",[post,slug,JSON.stringify([
+    {item_id:'11111111-1111-4111-8111-111111111111',label:'Game A'},
+    {item_id:'22222222-2222-4222-8222-222222222222',label:'Game B'},
+   ])])).rows[0].value
+   const published=(await tx.query('SELECT public.v2_publish_post($1,$2) AS value',[post,rev])).rows[0].value
+   result.push({post,version:published.version_id})
+  }
+  return result
+ })
+ ;[publicPost,pendingPost]=versions.map(x=>x.post)
+ await fixtureActor(testModerator,tx=>tx.query('SELECT public.v2_review_publication($1,true)',[versions[0].version]))
+ // Loopback adapter emulates only the starter read RPC transports. They invoke the
  // actual migration and RLS in PostgreSQL; there is no remote Supabase connection.
  server=http(async(req,res)=>{
   res.setHeader('content-type','application/json')
@@ -104,8 +135,17 @@ try{
   await until("location.pathname.endsWith('/rw001')&&document.querySelector('.rw-content-detail h1')?.textContent==='격리시험 전용 표식'&&document.querySelectorAll('.rw-rank-card').length===6")
   await until("document.querySelectorAll('.rw-rank-card .rw-media-credit a').length>=6")
   assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px horizontal overflow')
-  console.log(width+'px: search → detail → database image credits')
+  await cdp('Page.navigate',{url:base+'/v2/starter/'+sourcePath})
+  const list='[aria-label="이 글에서 출발한 개인 랭킹"]'
+  const section='document.querySelector('+JSON.stringify(list)+')'
+  await until(section+'?.querySelector(\'a[href="/v2/post/author-a/published-demo"]\')?.textContent==="published-demo"')
+  assert(!(await js(section+'?.textContent.includes("pending-demo")')),width+'px pending post leaked')
+  assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px article horizontal overflow')
+  console.log(width+'px: search → detail → database image credits and reviewed reader list')
  }
+ const origin=await (await fetch(base+'/api/v2/starter/origin/'+publicPost)).json()
+ assert.equal(origin.data.id,sourceArticle.id)
+ assert.equal((await (await fetch(base+'/api/v2/starter/origin/'+pendingPost)).json()).data,null)
  let denied=await fetch(base+'/api/v2/starter/bad')
  assert.equal(denied.status,422)
  denied=await fetch(base+'/api/v2/starter?limit=31')

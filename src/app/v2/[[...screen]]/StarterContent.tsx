@@ -71,6 +71,7 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
  </div></section>})}</div>
  {!!(sources.length||references.length)&&<section className="panel rw-source-panel"><h3>자료 출처</h3>{sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">원자료 {i+1} · {new URL(url).hostname} <ArrowUpRight size={14}/></a>)}{!!references.length&&<div aria-label="공식 작품 자료">{references.map(({name,url,publisher})=><a key={name} href={url} target="_blank" rel="noreferrer">{name} · {publisher} <ArrowUpRight size={14}/></a>)}</div>}</section>}
  <p className="rw-ranking-note">{x.type==='참여'?'현재 시민 통합 순위가 없는 참여 주제입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
+ {fromDb&&x.type!=='객관'&&<StarterReaderPosts id={x.id}/>}
  <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{related(x).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
 }
 const PAGE=24
@@ -92,6 +93,17 @@ function useStarterRead<T>(url:string,delayMs=0) {
   return ()=>{window.clearTimeout(timer);controller.abort()}
  },[url,delayMs])
  return state?.url===url?state:null
+}
+
+type ReaderPost={id:string;title:string;handle:string;slug:string}
+function StarterReaderPosts({id}:{id:string}){
+ const rs=useStarterRead<ReaderPost[]>('/api/v2/starter/'+encodeURIComponent(id)+'/posts')
+ return <section className="panel" aria-label="이 글에서 출발한 개인 랭킹"><h2>이 글에서 출발한 개인 랭킹</h2>
+  <p className="muted">공개 승인된 글만 표시하며, 통합 순위 집계와는 별개입니다.</p>
+  {!rs?<p role="status">공개 글을 불러오는 중입니다.</p>:rs.failed?<p role="status">공개 글을 불러오지 못했습니다.</p>
+   :rs.value?.length?<ul>{rs.value.map(post=><li key={post.id}><Link className="textlink" href={'/v2/post/'+encodeURIComponent(post.handle)+'/'+encodeURIComponent(post.slug)}>{post.title}</Link> <small>@{post.handle}</small></li>)}</ul>
+   :<p>아직 공개된 개인 랭킹이 없습니다.</p>}
+ </section>
 }
 
 export function StarterCatalog({id,initialQuery='',fromDb=false}:{id?:string;initialQuery?:string;fromDb?:boolean}){

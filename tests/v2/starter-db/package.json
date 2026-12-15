@@ -2,7 +2,7 @@
   "name": "rankingwiki-v2-starter-db-test",
   "private": true,
   "scripts": {
-    "test": "node roundtrip.mjs && node catalog.mjs",
+    "test": "node roundtrip.mjs && node catalog.mjs && node post-sources.mjs",
     "test:browser": "node browser.mjs"
   },
   "devDependencies": {
