@@ -9144,6 +9144,265 @@
       "artist": "랭킹위키 편집부",
       "caption": "창가와 방 안 중심에서 따뜻함을 비교하는 가상 단면 · 편집부 도식",
       "illustration": true
+    },
+    "RW546:먹이": {
+      "src": "/v2-content/rw-v2-wake-ff8c3381e83f3a0e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_sea_otter_eating_a_green_crab.png",
+      "license": "Public domain",
+      "artist": "Lilian Carswell / U.S. Fish and Wildlife Service",
+      "caption": "바닷물에 누운 자세로 게를 먹는 해달 수컷 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW546:번식 생태": {
+      "src": "/v2-content/rw-v2-wake-28f36af0773d65a5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nesting_South_African_Penguin.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Melbornico",
+      "caption": "둥지에서 알을 품는 남아프리카펭귄 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "presentation": "contain"
+    },
+    "RW546:보전 활동": {
+      "src": "/v2-content/rw-v2-wake-916bd22196d60069.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Comber,_a_green_sea_turtle,_before_returning_to_the_wild_(30415690220).jpg",
+      "license": "Public domain",
+      "artist": "U.S. Fish and Wildlife Service, Pacific Southwest Region",
+      "caption": "구조 후 야생으로 돌아가기 전의 푸른바다거북 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW546:생애 과정": {
+      "src": "/v2-content/rw-v2-wake-62fe76ea2d6ebf51.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Monarch_butterfly_collage_(51241438195).jpg",
+      "license": "Public domain",
+      "artist": "Sam Stukel / U.S. Fish and Wildlife Service",
+      "caption": "제왕나비의 애벌레·번데기·성충을 함께 보여 주는 기록 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW546:서식지": {
+      "src": "/v2-content/rw-landscape-1fb61178a35cc011.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Brazilian_Amazon.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Neil Palmer/CIAT",
+      "caption": "동물의 원래 환경을 설명하는 자료로 활용할 수 있는 아마존 열대우림의 실제 모습 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW546:이동 방식": {
+      "src": "/v2-content/rw-v2-wake-e34e0d3d5ba15b74.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle_Swimming_in_the_Gal%C3%A1pagos.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "MasterfulNerd",
+      "caption": "앞지느러미를 뻗어 물속에서 헤엄치는 푸른바다거북 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW546:의사소통": {
+      "src": "/v2-content/rw-v2-wake-a84bd7d6f46afc23.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:European_Robin_singing.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Pavel Sirotkin",
+      "caption": "가지에서 소리를 내는 유럽울새의 실제 모습 (사진이며 녹음 아님) · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW216:치즈케이크": {
+      "src": "/v2-content/rw-v2-wake-4a91151f7cf523dd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Plain_New_York-style_cheesecake.JPG",
+      "license": "CC BY-SA 4.0",
+      "artist": "Dllu",
+      "caption": "별도 토핑 없이 구운 뉴욕식 치즈케이크 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW216:티라미수": {
+      "src": "/v2-content/rw-v2-wake-d9023356d302ca36.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dessert_Tiramisu.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Javier Lastras",
+      "caption": "크림과 코코아가 보이는 티라미수 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW216:크루아상": {
+      "src": "/v2-content/rw-v2-wake-a896fce76934b9b9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Croissant,_whole.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "SKopp",
+      "caption": "겉에서 얇은 결이 드러나는 크루아상 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW216:스콘": {
+      "src": "/v2-content/rw-v2-wake-51dafcf7e11d4cc0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Scone_with_jam_and_cream.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "MariaCurista",
+      "caption": "잼과 크림을 곁들인 스콘의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW216:마들렌": {
+      "src": "/v2-content/rw-v2-wake-881e55ac075a4336.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Home-baked_madeleines.jpg",
+      "license": "CC0",
+      "artist": "Pocsywe",
+      "caption": "조개 모양 틀에 구운 마들렌 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW216:타르트": {
+      "src": "/v2-content/rw-v2-wake-b0b66b814f2817f2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tartelettes_aux_fruits.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Thomon",
+      "caption": "과일을 올린 작은 타르트 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW216:브라우니": {
+      "src": "/v2-content/rw-v2-wake-45db18b5f32572dd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Brownies_stacked_on_a_plate.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Steph Laing",
+      "caption": "한입 크기로 잘라 접시에 쌓은 브라우니 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW220:식빵": {
+      "src": "/v2-content/rw-v2-wake-0c984adbaf446583.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:White_sandwich_bread.jpg",
+      "license": "Public domain",
+      "artist": "Wiki Farazi",
+      "caption": "토스트나 샌드위치에 쓰는 얇게 자른 식빵 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW220:바게트": {
+      "src": "/v2-content/rw-v2-wake-25d23a0c3e7272b6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Baguettes.001.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Jarkko Laine, edycja: niedzielny leń",
+      "caption": "길고 단단한 껍질이 보이는 바게트 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW220:치아바타": {
+      "src": "/v2-content/rw-v2-wake-874471ec921dbaa5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ciabatta_Bread.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Key West Wedding Photography",
+      "caption": "치아바타의 실제 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW220:크루아상": {
+      "src": "/v2-content/rw-v2-wake-a896fce76934b9b9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Croissant,_whole.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "SKopp",
+      "caption": "겉에서 얇은 결이 드러나는 크루아상 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW220:단팥빵": {
+      "src": "/v2-content/rw-v2-wake-ce4ef49676b85e95.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danpat-ppang.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Hyeon-Jeong Suk",
+      "caption": "팥 앙금을 넣은 한국식 단팥빵 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "presentation": "contain"
+    },
+    "RW392:책상": {
+      "src": "/v2-content/rw-desk-bed-392-table.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기기를 올린 후 손이 올라가는 상판 여유를 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW392:의자": {
+      "src": "/v2-content/rw-desk-bed-392-chair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "등받이와 앉는 자리, 책상 아래에서 움직이는 공간을 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW392:전원": {
+      "src": "/v2-content/rw-desk-bed-392-power.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전원에서 케이블이 다니는 길을 책상 다리 쪽으로 정리한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW392:조명": {
+      "src": "/v2-content/rw-desk-bed-392-lamp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "손이 놓이는 부분을 비추고 화면으로 번지는 빛을 구분한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW392:수납": {
+      "src": "/v2-content/rw-desk-bed-392-organize.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "매일 쓰는 물건은 손 가까이, 덜 쓰는 물건은 서랍에 놓은 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW392:개인 장식": {
+      "src": "/v2-content/rw-desk-bed-392-decorate.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책상 모서리에 작은 장식을 두고 가운데를 작업 공간으로 비운 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW402:침대 크기": {
+      "src": "/v2-content/rw-desk-bed-402-size.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "매트리스 윗면과 옆 높이를 따로 확인하는 가상 침구 배치 · 편집부 도식",
+      "illustration": true
+    },
+    "RW402:소재 표시": {
+      "src": "/v2-content/rw-desk-bed-402-fabric.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "겉감과 안감, 충전재가 서로 다른 라벨의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW402:계절 용도": {
+      "src": "/v2-content/rw-desk-bed-402-season.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두께가 다른 한 장과 여러 겹으로 덮는 구성을 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW402:세탁 가능 여부": {
+      "src": "/v2-content/rw-desk-bed-402-wash.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침구 관리 라벨과 가정용 세탁통의 용량을 함께 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW402:보관 크기": {
+      "src": "/v2-content/rw-desk-bed-402-storage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침구를 접은 상태의 부피와 수납칸 깊이를 비교하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
