@@ -474,3 +474,17 @@ test('commute listening and crowd singing are distinct, unranked music discussio
   }
   for(const label of ['윤하 - 사건의 지평선','DAY6 - 한 페이지가 될 수 있게'])assert.notEqual(detail.RW062[label].description,detail.RW069[label].description)
 })
+
+test('classics use a different close reading for each editorial question',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW164','RW165','RW172','RW176','RW178']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=4)
+  }
+  for(const [label,ids] of [['어린 왕자',['RW165','RW172','RW176','RW178']],['동물농장',['RW164','RW165','RW176']]])
+    assert.equal(new Set(ids.map(id=>detail[id][label].description)).size,ids.length)
+})

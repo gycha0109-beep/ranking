@@ -6084,7 +6084,13 @@
         "note": "관계와 사회적 관습을 다룬 장편"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.gutenberg.org/cache/epub/5200/pg5200-images.html",
+      "https://www.simonandschuster.com/books/The-Old-Man-and-the-Sea/Ernest-Hemingway/9781668242803",
+      "https://assets.penguinrandomhouse.com/book-resumes/OrwellGeorge_AnimalFarm.pdf",
+      "https://www.gutenberg.org/ebooks/64317",
+      "https://www.gutenberg.org/ebooks/1342"
+    ],
     "ai_assisted": true
   },
   {
@@ -6117,7 +6123,13 @@
         "note": "여러 인물의 이야기가 연결되는 장편"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0029955",
+      "https://www.lepetitprince.com/en/the-book/",
+      "https://assets.penguinrandomhouse.com/book-resumes/OrwellGeorge_AnimalFarm.pdf",
+      "https://michaelende.de/en/book/momo-0",
+      "https://yenpress.com/titles/9781975333867-the-miracles-of-the-namiya-general-store"
+    ],
     "ai_assisted": true
   },
   {
@@ -6380,7 +6392,13 @@
         "note": "환상 세계와 성장"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.gutenberg.org/ebooks/11339",
+      "https://www.lepetitprince.com/en/the-book/",
+      "https://www.gutenberg.org/ebooks/55",
+      "https://www.gutenberg.org/ebooks/11",
+      "https://www.gutenberg.org/ebooks/16"
+    ],
     "ai_assisted": true
   },
   {
@@ -6526,7 +6544,12 @@
         "note": "공동체와 책임"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.lepetitprince.com/en/the-book/",
+      "https://assets.penguinrandomhouse.com/book-resumes/OrwellGeorge_AnimalFarm.pdf",
+      "https://www.penguin.co.uk/books/182322/the-outsider-by-camus-albert/9780241458853",
+      "https://www.penguin.co.uk/books/176308/the-plague-by-camus-albert/9780241458877"
+    ],
     "ai_assisted": true,
     "id": "RW176"
   },
@@ -6600,7 +6623,13 @@
         "note": "판타지 모험"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.lepetitprince.com/en/the-book/",
+      "https://www.paulocoelho.com/wp-content/uploads/2023/11/Alchemist_readinggroupguide.pdf",
+      "https://collins.co.uk/products/9780007458424",
+      "https://www.gutenberg.org/ebooks/76",
+      "https://www.gutenberg.org/ebooks/103"
+    ],
     "ai_assisted": true,
     "id": "RW178"
   },
