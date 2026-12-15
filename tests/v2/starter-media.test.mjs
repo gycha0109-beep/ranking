@@ -575,3 +575,16 @@ test('cabin design and storage photos distinguish seating, controls and real com
     assert.equal(load('starter-illustrations')[key],undefined)
   }
 })
+
+test('self-study, class activities and explanations retain three distinct citizen discussion intents',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW446','RW450','RW456']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.equal(new Set(['RW446','RW450','RW456'].map(id=>detail[id]['퀴즈'].description)).size,3)
+  assert.match(rows.find(x=>x.id==='RW450').title,/수업 시간이 가장 빨리/)
+})

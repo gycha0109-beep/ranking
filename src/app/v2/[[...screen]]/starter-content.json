@@ -16983,7 +16983,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/1"
+    ],
     "ai_assisted": true
   },
   {
@@ -17105,7 +17107,7 @@
   {
     "category": "교육",
     "type": "참여",
-    "title": "수업에서 시간이 가장 빨리 갔던 활동은 어떤 수업이었나요?",
+    "title": "어떤 활동을 할 때 수업 시간이 가장 빨리 갔나요?",
     "criteria": "개인 학습 경험",
     "scope": "일반 수업 활동",
     "body": "정답을 맞히는 재미와 남이 모르는 이유를 직접 설명하는 재미는 다릅니다. 점수는 떠올리지 말고 수업이 끝났을 때 누구에게 한 번 더 해보자고 말하고 싶었는지 골라보세요.",
@@ -17373,7 +17375,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/1"
+    ],
     "ai_assisted": true,
     "id": "RW456"
   },
