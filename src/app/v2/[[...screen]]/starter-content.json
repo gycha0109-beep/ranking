@@ -17454,7 +17454,9 @@
       }
     ],
     "sources": [
-      "https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/"
+      "https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/",
+      "https://files.consumerfinance.gov/f/documents/cfpb_well-being_monthly-budget.pdf",
+      "https://files.consumerfinance.gov/f/documents/cfpb_well-being_spending-tracker.pdf"
     ],
     "ai_assisted": true
   },

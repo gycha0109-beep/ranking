@@ -679,3 +679,15 @@ test('comics discuss reading on, revisiting a webtoon, and collecting books as s
   }
   for(const [a,b,k] of [['RW148','RW154','개그'],['RW150','RW154','스포츠'],['RW150','RW154','SF']])assert.notEqual(detail[a][k].description,detail[b][k].description)
 })
+
+test('monthly expense tracking, discretionary regret and fixed constraints do not share the same question',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW457','편집'],['RW461','참여'],['RW471','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.equal(new Set(['RW457','RW461','RW471'].map(id=>detail[id]['통신비'].description)).size,3)
+})
