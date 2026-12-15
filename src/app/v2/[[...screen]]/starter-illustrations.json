@@ -494,7 +494,6 @@
   "RW221:동행 취향": {"src":"/v2-content/rw-choice-food-221-others.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"서로 다른 두 사람의 먹고 싶은 것과 못 먹는 것을 요약한 예시 · 편집부 도식","illustration":true},
   "RW221:이전 만족도": {"src":"/v2-content/rw-choice-food-221-previous.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"전에 방문했을 때 좋았던 점과 달라진 점을 따로 기억하는 예시 · 편집부 도식","illustration":true},
   "RW221:분위기": {"src":"/v2-content/rw-choice-food-221-mood.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"같은 음식이더라도 조용한 자리와 시끌벅적한 공간을 구분하는 예시 · 편집부 도식","illustration":true},
-  "RW206:패티": {"src":"/v2-content/rw-burger-firstbite-patty.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"번과 별개로 볼 수 있도록 패티 층을 표시한 단면 예시 · 편집부 도식","illustration":true},
   "RW206:소스": {"src":"/v2-content/rw-burger-firstbite-sauce.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"같은 샌드위치 단면 안에서 소스가 한쪽 또는 여러 층에 놓이는 예시 · 편집부 도식","illustration":true},
   "RW206:채소": {"src":"/v2-content/rw-burger-firstbite-veg.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"패티 위 채소 층이 들어간 위치를 표시한 단면 예시 · 편집부 도식","illustration":true},
   "RW206:식감": {"src":"/v2-content/rw-burger-firstbite-texture.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"같은 버거 단면에서 번과 채소, 패티의 식감이 겹치는 예시 · 편집부 도식","illustration":true},

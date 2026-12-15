@@ -1168,3 +1168,20 @@ test('holiday, jeon and snack notes retain editorial scope and exact visual dist
   assert.match(detail.RW190['떡국'].description,/설날/)
   assert.match(detail.RW232['컵떡볶이'].description,/작은 컵/)
 })
+
+test('grounded texture examples preserve unsourced comparisons and shared diagrams',()=>{
+  const load=n=>JSON.parse(readFileSync(new URL('../../src/app/v2/[[...screen]]/'+n+'.json',import.meta.url),'utf8'))
+  const photos=load('starter-media').items,drawings=load('starter-illustrations')
+  for(const key of ['RW206:패티','RW245:단단함','RW245:겹겹이 부서짐']){
+    const example=photos[key]
+    assert.ok(example?.src.startsWith('/v2-content/rw-texture-'))
+    assert.match(example.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+    assert.match(example.licenseUrl,/^https:\/\/creativecommons\.org\//)
+    assert.ok(example.artist && example.caption.includes('실제 예시'))
+  }
+  assert.match(photos['RW245:단단함'].caption,/단단하게 구운/)
+  assert.match(photos['RW245:겹겹이 부서짐'].caption,/팔미에/)
+  assert.equal(drawings['RW206:패티'],undefined)
+  for(const key of ['RW206:소스','RW206:가격','식품·간식:단단함','식품·간식:겹겹이 부서짐'])
+    assert.ok(drawings[key]?.illustration,key)
+})
