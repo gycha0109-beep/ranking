@@ -11796,6 +11796,46 @@
       "artist": "Gastón Cuello",
       "caption": "청소년 올림픽 자유형 레슬링 110kg 동메달 결정전 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW095:축구": {
+      "src": "/v2-content/rw-v2-wake-5e27646d81421d97.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Women%27s_Professional_Soccer_-_2011_Championship_-_Flash_vs_Independence.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "LtPowers",
+      "caption": "여자 프로축구 2011년 결승 경기의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW095:농구": {
+      "src": "/v2-content/rw-v2-wake-24df4297fc61d590.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_vs_Yao_Ming_-_Olympics_2008.jpg",
+      "license": "Public domain",
+      "artist": "White House photo by Eric Draper",
+      "caption": "2008년 베이징 올림픽 농구 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW095:배구": {
+      "src": "/v2-content/rw-v2-wake-3885efb295f0dfc5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Olympic_volleyball_at_Earls_Court.JPG",
+      "license": "CC BY 3.0",
+      "artist": "Tbmurray",
+      "caption": "2012년 런던 올림픽 실내 배구 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "RW095:야구": {
+      "src": "/v2-content/rw-v2-wake-9d845b5c66cfd619.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:The_pitch.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Ed Schipul (eschipul) from Houston, TX, US",
+      "caption": "투수가 타자에게 공을 던지는 야구 경기 장면 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW095:핸드볼": {
+      "src": "/v2-content/rw-v2-wake-6c171d1d8242202d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2008_Summer_Olympics_handball_-_Croatia_Spain_match.jpg",
+      "license": "CC BY 2.0",
+      "artist": "poeloq",
+      "caption": "2008년 하계 올림픽 크로아티아와 스페인의 핸드볼 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   },
   "context": {}
