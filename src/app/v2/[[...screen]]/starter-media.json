@@ -3982,6 +3982,55 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "caption": "베트남 중부 참족의 카테 축제에서 열리는 행렬 · 크기 조정"
+    },
+    "여행·지리:카페": {
+      "src": "/v2-content/rw-v2-wake-014c8b9b8f5f777c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern_cafe_interior_design_with_empty_tables_and_stylish_decor_located_in_an_urban_area.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Shixart1985",
+      "caption": "창 옆 좌석이 놓인 카페 내부 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "여행·지리:박물관": {
+      "src": "/v2-content/rw-v2-wake-9d682db8502f7f3d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Main_hall_of_the_National_Museum_of_Korea.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Tristan Surtel",
+      "caption": "서울 국립중앙박물관의 중앙 홀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "여행·지리:사진 촬영": {
+      "src": "/v2-content/rw-v2-wake-b27fbd00cfe6777d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Photografer_Landscape.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jackstdr",
+      "caption": "카메라를 들고 풍경을 촬영하는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "여행·지리:시장 구경": {
+      "src": "/v2-content/rw-v2-wake-e245269da6f0babf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gwangjang_Market,_Seoul_02.jpg",
+      "license": "CC0",
+      "artist": "Bgag",
+      "caption": "서울 광장시장의 통로에서 마주치는 시장 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "여행·지리:기차 여행": {
+      "src": "/v2-content/rw-v2-wake-8ec5a374b7b2de37.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Swiss_landscape_taken_from_a_train.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hajinishere",
+      "caption": "스위스 열차 안에서 보는 차창 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "여행·지리:숙소 휴식": {
+      "src": "/v2-content/rw-recovery-food-3d7f6fe76b79d7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_room_interior_at_hotel_Radisson_Blu_Oulu.jpg",
+      "artist": "JIP",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "여행 중 혼자 쉬어 갈 수 있는 호텔 객실 예시 · 크기 조정"
     }
   },
   "context": {}
