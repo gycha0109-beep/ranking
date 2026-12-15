@@ -705,3 +705,16 @@ test('home essentials and meals reuse correctly labelled photographs without aff
   assert.equal(media['RW328:전자레인지'].src,media['RW330:전자레인지'].src)
   for(const k of ['RW330:전기밥솥','RW338:우산','RW338:건조대'])assert.ok(media[k].artist&&media[k].licenseUrl)
 })
+
+test('travel contrasts baggage cost and check-in logistics without claiming a universal allowance',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW309','편집'],['RW310','참여'],['RW318','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW309['수하물 규정'].description,detail.RW318['수하물 규정'].description)
+  assert.match(detail.RW318['탑승 수속 시간'].description,/해당 항공편/)
+})

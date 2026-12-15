@@ -11684,7 +11684,9 @@
         "note": "추가 수하물 비용 포함"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.airport.kr/ap_ko/891/subview.do"
+    ],
     "ai_assisted": true
   },
   {
@@ -12021,7 +12023,9 @@
       }
     ],
     "sources": [
-      "https://iasc.airport.kr/ap_ko/886/subview.do"
+      "https://iasc.airport.kr/ap_ko/886/subview.do",
+      "https://www.airport.kr/ap_ko/891/subview.do",
+      "https://www.koreanair.com/contents/plan-your-travel/check-in/counter-check-in/airport-counter?hl=en"
     ],
     "ai_assisted": true,
     "id": "RW318"
