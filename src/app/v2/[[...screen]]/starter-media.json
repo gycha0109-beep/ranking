@@ -16313,6 +16313,306 @@
       "artist": "Shixart1985",
       "caption": "가을에 숲 사이로 이어지는 길 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW295:장거리 여행": {
+      "src": "/v2-content/rw-distance-295-tour.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "장거리 여행의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW295:출퇴근": {
+      "src": "/v2-content/rw-distance-295-commute.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "출퇴근의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW295:캠핑": {
+      "src": "/v2-content/rw-distance-295-camp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "캠핑의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW295:오픈카 드라이브": {
+      "src": "/v2-content/rw-distance-295-open.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "오픈카 드라이브의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW295:가족 이동": {
+      "src": "/v2-content/rw-distance-295-family.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가족 이동의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW295:서킷 체험": {
+      "src": "/v2-content/rw-distance-295-track.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서킷 체험의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW295:도심 주차": {
+      "src": "/v2-content/rw-distance-295-park.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도심 주차의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW300:잔잔한 재즈": {
+      "src": "/v2-content/rw-distance-300-jazz.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잔잔한 재즈의 감상을 설명하기 위한 가상 리듬 표시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW300:신나는 팝": {
+      "src": "/v2-content/rw-distance-300-pop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "신나는 팝의 감상을 설명하기 위한 가상 리듬 표시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW300:록": {
+      "src": "/v2-content/rw-distance-300-rock.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "록의 감상을 설명하기 위한 가상 리듬 표시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW300:클래식": {
+      "src": "/v2-content/rw-distance-300-classical.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "클래식의 감상을 설명하기 위한 가상 리듬 표시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW300:인디 음악": {
+      "src": "/v2-content/rw-distance-300-indie.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인디 음악의 감상을 설명하기 위한 가상 리듬 표시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW300:옛 가요": {
+      "src": "/v2-content/rw-distance-300-old.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "옛 가요의 감상을 설명하기 위한 가상 리듬 표시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW300:무음": {
+      "src": "/v2-content/rw-distance-300-quiet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "무음의 감상을 설명하기 위한 가상 리듬 표시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW306:검정": {
+      "src": "/v2-content/rw-distance-306-black.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "검정 실내 배색을 비교하는 가상의 색상 견본 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW306:베이지": {
+      "src": "/v2-content/rw-distance-306-cream.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "베이지 실내 배색을 비교하는 가상의 색상 견본 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW306:브라운": {
+      "src": "/v2-content/rw-distance-306-brown.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "브라운 실내 배색을 비교하는 가상의 색상 견본 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW306:회색": {
+      "src": "/v2-content/rw-distance-306-gray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "회색 실내 배색을 비교하는 가상의 색상 견본 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW306:화이트": {
+      "src": "/v2-content/rw-distance-306-white.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "화이트 실내 배색을 비교하는 가상의 색상 견본 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW306:네이비": {
+      "src": "/v2-content/rw-distance-306-navy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "네이비 실내 배색을 비교하는 가상의 색상 견본 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW306:투톤": {
+      "src": "/v2-content/rw-distance-306-two.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "투톤 실내 배색을 비교하는 가상의 색상 견본 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW345:자동 짐 정리": {
+      "src": "/v2-content/rw-distance-345-bags.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "자동 짐 정리의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW345:완벽한 주차 위치 기억": {
+      "src": "/v2-content/rw-distance-345-where.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "완벽한 주차 위치 기억의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW345:실내 소음 조절": {
+      "src": "/v2-content/rw-distance-345-sound.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실내 소음 조절의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW345:좌석 온도 자동 맞춤": {
+      "src": "/v2-content/rw-distance-345-temp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "좌석 온도 자동 맞춤의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW345:창밖 풍경 설명": {
+      "src": "/v2-content/rw-distance-345-story.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창밖 풍경 설명의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW345:자동 여행 일지": {
+      "src": "/v2-content/rw-distance-345-journal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "자동 여행 일지의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW310:렌터카": {
+      "src": "/v2-content/rw-distance-310-rental.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "렌터카의 쓰임을 보여 주는 가상 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW310:페리": {
+      "src": "/v2-content/rw-v2-wake-2d95f4550e59a8d5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-12-27_A_Star_Ferry_crosses_Victoria_Harbour_1.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Alexkom000",
+      "caption": "홍콩 빅토리아항을 가로지르는 스타페리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW310:시외버스": {
+      "src": "/v2-content/rw-v2-wake-2c7f20e104569cb7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kumho_Intercity_Express_Bus.jpg",
+      "license": "CC BY 2.0 kr",
+      "artist": "revi",
+      "caption": "국내 금호 시외버스의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en"
+    },
+    "RW310:자전거": {
+      "src": "/v2-content/rw-v2-wake-a57e62569a4ea041.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cycletourists_on_Danube_cycleway.jpg",
+      "license": "CC0",
+      "artist": "Chris Bainbridge",
+      "caption": "다뉴브강 자전거길을 여행하는 사람들 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW310:트램": {
+      "src": "/v2-content/rw-v2-wake-926fde02bc19e363.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Portugal,_Lisbon_-_tram_(8589266993).jpg",
+      "license": "CC BY 2.0",
+      "artist": "muffinn from Worcester, UK",
+      "caption": "포르투갈 리스본의 트램이 도로를 지나는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW310:도보": {
+      "src": "/v2-content/rw-v2-wake-8166ffb83ebde529.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_hikers_ascending_a_stone-stepped_forest_path.jpg",
+      "license": "CC0",
+      "artist": "Krishna k. sahh",
+      "caption": "돌계단이 놓인 숲길을 걸어서 올라가는 두 사람 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW310:기차": {
+      "src": "/v2-content/rw-v2-wake-02102da6c9133beb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:RhB_Ge_4-4_II_614_Glacier_Express_on_Landwasser_Viaduct.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Kabelleger / David Gubler",
+      "caption": "스위스 란트바서 고가교를 지나는 글라시어 익스프레스 열차 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
