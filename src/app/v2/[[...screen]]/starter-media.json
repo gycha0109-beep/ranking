@@ -14797,6 +14797,249 @@
       "artist": "랭킹위키 편집부",
       "caption": "세분된 드럼과 두드러지는 베이스의 역할을 설명하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW157:조연 이야기": {
+      "src": "/v2-content/rw-distance-157-side.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조연이 같은 사건을 다른 입장에서 겪는 이야기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW157:주인공의 어린 시절": {
+      "src": "/v2-content/rw-distance-157-past.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "어린 시절의 경험이 본편 인물의 선택과 만나는 경우 · 편집부 도식",
+      "illustration": true
+    },
+    "RW157:후일담": {
+      "src": "/v2-content/rw-distance-157-after.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "본편 사건 뒤 인물의 새로운 일상을 보여 주는 이야기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW157:다른 세계관": {
+      "src": "/v2-content/rw-distance-157-world.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "익숙한 인물이 다른 세계 규칙 아래에서 다르게 행동하는 경우 · 편집부 도식",
+      "illustration": true
+    },
+    "RW157:제작 후기": {
+      "src": "/v2-content/rw-distance-157-making.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작가가 초안과 완성본의 차이를 설명하는 제작 후기의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW157:일상 코미디": {
+      "src": "/v2-content/rw-distance-157-quiet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "등장인물의 평범한 하루에서 웃음을 주는 장면의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW226:새 인물 등장": {
+      "src": "/v2-content/rw-distance-226-new.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "새 인물이 나타나며 그다음 관계가 궁금해지는 회차 · 편집부 도식",
+      "illustration": true
+    },
+    "RW226:갈등 해결": {
+      "src": "/v2-content/rw-distance-226-resolve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "오래 이어진 갈등을 서로의 관점에서 풀어 보는 회차 · 편집부 도식",
+      "illustration": true
+    },
+    "RW226:과거 이야기": {
+      "src": "/v2-content/rw-distance-226-history.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물의 과거를 알고 현재 선택이 달라 보이는 회차의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW226:여행": {
+      "src": "/v2-content/rw-distance-226-travel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "새 장소로 이동하면서 인물의 반응을 보는 회차 · 편집부 도식",
+      "illustration": true
+    },
+    "RW226:일상 휴식": {
+      "src": "/v2-content/rw-distance-226-pause.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "큰 사건 뒤 잠시 쉬는 일상을 보여 주는 회차 · 편집부 도식",
+      "illustration": true
+    },
+    "RW226:중요한 반전": {
+      "src": "/v2-content/rw-distance-226-twist.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "새 사실이 드러나 이전 컷의 의미가 바뀌는 회차 · 편집부 도식",
+      "illustration": true
+    },
+    "RW175:작은 시골 마을": {
+      "src": "/v2-content/rw-distance-175-village.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작은 마을에서 인물의 관계를 중심으로 이야기가 전개되는 가상 배경 · 편집부 도식",
+      "illustration": true
+    },
+    "RW175:거대한 미래 도시": {
+      "src": "/v2-content/rw-distance-175-future.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 다른 크기의 건물과 이동 경로가 겹치는 가상의 미래 도시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW175:오래된 도서관": {
+      "src": "/v2-content/rw-distance-175-library.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "오래된 서가 사이를 지나 인물이 단서를 찾는 가상 도서관 · 편집부 도식",
+      "illustration": true
+    },
+    "RW175:바닷가": {
+      "src": "/v2-content/rw-distance-175-coast.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바닷가의 파도와 사람의 여정이 함께 보이는 가상 배경 · 편집부 도식",
+      "illustration": true
+    },
+    "RW175:외딴 저택": {
+      "src": "/v2-content/rw-distance-175-estate.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "외부와 거리가 있고 안의 공간에 대한 궁금증이 생기는 가상 저택 · 편집부 도식",
+      "illustration": true
+    },
+    "RW175:우주 정거장": {
+      "src": "/v2-content/rw-distance-175-space.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "넓은 우주와 제한된 실내가 대비되는 가상의 우주 정거장 · 편집부 도식",
+      "illustration": true
+    },
+    "RW175:기차": {
+      "src": "/v2-content/rw-distance-175-train.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창밖에 새 장소가 나오고 인물은 같은 실내에 있는 가상 기차 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:소설": {
+      "src": "/v2-content/rw-distance-179-fiction.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물과 사건을 따라가는 소설을 진열한 모형 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:에세이": {
+      "src": "/v2-content/rw-distance-179-essay.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "경험과 생각을 나누는 에세이를 진열한 모형 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:역사": {
+      "src": "/v2-content/rw-distance-179-past.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시대별 기록과 해설을 모아 둔 역사 코너의 모형 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:과학": {
+      "src": "/v2-content/rw-distance-179-science.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "과학 원리와 관찰 이야기를 다룬 책을 모은 코너의 모형 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:여행": {
+      "src": "/v2-content/rw-distance-179-trip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "장소를 둘러보고 여행할 때 참고하는 책을 모은 진열 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:예술": {
+      "src": "/v2-content/rw-distance-179-art.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작품의 그림과 감상 해설을 보여 주는 예술 책 진열 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:자기계발": {
+      "src": "/v2-content/rw-distance-179-growth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "습관과 일상에서 써 볼 방법을 다룬 책을 모은 진열 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW179:만화": {
+      "src": "/v2-content/rw-distance-179-comics.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "컷과 그림이 이야기를 이끄는 만화를 모은 진열 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
