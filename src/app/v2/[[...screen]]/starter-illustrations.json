@@ -235,7 +235,6 @@
   "RW327:이동 및 분해": {"src":"/v2-content/rw-home-use-bin-moving.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"빈 수납함을 겹쳐 옮길 때와 손잡이를 잡고 옮길 때를 생각하는 예시 · 편집부 도식","illustration":true},
   "RW327:가격": {"src":"/v2-content/rw-home-use-bin-total.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"상자 단가와 필요한 개수를 곱해 전체 지출을 계산하는 가상 예시 · 편집부 도식","illustration":true},
   "RW331:천장 조명": {"src":"/v2-content/rw-home-use-light-ceiling.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"천장 조명이 책상과 주변 바닥까지 넓게 비추는 방향 예시 · 편집부 도식","illustration":true},
-  "RW331:스탠드": {"src":"/v2-content/rw-home-use-light-stand.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"스탠드 갓을 종이 쪽으로 돌려 모니터 정면을 피하는 예시 · 편집부 도식","illustration":true},
   "RW331:모니터 조명 바": {"src":"/v2-content/rw-home-use-light-bar.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"모니터 윗부분에서 화면이 아닌 책상 앞쪽으로 빛을 내리는 예시 · 편집부 도식","illustration":true},
   "RW331:간접 조명": {"src":"/v2-content/rw-home-use-light-indirect.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"광원을 벽으로 돌리고 벽에서 반사되는 빛이 작업 공간에 오는 예시 · 편집부 도식","illustration":true},
   "RW331:클립 조명": {"src":"/v2-content/rw-home-use-light-clip.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"책상 가장자리에 클립으로 고정하고 종이를 향해 비추는 예시 · 편집부 도식","illustration":true},

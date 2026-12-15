@@ -12412,7 +12412,10 @@
         "note": "좁은 설치 공간"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.osha.gov/etools/computer-workstations/workstation-environment",
+      "https://www.ccohs.ca/oshanswers/ergonomics/lighting/lighting_survey.html"
+    ],
     "ai_assisted": true
   },
   {
@@ -14769,7 +14772,9 @@
         "note": "선호 반영"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.osha.gov/etools/computer-workstations/workstation-environment"
+    ],
     "ai_assisted": true
   },
   {

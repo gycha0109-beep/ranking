@@ -420,3 +420,17 @@ test('four distinct citizen questions and the drama guides preserve the intended
   for(const [a,b] of [['RW026','RW028'],['RW028','RW031'],['RW439','RW454'],['RW560','RW570']])
     for(const label of Object.keys(detail[a]).filter(k=>detail[b][k]))assert.notEqual(detail[a][label].description,detail[b][label].description)
 })
+
+test('desk lighting and workspace preserve the editorial order and scoped photograph',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'),media=load('starter-media').items
+  for(const id of ['RW331','RW392']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.some(url=>url.startsWith('https://www.osha.gov/')))
+  }
+  for(const field of ['src','source','license','licenseUrl','artist'])assert.equal(media['RW331:스탠드'][field],media['RW325:스탠드 조명'][field])
+  assert.equal(load('starter-illustrations')['RW331:스탠드'],undefined)
+})
