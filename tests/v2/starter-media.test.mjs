@@ -718,3 +718,16 @@ test('travel contrasts baggage cost and check-in logistics without claiming a un
   assert.notEqual(detail.RW309['수하물 규정'].description,detail.RW318['수하물 규정'].description)
   assert.match(detail.RW318['탑승 수속 시간'].description,/해당 항공편/)
 })
+
+test('a solo afternoon, a travel photo, and a local day stay separate citizen travel questions',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW518','RW523','RW527']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW518['동네 산책'].description,detail.RW527['동네 산책'].description)
+  assert.notEqual(detail.RW518['지역 음식'].description,detail.RW523['지역 음식'].description)
+})
