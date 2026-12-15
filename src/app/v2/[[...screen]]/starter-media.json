@@ -20838,6 +20838,596 @@
       "artist": "랭킹위키 편집부",
       "caption": "휴식이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
       "illustration": true
+    },
+    "RW404:카프 레이즈": {
+      "src": "/v2-content/rw-distance-404-calf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 발로 서서 뒤꿈치를 바닥에서 들어 올리는 카프 레이즈의 예시 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW404:벽 푸시업": {
+      "src": "/v2-content/rw-v2-wake-df2d9d6de7478181-frames.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wallpushup-CDC_strength_training_for_older_adults.gif",
+      "license": "Public domain",
+      "artist": "w:en:Centers for Disease Control and Prevention",
+      "caption": "CDC 자료에 나온 벽 푸시업의 자세 예시 · 원본 두 프레임 발췌·배치 및 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW404:제자리 스쿼트": {
+      "src": "/v2-content/rw-v2-wake-44e6bfde48394692-frames.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bodyweight_Squats.gif",
+      "license": "CC BY-SA 4.0",
+      "artist": "Danielflefil",
+      "caption": "별도 중량 없이 제자리에서 스쿼트를 하는 예시 · 원본 두 프레임 발췌·배치 및 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW404:브릿지": {
+      "src": "/v2-content/rw-v2-wake-b39e4bcfe995c450.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glute-bridge.png",
+      "license": "CC BY-SA 4.0",
+      "artist": "Marianne Gilbak",
+      "caption": "누운 상태에서 골반을 들어 올리는 브릿지 동작 예시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW404:플랭크": {
+      "src": "/v2-content/rw-v2-wake-c46942f681fc1519.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Woman_performing_plank_exercise_at_home_gym.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Shixart1985",
+      "caption": "집에서 바닥 매트 위에 플랭크 자세를 취한 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW421:근무시간": {
+      "src": "/v2-content/rw-distance-421-hours.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "근무시간에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW421:고용 안정성": {
+      "src": "/v2-content/rw-distance-421-stability.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "고용 안정성에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW421:출퇴근 거리": {
+      "src": "/v2-content/rw-distance-421-travel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "출퇴근 거리에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW421:성장 기회": {
+      "src": "/v2-content/rw-distance-421-growth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "성장 기회에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW421:업무 자율성": {
+      "src": "/v2-content/rw-distance-421-autonomy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "업무 자율성에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW421:동료 관계": {
+      "src": "/v2-content/rw-distance-421-peers.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동료 관계에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW421:업무 의미": {
+      "src": "/v2-content/rw-distance-421-purpose.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "업무 의미에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW421:신체적 부담": {
+      "src": "/v2-content/rw-distance-421-physical.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "신체적 부담에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW422:문제 해결": {
+      "src": "/v2-content/rw-distance-422-solve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문제 해결에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW422:프로젝트 완료": {
+      "src": "/v2-content/rw-distance-422-finish.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "프로젝트 완료에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW422:고객의 감사": {
+      "src": "/v2-content/rw-distance-422-customer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "고객의 감사에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW422:동료의 인정": {
+      "src": "/v2-content/rw-distance-422-thanks.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동료의 인정에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW422:새 기술 습득": {
+      "src": "/v2-content/rw-distance-422-learning.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "새 기술 습득에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW422:팀 목표 달성": {
+      "src": "/v2-content/rw-distance-422-teamgoal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "팀 목표 달성에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW422:업무 개선": {
+      "src": "/v2-content/rw-distance-422-improve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "업무 개선에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW423:실제 업무 내용": {
+      "src": "/v2-content/rw-distance-423-work.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실제 업무 내용에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW423:필수 자격": {
+      "src": "/v2-content/rw-distance-423-qual.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "필수 자격에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW423:근무 형태": {
+      "src": "/v2-content/rw-distance-423-days.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "근무 형태에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW423:채용 조건": {
+      "src": "/v2-content/rw-distance-423-criteria.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "채용 조건에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW423:보수 구조": {
+      "src": "/v2-content/rw-distance-423-pay.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보수 구조에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW423:성장 경로": {
+      "src": "/v2-content/rw-distance-423-growth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "성장 경로에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW425:정보를 미리 공유함": {
+      "src": "/v2-content/rw-distance-425-info.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정보를 미리 공유함에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW425:일정 변경을 알려줌": {
+      "src": "/v2-content/rw-distance-425-changes.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일정 변경을 알려줌에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW425:실수를 함께 해결함": {
+      "src": "/v2-content/rw-distance-425-solve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실수를 함께 해결함에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW425:약속을 지킴": {
+      "src": "/v2-content/rw-distance-425-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "약속을 지킴에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW425:질문을 친절히 설명함": {
+      "src": "/v2-content/rw-distance-425-question.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "질문을 친절히 설명함에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW425:성과를 인정함": {
+      "src": "/v2-content/rw-distance-425-thanks.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "성과를 인정함에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW426:업무 목적": {
+      "src": "/v2-content/rw-distance-426-purpose.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "업무 목적에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW426:기존 사례": {
+      "src": "/v2-content/rw-distance-426-cases.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기존 사례에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW426:작업 절차": {
+      "src": "/v2-content/rw-distance-426-process.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작업 절차에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW426:질문 목록": {
+      "src": "/v2-content/rw-distance-426-questions.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "질문 목록에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW426:직접 연습": {
+      "src": "/v2-content/rw-distance-426-practice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "직접 연습에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW426:피드백": {
+      "src": "/v2-content/rw-distance-426-feedback.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "피드백에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW427:구체적 사례": {
+      "src": "/v2-content/rw-distance-427-cases.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "구체적 사례에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW427:문서 정리": {
+      "src": "/v2-content/rw-distance-427-docs.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문서 정리에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW427:짧은 일대일 대화": {
+      "src": "/v2-content/rw-distance-427-call.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "짧은 일대일 대화에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW427:정기 회의": {
+      "src": "/v2-content/rw-distance-427-meet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정기 회의에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW427:실제 시범": {
+      "src": "/v2-content/rw-distance-427-practice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실제 시범에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW427:함께 수정": {
+      "src": "/v2-content/rw-distance-427-joint.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "함께 수정에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW427:목표 먼저 제시": {
+      "src": "/v2-content/rw-distance-427-goal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "목표 먼저 제시에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW428:잦은 알림": {
+      "src": "/v2-content/rw-distance-428-pings.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잦은 알림에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW428:모호한 목표": {
+      "src": "/v2-content/rw-distance-428-goal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모호한 목표에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW428:중복 작업": {
+      "src": "/v2-content/rw-distance-428-duplicate.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "중복 작업에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW428:갑작스러운 일정 변경": {
+      "src": "/v2-content/rw-distance-428-changes.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "갑작스러운 일정 변경에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW428:소음": {
+      "src": "/v2-content/rw-distance-428-noise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "소음에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW428:불필요한 회의": {
+      "src": "/v2-content/rw-distance-428-meet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "불필요한 회의에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW428:정보 부족": {
+      "src": "/v2-content/rw-distance-428-info.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정보 부족에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW429:공고 읽기": {
+      "src": "/v2-content/rw-distance-429-job.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공고 읽기에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW429:기업 공개 정보": {
+      "src": "/v2-content/rw-distance-429-company.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기업 공개 정보에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW429:경험 정리": {
+      "src": "/v2-content/rw-distance-429-experience.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "경험 정리에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW429:질문 연습": {
+      "src": "/v2-content/rw-distance-429-practice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "질문 연습에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW429:지원자 질문": {
+      "src": "/v2-content/rw-distance-429-questions.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "지원자 질문에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW429:면접 일정": {
+      "src": "/v2-content/rw-distance-429-schedule.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "면접 일정에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:문제 해결": {
+      "src": "/v2-content/rw-distance-430-solve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문제 해결에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:문서 작성": {
+      "src": "/v2-content/rw-distance-430-docs.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문서 작성에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:협상": {
+      "src": "/v2-content/rw-distance-430-talk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "협상에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:발표": {
+      "src": "/v2-content/rw-distance-430-present.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "발표에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:데이터 분석": {
+      "src": "/v2-content/rw-distance-430-analytics.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "데이터 분석에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:프로젝트 관리": {
+      "src": "/v2-content/rw-distance-430-plan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "프로젝트 관리에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:외국어": {
+      "src": "/v2-content/rw-distance-430-language.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "외국어에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW430:기술 활용": {
+      "src": "/v2-content/rw-distance-430-tools.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기술 활용에서 무엇부터 확인하는지 나타낸 편집부 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
