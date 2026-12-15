@@ -667,3 +667,15 @@ test('an article-specific description retains default editorial metadata when it
     if(baseline.length)assert.ok(detail.meta.length,row.id+':'+label+' drops the common metadata')
   }
 })
+
+test('comics discuss reading on, revisiting a webtoon, and collecting books as separate questions',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW148','RW150','RW154']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const [a,b,k] of [['RW148','RW154','개그'],['RW150','RW154','스포츠'],['RW150','RW154','SF']])assert.notEqual(detail[a][k].description,detail[b][k].description)
+})
