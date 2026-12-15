@@ -7560,6 +7560,186 @@
       "artist": "랭킹위키 편집부",
       "caption": "계단 경로와 문턱 없는 대체 경로의 차이를 그린 가상 역 구조 · 편집부 도식",
       "illustration": true
+    },
+    "RW257:착용감": {
+      "src": "/v2-content/rw-earbuds-fit.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "귀에 닿는 위치와 팁 교체에 따른 차이를 살펴보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW257:음질": {
+      "src": "/v2-content/rw-earbuds-sound.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 곡을 비슷한 음량에서 듣고 음악의 여러 부분을 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW257:배터리": {
+      "src": "/v2-content/rw-earbuds-battery.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이어폰 한 번 사용 시간과 케이스 추가 충전을 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW257:통화 품질": {
+      "src": "/v2-content/rw-earbuds-call.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "내가 들은 소리보다 상대가 받은 목소리를 녹음해 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW257:노이즈 캔슬링": {
+      "src": "/v2-content/rw-earbuds-anc.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주변 소음과 차단 모드를 켠 뒤의 듣기 조건을 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW257:가격": {
+      "src": "/v2-content/rw-earbuds-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "표시 가격과 나중에 추가될 수 있는 교체 비용을 나눈 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW257:휴대성": {
+      "src": "/v2-content/rw-earbuds-port.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이어폰 케이스가 주머니에 들어갔을 때 돌출되는 정도를 묘사한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW257:연결 안정성": {
+      "src": "/v2-content/rw-earbuds-connect.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기기 전환과 떨어져 이동할 때 끊기는 지점을 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW262:iPhone 14": {
+      "src": "/v2-content/rw-v2-wake-641bf022161adea7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:IPhone_14_Product_Red.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hajoon0102",
+      "caption": "아이폰 14 레드 색상의 실제 모습 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW262:iPhone 14 Plus": {
+      "src": "/v2-content/rw-v2-wake-aa4075ed97057193.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_blue_iPhone_14_Plus.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Kskhh",
+      "caption": "아이폰 14 플러스 블루의 후면 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW262:iPhone 14 Pro": {
+      "src": "/v2-content/rw-v2-wake-dd31ee5f564bb8c4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_of_the_iPhone_14_Pro.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hajoon0102",
+      "caption": "아이폰 14 프로의 후면 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW262:iPhone 14 Pro Max": {
+      "src": "/v2-content/rw-v2-wake-f12f788a8147adac.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_of_the_iPhone_14_Pro_Max.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hajoon0102",
+      "caption": "아이폰 14 프로 맥스의 후면 · 크기 조정 · 사진 간 크기 축척은 동일하지 않음",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "RW252:배터리 지속시간": {
+      "src": "/v2-content/rw-phone-review-battery.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "아침부터 퇴근할 때까지 배터리가 얼마나 남는지 살펴보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW252:카메라": {
+      "src": "/v2-content/rw-phone-review-camera.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 다른 카메라로 같은 장면을 담아 저조도 등을 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW252:화면 밝기": {
+      "src": "/v2-content/rw-phone-review-bright.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실내와 햇빛이 드는 장소에서 화면 읽기 차이를 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW252:충전 속도": {
+      "src": "/v2-content/rw-phone-review-charge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 시간 동안 실제 얼마나 채워지는지 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW252:발열": {
+      "src": "/v2-content/rw-phone-review-heat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 작업 후 손에 닿는 부분의 열을 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW252:통화 품질": {
+      "src": "/v2-content/rw-phone-review-call.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "상대에게 전달되는 내 목소리를 같은 문장으로 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW252:무게": {
+      "src": "/v2-content/rw-phone-review-weight.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 크기로 보이는 기기라도 한 손에서 부담이 다를 수 있음을 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW252:생체 인증": {
+      "src": "/v2-content/rw-phone-review-auth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 상황에서 얼굴이나 손가락으로 잠금을 풀기 쉬운지 비교하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
