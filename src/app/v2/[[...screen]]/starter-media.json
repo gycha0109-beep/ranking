@@ -4464,6 +4464,145 @@
       "artist": "랭킹위키 편집부",
       "caption": "같은 네트워크에서 여러 기기가 저장 장치의 사진에 접근하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "식품·간식:녹차": {
+      "src": "/v2-content/rw-teas-4f0689964ffcbd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cup_of_green_tea.jpg",
+      "artist": "motograf",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "잔에 따라 낸 녹차 · 크기 조정"
+    },
+    "식품·간식:우롱차": {
+      "src": "/v2-content/rw-teas-be083d110d1b98.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_pot_of_oolong_tea.jpg",
+      "artist": "ShakataGaNai",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "작은 찻주전자 안에서 우린 잎 우롱차 · 크기 조정"
+    },
+    "식품·간식:보이차": {
+      "src": "/v2-content/rw-teas-49f6e8c3c449c4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Th%C3%A9_pu-erh.jpg",
+      "artist": "Pancrat",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "작게 압축한 소타차를 우려 낸 보이차 · 크기 조정"
+    },
+    "식품·간식:루이보스": {
+      "src": "/v2-content/rw-teas-7a133d237678e9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rooibos_tea_in_a_glass_with_dry_rooibos.jpg",
+      "artist": "Żółwiciel",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "caption": "유리잔에 담은 루이보스 차와 옆에 놓인 말린 루이보스 · 크기 조정"
+    },
+    "식품·간식:홍차": {
+      "src": "/v2-content/rw-recovery-food-c13fa90ace2a80.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_Tea_in_Cup.JPG",
+      "artist": "Ranjithsiji",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "잔에 따라 낸 홍차 · 크기 조정"
+    },
+    "전자기기:본체 무게": {
+      "src": "/v2-content/rw-hand-bite-weight.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "저울처럼 무게 단위를 확인하고 케이스 무게는 별도로 생각하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:본체 폭": {
+      "src": "/v2-content/rw-hand-bite-width.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "화면이 아니라 본체의 좌우 외곽을 기준으로 폭을 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:두께": {
+      "src": "/v2-content/rw-hand-bite-thick.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기기 옆면 두께와 케이스를 낀 뒤의 두께를 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:화면 크기": {
+      "src": "/v2-content/rw-hand-bite-screen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "화면 크기가 본체 폭이 아니라 화면의 대각선 길이임을 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:배터리 사용 시간": {
+      "src": "/v2-content/rw-hand-bite-battery.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "화면 밝기나 사용 방식이 다른 시험 시간을 한 숫자로 비교하지 않는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:바삭함": {
+      "src": "/v2-content/rw-hand-bite-crisp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "얇은 조각이 첫 압력에 짧고 날카롭게 갈라지는 느낌을 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:단단함": {
+      "src": "/v2-content/rw-hand-bite-firm.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "더 두꺼운 조각이 힘을 받다가 큰 덩어리로 둘로 나뉘는 느낌을 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:쫀득함": {
+      "src": "/v2-content/rw-hand-bite-chewy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조각이 바로 끊어지기 전에 가운데가 늘어나는 느낌을 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:부드러움": {
+      "src": "/v2-content/rw-hand-bite-soft.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "갈라지기보다 눌린 형태로 낮아지는 조각을 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:입에서 녹음": {
+      "src": "/v2-content/rw-hand-bite-melt.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "깨진 조각보다 모서리가 풀려 사라지는 느낌을 표현한 개념도 · 편집부 도식",
+      "illustration": true
+    },
+    "식품·간식:겹겹이 부서짐": {
+      "src": "/v2-content/rw-hand-bite-layers.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 덩어리로 갈라지지 않고 결을 따라 얇은 층이 떨어지는 느낌을 그린 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
