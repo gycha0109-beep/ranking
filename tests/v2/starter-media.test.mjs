@@ -132,7 +132,8 @@ test('cookware picks show six credited examples and reuse the matching storage p
   assert.ok(photos.every(x=>x.source.startsWith('https://commons.wikimedia.org/wiki/File:')&&x.artist&&x.licenseUrl&&!x.illustration&&!x.previewOnly&&x.caption))
   const same=resolveStarterAsset(media,entry.category,'밀폐 플라스틱 용기','RW329')?.asset
   assert.deepEqual(same,photos[5])
-  assert.notEqual(resolveStarterAsset(media,entry.category,'밀폐용기','RW325')?.asset?.src,same.src)
+  assert.equal(resolveStarterAsset(media,entry.category,'밀폐용기','RW325')?.asset?.src,same.src)
+  assert.notEqual(resolveStarterAsset(media,entry.category,'밀폐용기','RW332')?.asset?.src,same.src)
 })
 
 test('time travel film picks distinguish a film location or event from a film frame',()=>{
@@ -282,4 +283,25 @@ test('webtoon re-reading, endings and growth pitches differ for the same works',
     }
   }
   assert.equal(new Set(['RW147','RW149','RW156'].map(id=>details[id]['유미의 세포들'].description)).size,3)
+})
+
+test('laundry photos cover exact objects and keep unattributed mesh bag illustrations',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content'), details=load('starter-article-details'), assets=combineStarterMedia(load('starter-media'),load('starter-illustrations'))
+  for(const id of ['RW325','RW333']){
+    const row=entries.find(e=>e.id===id)
+    assert.equal(row.type,id==='RW325'?'참여':'편집')
+    assert.deepEqual(Object.keys(details[id]),row.items.map(i=>i.label))
+    for(const i of row.items){
+      const photo=resolveStarterAsset(assets,row.category,i.label,id)
+      assert.equal(photo.key,id+':'+i.label)
+      if(i.label==='세탁망')assert.equal(photo.asset.illustration,true)
+      else assert.ok(photo.asset.source&&photo.asset.licenseUrl&&!photo.asset.illustration)
+    }
+  }
+  for(const label of ['건조대','빨래바구니']){
+    assert.equal(assets.items['RW325:'+label].src,assets.items['RW333:'+label].src)
+    assert.notEqual(details.RW325[label].description,details.RW333[label].description)
+  }
 })
