@@ -4392,6 +4392,78 @@
       "artist": "랭킹위키 편집부",
       "caption": "진행 중인 파일과 분리해 완료 이력을 날짜와 함께 보관하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "전자기기:USB 3.2 20Gbps": {
+      "src": "/v2-content/rw-storage-usb-usb-20.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "USB-IF 기준 10Gbps 한 줄씩 두 줄을 쓰는 명목 20Gbps 신호 전송 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:USB 3.2 10Gbps": {
+      "src": "/v2-content/rw-storage-usb-usb-10.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "USB-IF 기준 명목 10Gbps 신호 전송 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:USB 3.2 5Gbps": {
+      "src": "/v2-content/rw-storage-usb-usb-5.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "USB-IF 기준 명목 5Gbps 신호 전송 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:스마트폰 내장 저장소": {
+      "src": "/v2-content/rw-storage-usb-phone.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "찍은 사진을 촬영 기기에서 바로 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:PC 내장 저장소": {
+      "src": "/v2-content/rw-storage-usb-pc.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 폴더의 사진을 PC 한곳에서 정리하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:외장 SSD": {
+      "src": "/v2-content/rw-storage-usb-ssd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사진 파일을 외장 SSD로 복사해 들고 갈 수 있게 만드는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:외장 HDD": {
+      "src": "/v2-content/rw-storage-usb-hdd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보관할 사본을 별도 외장 HDD에 두는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:NAS": {
+      "src": "/v2-content/rw-storage-usb-nas.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 네트워크에서 여러 기기가 저장 장치의 사진에 접근하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
