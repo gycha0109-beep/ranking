@@ -6251,6 +6251,146 @@
       "artist": "랭킹위키 편집부",
       "caption": "좌석이 아닌 눕는 침상이 마련된 장거리 객실의 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW483:작성 시기": {
+      "src": "/v2-content/rw-history-read-doc-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사건과 기록의 작성 사이에 시간 차이가 있을 수 있음을 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW483:작성 주체": {
+      "src": "/v2-content/rw-history-read-doc-author.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 사건을 기록한 관찰자와 뒤에 정리한 작성자를 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW483:작성 목적": {
+      "src": "/v2-content/rw-history-read-doc-purpose.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 일을 보더라도 업무 보고와 개인 메모는 목적이 다름을 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW483:원문과 번역": {
+      "src": "/v2-content/rw-history-read-doc-translation.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원문과 번역을 옆에 두고 같은 대목의 표현을 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW483:다른 기록": {
+      "src": "/v2-content/rw-history-read-doc-another.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "별개의 자료 두 건이 어느 부분에서 일치하는지 대조하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW483:연구 해설": {
+      "src": "/v2-content/rw-history-read-doc-study.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사료와 연구자가 덧붙인 해설을 다른 칸으로 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW492:평면 구조": {
+      "src": "/v2-content/rw-history-read-arch-plan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "방과 마당을 위에서 내려다보고 통로를 표시한 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW492:건축 재료": {
+      "src": "/v2-content/rw-history-read-arch-fabric.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "지붕과 기둥, 받침에 쓰인 서로 다른 재료의 위치를 짚는 가상 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW492:지붕": {
+      "src": "/v2-content/rw-history-read-arch-roof.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처마가 외벽에서 나오고 빗물이 떨어지는 위치를 표시한 가상 단면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW492:창문": {
+      "src": "/v2-content/rw-history-read-arch-light.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창을 통해 빛이 실내 바닥으로 들어오는 방향을 본 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW492:장식": {
+      "src": "/v2-content/rw-history-read-arch-detail.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "건물의 전체 모습을 보고 나서 기둥 머리 옆 색과 무늬를 확인하는 가상 건축 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW492:주변 배치": {
+      "src": "/v2-content/rw-history-read-arch-site.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "건물과 마당, 출입로의 자리 관계를 표시한 가상 지도 · 편집부 도식",
+      "illustration": true
+    },
+    "역사:궁궐": {
+      "src": "/v2-content/rw-nineteenth-29e0b16392b62e5e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Geunjeongjeon.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Craig Nagy",
+      "caption": "궁궐의 정전 예시: 서울 경복궁 근정전 · 크기 조정"
+    },
+    "역사:성곽": {
+      "src": "/v2-content/rw-nineteenth-710675d8d9c5a6ea.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hwaseong.Fortress-Janganmun.01.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "d'n'c (a flickr user)",
+      "caption": "성곽 출입부의 예시: 수원화성 북문인 장안문 · 크기 조정"
+    },
+    "역사:박물관": {
+      "src": "/v2-content/rw-v2-wake-9d682db8502f7f3d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Main_hall_of_the_National_Museum_of_Korea.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Tristan Surtel",
+      "caption": "전시장에 들어가기 전 만나는 서울 국립중앙박물관 중앙 홀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "역사:백제역사유적지구": {
+      "src": "/v2-content/rw-nineteenth-f0d3f36629cef8f9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Geumseoru_Gate_Pavilion_of_Gongsanseong_Fortress.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Ashy Minivet",
+      "caption": "백제역사유적지구의 구성 유산인 공주 공산성, 서문 금서루 · 크기 조정"
     }
   },
   "context": {}
