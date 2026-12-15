@@ -558,5 +558,13 @@
   "도서·문학:용의자 X의 헌신": {
     "publisher": "Macmillan",
     "url": "https://us.macmillan.com/books/9781429992312/thedevotionofsuspectx/"
+  },
+  "드라마:멜로가 체질": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/plan/pr10011072"
+  },
+  "드라마:쌈 마이웨이": {
+    "publisher": "KBS",
+    "url": "https://world.kbs.co.kr/service/contents_view.htm?board_code=enter_showcase&board_seq=70103&lang=k"
   }
 }
