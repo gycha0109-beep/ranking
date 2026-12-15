@@ -20370,6 +20370,474 @@
       "artist": "랭킹위키 편집부",
       "caption": "정리 습관을 운동 습관에 연결하는 방법을 보여 주는 편집부 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW411:규칙적 참여": {
+      "src": "/v2-content/rw-distance-411-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "규칙적 참여이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW411:기록 달성": {
+      "src": "/v2-content/rw-distance-411-check.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기록 달성이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW411:새 동작 익힘": {
+      "src": "/v2-content/rw-distance-411-body.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "새 동작 익힘이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW411:운동 시간 확보": {
+      "src": "/v2-content/rw-distance-411-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동 시간 확보이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW411:함께할 친구": {
+      "src": "/v2-content/rw-distance-411-pair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "함께할 친구이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW411:활동 거리 증가": {
+      "src": "/v2-content/rw-distance-411-walk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "활동 거리 증가이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW411:취미로 정착": {
+      "src": "/v2-content/rw-distance-411-date2.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "취미로 정착이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW413:풍경": {
+      "src": "/v2-content/rw-distance-413-view.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "풍경이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW413:음악": {
+      "src": "/v2-content/rw-distance-413-music.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "음악이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW413:동행": {
+      "src": "/v2-content/rw-distance-413-pair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동행이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW413:신선한 공기": {
+      "src": "/v2-content/rw-distance-413-air.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "신선한 공기이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW413:사진": {
+      "src": "/v2-content/rw-distance-413-camera.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사진이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW413:카페 방문": {
+      "src": "/v2-content/rw-distance-413-cafe.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "카페 방문이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW413:조용한 시간": {
+      "src": "/v2-content/rw-distance-413-silence.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조용한 시간이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW414:활동 종류": {
+      "src": "/v2-content/rw-distance-414-body.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "활동 종류이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW414:사이즈": {
+      "src": "/v2-content/rw-distance-414-shoe.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사이즈이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW414:소재 표시": {
+      "src": "/v2-content/rw-distance-414-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "소재 표시이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW414:계절": {
+      "src": "/v2-content/rw-distance-414-rain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "계절이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW414:세탁": {
+      "src": "/v2-content/rw-distance-414-shower.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세탁이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW414:수납": {
+      "src": "/v2-content/rw-distance-414-shelf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수납이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW415:음악 감상": {
+      "src": "/v2-content/rw-distance-415-music.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "음악 감상이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW415:독서": {
+      "src": "/v2-content/rw-distance-415-book.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "독서이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW415:가벼운 산책": {
+      "src": "/v2-content/rw-distance-415-walk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가벼운 산책이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW415:영화": {
+      "src": "/v2-content/rw-distance-415-movie.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "영화이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW415:수면": {
+      "src": "/v2-content/rw-distance-415-nap.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수면이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW415:취미": {
+      "src": "/v2-content/rw-distance-415-camera.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "취미이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW415:친구와 대화": {
+      "src": "/v2-content/rw-distance-415-pair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "친구와 대화이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW418:혼자": {
+      "src": "/v2-content/rw-distance-418-solo.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "혼자이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW418:친구": {
+      "src": "/v2-content/rw-distance-418-pair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "친구이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW418:가족": {
+      "src": "/v2-content/rw-distance-418-family.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가족이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW418:연인": {
+      "src": "/v2-content/rw-distance-418-lover.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "연인이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW418:반려견": {
+      "src": "/v2-content/rw-distance-418-dog.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반려견이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW418:걷기 모임": {
+      "src": "/v2-content/rw-distance-418-group.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "걷기 모임이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW419:시간 확보": {
+      "src": "/v2-content/rw-distance-419-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시간 확보이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW419:비용": {
+      "src": "/v2-content/rw-distance-419-cost.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "비용이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW419:이동 거리": {
+      "src": "/v2-content/rw-distance-419-walk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이동 거리이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW419:낯선 환경": {
+      "src": "/v2-content/rw-distance-419-home.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "낯선 환경이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW419:운동복 준비": {
+      "src": "/v2-content/rw-distance-419-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동복 준비이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW419:기술 습득": {
+      "src": "/v2-content/rw-distance-419-body.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기술 습득이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW419:일정 유지": {
+      "src": "/v2-content/rw-distance-419-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일정 유지이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW420:실내 걷기": {
+      "src": "/v2-content/rw-distance-420-walk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실내 걷기이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW420:가벼운 춤": {
+      "src": "/v2-content/rw-distance-420-dance.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가벼운 춤이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW420:맨몸 동작": {
+      "src": "/v2-content/rw-distance-420-body.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "맨몸 동작이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW420:실내 자전거": {
+      "src": "/v2-content/rw-distance-420-bike.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "실내 자전거이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW420:탁구": {
+      "src": "/v2-content/rw-distance-420-ping.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "탁구이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW533:샤워": {
+      "src": "/v2-content/rw-distance-533-shower.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샤워이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW533:옷 갈아입기": {
+      "src": "/v2-content/rw-distance-533-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "옷 갈아입기이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW533:기록 저장": {
+      "src": "/v2-content/rw-distance-533-phone.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기록 저장이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW533:친구와 대화": {
+      "src": "/v2-content/rw-distance-533-pair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "친구와 대화이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW533:식사": {
+      "src": "/v2-content/rw-distance-533-meal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "식사이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW533:집으로 돌아가기": {
+      "src": "/v2-content/rw-distance-533-home.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "집으로 돌아가기이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW533:휴식": {
+      "src": "/v2-content/rw-distance-533-nap.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴식이 운동이나 휴식의 선택에서 어떤 모습인지 설명하는 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
