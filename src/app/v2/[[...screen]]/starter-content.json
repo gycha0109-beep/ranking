@@ -6859,7 +6859,9 @@
         "note": "여러 반찬을 곁들임"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0025157"
+    ],
     "ai_assisted": true
   },
   {
@@ -6970,7 +6972,11 @@
         "note": "양념에 비비는 형태"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0058605",
+      "https://www.hansik.or.kr/story/storyView.do?menuSn=&searchId=103",
+      "https://www.hansik.or.kr/story/storyView.do?menuSn=&searchId=105"
+    ],
     "ai_assisted": true
   },
   {
@@ -7011,7 +7017,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0012595"
+    ],
     "ai_assisted": true
   },
   {
@@ -7169,7 +7177,12 @@
     "sources": [
       "https://www.japan.travel/en/blog/real-local-food-where-to-eat-donburi-in-japan/",
       "https://www.indonesia.travel/id/id/travel-ideas/gastronomy/5-popular-fried-rice-varieties-at-jakarta-s-food-stalls",
-      "https://blog.visitvalencia.com/en/paella-valenciana"
+      "https://blog.visitvalencia.com/en/paella-valenciana",
+      "https://encykorea.aks.ac.kr/Article/E0025157",
+      "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/5865/index.html",
+      "https://www.indonesia.travel/gb/en/travel-ideas/gastronomy/5-popular-fried-rice-varieties-at-jakartas-food-stalls",
+      "https://www.riceassociation.org.uk/cooking-with-rice",
+      "https://www.spain.info/en/recipe/paella/"
     ],
     "ai_assisted": true,
     "id": "RW191"

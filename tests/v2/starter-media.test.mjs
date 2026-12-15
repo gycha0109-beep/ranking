@@ -743,3 +743,17 @@ test('rainy meal, dip and one-item snack choices keep their different taste crit
   }
   for(const [a,b,k] of [['RW182','RW197','떡볶이'],['RW184','RW197','순대'],['RW184','RW197','어묵']])assert.notEqual(detail[a][k].description,detail[b][k].description)
 })
+
+test('distinct rice and noodle guides retain editorial and citizen choices',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW183','편집'],['RW186','편집'],['RW187','참여'],['RW191','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length)
+  }
+  assert.notEqual(detail.RW183['비빔밥'].description,detail.RW191['비빔밥'].description)
+  assert.notEqual(detail.RW186['물냉면'].description,detail.RW187['물냉면'].description)
+})
