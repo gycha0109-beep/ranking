@@ -6053,6 +6053,105 @@
       "artist": "랭킹위키 편집부",
       "caption": "올리브와 흐린 녹색, 베이지을 옷과 배색 칩에 적용한 가상의 조합 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW314:적용 구간": {
+      "src": "/v2-content/rw-transit-air-pass-area.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "교통패스에 포함된 도심 구간과 별도 승차가 필요한 노선을 나눈 가상 지도 · 편집부 도식",
+      "illustration": true
+    },
+    "RW314:유효 기간": {
+      "src": "/v2-content/rw-transit-air-pass-period.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 패스에 적힌 시작 날짜와 종료 날짜를 일정표에 대조하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW314:이용 횟수": {
+      "src": "/v2-content/rw-transit-air-pass-rides.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "하루 동안 세 번 타는 가상의 이동 일정을 그려 패스 조건과 대조한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW314:추가 요금": {
+      "src": "/v2-content/rw-transit-air-pass-charge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "패스 구입비와 포함되지 않은 별도 승차권의 비용을 나눈 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW314:구매·환불 조건": {
+      "src": "/v2-content/rw-transit-air-pass-refund.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "패스 구매 전에 사용 전과 사용 후의 조건을 따로 펼쳐보는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW318:출발 터미널": {
+      "src": "/v2-content/rw-transit-air-airport-terminal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 항공권의 터미널 번호와 공항 안내 지도의 번호를 대조하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW318:출발 시간": {
+      "src": "/v2-content/rw-transit-air-airport-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상 항공권에서 항공편 출발시간을 확인하고 수속 마감과 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW318:공항 이동수단": {
+      "src": "/v2-content/rw-transit-air-airport-rail.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "집에서 공항까지 철도나 버스 등으로 이동하는 구간을 그린 가상 경로 · 편집부 도식",
+      "illustration": true
+    },
+    "RW318:수하물 규정": {
+      "src": "/v2-content/rw-transit-air-airport-bag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기내 반입 가방과 위탁 가방을 나눠 항공사별 크기와 무게 안내를 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW318:탑승 수속 시간": {
+      "src": "/v2-content/rw-transit-air-airport-open.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수속 마감이 출발보다 앞선다는 점을 나타내는 순서 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW318:대체 이동 계획": {
+      "src": "/v2-content/rw-transit-air-airport-backup.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "평소 경로가 막힐 때를 대비해 공항행 대체 노선을 표시한 가상 지도 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
