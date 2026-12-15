@@ -206,5 +206,93 @@
   "게임:모여봐요 동물의 숲": {
     "publisher": "닌텐도",
     "url": "https://animalcrossing.nintendo.com/new-horizons/"
+  },
+  "웹툰·만화:갓 오브 하이스쿨": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=318995"
+  },
+  "웹툰·만화:호랑이형님": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=650305"
+  },
+  "웹툰·만화:외모지상주의": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=641253"
+  },
+  "웹툰·만화:낢이 사는 이야기": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=752390"
+  },
+  "웹툰·만화:신과함께": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=697685"
+  },
+  "웹툰·만화:치즈인더트랩": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=720121"
+  },
+  "웹툰·만화:노블레스": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=25455"
+  },
+  "웹툰·만화:스위트홈": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=701081"
+  },
+  "웹툰·만화:귀전구담": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=694946"
+  },
+  "웹툰·만화:정년이": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=726214"
+  },
+  "웹툰·만화:공부하기 좋은 날": {
+    "publisher": "네이버웹툰",
+    "url": "https://m.comic.naver.com/webtoon/list?titleId=163295"
+  },
+  "식품·간식:왕뚜껑": {
+    "publisher": "팔도 제품 소개",
+    "url": "https://www.paldofood.co.kr/product/noodle/11"
+  },
+  "식품·간식:쿨피스": {
+    "publisher": "동원F&B 제품 소개",
+    "url": "https://www.dongwonfnb.com/services/Brand/Brand_View?brandno=119"
+  },
+  "패션:컨버스 척 70": {
+    "publisher": "컨버스 제품 소개",
+    "url": "https://www.converse.com/shop/p/chuck-70-canvas-unisex-high-top-shoe/162050C_030.html"
+  },
+  "외식·프랜차이즈:굽네치킨": {
+    "publisher": "굽네 브랜드 소개",
+    "url": "https://www.goobne.co.kr/menu/new_p?gubun=brand_guide"
+  },
+  "외식·프랜차이즈:네네치킨": {
+    "publisher": "네네치킨 공식 홈페이지",
+    "url": "https://nenechicken.com/"
+  },
+  "외식·프랜차이즈:페리카나": {
+    "publisher": "페리카나 메뉴",
+    "url": "https://www.pelicana.co.kr/menu/list"
+  },
+  "게임:osu!mania": {
+    "publisher": "osu! 공식 안내",
+    "url": "https://osu.ppy.sh/wiki/en/Game_mode/osu%21mania"
+  },
+  "게임:DJMAX RESPECT V": {
+    "publisher": "네오위즈 · Steam",
+    "url": "https://store.steampowered.com/app/960170/DJMAX_RESPECT_V/"
+  },
+  "게임:프로젝트 세카이": {
+    "publisher": "공식 게임플레이 안내",
+    "url": "https://colorfulstage.com/aboutgame/gameplay/"
+  },
+  "게임:태고의 달인": {
+    "publisher": "반다이남코",
+    "url": "https://www.bandainamcoent.com/games/taiko-no-tatsujin-rhythm-festival"
+  },
+  "게임:Just Dance": {
+    "publisher": "유비소프트 · 2026판 입력 장치",
+    "url": "https://www.ubisoft.com/en-gb/help/just-dance-2026/connectivity-and-performance/article/supported-peripherals-for-just-dance-2026-edition/000114570"
   }
 }

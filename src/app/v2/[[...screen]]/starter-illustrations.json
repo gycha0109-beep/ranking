@@ -2122,5 +2122,10 @@
   "RW083:농촌 생활": {"src":"/v2-content/rw-distance-083-garden-6.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"농촌 생활이 예능에서 쓰이는 장면을 나타낸 가상의 편집부 도식 · 편집부 도식","illustration":true},
   "RW114:New Super Mario Bros.": {"src":"/v2-content/rw-distance-114-0.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"닌텐도 공시 자료의 New Super Mario Bros. 누적 30.80백만 장을 같은 축척의 막대로 비교 · 편집부 도식","illustration":true},
   "RW114:nintendogs": {"src":"/v2-content/rw-distance-114-1.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"닌텐도 공시 자료의 nintendogs 누적 23.96백만 장을 같은 축척의 막대로 비교 · 편집부 도식","illustration":true},
-  "RW114:Mario Kart DS": {"src":"/v2-content/rw-distance-114-2.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"닌텐도 공시 자료의 Mario Kart DS 누적 23.60백만 장을 같은 축척의 막대로 비교 · 편집부 도식","illustration":true}
+  "RW114:Mario Kart DS": {"src":"/v2-content/rw-distance-114-2.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"닌텐도 공시 자료의 Mario Kart DS 누적 23.60백만 장을 같은 축척의 막대로 비교 · 편집부 도식","illustration":true},
+  "RW122:osu!mania": {"src":"/v2-content/rw-v2-editorial-rhythm-input-1.svg","source":"","artist":"랭킹위키 자체 삽화","caption":"실제 게임 화면이 아닌 조작 원리 비교도: 내려오는 노트와 키를 맞춘다","license":"","licenseUrl":"","illustration":true},
+  "RW122:DJMAX RESPECT V": {"src":"/v2-content/rw-v2-editorial-rhythm-input-2.svg","source":"","artist":"랭킹위키 자체 삽화","caption":"실제 게임 화면이 아닌 조작 원리 비교도: 선택한 버튼 수에 맞춰 누른다","license":"","licenseUrl":"","illustration":true},
+  "RW122:프로젝트 세카이": {"src":"/v2-content/rw-v2-editorial-rhythm-input-3.svg","source":"","artist":"랭킹위키 자체 삽화","caption":"실제 게임 화면이 아닌 조작 원리 비교도: 화면 위 노트를 직접 터치한다","license":"","licenseUrl":"","illustration":true},
+  "RW122:태고의 달인": {"src":"/v2-content/rw-v2-editorial-rhythm-input-4.svg","source":"","artist":"랭킹위키 자체 삽화","caption":"실제 게임 화면이 아닌 조작 원리 비교도: 북 중앙과 테두리를 나눠 친다","license":"","licenseUrl":"","illustration":true},
+  "RW122:Just Dance": {"src":"/v2-content/rw-v2-editorial-rhythm-input-5.svg","source":"","artist":"랭킹위키 자체 삽화","caption":"실제 게임 화면이 아닌 조작 원리 비교도: 동작을 따라 추면 움직임을 인식한다","license":"","licenseUrl":"","illustration":true}
 }
