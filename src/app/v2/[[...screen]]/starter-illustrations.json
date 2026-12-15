@@ -158,7 +158,6 @@
   "RW273:날짜": {"src":"/v2-content/rw-app-sheet-sheet-0.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"가상의 지출 기록에서 날짜 열을 강조한 예시: 결제 날짜로 월별 필터 · 편집부 도식","illustration":true},
   "RW273:지출 내용": {"src":"/v2-content/rw-app-sheet-sheet-1.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"가상의 지출 기록에서 지출 내용 열을 강조한 예시: 품목을 적으면 같은 이름으로 검색 · 편집부 도식","illustration":true},
   "RW273:금액": {"src":"/v2-content/rw-app-sheet-sheet-2.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"가상의 지출 기록에서 금액 열을 강조한 예시: 금액 칸으로 월 합계 계산 · 편집부 도식","illustration":true},
-  "RW273:분류": {"src":"/v2-content/rw-app-sheet-sheet-3.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"가상의 지출 기록에서 분류 열을 강조한 예시: 분류 칸으로 식비·교통비 비교 · 편집부 도식","illustration":true},
   "RW273:결제 수단": {"src":"/v2-content/rw-app-sheet-sheet-4.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"가상의 지출 기록에서 결제 수단 열을 강조한 예시: 카드와 현금 결제 구분 · 편집부 도식","illustration":true},
   "RW273:메모": {"src":"/v2-content/rw-app-sheet-sheet-5.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"가상의 지출 기록에서 메모 열을 강조한 예시: 나중에 기억할 사정만 한 줄 · 편집부 도식","illustration":true},
   "RW277:kB": {"src":"/v2-content/rw-decimal-kb.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"1 kB는 1,000바이트이고, 1 KiB는 1,024바이트임을 비교한 도식 · 편집부 도식","illustration":true},
