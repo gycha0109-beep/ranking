@@ -11089,6 +11089,192 @@
       "artist": "랭킹위키 편집부",
       "caption": "산책 중 안내 지도에서 현재 위치와 출구를 찾는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW240:탄산수": {
+      "src": "/v2-content/rw-v2-wake-6a8d04470b0680a1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_glass_with_carbonated_water.jpg",
+      "license": "CC0",
+      "artist": "W.carter",
+      "caption": "기포가 보이는 탄산수를 잔에 따른 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW240:과일주스": {
+      "src": "/v2-content/rw-v2-wake-1cd4bbb6fa9376d8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Orange_juice_in_a_glass.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Nshemeire Addah",
+      "caption": "과일주스의 한 예인 오렌지주스 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW240:커피": {
+      "src": "/v2-content/rw-v2-wake-b81131cd976915d1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:White_cup_of_black_coffee.jpg",
+      "license": "CC0",
+      "artist": "Jon-Isac Lindberg",
+      "caption": "첨가물 없이 내린 블랙커피의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW240:우유": {
+      "src": "/v2-content/rw-v2-wake-a28b764de7ef8d72.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Glass_of_Milk.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Peachyeung316",
+      "caption": "잔에 따른 흰 우유의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW240:차": {
+      "src": "/v2-content/rw-v2-wake-1a44cd57116e6540.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cup_of_black_tea.JPG",
+      "license": "CC BY-SA 4.0",
+      "artist": "AntanO",
+      "caption": "차 음료의 한 예인 컵에 따른 홍차 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW240:생수": {
+      "src": "/v2-content/rw-v2-wake-9f072780903640ce.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottled_water_in_supermarket.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Ivy Main",
+      "caption": "매장 선반에 진열된 병에 든 생수의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW322:물": {
+      "src": "/v2-content/rw-v2-wake-8a3431c8ca092334.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottle_of_Water.jpg",
+      "license": "CC0",
+      "artist": "Jiafei Slay Queen",
+      "caption": "휴대용 병에 담겨 있는 물의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW237:바닐라": {
+      "src": "/v2-content/rw-v2-wake-480f0c0fe278ec45.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:VanillaIceCream.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "User:Nickcider13",
+      "caption": "연한 색의 바닐라 아이스크림을 담은 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW237:초콜릿": {
+      "src": "/v2-content/rw-v2-wake-9586fe51e92b8b65.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rich_chocolate_ice_cream.jpg",
+      "license": "CC BY 2.0",
+      "artist": "jules",
+      "caption": "진한 색의 초콜릿 아이스크림 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW237:딸기": {
+      "src": "/v2-content/rw-v2-wake-b70e70ce71913997.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bola_de_helado_de_fresa.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Juan Emilio Prades Bel",
+      "caption": "스쿱으로 뜬 딸기 아이스크림의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW237:망고": {
+      "src": "/v2-content/rw-v2-wake-2a90b588cfa290b0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mango_ice_cream.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "REVATHY",
+      "caption": "망고를 사용한 아이스크림의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW237:피스타치오": {
+      "src": "/v2-content/rw-v2-wake-cafba4f0acfef2ed.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pistachio_ice_cream.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "نغم بدر",
+      "caption": "피스타치오 아이스크림의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW237:녹차": {
+      "src": "/v2-content/rw-v2-wake-0a88a1fd7f6f63d9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_tea_ice_cream.JPG",
+      "license": "CC BY 2.5",
+      "artist": "Terence Ong",
+      "caption": "팥을 곁들인 녹차 아이스크림 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    },
+    "RW237:민트초코": {
+      "src": "/v2-content/rw-v2-wake-4fe2769d120e57f0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mint_Chocolate_Chip_Ice_Cream.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Mbrickn",
+      "caption": "민트 아이스크림에 초콜릿 칩이 들어 있는 민트초코 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW237:쿠키앤크림": {
+      "src": "/v2-content/rw-v2-wake-e48e7f79e5e4122b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Oreo_ice_cream.jpg",
+      "license": "CC BY 2.0",
+      "artist": "oh_debby",
+      "caption": "초콜릿 쿠키를 넣은 쿠키앤크림 아이스크림의 한 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW322:책": {
+      "src": "/v2-content/rw-v2-wake-1b25d7526934096b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Paperback_book_with_green_cover.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Ben Schumin",
+      "caption": "들고 이동하며 읽기 쉬운 소프트커버 책의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW322:목베개": {
+      "src": "/v2-content/rw-v2-wake-0f54762f7d20d4fb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Travel_Pillow.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Takahiro Yamagiwa",
+      "caption": "오래 앉아 이동할 때 쓰는 여행용 목베개의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW322:가벼운 겉옷": {
+      "src": "/v2-content/rw-v2-wake-3a4dd6fef23121dd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Windbreaker_Jacket,_Hood_Outside.jpg",
+      "license": "Public domain",
+      "artist": "Ingolfson",
+      "caption": "가볍게 접어 가져갈 수 있는 후드형 바람막이의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW322:충전기": {
+      "src": "/v2-content/rw-v2-wake-24390215e9ce65a4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Phone_charger_2026.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Сергей Михель",
+      "caption": "휴대전화에 사용할 수 있는 소형 충전기의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW240:스포츠 음료": {
+      "src": "/v2-content/rw-v2-wake-7eb9984b81c57439.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:G_lemon_Lime_1.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Connor J Williams",
+      "caption": "레몬라임 맛 스포츠 음료의 한 예인 게토레이 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW322:이어폰": {
+      "src": "/v2-content/rw-v2-wake-7518f223cd162e6e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:AirPods_4_ANC_and_case.jpg",
+      "license": "CC0",
+      "artist": "SimplyPops",
+      "caption": "충전 케이스를 함께 사용하는 무선 이어폰 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW322:간식": {
+      "src": "/v2-content/rw-v2-wake-67ae2f5a11070406.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MixedNuts.JPG",
+      "license": "Public domain",
+      "artist": "Vicki Nunn",
+      "caption": "이동 중 조금씩 먹을 수 있는 간식의 한 예인 견과류 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW240:콜라": {
+      "src": "/v2-content/rw-v2-wake-44c469e7dfc512b9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_cola.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Corn cheese",
+      "caption": "잔에 담은 청량음료 콜라 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
