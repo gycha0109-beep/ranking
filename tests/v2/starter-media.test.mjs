@@ -1032,3 +1032,20 @@ test('only relevant small space storage and hydration photos override illustrati
   }
   for(const k of ['RW327:가격','RW334:압축팩','RW340:대용량 물병'])assert.ok(illus[k]?.illustration,k)
 })
+
+test('effective item descriptions are distinct across published starter article contexts',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const read=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=read('starter-content'),d=read('starter-article-details'),shared=read('starter-details');
+  const added=new Map();
+  for(const {id,category,items} of rows)for(const {label} of items){
+    const desc=(d[id]?.[label]??shared[category]?.[label])?.description?.trim();
+    assert.ok(desc,id+':'+label);
+    assert.ok(!added.has(desc),id+':'+label+' reused '+added.get(desc));
+    added.set(desc,id+':'+label);
+  }
+  assert.equal(added.size,3704);
+  assert.match(d.RW241['녹차'].description,/우린 녹차/);
+  assert.match(d.RW175['기차'].description,/같은 칸.*다음 역/);
+  assert.match(d.RW532['나무'].description,/나무 가구에서 나는 은은한 향/);
+})

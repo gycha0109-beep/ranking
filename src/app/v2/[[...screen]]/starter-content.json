@@ -1542,7 +1542,9 @@
         "note": "궁중 음식과 성장"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://m.imbc.com/program/concept/1000090100000100000"
+    ],
     "ai_assisted": true,
     "id": "RW041"
   },
@@ -6338,7 +6340,9 @@
         "note": "프랭크 허버트. 사막 행성의 자원과 정치가 한 사건에 맞물립니다. 초반 이름과 용어가 낯설다면 누가 무엇을 얻으려는지를 중심으로 먼저 읽어도 됩니다."
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.penguinrandomhouse.com/books/829984/dune-deluxe-trade-paperback-edition-by-frank-herbert/paperback/"
+    ],
     "ai_assisted": true
   },
   {
@@ -18304,7 +18308,8 @@
     "sources": [
       "https://whc.unesco.org/en/list/1477/",
       "https://whc.unesco.org/en/list/736/",
-      "https://whc.unesco.org/en/list/817/"
+      "https://whc.unesco.org/en/list/817/",
+      "https://whc.unesco.org/en/list/738/"
     ],
     "ai_assisted": true
   },
