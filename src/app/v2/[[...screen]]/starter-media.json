@@ -2923,6 +2923,220 @@
       "artist": "W.carter",
       "caption": "어미 포기에서 줄기를 아래로 늘어뜨린 접란 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "동물·자연:봄꽃": {
+      "src": "/v2-content/rw-recovery-food-1c9e4d131cf63c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_in_spring%2C_April_2026.jpg",
+      "artist": "Gayeong2133",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "2026년 4월에 피어난 벚꽃 · 크기 조정"
+    },
+    "동물·자연:초여름 녹음": {
+      "src": "/v2-content/rw-recovery-food-e0a180f3d61085.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Early_summer_landscape_in_south_Moravia.jpg",
+      "artist": "Drummyfish",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "체코 모라비아 남부의 초여름 녹음 · 크기 조정"
+    },
+    "동물·자연:여름 소나기": {
+      "src": "/v2-content/rw-recovery-food-188b5fde43cbdd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D1%82%D0%BD%D0%B8%D0%B9_%D0%B4%D0%BE%D0%B6%D0%B4%D1%8C_%D0%B2_%D0%BB%D0%B5%D1%81%D1%83._Summer_rain_in_the_forest._-_panoramio.jpg",
+      "artist": "Alex A",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "caption": "6월 벨라루스 숲에 내리는 여름비. 비가 얼마나 짧게 내렸는지는 확인되지 않음 · 크기 조정"
+    },
+    "동물·자연:가을 단풍": {
+      "src": "/v2-content/rw-recovery-food-333896a75918e2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Maple_trees_turning_color_autumn.jpg",
+      "artist": "Aplaster",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "가을에 단풍나무 잎이 물드는 온대 낙엽수림 · 크기 조정"
+    },
+    "동물·자연:첫눈": {
+      "src": "/v2-content/rw-recovery-food-554f2d4cb563dd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:First_snow_of_the_winter_-_geograph.org.uk_-_7927619.jpg",
+      "artist": "Jonathan Billinger",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "caption": "촬영자가 그해 첫눈으로 소개한 영국 롱호프의 눈 풍경 · 크기 조정"
+    },
+    "동물·자연:겨울 서리": {
+      "src": "/v2-content/rw-recovery-food-26eb05043ccfcf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hoar_frost_on_tree_saplings_in_winter_in_Tuntorp_11.jpg",
+      "artist": "W.carter",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "스웨덴 툰토르프에서 겨울 어린 나무에 내려앉은 서리 · 크기 조정"
+    },
+    "동물·자연:봄 새싹": {
+      "src": "/v2-content/rw-recovery-food-4c330fd3af25fc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sitka_Spruce_spring_shoots_-_geograph.org.uk_-_415226.jpg",
+      "artist": "Anne Burgess",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "caption": "겨울눈에서 막 돋아난 봄철 시트카가문비나무 새싹 · 크기 조정"
+    },
+    "애니메이션:5분 이하 단편": {
+      "src": "/v2-content/rw-length-example-mini.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 가지 아이디어를 짧게 보여 주는 5분 이하 단편의 예시. 위 곡선은 전개 예시, 아래 막대는 재생 시간 비교입니다.",
+      "illustration": true
+    },
+    "애니메이션:10분 안팎": {
+      "src": "/v2-content/rw-length-example-quick.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빠른 도입·상황 전환·마무리가 있는 10분 안팎의 예시. 위 곡선은 전개 예시, 아래 막대는 재생 시간 비교입니다.",
+      "illustration": true
+    },
+    "애니메이션:20분 안팎": {
+      "src": "/v2-content/rw-length-example-episode.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 사건과 다음 회차의 단서를 담는 20분 안팎 에피소드의 예시. 위 곡선은 전개 예시, 아래 막대는 재생 시간 비교입니다.",
+      "illustration": true
+    },
+    "애니메이션:45분 특별편": {
+      "src": "/v2-content/rw-length-example-special.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한 사건과 이후의 여운에 시간을 더 쓰는 45분 특별편의 예시. 위 곡선은 전개 예시, 아래 막대는 재생 시간 비교입니다.",
+      "illustration": true
+    },
+    "애니메이션:90분 극장판": {
+      "src": "/v2-content/rw-length-example-movie.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "갈등의 전환점과 해결 장면이 있는 90분 극장판의 예시. 위 곡선은 전개 예시, 아래 막대는 재생 시간 비교입니다.",
+      "illustration": true
+    },
+    "애니메이션:120분 장편": {
+      "src": "/v2-content/rw-length-example-feature.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 인물의 갈등과 단서를 회수할 시간을 둔 120분 장편의 예시. 위 곡선은 전개 예시, 아래 막대는 재생 시간 비교입니다.",
+      "illustration": true
+    },
+    "동물·자연:해돋이": {
+      "src": "/v2-content/rw-v2-wake-fb90628bb1e6b6fd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunrise_over_the_Lake.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Vic.sups",
+      "caption": "호수 건너 떠오르는 해의 실제 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:노을": {
+      "src": "/v2-content/rw-v2-wake-9310c8fdbfe2910d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Last_glow_after_sunset.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hartmut Schmidt, Heidelberg",
+      "caption": "해가 진 뒤 하늘에 남은 빛 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:눈에 반사된 빛": {
+      "src": "/v2-content/rw-v2-wake-2229e8143bb30b47.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Snow_crystals_glittering_in_strong_direct_sunlight_28.jpg",
+      "license": "CC0",
+      "artist": "W.carter",
+      "caption": "햇빛을 받아 반짝이는 눈 결정을 가까이에서 찍은 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "동물·자연:발광 플랑크톤": {
+      "src": "/v2-content/rw-v2-wake-bd33eae7789c74ae.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Tide_at_midnight_-_Flickr_-_msauder.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Mike",
+      "caption": "플랑크톤의 생물 발광으로 파도가 파랗게 빛나는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "동물·자연:무지개": {
+      "src": "/v2-content/rw-v2-wake-c94975eb37804167.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:DoubleRainbow.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ivicabrlic",
+      "caption": "비가 갠 하늘에 겹으로 나타난 무지개 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:숲 사이 햇빛": {
+      "src": "/v2-content/rw-v2-wake-aa210cd67c4b9115.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunlight_in_forest.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Smilla Heckel",
+      "caption": "숲의 나무 사이로 들어오는 햇빛 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:물결 반사": {
+      "src": "/v2-content/rw-v2-wake-9b8575f0b55eef65.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_reflecting_the_Sun.jpg",
+      "license": "CC BY 4.0",
+      "artist": "X490",
+      "caption": "물결 위로 흩어지는 햇빛의 반사 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "동물·자연:나뭇잎": {
+      "src": "/v2-content/rw-recovery-food-3975c23ce571a2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Maple_leaf.jpg",
+      "artist": "Ruslan V. Sushko",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "유럽단풍나무 잎 한 장의 모양을 가까이에서 본 사진 · 크기 조정"
+    },
+    "동물·자연:바위": {
+      "src": "/v2-content/rw-recovery-food-775d7fa0000d2f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Boulder_in_the_forest.jpg",
+      "artist": "Vitold Muratov",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "숲 바닥에 놓인 큰 바위를 주변 나무와 함께 본 장면 · 크기 조정"
+    },
+    "동물·자연:물결": {
+      "src": "/v2-content/rw-recovery-food-f25c6ebdd45db5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_ripples.jpg",
+      "artist": "Georgios Orfeas Katsouris",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "물 표면에서 원을 그리며 퍼지고 서로 겹치는 잔물결 · 크기 조정"
+    },
+    "동물·자연:구름": {
+      "src": "/v2-content/rw-recovery-food-1481e6a1e27552.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Real_Cumulus_clouds.jpg",
+      "artist": "Daniel Akuoko",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "푸른 하늘을 배경으로 솟은 적운 · 크기 조정"
+    },
+    "동물·자연:멀리 보이는 새": {
+      "src": "/v2-content/rw-recovery-food-985989413c694d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Silhouettes_of_birds_flying_under_a_cloudy_sky.jpg",
+      "artist": "Sanskritidubey",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "넓은 흐린 하늘에 작게 보이는 새들의 실루엣 · 크기 조정"
+    },
+    "동물·자연:곤충": {
+      "src": "/v2-content/rw-recovery-food-16e8bd6761c94b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Marmalade_Hoverfly_on_white_Flower.jpg",
+      "artist": "Shyamli kashyap",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "하얀 꽃 위로 날아든 꽃등에를 가까이에서 본 장면 · 크기 조정"
     }
   },
   "context": {}
