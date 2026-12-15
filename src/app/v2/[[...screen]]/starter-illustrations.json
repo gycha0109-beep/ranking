@@ -197,7 +197,6 @@
   "RW288:공유 문서": {"src":"/v2-content/rw-tools-team-document.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"같은 문서 문단을 기준으로 수정 의견을 이어서 남기는 예시 · 편집부 도식","illustration":true},
   "RW288:위키": {"src":"/v2-content/rw-tools-team-wiki.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"반복해서 찾는 절차를 문서 목차와 링크로 묶어두는 위키 예시 · 편집부 도식","illustration":true},
   "RW301:차량 기본가격": {"src":"/v2-content/rw-car-trip-quote-0.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"선택 품목을 넣기 전 시작 가격를 강조한 가상 견적서 · 편집부 도식","illustration":true},
-  "RW301:선택 옵션": {"src":"/v2-content/rw-car-trip-quote-1.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"추가하기로 한 품목의 합를 강조한 가상 견적서 · 편집부 도식","illustration":true},
   "RW301:등록 관련 비용": {"src":"/v2-content/rw-car-trip-quote-2.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"등록 절차와 관련해 견적에 분리된 항목를 강조한 가상 견적서 · 편집부 도식","illustration":true},
   "RW301:탁송료": {"src":"/v2-content/rw-car-trip-quote-3.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"차량을 받을 방식에 따라 견적에 표시된 비용를 강조한 가상 견적서 · 편집부 도식","illustration":true},
   "RW301:할인": {"src":"/v2-content/rw-car-trip-quote-4.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"조건을 충족한다고 가정한 할인를 강조한 가상 견적서 · 편집부 도식","illustration":true},
