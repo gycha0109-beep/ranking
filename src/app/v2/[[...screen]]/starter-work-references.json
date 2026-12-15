@@ -826,5 +826,45 @@
   "예능·연예:싱어게인": {
     "publisher": "JTBC",
     "url": "https://tv.jtbc.co.kr/replay/pr10011199/pm10060982"
+  },
+  "영화:중간계": {
+    "publisher": "뉴질랜드 자연보호부",
+    "url": "https://www.doc.govt.nz/lordoftherings"
+  },
+  "영화:판도라": {
+    "publisher": "후난성 정부 · 캐머런 인터뷰",
+    "url": "https://www.enghunan.gov.cn/hneng/News/FMEH/202512/t20251231_33883700.html"
+  },
+  "영화:스타워즈 은하계": {
+    "publisher": "Lucasfilm",
+    "url": "https://www.starwars.com/news/5-things-we-learned-from-the-last-jedi-documentary-the-director-and-the-jedi"
+  },
+  "영화:와칸다": {
+    "publisher": "Scanline VFX 제작진 인터뷰",
+    "url": "https://blog.chaos.com/scanlinevfx-takes-black-panther-visuals-over-the-edge"
+  },
+  "영화:아라키스": {
+    "publisher": "아부다비 미디어오피스",
+    "url": "https://www.mediaoffice.abudhabi/en/arts-culture/natural-history-museum-abu-dhabi-to-open-dune-exhibition-that-explores-the-wonders-of-liwa-desert/"
+  },
+  "애니메이션:케이온!": {
+    "publisher": "일본 정부 홍보실",
+    "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/201606/201606_05_jp.html"
+  },
+  "애니메이션:봇치 더 록!": {
+    "publisher": "봇치 더 록! 공식",
+    "url": "https://bocchi.rocks/omnibus/news/?article_id=65508"
+  },
+  "애니메이션:4월은 너의 거짓말": {
+    "publisher": "네리마 관광센터 · 감독 인터뷰",
+    "url": "https://nerimakanko.jp/review/nerimabito/098.php"
+  },
+  "애니메이션:울려라! 유포니엄": {
+    "publisher": "게이한 전철 · 무대 안내",
+    "url": "https://www.keihan.co.jp/euphonium/assets/img/pamphlet.pdf"
+  },
+  "애니메이션:노다메 칸타빌레": {
+    "publisher": "Sony Music · 애니메이션 공식 공연 안내",
+    "url": "https://www.sonymusic.co.jp/artist/nodame-orche/info/319493"
   }
 }
