@@ -771,3 +771,16 @@ test('room decor and seasonal bedding are distinct, and bed setup illustration m
   assert.match(media['RW402:침대 크기'].caption,/실제 규격을 보여주는 사진은 아님/)
   for(const k of ['RW390:커튼','RW390:쿠션','RW396:창문 주변','RW402:침대 크기'])assert.ok(media[k].artist&&media[k].licenseUrl)
 })
+
+test('phone, earbud and keyboard choices stay unranked and reflect different settings',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW252','RW257','RW260']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW252['통화 품질'].description,detail.RW257['통화 품질'].description)
+  assert.notEqual(detail.RW257['휴대성'].description,detail.RW260['휴대성'].description)
+})

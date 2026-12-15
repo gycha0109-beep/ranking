@@ -9548,7 +9548,10 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://support.google.com/pixelphone/answer/7106961?hl=en",
+      "https://support.google.com/pixelphone/answer/3333708?hl=en"
+    ],
     "ai_assisted": true
   },
   {
@@ -9723,7 +9726,10 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://support.apple.com/en-ca/guide/airpods/dev5c4d302d7/web",
+      "https://support.apple.com/en-nz/108918"
+    ],
     "ai_assisted": true
   },
   {
