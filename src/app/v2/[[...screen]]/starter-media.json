@@ -1769,6 +1769,94 @@
       "artist": "랭킹위키 편집부",
       "caption": "감정과 경계를 있는 그대로 인정하기",
       "illustration": true
+    },
+    "취미·일상·유머:색연필": {
+      "src": "/v2-content/rw-hobby-draw-71f6219796006106.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_hand_grips_a_variety_of_vibrant_colored_pencils.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Shixart1985",
+      "caption": "스케치북과 여러 색의 색연필 · 크기 조정"
+    },
+    "취미·일상·유머:펜": {
+      "src": "/v2-content/rw-hobby-draw-bec34c1f4bf1e260.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dip_Pen.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "EraserGirl",
+      "caption": "잉크를 묻혀 선을 그리는 딥펜 · 크기 조정"
+    },
+    "취미·일상·유머:수채화": {
+      "src": "/v2-content/rw-hobby-draw-d76f7ecb10659fe7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Brush_and_watercolours.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Jennifer Rensel",
+      "caption": "고체 수채 물감 팔레트와 붓 · 크기 조정"
+    },
+    "취미·일상·유머:아크릴": {
+      "src": "/v2-content/rw-hobby-draw-c130320216e084a4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Acrylfarbset.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Gmhofmann",
+      "caption": "아크릴 물감과 채색 도구 · 크기 조정"
+    },
+    "취미·일상·유머:디지털 드로잉": {
+      "src": "/v2-content/rw-hobby-draw-1a31b3238d59716a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hand_drawing_on_a_graphic_tablet.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Piknuz",
+      "caption": "그래픽 태블릿과 스타일러스를 활용한 드로잉 · 크기 조정"
+    },
+    "취미·일상·유머:연필": {
+      "src": "/v2-content/rw-hobby-draw-9dca50fe6bc36fea.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_HB_pencils.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Santeri Viinamäki",
+      "caption": "종이에 스케치할 때 쓰는 흑연 연필 · 크기 조정"
+    },
+    "취미·일상·유머:종이 공예": {
+      "src": "/v2-content/rw-hobby-craft-b361b46652e162e8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Origami_Cranes_in_a_row.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Riedsa",
+      "caption": "종이를 접어서 만든 종이학 · 크기 조정"
+    },
+    "취미·일상·유머:비즈 공예": {
+      "src": "/v2-content/rw-hobby-craft-e65ce5f78bc0da65.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Stringing_of_beads.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Mwintirew",
+      "caption": "구슬로 만드는 비즈 공예의 예시 · 크기 조정"
+    },
+    "취미·일상·유머:자수": {
+      "src": "/v2-content/rw-hobby-craft-e919ab6c053d7dd3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Person_works_on_embroidery_during_a_sunny_day_in_a_garden_setting.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Shixart1985",
+      "caption": "천에 실로 무늬를 놓는 손자수 · 크기 조정"
+    },
+    "취미·일상·유머:점토 공예": {
+      "src": "/v2-content/rw-hobby-craft-bb0b428ccb66047c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Shaping_to_craft_a_pot.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Vijayaraghavan Rajendran",
+      "caption": "물레에서 점토를 빚는 공예의 예시 · 크기 조정"
+    },
+    "취미·일상·유머:뜨개질": {
+      "src": "/v2-content/rw-hobby-craft-ec7dbe9599758019.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Knitting_needles_and_yarn.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Shisma",
+      "caption": "뜨개바늘과 실을 활용한 손뜨개 · 크기 조정"
     }
   },
   "context": {}
