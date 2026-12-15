@@ -23,7 +23,7 @@ BEGIN
  ),'V2 private relation privilege violation';
  ASSERT NOT EXISTS(
  SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
- WHERE n.nspname IN ('private','public') AND p.proname LIKE 'v2\_%' ESCAPE '\'
+ WHERE (n.nspname IN ('private','public') AND p.proname LIKE 'v2\_%' ESCAPE '\' OR n.nspname='v2_starter')
  AND p.prosecdef AND NOT EXISTS(SELECT 1 FROM unnest(coalesce(p.proconfig,ARRAY[]::text[])) c WHERE c LIKE 'search_path=%')
  ),'V2 definer missing search_path';
 END $$;
@@ -32,7 +32,7 @@ SELECT 'V2 SECURITY CATALOG PASS' AS result;
 -- Fail closed when a new endpoint widens the anonymous or worker boundary.
 DO $$
 DECLARE
- anonymous_read text[]:=ARRAY['v2_browse','v2_community_counts','v2_declaration_available','v2_get_item','v2_get_public_post','v2_get_topic','v2_home_visuals','v2_list_author_posts','v2_list_comments','v2_related_posts','v2_suggest_items','v2_topic_item_labels'];
+ anonymous_read text[]:=ARRAY['v2_browse','v2_community_counts','v2_declaration_available','v2_get_item','v2_get_public_post','v2_get_topic','v2_home_visuals','v2_list_author_posts','v2_list_comments','v2_related_posts','v2_starter_get','v2_starter_post_origin','v2_starter_reader_posts','v2_starter_search','v2_suggest_items','v2_topic_item_labels'];
  workers text[]:=ARRAY['v2_claim_semantic_job','v2_commit_topic_snapshot','v2_complete_semantic_job','v2_fail_semantic_job','v2_find_semantic_candidates','v2_get_topic_work','v2_pending_topics','v2_question_sources','v2_reconcile_semantic_jobs','v2_release_question_claim','v2_search_embedding','v2_store_question_suggestion'];
 BEGIN
  ASSERT NOT EXISTS (
@@ -47,6 +47,30 @@ BEGIN
  OR has_function_privilege('authenticated',p.oid,'EXECUTE') <> (NOT p.proname=ANY(workers))
  OR NOT has_function_privilege('service_role',p.oid,'EXECUTE'))
  ),'Unexpected public RPC grants';
+ -- All five new RPC signatures must exist; only the authoring wrapper may write.
+ ASSERT (
+   SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\'
+   AND NOT p.prosecdef
+   AND (p.oid IN (
+     'public.v2_starter_get(text)'::regprocedure,'public.v2_starter_search(text,text,text,integer,integer)'::regprocedure,
+     'public.v2_starter_reader_posts(text)'::regprocedure,'public.v2_starter_post_origin(uuid)'::regprocedure
+   ) AND p.provolatile = 's' OR p.oid='public.v2_starter_create_post(text,text,text)'::regprocedure AND p.provolatile = 'v')
+ )=5 AND (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\')=5,
+ 'Starter RPC signature or volatility changed';
+ ASSERT NOT EXISTS (
+   SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE n.nspname='v2_starter'
+   AND (has_function_privilege('anon',p.oid,'EXECUTE') <> (p.oid IN (
+     'v2_starter.visible_reader_posts(text)'::regprocedure,'v2_starter.visible_origin(uuid)'::regprocedure
+   )) OR has_function_privilege('authenticated',p.oid,'EXECUTE') <> (p.oid IN (
+     'v2_starter.visible_reader_posts(text)'::regprocedure,'v2_starter.visible_origin(uuid)'::regprocedure,
+     'v2_starter.create_from_article(text,text,text)'::regprocedure
+   )))
+ ),'Unexpected starter helper grants';
+ ASSERT NOT has_schema_privilege('anon','v2_starter','CREATE') AND NOT has_schema_privilege('authenticated','v2_starter','CREATE'),
+ 'Untrusted role may create objects in the starter schema';
  ASSERT NOT has_schema_privilege('anon','public','CREATE') AND NOT has_schema_privilege('authenticated','public','CREATE')
  AND NOT has_schema_privilege('anon','private','CREATE') AND NOT has_schema_privilege('authenticated','private','CREATE'),
  'Untrusted role may create objects in a definer search path';
