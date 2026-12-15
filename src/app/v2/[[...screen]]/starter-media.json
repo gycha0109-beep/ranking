@@ -8455,6 +8455,130 @@
       "artist": "랭킹위키 편집부",
       "caption": "앞에서 고른 조건을 지키면서 다음 답을 수정하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW519:청결": {
+      "src": "/v2-content/rw-hotel-comfort-clean.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "닿는 면과 젖은 곳을 구분해서 확인하는 가상 객실 체크 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW519:방음": {
+      "src": "/v2-content/rw-hotel-comfort-noise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도로와 복도에서 오는 소리를 서로 다른 방향에서 표시한 가상 방 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW519:욕실": {
+      "src": "/v2-content/rw-hotel-comfort-bath.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샤워 쪽 물기와 세면대 쪽을 나누어 본 가상 욕실 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW519:전망": {
+      "src": "/v2-content/rw-hotel-comfort-view.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창문 밖 시야를 가리는 높이와 방향을 가상으로 비교한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW519:냉난방": {
+      "src": "/v2-content/rw-hotel-comfort-air.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침대 쪽에 바람이 직접 닿는지 확인하는 가상 객실 단면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW519:콘센트": {
+      "src": "/v2-content/rw-hotel-comfort-outlet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침대 옆 콘센트까지 충전 케이블이 닿는지 보는 가상 객실 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW519:수납 공간": {
+      "src": "/v2-content/rw-hotel-comfort-storage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가방을 펼친 뒤에도 문이 열리고 다닐 수 있는지 비교한 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW519:침대": {
+      "src": "/v2-content/rw-recovery-food-3d7f6fe76b79d7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_room_interior_at_hotel_Radisson_Blu_Oulu.jpg",
+      "artist": "JIP",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "핀란드 오울루 호텔의 침대 배치 실제 사례 · 크기 조정"
+    },
+    "RW480:주거 모형": {
+      "src": "/v2-content/rw-place-1ba7e1059c4dcb5462.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/62567",
+      "artist": "The Metropolitan Museum of Art (소장)",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "중국 후한의 주택 모형 · 당시 건물 형태를 보여 주는 토제 부장품 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW481:신라 경주": {
+      "src": "/v2-content/rw-place-216a5521c5170d5c02.webp",
+      "source": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=img&recommendIdx=86239",
+      "artist": "국가유산청",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "경주 월성 · 신라 궁궐터 유적의 기록 사진 · 출처: 국가유산청 [공공누리 경주 월성 05] · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW481:백제 사비성": {
+      "src": "/v2-content/rw-place-a8a3af5ace2dd03fd9.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0024376",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "백제 사비도성의 왕궁터가 확인되는 부여 관북리 유적 전경 · 출처: [부여 관북리 유적 전경] 한국민족문화대백과사전 · 크기 조정",
+      "presentation": "contain"
+    },
+    "RW481:조선 왕궁": {
+      "src": "/v2-content/rw-nineteenth-29e0b16392b62e5e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Geunjeongjeon.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Craig Nagy",
+      "caption": "조선 경복궁의 정전인 근정전과 마당 · 크기 조정"
+    },
+    "RW480:문서와 문자": {
+      "src": "/v2-content/rw-aks-1f769359e5fc8106.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0005582",
+      "artist": "한국학중앙연구원",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "조선 국왕 명의로 발급한 유백증 교지 · 출처: [충경공 유백증 교지] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "RW481:고려 개경": {
+      "src": "/v2-content/rw-place-232a3bed18ffe05eed.webp",
+      "source": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=178122&schM=view&searchId=search",
+      "artist": "국립중앙박물관",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "presentation": "contain",
+      "caption": "고려 왕궁터인 개성 만월대 전경의 옛 기록 사진. 출처: 국립중앙박물관 「경기 개성 만월대 전경」(원판번호 無210130) · 크기 조정"
     }
   },
   "context": {}
