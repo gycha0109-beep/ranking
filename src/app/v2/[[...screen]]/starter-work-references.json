@@ -530,5 +530,33 @@
   "영화:모터사이클 다이어리": {
     "publisher": "Focus Features",
     "url": "https://www.focusfeatures.com/motorcycle_diaries"
+  },
+  "영화:미스 마플": {
+    "publisher": "Agatha Christie Ltd.",
+    "url": "https://www.agathachristie.com/en/characters/miss-marple"
+  },
+  "영화:에르퀼 푸아로": {
+    "publisher": "Agatha Christie Ltd.",
+    "url": "https://www.agathachristie.com/en/characters/hercule-poirot"
+  },
+  "도서·문학:그리고 아무도 없었다": {
+    "publisher": "Agatha Christie Ltd.",
+    "url": "https://www.agathachristie.com/en/stories/and-then-there-were-none"
+  },
+  "도서·문학:오리엔트 특급 살인": {
+    "publisher": "Agatha Christie Ltd.",
+    "url": "https://www.agathachristie.com/en/stories/murder-on-the-orient-express"
+  },
+  "도서·문학:점성술 살인사건": {
+    "publisher": "Pushkin Press",
+    "url": "https://pushkinpress.com/book/the-tokyo-zodiac-murders/"
+  },
+  "도서·문학:십각관의 살인": {
+    "publisher": "Pushkin Press",
+    "url": "https://us.pushkinpress.com/book/the-decagon-house-murders/"
+  },
+  "도서·문학:용의자 X의 헌신": {
+    "publisher": "Macmillan",
+    "url": "https://us.macmillan.com/books/9781429992312/thedevotionofsuspectx/"
   }
 }
