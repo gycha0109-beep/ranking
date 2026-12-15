@@ -7497,6 +7497,69 @@
       "artist": "랭킹위키 편집부",
       "caption": "공동 지출과 개인 지출을 영수증 두 칸에 나눠 놓은 가상 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW315:배차 간격": {
+      "src": "/v2-content/rw-transit-improve-headway.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 한 시간이라도 차량 사이 간격이 고르지 않을 수 있음을 나타낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW315:환승 동선": {
+      "src": "/v2-content/rw-transit-improve-transfer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "계단과 복도를 여러 차례 거치는 통로와 한 층에서 이어지는 환승 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW315:좌석": {
+      "src": "/v2-content/rw-transit-improve-seat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "좌석 사이 여유와 연속된 통로 폭을 가상 차량 배치로 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW315:안내 방송": {
+      "src": "/v2-content/rw-transit-improve-audio.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "음성 안내와 문자 안내에 같은 환승 정보가 나오는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW315:냉난방": {
+      "src": "/v2-content/rw-transit-improve-climate.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운전석 기온이 아니라 승객 위치에 따른 체감 차이를 표시한 가상 객실 · 편집부 도식",
+      "illustration": true
+    },
+    "RW315:실시간 도착 정보": {
+      "src": "/v2-content/rw-transit-improve-arrive.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운행 예정 시각과 업데이트된 도착 예상이 다르게 표시되는 가상 전광판 · 편집부 도식",
+      "illustration": true
+    },
+    "RW315:접근성": {
+      "src": "/v2-content/rw-transit-improve-access.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "계단 경로와 문턱 없는 대체 경로의 차이를 그린 가상 역 구조 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
