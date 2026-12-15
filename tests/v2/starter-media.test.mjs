@@ -77,3 +77,26 @@ test('outbound official work references target exact catalog entities and safe h
     assert.ok(value.publisher&&u.protocol==='https:'&&official.has(u.hostname)&&!u.username&&!u.password,key)
   }
 })
+
+test('objective planet comparisons give each shared planet criterion-specific context',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const map=new Map()
+  const articles=load('starter-content')
+  const details=load('starter-article-details')
+  const ids=['RW493','RW494','RW496','RW497','RW502','RW503','RW504','RW508']
+  for(const id of ids){
+    const article=articles.find(x=>x.id===id)
+    assert.equal(article?.type,'객관')
+    assert.deepEqual(Object.keys(details[id]).sort(),article.items.map(x=>x.label).sort())
+    for(const item of article.items){
+      const row=details[id][item.label]
+      assert.ok(row.meta?.some(x=>x.trim())&&row.description?.trim(),id+':'+item.label)
+      const seen=map.get(item.label)??new Set()
+      assert.ok(!seen.has(row.description),id+' repeats a different comparison for '+item.label)
+      seen.add(row.description)
+      map.set(item.label,seen)
+    }
+  }
+  assert.equal([...map.values()].reduce((n,x)=>n+x.size,0),60)
+})
