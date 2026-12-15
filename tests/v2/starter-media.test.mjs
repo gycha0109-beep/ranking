@@ -185,3 +185,34 @@ test('average and maximum lake depth distinguish metrics and keep the documented
     for(const x of row.items)assert.notEqual(details.RW498[x.label].description,details.RW501[x.label].description)
   }
 })
+
+for(const [a,b,n] of [['RW128','RW130',5],['RW029','RW030',4]])test('same work addresses distinct citizen prompts '+a+'/'+b,()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const entries=load('starter-content')
+  const details=load('starter-article-details')
+  const shared=load('starter-details')
+  for(const id of [a,b]){
+    const e=entries.find(x=>x.id===id)
+    assert.equal(e.type,'참여')
+    assert.deepEqual(Object.keys(details[id]),e.items.map(i=>i.label))
+    for(const i of e.items){
+      assert.equal(i.note,'')
+      assert.deepEqual(details[id][i.label].meta.slice(0,-1),shared[e.category][i.label].meta)
+    }
+  }
+  const overlap=Object.keys(details[a]).filter(label=>details[b][label])
+  assert.equal(overlap.length,n)
+  for(const label of overlap)assert.notEqual(details[a][label].description,details[b][label].description)
+})
+
+test('sport viewing suggestions distinguish stadium preference and editorial rules guide',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const articles=load('starter-content'), details=load('starter-article-details')
+  const a=articles.find(x=>x.id==='RW087'),b=articles.find(x=>x.id==='RW095')
+  assert.equal(a.type,'참여')
+  assert.equal(b.type,'편집')
+  for(const e of [a,b])assert.deepEqual(Object.keys(details[e.id]),e.items.map(i=>i.label))
+  for(const i of b.items.filter(x=>details.RW087[x.label]))assert.notEqual(details.RW087[i.label].description,details.RW095[i.label].description)
+})
