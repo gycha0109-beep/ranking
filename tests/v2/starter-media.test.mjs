@@ -376,3 +376,34 @@ test('cosmetics display real labels without treating one package as a universal 
   }
   assert.ok(assets.items['RW370:단지형'].caption.includes('제품 성능의 예시는 아님'))
 })
+
+test('device fit remains an editorial guide and two component photos are scoped to it',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const media=combineStarterMedia(load('starter-media'),load('starter-illustrations'))
+  for(const [id,type] of [['RW249','편집'],['RW250','편집'],['RW266','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const label of ['메모리','무게 및 배터리']){
+    const pet=resolveStarterAsset(media,'전자기기',label,'RW250')
+    assert.equal(pet.key,'RW250:'+label)
+    assert.ok(pet.asset.artist&&pet.asset.licenseUrl)
+    assert.notEqual(resolveStarterAsset(media,'전자기기',label,'RW266')?.asset?.src,pet.asset.src)
+  }
+  assert.match(media.items['RW250:무게 및 배터리'].caption,/사용 시간이나 기기 무게를 뜻하지 않음/)
+})
+test('drama openings, investigation and legal story recommendations deliberately differ',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW025','참여'],['RW027','편집'],['RW034','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.ok(row.sources.length>=5)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const label of ['비밀의 숲','시그널'])assert.equal(new Set(['RW025','RW027','RW034'].map(id=>detail[id][label].description)).size,3)
+})
