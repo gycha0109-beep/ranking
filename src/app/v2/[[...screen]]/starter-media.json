@@ -15562,6 +15562,305 @@
       "artist": "랭킹위키 편집부",
       "caption": "미니밴의 뒤 윤곽과 짐이 들어가는 부분을 표시한 가상의 차체 도식 · 편집부 도식",
       "illustration": true
+    },
+    "RW294:시트 디자인": {
+      "src": "/v2-content/rw-distance-294-seat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시트와 방석, 등받이를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW294:계기판": {
+      "src": "/v2-content/rw-distance-294-cluster.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운전대 너머 계기판를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW294:조명": {
+      "src": "/v2-content/rw-distance-294-light.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대시보드 아래의 조명를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW294:스티어링 휠": {
+      "src": "/v2-content/rw-distance-294-wheel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운전대와 버튼를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW294:센터 콘솔": {
+      "src": "/v2-content/rw-distance-294-console.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 좌석 사이 콘솔를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW294:소재": {
+      "src": "/v2-content/rw-distance-294-material.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대시보드의 마감 소재를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW294:수납 공간": {
+      "src": "/v2-content/rw-distance-294-storage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동승석에 있는 수납부를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW297:열선 시트": {
+      "src": "/v2-content/rw-distance-297-heat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "좌석에서 열이 느껴지는 영역를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW297:통풍 시트": {
+      "src": "/v2-content/rw-distance-297-cool.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시트 표면과 공기 흐름를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW297:후방 카메라": {
+      "src": "/v2-content/rw-distance-297-camera.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "화면 속 후방 안내선를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW297:크루즈 컨트롤": {
+      "src": "/v2-content/rw-distance-297-cruise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일정한 속도 설정를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW297:스마트키": {
+      "src": "/v2-content/rw-distance-297-key.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잠금 및 해제 버튼를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW297:전동 트렁크": {
+      "src": "/v2-content/rw-distance-297-lift.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "트렁크 문의 열림 방향를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW297:무선 충전": {
+      "src": "/v2-content/rw-distance-297-charge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "충전 패드에 기기를 놓는 위치를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:흰색": {
+      "src": "/v2-content/rw-distance-302-white.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 흰색 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:검은색": {
+      "src": "/v2-content/rw-distance-302-black.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 검은색 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:은색": {
+      "src": "/v2-content/rw-distance-302-silver.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 은색 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:회색": {
+      "src": "/v2-content/rw-distance-302-gray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 회색 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:네이비": {
+      "src": "/v2-content/rw-distance-302-navy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 네이비 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:빨간색": {
+      "src": "/v2-content/rw-distance-302-red.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 빨간색 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:녹색": {
+      "src": "/v2-content/rw-distance-302-green.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 녹색 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW302:베이지": {
+      "src": "/v2-content/rw-distance-302-beige.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "그늘과 햇빛 밑에서 베이지 차체 도장을 비교하는 가상 색상 표본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW303:도어 포켓": {
+      "src": "/v2-content/rw-distance-303-door.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문 안쪽 수납부를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW303:컵홀더": {
+      "src": "/v2-content/rw-distance-303-cup.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "좌석 사이 원형 받침를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW303:센터 콘솔": {
+      "src": "/v2-content/rw-distance-303-console.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앞좌석 사이 수납부를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW303:글러브박스": {
+      "src": "/v2-content/rw-distance-303-glove.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동승석 앞 수납부를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW303:트렁크": {
+      "src": "/v2-content/rw-distance-303-trunk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "차량 뒤쪽 짐 공간를 강조한 가상 차량 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW292:중형 세단": {
+      "src": "/v2-content/rw-v2-wake-2fd3f9b08bbf5357.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Camry_LE.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Kevauto",
+      "caption": "중형 세단의 한 예인 토요타 캠리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW292:쿠페": {
+      "src": "/v2-content/rw-v2-wake-f8b9128622f76e75.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toyota_GR86.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "MrWalkr",
+      "caption": "쿠페 차체의 한 예인 토요타 GR86 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW292:왜건": {
+      "src": "/v2-content/rw-v2-wake-0c1e977b7bcf5f61.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_Volvo_V60_D4_three-quarter_back_view.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Renée Kools",
+      "caption": "적재 공간 쪽 지붕이 뒤까지 이어지는 왜건의 한 예인 볼보 V60 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW292:미니밴": {
+      "src": "/v2-content/rw-v2-wake-73cb41bddd3fee45.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2011_Toyota_Sienna_front.jpg",
+      "license": "Public domain",
+      "artist": "Shadiac ( talk )",
+      "caption": "미니밴 차체의 한 예인 토요타 시에나 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW292:소형 해치백": {
+      "src": "/v2-content/rw-v2-wake-3a9b1d60df3fdfe1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Hybrid_(XP210)_IMG_3775.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Alexander Migl",
+      "caption": "소형 해치백의 예인 토요타 야리스 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW292:소형 SUV": {
+      "src": "/v2-content/rw-v2-wake-606db1e03080875b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_(SX2)_IMG_8762_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Alexander-93",
+      "caption": "소형 SUV의 한 예인 현대 코나 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW292:컨버터블": {
+      "src": "/v2-content/rw-v2-wake-70407b3e8c246459.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_Miata_(ND,_roadster).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "PlotagonNoah",
+      "caption": "지붕을 열 수 있는 컨버터블의 한 예인 마쓰다 MX-5 · 크기 조정의 지붕을 닫은 상태",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
