@@ -800,3 +800,17 @@ test('film guides keep Academy ceremony years separate from editorial film recom
   assert.deepEqual(row.items.map(x=>x.note.match(/20\d{2}/)?.[0]),['2020','2021','2022','2023','2024','2025'])
   assert.match(detail.RW007['기생충'].description,/시상식/)
 })
+
+test('stew, tofu cooking, and habitual side dishes have distinct choices and keep source metadata',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW185','참여'],['RW193','편집'],['RW201','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length)
+  }
+  assert.notEqual(detail.RW185['순두부찌개'].description,detail.RW193['순두부찌개'].description)
+  assert.notEqual(detail.RW193['두부조림'].description,detail.RW201['두부조림'].description)
+})

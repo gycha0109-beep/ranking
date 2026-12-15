@@ -6957,7 +6957,12 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0004013",
+      "https://encykorea.aks.ac.kr/Article/E0016942",
+      "https://www.hansik.or.kr/story/storyView.do?searchId=117",
+      "https://www.hansik.or.kr/story/storyView.do?searchId=115"
+    ],
     "ai_assisted": true
   },
   {
@@ -7275,7 +7280,9 @@
         "note": "소스와 두부의 조합"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0017006"
+    ],
     "ai_assisted": true,
     "id": "RW193"
   },
@@ -7595,7 +7602,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.hansik.or.kr/story/storyView.do?menuSn=&searchId=67"
+    ],
     "ai_assisted": true,
     "id": "RW201"
   },
