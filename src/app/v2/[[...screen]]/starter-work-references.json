@@ -406,5 +406,13 @@
   "영화:신세계": {
     "publisher": "영화진흥위원회",
     "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20124401"
+  },
+  "영화:살인의 추억": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20030046"
+  },
+  "영화:셔터 아일랜드": {
+    "publisher": "Paramount",
+    "url": "https://www.paramount.com/movies/shutter-island"
   }
 }
