@@ -18858,6 +18858,672 @@
       "artist": "랭킹위키 편집부",
       "caption": "모자의 형태와 훑어볼 부분을 나타낸 그림 · 편집부 도식",
       "illustration": true
+    },
+    "RW367:제품명과 용량": {
+      "src": "/v2-content/rw-distance-367-label.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "제품명과 용량을 이해하기 쉽게 표현한 그림: 내가 사용하려는 제품과 맞는지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW367:전성분": {
+      "src": "/v2-content/rw-distance-367-ingredients.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전성분을 이해하기 쉽게 표현한 그림: 상자나 용기의 전성분 표시를 찾기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW367:사용 방법": {
+      "src": "/v2-content/rw-distance-367-directions.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용 방법을 이해하기 쉽게 표현한 그림: 어디에 어떻게 쓰는지 읽기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW367:사용기한": {
+      "src": "/v2-content/rw-distance-367-expiry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용기한을 이해하기 쉽게 표현한 그림: 용기에 찍힌 기한과 개봉 표시를 구분 · 편집부 도식",
+      "illustration": true
+    },
+    "RW367:가격": {
+      "src": "/v2-content/rw-distance-367-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가격을 이해하기 쉽게 표현한 그림: 구매 총액과 같은 용량인지 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW367:용기 형태": {
+      "src": "/v2-content/rw-distance-367-form.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "용기 형태을 이해하기 쉽게 표현한 그림: 덜거나 닫는 동작이 편한지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW368:평소 쓰는 세안제": {
+      "src": "/v2-content/rw-distance-368-tube.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "평소 쓰는 세안제을 이해하기 쉽게 표현한 그림: 익숙한 세안제를 휴대할 때 · 편집부 도식",
+      "illustration": true
+    },
+    "RW368:평소 쓰는 보습제": {
+      "src": "/v2-content/rw-distance-368-pump.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "평소 쓰는 보습제을 이해하기 쉽게 표현한 그림: 평소 쓰는 용기를 닫아 챙기기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW368:평소 쓰는 자외선 차단제": {
+      "src": "/v2-content/rw-distance-368-stick.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "평소 쓰는 자외선 차단제을 이해하기 쉽게 표현한 그림: 익숙한 제품과 표시를 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW368:립밤": {
+      "src": "/v2-content/rw-distance-368-lip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "립밤을 이해하기 쉽게 표현한 그림: 자주 꺼내는 쪽에 두는 작은 용기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW368:화장솜": {
+      "src": "/v2-content/rw-distance-368-pad.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "화장솜을 이해하기 쉽게 표현한 그림: 젖지 않게 따로 챙길 작은 소품 · 편집부 도식",
+      "illustration": true
+    },
+    "RW369:세안제": {
+      "src": "/v2-content/rw-distance-369-tube.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세안제을 이해하기 쉽게 표현한 그림: 씻는 단계에서 쓰는 제품 · 편집부 도식",
+      "illustration": true
+    },
+    "RW369:보습제": {
+      "src": "/v2-content/rw-distance-369-jar.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보습제을 이해하기 쉽게 표현한 그림: 보관법을 읽고 닫아 챙김 · 편집부 도식",
+      "illustration": true
+    },
+    "RW369:자외선 차단제": {
+      "src": "/v2-content/rw-distance-369-sun.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "자외선 차단제을 이해하기 쉽게 표현한 그림: 용도와 사용법은 제품 표시 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW369:립밤": {
+      "src": "/v2-content/rw-distance-369-lip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "립밤을 이해하기 쉽게 표현한 그림: 손에 닿기 쉬운 작은 크기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW369:헤어 제품": {
+      "src": "/v2-content/rw-distance-369-hair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "헤어 제품을 이해하기 쉽게 표현한 그림: 모발에 바르는 제품을 따로 분류 · 편집부 도식",
+      "illustration": true
+    },
+    "RW369:향수": {
+      "src": "/v2-content/rw-distance-369-spray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "향수을 이해하기 쉽게 표현한 그림: 기내·위탁 규칙은 여행 조건을 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW369:쿠션·파운데이션": {
+      "src": "/v2-content/rw-distance-369-pact.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "쿠션·파운데이션을 이해하기 쉽게 표현한 그림: 사용 도구와 함께 보관 · 편집부 도식",
+      "illustration": true
+    },
+    "RW370:펌프": {
+      "src": "/v2-content/rw-distance-370-pump.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "펌프을 이해하기 쉽게 표현한 그림: 누르면 입구로 덜어지는 구조 · 편집부 도식",
+      "illustration": true
+    },
+    "RW370:튜브": {
+      "src": "/v2-content/rw-distance-370-tube.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "튜브을 이해하기 쉽게 표현한 그림: 눌러서 필요한 양을 짜는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW370:스틱": {
+      "src": "/v2-content/rw-distance-370-stick.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스틱을 이해하기 쉽게 표현한 그림: 용기를 돌려 올리는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW370:스포이트": {
+      "src": "/v2-content/rw-distance-370-drop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스포이트을 이해하기 쉽게 표현한 그림: 액체를 한 방울씩 덜 수 있는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW370:단지형": {
+      "src": "/v2-content/rw-distance-370-jar.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "단지형을 이해하기 쉽게 표현한 그림: 뚜껑을 열어 덜어서 사용하는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW370:스프레이": {
+      "src": "/v2-content/rw-distance-370-spray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스프레이을 이해하기 쉽게 표현한 그림: 누르면 작은 방울로 분사되는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW370:리필형": {
+      "src": "/v2-content/rw-distance-370-refill.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "리필형을 이해하기 쉽게 표현한 그림: 원래 용기에 채우도록 만든 별도 포장 · 편집부 도식",
+      "illustration": true
+    },
+    "RW371:매일 쓰는 제품": {
+      "src": "/v2-content/rw-distance-371-tray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "매일 쓰는 제품을 이해하기 쉽게 표현한 그림: 닿기 쉬운 앞자리에 두기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW371:가끔 쓰는 제품": {
+      "src": "/v2-content/rw-distance-371-shelf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가끔 쓰는 제품을 이해하기 쉽게 표현한 그림: 다른 그룹과 칸을 나누기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW371:미개봉 제품": {
+      "src": "/v2-content/rw-distance-371-box.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "미개봉 제품을 이해하기 쉽게 표현한 그림: 열기 전 제품을 따로 놓기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW371:여행용 제품": {
+      "src": "/v2-content/rw-distance-371-bag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여행용 제품을 이해하기 쉽게 표현한 그림: 밖에 가져갈 때 쉽게 묶기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW371:사용기한 확인 대상": {
+      "src": "/v2-content/rw-distance-371-check.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용기한 확인 대상을 이해하기 쉽게 표현한 그림: 끝까지 읽을 수 있게 표시를 앞으로 · 편집부 도식",
+      "illustration": true
+    },
+    "RW373:가벼움": {
+      "src": "/v2-content/rw-distance-373-thin.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가벼움을 이해하기 쉽게 표현한 그림: 바른 면의 막이 얇게 느껴짐 · 편집부 도식",
+      "illustration": true
+    },
+    "RW373:촉촉함": {
+      "src": "/v2-content/rw-distance-373-water.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "촉촉함을 이해하기 쉽게 표현한 그림: 바른 뒤 물기가 남는 듯한 인상 · 편집부 도식",
+      "illustration": true
+    },
+    "RW373:산뜻함": {
+      "src": "/v2-content/rw-distance-373-dry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "산뜻함을 이해하기 쉽게 표현한 그림: 유분감이나 잔여감이 덜한 느낌 · 편집부 도식",
+      "illustration": true
+    },
+    "RW373:부드러움": {
+      "src": "/v2-content/rw-distance-373-soft.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "부드러움을 이해하기 쉽게 표현한 그림: 손가락이 움직일 때 매끈한 느낌 · 편집부 도식",
+      "illustration": true
+    },
+    "RW373:밀착감": {
+      "src": "/v2-content/rw-distance-373-attach.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "밀착감을 이해하기 쉽게 표현한 그림: 피부에 고르게 붙는 듯한 인상 · 편집부 도식",
+      "illustration": true
+    },
+    "RW373:빠른 흡수 느낌": {
+      "src": "/v2-content/rw-distance-373-quick.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빠른 흡수 느낌을 이해하기 쉽게 표현한 그림: 바른 뒤 금세 묻어남이 줄어드는 인상 · 편집부 도식",
+      "illustration": true
+    },
+    "RW373:무향에 가까운 느낌": {
+      "src": "/v2-content/rw-distance-373-none.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "무향에 가까운 느낌을 이해하기 쉽게 표현한 그림: 향이 거의 느껴지지 않는 인상 · 편집부 도식",
+      "illustration": true
+    },
+    "RW376:클렌징 워터": {
+      "src": "/v2-content/rw-distance-376-water.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "클렌징 워터을 이해하기 쉽게 표현한 그림: 물처럼 흐르는 제형의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW376:클렌징 오일": {
+      "src": "/v2-content/rw-distance-376-oil.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "클렌징 오일을 이해하기 쉽게 표현한 그림: 기름처럼 퍼지는 제형의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW376:클렌징 밤": {
+      "src": "/v2-content/rw-distance-376-balm.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "클렌징 밤을 이해하기 쉽게 표현한 그림: 덜어 쓸 수 있는 고체에 가까운 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW376:젤 클렌저": {
+      "src": "/v2-content/rw-distance-376-gel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "젤 클렌저을 이해하기 쉽게 표현한 그림: 젤처럼 형태가 천천히 변하는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW376:폼 클렌저": {
+      "src": "/v2-content/rw-distance-376-foam.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "폼 클렌저을 이해하기 쉽게 표현한 그림: 사용 과정에서 거품이 나타나는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:전성분": {
+      "src": "/v2-content/rw-distance-377-ingredients.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전성분을 이해하기 쉽게 표현한 그림: 제품에 표시된 전체 목록 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:가격": {
+      "src": "/v2-content/rw-distance-377-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가격을 이해하기 쉽게 표현한 그림: 지불하는 가격과 단위 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:용량": {
+      "src": "/v2-content/rw-distance-377-label.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "용량을 이해하기 쉽게 표현한 그림: 내용물이 얼마 들어 있는지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:제형": {
+      "src": "/v2-content/rw-distance-377-form.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "제형을 이해하기 쉽게 표현한 그림: 사용 중 손에 닿는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:사용 방법": {
+      "src": "/v2-content/rw-distance-377-directions.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용 방법을 이해하기 쉽게 표현한 그림: 보관·사용 절차를 따로 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:향": {
+      "src": "/v2-content/rw-distance-377-smell.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "향을 이해하기 쉽게 표현한 그림: 기호와 멀리서 남는 느낌 고려 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:용기": {
+      "src": "/v2-content/rw-distance-377-bottle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "용기을 이해하기 쉽게 표현한 그림: 덜어 쓰거나 닫는 동작 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW377:사용기한": {
+      "src": "/v2-content/rw-distance-377-expiry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용기한을 이해하기 쉽게 표현한 그림: 일자 표기와 개봉 뒤 표시 구분 · 편집부 도식",
+      "illustration": true
+    },
+    "RW378:립밤": {
+      "src": "/v2-content/rw-distance-378-lip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "립밤을 이해하기 쉽게 표현한 그림: 입술에 막을 남기는 형태의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW378:틴트": {
+      "src": "/v2-content/rw-distance-378-drop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "틴트을 이해하기 쉽게 표현한 그림: 색을 소량씩 덜어 바르는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW378:립스틱": {
+      "src": "/v2-content/rw-distance-378-stick.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "립스틱을 이해하기 쉽게 표현한 그림: 고체 형태로 색을 바르는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW378:립글로스": {
+      "src": "/v2-content/rw-distance-378-gloss.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "립글로스을 이해하기 쉽게 표현한 그림: 빛을 반사하는 색막을 만드는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW378:립라이너": {
+      "src": "/v2-content/rw-distance-378-liner.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "립라이너을 이해하기 쉽게 표현한 그림: 입술 윤곽 가까이에 선을 긋는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW380:서랍": {
+      "src": "/v2-content/rw-distance-380-drawer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서랍을 이해하기 쉽게 표현한 그림: 닫았을 때 보이지 않게 나누기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW380:선반": {
+      "src": "/v2-content/rw-distance-380-shelf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "선반을 이해하기 쉽게 표현한 그림: 보이는 곳에 자주 쓰는 것을 세움 · 편집부 도식",
+      "illustration": true
+    },
+    "RW380:회전 트레이": {
+      "src": "/v2-content/rw-distance-380-pact.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "회전 트레이을 이해하기 쉽게 표현한 그림: 가까운 쪽으로 돌려서 꺼냄 · 편집부 도식",
+      "illustration": true
+    },
+    "RW380:파우치": {
+      "src": "/v2-content/rw-distance-380-bag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "파우치을 이해하기 쉽게 표현한 그림: 같이 들고 다닐 것을 한데 넣음 · 편집부 도식",
+      "illustration": true
+    },
+    "RW380:칸막이": {
+      "src": "/v2-content/rw-distance-380-divider.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "칸막이을 이해하기 쉽게 표현한 그림: 서로 넘어지거나 섞이지 않게 나눔 · 편집부 도식",
+      "illustration": true
+    },
+    "RW380:벽걸이 수납": {
+      "src": "/v2-content/rw-distance-380-wall.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "벽걸이 수납을 이해하기 쉽게 표현한 그림: 바닥이 젖는 곳과 높이를 분리 · 편집부 도식",
+      "illustration": true
+    },
+    "RW382:코랄": {
+      "src": "/v2-content/rw-distance-382-coral.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "코랄을 이해하기 쉽게 표현한 그림: 코랄 계열의 가상 색 견본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW382:로즈": {
+      "src": "/v2-content/rw-distance-382-rose.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "로즈을 이해하기 쉽게 표현한 그림: 로즈 계열의 가상 색 견본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW382:베이지": {
+      "src": "/v2-content/rw-distance-382-beige.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "베이지을 이해하기 쉽게 표현한 그림: 베이지 계열의 가상 색 견본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW382:브라운": {
+      "src": "/v2-content/rw-distance-382-brown.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "브라운을 이해하기 쉽게 표현한 그림: 브라운 계열의 가상 색 견본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW382:버건디": {
+      "src": "/v2-content/rw-distance-382-burgundy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "버건디을 이해하기 쉽게 표현한 그림: 버건디 계열의 가상 색 견본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW382:모브": {
+      "src": "/v2-content/rw-distance-382-mauve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모브을 이해하기 쉽게 표현한 그림: 모브 계열의 가상 색 견본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW382:피치": {
+      "src": "/v2-content/rw-distance-382-peach.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "피치을 이해하기 쉽게 표현한 그림: 피치 계열의 가상 색 견본 · 편집부 도식",
+      "illustration": true
+    },
+    "RW384:샘플": {
+      "src": "/v2-content/rw-distance-384-sample.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샘플을 이해하기 쉽게 표현한 그림: 한두 번 덜어 쓰는 포장 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW384:미니": {
+      "src": "/v2-content/rw-distance-384-mini.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "미니을 이해하기 쉽게 표현한 그림: 원래 형태를 작게 줄인 크기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW384:휴대용": {
+      "src": "/v2-content/rw-distance-384-carry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴대용을 이해하기 쉽게 표현한 그림: 꺼내기 쉬운 작은 용기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW384:일반 본품": {
+      "src": "/v2-content/rw-distance-384-market.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일반 본품을 이해하기 쉽게 표현한 그림: 일상에서 계속 사용하는 크기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW384:대용량": {
+      "src": "/v2-content/rw-distance-384-big.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대용량을 이해하기 쉽게 표현한 그림: 한 번 사서 오래 두고 쓰는 크기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW384:리필": {
+      "src": "/v2-content/rw-distance-384-refill.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "리필을 이해하기 쉽게 표현한 그림: 기존 용기에 보충하는 포장 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
