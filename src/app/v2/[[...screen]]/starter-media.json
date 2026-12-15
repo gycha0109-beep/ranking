@@ -2096,6 +2096,126 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "artist": "Bindydad123",
       "caption": "뒷유리와 따로 열리는 혼다 시티 하이브리드 세단의 트렁크 · 크기 조정"
+    },
+    "음식:찐 감자": {
+      "src": "/v2-content/rw-potato-2fd40a2f164a35e8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Steamed_potatoe.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "ProjectManhattan",
+      "caption": "증기로 익힌 찐 감자의 예시 · 크기 조정"
+    },
+    "음식:웨지감자": {
+      "src": "/v2-content/rw-potato-5160527efce100cc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Crispy_golden_potato_wedges_on_a_baking_tray_ready_for_serving_at_home.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Shixart1985",
+      "caption": "두툼한 쐐기 모양으로 썰어 익힌 웨지감자 · 크기 조정"
+    },
+    "음식:매시드 포테이토": {
+      "src": "/v2-content/rw-potato-5ca592db6d15b035.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MashedPotatoes.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "artist": "Renee Comet (photographer)",
+      "caption": "익힌 감자를 으깨 만든 매시드 포테이토 · 크기 조정"
+    },
+    "음식:감자전": {
+      "src": "/v2-content/rw-potato-54da0be99e6752fe.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_potato_pancake-Gamjajeon-01.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "artist": "User:Opencage",
+      "caption": "한국식 감자전의 예시 · 크기 조정"
+    },
+    "음식:감자 그라탱": {
+      "src": "/v2-content/rw-potato-8e1775b96b33395d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gratin_Dauphinoise.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Gaenor",
+      "caption": "감자를 겹쳐 담아 윗면을 노릇하게 구운 감자 그라탱 · 크기 조정"
+    },
+    "여행·지리:경복궁": {
+      "src": "/v2-content/rw-koreaplaces-68a26ac2d0beaec7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B3%B5%EA%B6%81_%EC%A0%84%EA%B2%BD.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "이상곤",
+      "caption": "서울 경복궁 전경 · 크기 조정"
+    },
+    "여행·지리:북촌": {
+      "src": "/v2-content/rw-koreaplaces-alt-839d89680df6447b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_%EB%B6%81%EC%B4%8C_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_October_1_2020_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "S h y numis",
+      "caption": "서울 북촌 한옥마을 골목 · 크기 조정"
+    },
+    "여행·지리:서울숲": {
+      "src": "/v2-content/rw-koreaplaces-04b81203569c675a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoulforest_path02.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Enigma7seven",
+      "caption": "서울숲 산책로 · 크기 조정"
+    },
+    "여행·지리:한강공원": {
+      "src": "/v2-content/rw-koreaplaces-b0ddba790d0fbb97.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ttukseom_Hangang_Park_20260416_6.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Motoko C. K.",
+      "caption": "서울 뚝섬한강공원의 강변 쉼터 · 크기 조정"
+    },
+    "여행·지리:남산": {
+      "src": "/v2-content/rw-koreaplaces-8e24d203ea36e145.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Northern_Forest_Trail_bottom.png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Starfishprimo",
+      "caption": "서울 남산공원 북측 숲길 입구 · 크기 조정"
+    },
+    "여행·지리:감천문화마을": {
+      "src": "/v2-content/rw-koreaplaces-9931f2408ed2b43f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_Gamcheon_Culture_Village.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Christophe95",
+      "caption": "부산 감천문화마을의 언덕 주택가 · 크기 조정"
+    },
+    "여행·지리:광안리": {
+      "src": "/v2-content/rw-koreaplaces-alt-ad9a606064756f4d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gwangalli_Beach_and_Gwangan_Bridge_Busan.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Masterhatch",
+      "caption": "부산 광안리 해수욕장과 광안대교 · 크기 조정"
+    },
+    "여행·지리:해운대": {
+      "src": "/v2-content/rw-koreaplaces-66f53a8503575fc2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Haeundae_District_and_Beach.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Masterhatch",
+      "caption": "부산 해운대 해수욕장과 해안 시가지 · 크기 조정"
+    },
+    "여행·지리:태종대": {
+      "src": "/v2-content/rw-koreaplaces-f6b728d9e85dc883.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Taejongdae_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Christophe95",
+      "caption": "부산 영도 태종대의 해안 절벽 · 크기 조정"
+    },
+    "여행·지리:자갈치시장": {
+      "src": "/v2-content/rw-koreaplaces-8abc09f98a5c980d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Inside_Jagalchi_Fish_Market,_Busan.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Weli'mi'nakwan",
+      "caption": "부산 자갈치시장 내부의 생선 판매대 · 크기 조정"
     }
   },
   "context": {}
