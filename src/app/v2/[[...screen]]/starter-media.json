@@ -8973,6 +8973,177 @@
       "artist": "Ken Fields",
       "caption": "미국 코네티컷주 주택에 설치한 ChargePoint Home 가정용 충전기 사례 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW389:문·창문 위치": {
+      "src": "/v2-content/rw-home-layout-389-openings.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "작은 방에서 문이 열리는 범위와 창문 위치를 먼저 표시한 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW389:침대 위치": {
+      "src": "/v2-content/rw-home-layout-389-bed.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "벽에 붙인 침대와 문에서 침대 옆으로 가는 가상 동선 · 편집부 도식",
+      "illustration": true
+    },
+    "RW389:책상 위치": {
+      "src": "/v2-content/rw-home-layout-389-desk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창 옆 책상과 의자를 뒤로 뺄 자리를 구분한 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW389:수납 가구": {
+      "src": "/v2-content/rw-home-layout-389-storage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문을 열거나 서랍을 빼야 하는 공간까지 그린 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW389:통로": {
+      "src": "/v2-content/rw-home-layout-389-walk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침대와 책상 사이에서 사람이 걸을 길을 연결한 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW389:장식": {
+      "src": "/v2-content/rw-home-layout-389-decor.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이동을 막는 바닥 장식과 벽 가까이에 놓은 가상 장식의 차이 · 편집부 도식",
+      "illustration": true
+    },
+    "RW399:식재료 보관": {
+      "src": "/v2-content/rw-home-layout-399-store.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "입구에서 냉장고와 건식 식재료 수납을 지나 손질대로 향하는 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW399:손질 공간": {
+      "src": "/v2-content/rw-home-layout-399-prep.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "재료를 꺼낸 뒤 놓는 조리대와 씻는 자리를 대비한 가상 주방 동선 · 편집부 도식",
+      "illustration": true
+    },
+    "RW399:조리 구역": {
+      "src": "/v2-content/rw-home-layout-399-cook.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "손질한 재료가 화구로 이동하고 뜨거운 도구가 잠시 놓이는 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW399:배식 구역": {
+      "src": "/v2-content/rw-home-layout-399-serve.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "완성된 음식을 그릇에 나누어 담은 뒤 식탁으로 넘기는 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW399:세척 구역": {
+      "src": "/v2-content/rw-home-layout-399-wash.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "식탁에서 돌아온 그릇이 개수대와 건조 위치로 이어지는 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:채광": {
+      "src": "/v2-content/rw-rental-sun.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빛이 드는 자리와 앞 건물에 가리는 자리를 구분한 가상 단면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:방음": {
+      "src": "/v2-content/rw-rental-noise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창 쪽 도로와 문 쪽 복도에서 오는 소리를 나눈 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:수납": {
+      "src": "/v2-content/rw-rental-storage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수납장 문이 열리는 범위와 남는 통로를 표시한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:교통 접근성": {
+      "src": "/v2-content/rw-rental-transport.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "지도 위의 직선거리와 실제 역 출입구 동선을 구분한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:주방 크기": {
+      "src": "/v2-content/rw-rental-kitchen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "냉장고 문을 열었을 때 조리대 앞에 남는 폭을 그린 가상 평면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:환기": {
+      "src": "/v2-content/rw-rental-air.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반대쪽 개구부가 있을 때 바람이 이동할 수 있는 경로를 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:주변 편의시설": {
+      "src": "/v2-content/rw-rental-nearby.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "집, 식료품점, 약국이 생활 반경에 있는지를 나타낸 가상 지도 · 편집부 도식",
+      "illustration": true
+    },
+    "RW385:난방": {
+      "src": "/v2-content/rw-rental-heat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창가와 방 안 중심에서 따뜻함을 비교하는 가상 단면 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
