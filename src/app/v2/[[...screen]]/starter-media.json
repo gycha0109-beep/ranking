@@ -13196,6 +13196,303 @@
       "artist": "랭킹위키 편집부",
       "caption": "바깥 이야기의 인물이 또 다른 이야기를 들려주는 구성 · 편집부 도식",
       "illustration": true
+    },
+    "RW180:내용": {
+      "src": "/v2-content/rw-distance-180-content.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책의 목차와 본문을 나란히 확인하는 비교 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW180:번역": {
+      "src": "/v2-content/rw-distance-180-translation.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 번역본에서 같은 장면의 말투와 문장 길이를 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW180:표지": {
+      "src": "/v2-content/rw-distance-180-cover.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책의 인상과 책장에 꽂았을 때의 모습이 다른 가상 표지 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "RW180:제본": {
+      "src": "/v2-content/rw-distance-180-binding.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책을 펼치는 각도와 책등의 모양을 보는 제본 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "RW180:글자 크기": {
+      "src": "/v2-content/rw-distance-180-type.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 문구를 크기가 다른 글자로 보여 주는 비교 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW180:종이 질감": {
+      "src": "/v2-content/rw-distance-180-paper.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "종이 표면의 질감 차이를 시각적으로 나타낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW180:판본": {
+      "src": "/v2-content/rw-distance-180-edition.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "판본마다 출간 정보와 수록 구성이 다를 수 있음을 보여 주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW166:짧은 문장": {
+      "src": "/v2-content/rw-distance-166-short.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "짧게 나뉜 문장으로 읽는 속도가 달라지는 비교 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW166:몰입되는 인물": {
+      "src": "/v2-content/rw-distance-166-people.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물이 내리는 선택을 따라가며 페이지를 넘기는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW166:반전": {
+      "src": "/v2-content/rw-distance-166-turn.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음에 기대한 전개와 실제 결과가 다른 이야기의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW166:유머": {
+      "src": "/v2-content/rw-distance-166-humor.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "대화의 뜻밖의 대답이 분위기를 바꾸는 상황 · 편집부 도식",
+      "illustration": true
+    },
+    "RW166:새로운 지식": {
+      "src": "/v2-content/rw-distance-166-knowledge.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책에서 질문을 보고 새로 배운 내용을 옆에 기록하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW166:공감되는 경험": {
+      "src": "/v2-content/rw-distance-166-empathy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물에게 일어난 일과 자신의 경험을 서로 연결하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW166:문체의 아름다움": {
+      "src": "/v2-content/rw-distance-166-style.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 사건도 단어와 문장 리듬으로 다르게 다가오는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW177:첫 문장": {
+      "src": "/v2-content/rw-distance-177-first.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책의 첫 문장이 이야기의 인상을 오래 남기는 경우 · 편집부 도식",
+      "illustration": true
+    },
+    "RW177:마지막 문장": {
+      "src": "/v2-content/rw-distance-177-last.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책을 덮기 직전 읽은 마지막 줄이 오래 남는 경우 · 편집부 도식",
+      "illustration": true
+    },
+    "RW177:등장인물": {
+      "src": "/v2-content/rw-distance-177-person.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "등장인물의 이름보다 그가 했던 행동 하나가 기억나는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW177:대화": {
+      "src": "/v2-content/rw-distance-177-talk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "두 인물이 말을 주고받는 장면이 기억에 남는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW177:세계관": {
+      "src": "/v2-content/rw-distance-177-world.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물들이 살아가던 가상의 장소와 규칙이 함께 기억나는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW177:작품의 질문": {
+      "src": "/v2-content/rw-distance-177-question.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책을 읽은 뒤에도 하나의 질문을 계속 생각하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW177:전체 분위기": {
+      "src": "/v2-content/rw-distance-177-mood.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세부 줄거리보다 배경의 빛과 공기 같은 인상이 남는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW016:열린 결말": {
+      "src": "/v2-content/rw-distance-016-open.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앞 장면의 질문을 남긴 채 다음 답을 화면 밖에 두는 결말 · 편집부 도식",
+      "illustration": true
+    },
+    "RW016:주인공의 귀환": {
+      "src": "/v2-content/rw-distance-016-return.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여정을 끝낸 인물이 처음 살던 장소로 돌아가는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW016:반전 공개": {
+      "src": "/v2-content/rw-distance-016-reveal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "새로 드러난 단서 때문에 앞 장면의 의미가 달라지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW016:짧은 에필로그": {
+      "src": "/v2-content/rw-distance-016-epilogue.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주요 사건을 마치고 몇 달 뒤에 인물의 변화를 보여 주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW016:첫 장면과 연결": {
+      "src": "/v2-content/rw-distance-016-first.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "영화 처음에 보였던 장면을 마지막에 변주하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW016:여운이 남는 침묵": {
+      "src": "/v2-content/rw-distance-016-silence.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "음악이나 대사 없이 잠깐 화면을 남겨 두는 결말의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW020:오프닝": {
+      "src": "/v2-content/rw-distance-020-start.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음 보이는 장면 위로 음악이 서서히 시작되는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW020:인물의 첫 등장": {
+      "src": "/v2-content/rw-distance-020-enter.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물이 화면에 나타나는 순간 특징적인 음이 함께 나오는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW020:여행 몽타주": {
+      "src": "/v2-content/rw-distance-020-travel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여행 중 다른 장소가 같은 음악 위에서 이어지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW020:조용한 대화": {
+      "src": "/v2-content/rw-distance-020-talk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "조용한 대화 아래에서 음악이 작게 깔리는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW020:클라이맥스": {
+      "src": "/v2-content/rw-distance-020-peak.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "이야기의 가장 팽팽한 순간에 음악이 빠르게 커지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW020:엔딩 크레딧": {
+      "src": "/v2-content/rw-distance-020-credits.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "만든 사람의 이름이 올라가는 동안 노래가 이어지는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
