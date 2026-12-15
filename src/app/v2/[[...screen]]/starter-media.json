@@ -4936,6 +4936,114 @@
       "artist": "랭킹위키 편집부",
       "caption": "가상의 지출 기록에서 메모 열을 강조한 예시: 나중에 기억할 사정만 한 줄 · 편집부 도식",
       "illustration": true
+    },
+    "RW277:kB": {
+      "src": "/v2-content/rw-decimal-kb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 kB는 1,000바이트이고, 1 KiB는 1,024바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW277:MB": {
+      "src": "/v2-content/rw-decimal-mb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 MB는 1,000,000바이트이고, 1 MiB는 1,048,576바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW277:GB": {
+      "src": "/v2-content/rw-decimal-gb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 GB는 1,000,000,000바이트이고, 1 GiB는 1,073,741,824바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW277:TB": {
+      "src": "/v2-content/rw-decimal-tb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 TB는 1,000,000,000,000바이트이고, 1 TiB는 1,099,511,627,776바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW277:PB": {
+      "src": "/v2-content/rw-decimal-pb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 PB는 1,000,000,000,000,000바이트이고, 1 PiB는 1,125,899,906,842,624바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW277:EB": {
+      "src": "/v2-content/rw-decimal-eb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 EB는 1,000,000,000,000,000,000바이트이고, 1 EiB는 1,152,921,504,606,846,976바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW278:KiB": {
+      "src": "/v2-content/rw-binary-kib.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 KiB는 1,024바이트이고, 1 kB는 1,000바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW278:MiB": {
+      "src": "/v2-content/rw-binary-mib.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 MiB는 1,048,576바이트이고, 1 MB는 1,000,000바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW278:GiB": {
+      "src": "/v2-content/rw-binary-gib.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 GiB는 1,073,741,824바이트이고, 1 GB는 1,000,000,000바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW278:TiB": {
+      "src": "/v2-content/rw-binary-tib.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 TiB는 1,099,511,627,776바이트이고, 1 TB는 1,000,000,000,000바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW278:PiB": {
+      "src": "/v2-content/rw-binary-pib.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 PiB는 1,125,899,906,842,624바이트이고, 1 PB는 1,000,000,000,000,000바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
+    },
+    "RW278:EiB": {
+      "src": "/v2-content/rw-binary-eib.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "1 EiB는 1,152,921,504,606,846,976바이트이고, 1 EB는 1,000,000,000,000,000,000바이트임을 비교한 도식 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
