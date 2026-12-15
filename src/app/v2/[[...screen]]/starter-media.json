@@ -19524,6 +19524,357 @@
       "artist": "랭킹위키 편집부",
       "caption": "리필을 이해하기 쉽게 표현한 그림: 기존 용기에 보충하는 포장 · 편집부 도식",
       "illustration": true
+    },
+    "RW372:베이스": {
+      "src": "/v2-content/rw-distance-372-base.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "베이스에서 눈여겨볼 점을 보여 주는 설명 그림: 얼굴 전체 바탕을 표현하는 단계 · 편집부 도식",
+      "illustration": true
+    },
+    "RW372:눈썹": {
+      "src": "/v2-content/rw-distance-372-brow.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "눈썹에서 눈여겨볼 점을 보여 주는 설명 그림: 눈 위쪽에 선과 농도를 더함 · 편집부 도식",
+      "illustration": true
+    },
+    "RW372:아이섀도": {
+      "src": "/v2-content/rw-distance-372-shadow.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "아이섀도에서 눈여겨볼 점을 보여 주는 설명 그림: 눈꺼풀에 색의 면을 넣음 · 편집부 도식",
+      "illustration": true
+    },
+    "RW372:아이라인": {
+      "src": "/v2-content/rw-distance-372-liner.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "아이라인에서 눈여겨볼 점을 보여 주는 설명 그림: 속눈썹 가까이에서 선을 만듦 · 편집부 도식",
+      "illustration": true
+    },
+    "RW372:블러셔": {
+      "src": "/v2-content/rw-distance-372-blush.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "블러셔에서 눈여겨볼 점을 보여 주는 설명 그림: 볼에 색이 들어가는 위치 · 편집부 도식",
+      "illustration": true
+    },
+    "RW372:립": {
+      "src": "/v2-content/rw-distance-372-lip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "립에서 눈여겨볼 점을 보여 주는 설명 그림: 입술의 색과 윤곽 · 편집부 도식",
+      "illustration": true
+    },
+    "RW372:하이라이터": {
+      "src": "/v2-content/rw-distance-372-highlight.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "하이라이터에서 눈여겨볼 점을 보여 주는 설명 그림: 빛나는 면을 일부에 더하는 단계 · 편집부 도식",
+      "illustration": true
+    },
+    "RW374:원하는 길이": {
+      "src": "/v2-content/rw-distance-374-length.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원하는 길이에서 눈여겨볼 점을 보여 주는 설명 그림: 지금 길이와 자를 위치를 구분 · 편집부 도식",
+      "illustration": true
+    },
+    "RW374:평소 손질 시간": {
+      "src": "/v2-content/rw-distance-374-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "평소 손질 시간에서 눈여겨볼 점을 보여 주는 설명 그림: 아침에 쓸 수 있는 시간을 말함 · 편집부 도식",
+      "illustration": true
+    },
+    "RW374:모발 상태": {
+      "src": "/v2-content/rw-distance-374-condition.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모발 상태에서 눈여겨볼 점을 보여 주는 설명 그림: 이미 했던 시술과 모발 상태 전달 · 편집부 도식",
+      "illustration": true
+    },
+    "RW374:유지 주기": {
+      "src": "/v2-content/rw-distance-374-keep.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "유지 주기에서 눈여겨볼 점을 보여 주는 설명 그림: 다음에 손질하거나 다듬을 때 고려 · 편집부 도식",
+      "illustration": true
+    },
+    "RW374:직장·학교 환경": {
+      "src": "/v2-content/rw-distance-374-place.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "직장·학교 환경에서 눈여겨볼 점을 보여 주는 설명 그림: 묶거나 가려야 하는 환경을 생각 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:시트러스": {
+      "src": "/v2-content/rw-distance-375-citrus.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시트러스에서 눈여겨볼 점을 보여 주는 설명 그림: 감귤 껍질을 떠올리는 향의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:우디": {
+      "src": "/v2-content/rw-distance-375-wood.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "우디에서 눈여겨볼 점을 보여 주는 설명 그림: 나무 결을 연상하는 향의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:플로럴": {
+      "src": "/v2-content/rw-distance-375-flower.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "플로럴에서 눈여겨볼 점을 보여 주는 설명 그림: 꽃의 여러 인상을 묶는 표현 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:머스크": {
+      "src": "/v2-content/rw-distance-375-musk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "머스크에서 눈여겨볼 점을 보여 주는 설명 그림: 포근하거나 맑게 느껴지는 향의 인상 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:프루티": {
+      "src": "/v2-content/rw-distance-375-fruit.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "프루티에서 눈여겨볼 점을 보여 주는 설명 그림: 과실을 연상시키는 향의 인상 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:허브": {
+      "src": "/v2-content/rw-distance-375-herb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "허브에서 눈여겨볼 점을 보여 주는 설명 그림: 잎이 있는 허브를 떠올리는 향 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:바닐라": {
+      "src": "/v2-content/rw-distance-375-vanilla.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바닐라에서 눈여겨볼 점을 보여 주는 설명 그림: 달고 따뜻한 느낌을 내는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW375:아쿠아틱": {
+      "src": "/v2-content/rw-distance-375-water.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "아쿠아틱에서 눈여겨볼 점을 보여 주는 설명 그림: 물이나 젖은 공기를 연상하는 향 · 편집부 도식",
+      "illustration": true
+    },
+    "RW379:손질 편의": {
+      "src": "/v2-content/rw-distance-379-easy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "손질 편의에서 눈여겨볼 점을 보여 주는 설명 그림: 혼자서 반복할 수 있는지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW379:길이": {
+      "src": "/v2-content/rw-distance-379-length.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "길이에서 눈여겨볼 점을 보여 주는 설명 그림: 평소 불편한 길이와 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "RW379:볼륨": {
+      "src": "/v2-content/rw-distance-379-volume.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "볼륨에서 눈여겨볼 점을 보여 주는 설명 그림: 어느 부분에 높이를 줄지 보기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW379:색상": {
+      "src": "/v2-content/rw-distance-379-color.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "색상에서 눈여겨볼 점을 보여 주는 설명 그림: 기존 머리색과 바뀌는 부분 · 편집부 도식",
+      "illustration": true
+    },
+    "RW379:직장 환경": {
+      "src": "/v2-content/rw-distance-379-place.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "직장 환경에서 눈여겨볼 점을 보여 주는 설명 그림: 하루에 어떻게 묶고 쓰는지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW379:관리 비용": {
+      "src": "/v2-content/rw-distance-379-cost.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "관리 비용에서 눈여겨볼 점을 보여 주는 설명 그림: 다음 방문과 필요한 시간도 고려 · 편집부 도식",
+      "illustration": true
+    },
+    "RW379:스타일 변화 가능성": {
+      "src": "/v2-content/rw-distance-379-change.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스타일 변화 가능성에서 눈여겨볼 점을 보여 주는 설명 그림: 묶거나 넘기는 방식도 남는지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW383:샴푸": {
+      "src": "/v2-content/rw-distance-383-pump.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샴푸에서 눈여겨볼 점을 보여 주는 설명 그림: 세정에 쓰는 제품의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW383:컨디셔너": {
+      "src": "/v2-content/rw-distance-383-tube.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "컨디셔너에서 눈여겨볼 점을 보여 주는 설명 그림: 씻은 뒤 사용하는 제품의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW383:헤어팩": {
+      "src": "/v2-content/rw-distance-383-jar.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "헤어팩에서 눈여겨볼 점을 보여 주는 설명 그림: 바르고 두는 방식은 제품 표시 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW383:헤어 에센스": {
+      "src": "/v2-content/rw-distance-383-drop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "헤어 에센스에서 눈여겨볼 점을 보여 주는 설명 그림: 씻어 내는지 여부를 표시에서 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW383:헤어 왁스": {
+      "src": "/v2-content/rw-distance-383-wax.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "헤어 왁스에서 눈여겨볼 점을 보여 주는 설명 그림: 모양을 잡는 제품의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW531:가격": {
+      "src": "/v2-content/rw-distance-531-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가격에서 눈여겨볼 점을 보여 주는 설명 그림: 실제 구매금액과 용량을 함께 보기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW531:사용감": {
+      "src": "/v2-content/rw-distance-531-thin.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용감에서 눈여겨볼 점을 보여 주는 설명 그림: 바른 뒤 남는 질감이나 느낌 떠올리기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW531:용기": {
+      "src": "/v2-content/rw-distance-531-pump.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "용기에서 눈여겨볼 점을 보여 주는 설명 그림: 끝까지 남김없이 덜어 쓰기 편한지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW531:향": {
+      "src": "/v2-content/rw-distance-531-citrus.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "향에서 눈여겨볼 점을 보여 주는 설명 그림: 내가 다시 써도 편한 강도인지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW531:사용 편의": {
+      "src": "/v2-content/rw-distance-531-tube.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용 편의에서 눈여겨볼 점을 보여 주는 설명 그림: 여닫고 꺼내는 동작을 떠올림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW531:용량": {
+      "src": "/v2-content/rw-distance-531-mini.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "용량에서 눈여겨볼 점을 보여 주는 설명 그림: 얼마나 자주 써서 비우는지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW531:재구매 편의": {
+      "src": "/v2-content/rw-distance-531-look.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "재구매 편의에서 눈여겨볼 점을 보여 주는 설명 그림: 다음에도 같은 제품을 찾을 수 있는지 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
