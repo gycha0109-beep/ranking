@@ -5921,6 +5921,84 @@
       "artist": "랭킹위키 편집부",
       "caption": "인터넷이 없을 때도 볼 수 있는 저장 파일과 전원이 없을 때 볼 종이 메모를 구분한 예시 · 편집부 도식",
       "illustration": true
+    },
+    "식품·간식:뮤즐리": {
+      "src": "/v2-content/rw-v2-wake-32430e3081c32f5c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Fresh-muesli.jpg",
+      "license": "Public domain",
+      "artist": "Markus Kuhn at en.wikipedia",
+      "caption": "압착 귀리와 과일, 말린 과일을 섞어 담은 뮤즐리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "식품·간식:퍼프 시리얼": {
+      "src": "/v2-content/rw-v2-wake-a9cb6a9fd0c77c3a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kellogg%27s_Honey_Smacks_%E2%80%93_Sweetened_Puffed_Wheat_Cereal_with_milk.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Th78blue",
+      "caption": "팽화 밀을 우유와 함께 담아 낸 퍼프 시리얼 예시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "식품·간식:오트밀": {
+      "src": "/v2-content/rw-v2-wake-65b263bb7a9c7a25.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Oatmeal_(1).jpg",
+      "license": "Public domain",
+      "artist": "Renee Comet (Photographer)",
+      "caption": "귀리를 익혀 우유와 함께 담아 낸 오트밀 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW350:공식 본체 무게": {
+      "src": "/v2-content/rw-backpack-spec-weight.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "내용물을 넣지 않은 가방 자체를 저울에 올려 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW350:표시 용량": {
+      "src": "/v2-content/rw-backpack-spec-volume.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 같은 표시 용량에서도 길고 좁은 가방과 낮고 넓은 가방이 다를 수 있음을 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW350:외부 크기": {
+      "src": "/v2-content/rw-backpack-spec-size.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수하물 규격에 맞추기 위해 돌출부를 포함한 바깥 폭과 높이를 재는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW350:스트랩 구조": {
+      "src": "/v2-content/rw-backpack-spec-straps.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "몸에 닿는 어깨끈과 가운데 연결벨트의 위치를 뒤에서 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW350:수납 구획": {
+      "src": "/v2-content/rw-backpack-spec-sections.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "안쪽을 큰 물건 칸과 얇은 물건 칸, 작은 주머니로 나눠 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW350:개폐 방식": {
+      "src": "/v2-content/rw-backpack-spec-open.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "윗부분으로 꺼내는 방식과 앞면 전체를 펼치는 입구의 차이를 보여주는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
