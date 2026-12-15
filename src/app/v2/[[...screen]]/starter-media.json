@@ -7331,6 +7331,109 @@
       "artist": "랭킹위키 편집부",
       "caption": "이불 옆 시계에서 생각한 시간과 실제 시각이 다른 장면의 상상 삽화 · 편집부 도식",
       "illustration": true
+    },
+    "RW261:USB-C": {
+      "src": "/v2-content/rw-device-port-c.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "둥글고 위아래가 대칭인 USB-C 단자의 외형 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW261:USB-A": {
+      "src": "/v2-content/rw-device-port-a.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가로가 긴 직사각형 USB-A 단자의 외형 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW261:HDMI": {
+      "src": "/v2-content/rw-device-port-hdmi.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "양쪽 아래 모서리가 잘린 일반 크기 HDMI 단자 외형 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW261:3.5mm 이어폰 단자": {
+      "src": "/v2-content/rw-device-port-audio.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "원형 3.5mm 이어폰 단자의 바깥 모양과 플러그 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW261:SD 카드 슬롯": {
+      "src": "/v2-content/rw-device-port-sd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한쪽 모서리가 깎인 표준 크기 SD 카드와 슬롯의 외형 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW261:이더넷": {
+      "src": "/v2-content/rw-device-port-ether.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "고정 걸쇠가 들어가는 홈이 있는 유선랜 단자 외형 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW261:DisplayPort": {
+      "src": "/v2-content/rw-device-port-dp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "한쪽 아래 모서리가 잘린 표준 DisplayPort 단자 외형 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW244:버터": {
+      "src": "/v2-content/rw-v2-wake-503f051d6f849b62.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toast_buttered.jpg",
+      "license": "Public domain",
+      "artist": "John Harvey",
+      "caption": "구운 빵에 바른 버터 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW244:딸기잼": {
+      "src": "/v2-content/rw-v2-wake-0bbbc6cf99dc2d20.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_modest_breakfast_at_a_London_hotel._Toast_with_strawberry_jam.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "MOs810",
+      "caption": "런던의 아침 식사에서 토스트에 바른 딸기잼 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW244:땅콩버터": {
+      "src": "/v2-content/rw-v2-wake-ffb24a8259f083ac.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Peanutbutterontoast.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "User DO'Neil on en.wikipedia",
+      "caption": "토스트 위에 바른 땅콩버터 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "RW244:크림치즈": {
+      "src": "/v2-content/rw-v2-wake-e6020a2b6806baf9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Toasted_bagel_with_cream_cheese.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Brian Boucheron from Rochester, New York, United States of America",
+      "caption": "구운 베이글에 바른 크림치즈 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW244:초콜릿 스프레드": {
+      "src": "/v2-content/rw-v2-wake-7832f9b5d39b27ac.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Nutella_for_breakfast_-_Flickr_-_love.jsc.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Janine from South Korea, United States",
+      "caption": "구운 빵에 바른 초콜릿 헤이즐넛 스프레드 · 빵 중심으로 자르고 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   },
   "context": {}
