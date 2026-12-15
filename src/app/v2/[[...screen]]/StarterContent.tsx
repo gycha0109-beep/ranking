@@ -4,11 +4,14 @@ import {useMemo,useState} from 'react'
 import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users} from 'lucide-react'
 import catalog from './starter-content.json'
 import details from './starter-details.json'
+import articleDetails from './starter-article-details.json'
 import {StarterVisual,MediaCredit,starterPhotoFor, starterIllustrationFor,visualFor} from './StarterVisual'
 export type StarterEntry=(typeof catalog)[number]
 export const starterEntries:StarterEntry[]=catalog
 export const starterById=(id?:string)=>starterEntries.find(x=>x.id.toLowerCase()===id?.toLowerCase())
-const enriched=details as Record<string,Record<string,{meta:string[];description:string}>>
+type StarterDetails=Record<string,Record<string,{meta:string[];description:string}>>
+const enriched=details as StarterDetails
+const topicDetails=articleDetails as StarterDetails
 const label=(t:string)=>t==='참여'?'시민 참여 주제':t==='객관'?'객관 데이터':'편집 추천'
 const href=(x:StarterEntry)=>'/v2/starter/'+x.id.toLowerCase()
 const createHref=(x:StarterEntry)=>'/v2/create-starter/'+x.id.toLowerCase()
@@ -36,7 +39,7 @@ function Detail({entry:x}:{entry:StarterEntry}){
  <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
  <div className="rw-editorial-list">{x.items.map((item,i)=>{
  const rank=x.type==='객관'&&i>0&&item.note===previousValue?previousRank:i+1;previousValue=item.note;previousRank=rank
- const info=enriched[x.category]?.[item.label];const asset=visualFor(x.category,item.label,x.id)
+ const info=topicDetails[x.id]?.[item.label]??enriched[x.category]?.[item.label];const asset=visualFor(x.category,item.label,x.id)
  return <section className={'rw-rank-card '+(!ordered?'unranked':'')+(x.type==='객관'?' fact':'')} key={item.label}>
  {ordered?<div className={'rw-rank-number '+(rank<=3?'top-rank':'')}>{rank===1&&<Crown size={18}/>}<b>{rank}</b></div>:<div className="rw-rank-number unranked"><span>·</span></div>}
  <div className="rw-item-media"><StarterVisual category={x.category} topicId={x.id} label={item.label}/>{asset&&<MediaCredit asset={asset}/>}</div><div className="rw-item-copy"><div className="rw-item-title"><h3>{item.label}</h3>{x.type==='객관'&&<strong className="rw-fact-value">{item.note}</strong>}</div>

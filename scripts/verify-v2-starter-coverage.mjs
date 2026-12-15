@@ -6,7 +6,7 @@ import {resolveStarterAsset} from '../src/lib/v2/starter-media.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=name=>JSON.parse(readFileSync(join(root,'src/app/v2/[[...screen]]','starter-'+name+'.json'),'utf8'))
-const entries=read('content'), details=read('details'), media=read('media'), previews=read('poster-preview')
+const entries=read('content'), details=read('details'), articleDetails=read('article-details'), media=read('media'), previews=read('poster-preview')
 
 // Counts files and credits, not whether an unseen photo has the right subject or commercial permission.
 assert.equal(entries.length,600)
@@ -14,6 +14,14 @@ assert.equal(new Set(entries.map(row=>row.id)).size,entries.length)
 const totals=()=>({topics:0,describedTopics:0,objectiveTopics:0,topicsWithSomeVisual:0,creditedTopics:0,illustratedTopics:0,mixedTopics:0,slots:0,creditedSlots:0,illustratedSlots:0,previewOnlySlots:0,missingSlots:0})
 const topics=[],categories={}
 const articleKeys=new Set(entries.flatMap(e=>e.items.map(i=>e.id+':'+i.label)))
+for(const [id, group] of Object.entries(articleDetails)){
+ const article=entries.find(e=>e.id===id)
+ assert.ok(article,'unknown article detail override: '+id)
+ for(const [label, detail] of Object.entries(group)){
+  assert.ok(article.items.some(x=>x.label===label),'unknown article detail option: '+id+':'+label)
+  assert.ok(detail.description?.trim()&&Array.isArray(detail.meta),'empty article detail override: '+id+':'+label)
+ }
+}
 const assetFile=asset=>/^\/v2-content\/[A-Za-z0-9._-]+$/.test(asset.src)&&existsSync(join(root,'public',asset.src))
 for(const [scope, group] of Object.entries(media)){
  for(const [key,asset] of Object.entries(group)){
@@ -38,7 +46,8 @@ for(const entry of entries){
  }
  for(const item of entry.items){
   const {category}=entry, label=item.label, key=category+':'+label
-  assert.ok(details[category]?.[label]?.description?.trim(),entry.id+': '+label+' lacks a description')
+  const itemDetail=articleDetails[entry.id]?.[label]??details[category]?.[label]
+  assert.ok(itemDetail?.description?.trim(),entry.id+': '+label+' lacks a description')
   const resolved=resolveStarterAsset(media,category,label,entry.id)
   const visual=resolved?.asset
   const status=visual?.illustration?'illustrated':visual?'credited':previews[key]||(category==='영화'&&previews[label])?'previewOnly':'missing'

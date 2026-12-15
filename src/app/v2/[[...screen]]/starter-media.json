@@ -11358,6 +11358,132 @@
       "caption": "긴 상자에 서로 다른 맛의 양갱을 낱개로 넣은 구성 예시 · 편집부 도식",
       "artist": "랭킹위키 편집부",
       "illustration": true
+    },
+    "RW242:딸기": {
+      "src": "/v2-content/rw-candy-flavor-berry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "새콤한 젤리와 딸기우유 사탕을 옆에 둔 딸기맛 비교 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW242:포도": {
+      "src": "/v2-content/rw-candy-flavor-grape.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "진한 포도향 젤리와 청포도 사탕을 구분한 예시 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW242:복숭아": {
+      "src": "/v2-content/rw-candy-flavor-peach.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "복숭아맛 젤리와 빨리 녹는 사탕을 구분한 예시 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW242:레몬": {
+      "src": "/v2-content/rw-candy-flavor-lemon.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "표면이 새콤한 레몬 사탕과 속까지 레몬맛인 경우 비교 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW242:망고": {
+      "src": "/v2-content/rw-candy-flavor-mango.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "망고맛 젤리와 망고맛 얼음 과자를 구분한 예시 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW242:사과": {
+      "src": "/v2-content/rw-candy-flavor-apple.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "새콤한 청사과 사탕과 달큰한 빨간 사과 젤리 비교 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW242:수박": {
+      "src": "/v2-content/rw-candy-flavor-melon.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "수박향 사탕과 차가운 수박맛 얼음 과자 비교 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW242:오렌지": {
+      "src": "/v2-content/rw-candy-flavor-orange.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "caption": "오렌지 사탕과 껍질 향을 더한 초콜릿을 구분한 예시 · 편집부 도식",
+      "artist": "랭킹위키 편집부",
+      "illustration": true
+    },
+    "RW230:컵라면+삼각김밥": {
+      "src": "/v2-content/rw-convenience-pair-ramen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "국물 있는 컵라면과 한손에 드는 삼각김밥을 묶은 편의점 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW230:도시락+음료": {
+      "src": "/v2-content/rw-convenience-pair-box.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반찬이 담긴 도시락과 음료를 함께 사는 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW230:샌드위치+우유": {
+      "src": "/v2-content/rw-convenience-pair-sand.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "샌드위치와 우유를 곁들이는 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW230:핫바+주먹밥": {
+      "src": "/v2-content/rw-convenience-pair-bar.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "따로 데운 핫바에 주먹밥을 더하는 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW230:요거트+과일": {
+      "src": "/v2-content/rw-convenience-pair-yogurt.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "요거트에 잘라 담은 과일을 곁들이는 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW230:김밥+어묵": {
+      "src": "/v2-content/rw-convenience-pair-gimbap.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "김밥과 어묵 꼬치를 한 끼로 묶는 조합 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
