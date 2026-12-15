@@ -15040,6 +15040,195 @@
       "artist": "랭킹위키 편집부",
       "caption": "컷과 그림이 이야기를 이끄는 만화를 모은 진열 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW137:마법사": {
+      "src": "/v2-content/rw-distance-137-magic.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "정해진 조건과 한계 속에서 마법을 쓰는 인물 설정 · 편집부 도식",
+      "illustration": true
+    },
+    "RW137:탐정": {
+      "src": "/v2-content/rw-distance-137-detective.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "단서들의 관계를 파악해 사건을 풀어가는 인물 설정 · 편집부 도식",
+      "illustration": true
+    },
+    "RW137:요리사": {
+      "src": "/v2-content/rw-distance-137-cook.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "요리를 만들고 먹는 사람을 만나는 인물 설정 · 편집부 도식",
+      "illustration": true
+    },
+    "RW137:우주비행사": {
+      "src": "/v2-content/rw-distance-137-space.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 우주 공간에서 동료와 임무를 수행하는 인물 설정 · 편집부 도식",
+      "illustration": true
+    },
+    "RW137:연금술사": {
+      "src": "/v2-content/rw-distance-137-lab.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 법칙에 따라 재료를 다른 것으로 바꾸는 인물 설정 · 편집부 도식",
+      "illustration": true
+    },
+    "RW137:모험가": {
+      "src": "/v2-content/rw-distance-137-quest.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "알려지지 않은 장소를 찾아 나서는 인물 설정 · 편집부 도식",
+      "illustration": true
+    },
+    "RW137:음악가": {
+      "src": "/v2-content/rw-distance-137-music.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "연주나 작곡을 하며 다른 인물과 관계를 맺는 인물 설정 · 편집부 도식",
+      "illustration": true
+    },
+    "RW153:갑작스러운 설정 변경": {
+      "src": "/v2-content/rw-distance-153-rules.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 읽기 흐름에서 갑작스러운 설정 변경 때문에 몰입이 끊길 수 있는 사례 · 편집부 도식",
+      "illustration": true
+    },
+    "RW153:긴 회상": {
+      "src": "/v2-content/rw-distance-153-recall.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 읽기 흐름에서 긴 회상 때문에 몰입이 끊길 수 있는 사례 · 편집부 도식",
+      "illustration": true
+    },
+    "RW153:설명 없는 반전": {
+      "src": "/v2-content/rw-distance-153-twist.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 읽기 흐름에서 설명 없는 반전 때문에 몰입이 끊길 수 있는 사례 · 편집부 도식",
+      "illustration": true
+    },
+    "RW153:반복되는 갈등": {
+      "src": "/v2-content/rw-distance-153-repeat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 읽기 흐름에서 반복되는 갈등 때문에 몰입이 끊길 수 있는 사례 · 편집부 도식",
+      "illustration": true
+    },
+    "RW153:급한 결말": {
+      "src": "/v2-content/rw-distance-153-end.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 읽기 흐름에서 급한 결말 때문에 몰입이 끊길 수 있는 사례 · 편집부 도식",
+      "illustration": true
+    },
+    "RW153:잦은 시점 이동": {
+      "src": "/v2-content/rw-distance-153-switch.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 읽기 흐름에서 잦은 시점 이동 때문에 몰입이 끊길 수 있는 사례 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:모험": {
+      "src": "/v2-content/rw-distance-154-adventure.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 원정 이야기를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:스포츠": {
+      "src": "/v2-content/rw-distance-154-sport.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 스포츠 이야기를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:추리": {
+      "src": "/v2-content/rw-distance-154-mystery.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 추리 이야기를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:SF": {
+      "src": "/v2-content/rw-distance-154-sf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 SF 이야기를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:순정": {
+      "src": "/v2-content/rw-distance-154-romance.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 순정 이야기를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:개그": {
+      "src": "/v2-content/rw-distance-154-gag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 개그 이야기를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:역사": {
+      "src": "/v2-content/rw-distance-154-history.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 역사 만화를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW154:일상": {
+      "src": "/v2-content/rw-distance-154-life.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가상의 일상 만화를 여러 권으로 보여 주는 개념 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
