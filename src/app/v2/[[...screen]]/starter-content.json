@@ -11414,7 +11414,9 @@
         "note": "큰 짐"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.tesla.com/ownersmanual/modely/en_ca/GUID-9132FB9A-EB20-4C5A-91B8-9FC754CB813D.html"
+    ],
     "ai_assisted": true,
     "id": "RW303"
   },

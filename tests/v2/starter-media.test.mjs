@@ -558,3 +558,20 @@ test('room layout and bedside light use distinct explained photo angles without 
   assert.notEqual(media[ks[1]].source,media[ks[2]].source)
   for(const k of ks)assert.equal(load('starter-illustrations')[k],undefined)
 })
+
+test('cabin design and storage photos distinguish seating, controls and real compartments',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details'),media=load('starter-media').items
+  for(const [id,type] of [['RW294','참여'],['RW303','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW294['센터 콘솔'].description,detail.RW303['센터 콘솔'].description)
+  for(const label of ['컵홀더','트렁크','글러브박스']){
+    const key='RW303:'+label
+    assert.ok(media[key].src.startsWith('/v2-content/rw-car-storage-')&&media[key].artist&&media[key].licenseUrl)
+    assert.equal(load('starter-illustrations')[key],undefined)
+  }
+})
