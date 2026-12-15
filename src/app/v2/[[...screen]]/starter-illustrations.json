@@ -340,7 +340,6 @@
   "RW257:가격": {"src":"/v2-content/rw-earbuds-price.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"표시 가격과 나중에 추가될 수 있는 교체 비용을 나눈 예시 · 편집부 도식","illustration":true},
   "RW257:연결 안정성": {"src":"/v2-content/rw-earbuds-connect.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"기기 전환과 떨어져 이동할 때 끊기는 지점을 확인하는 예시 · 편집부 도식","illustration":true},
   "RW252:배터리 지속시간": {"src":"/v2-content/rw-phone-review-battery.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"아침부터 퇴근할 때까지 배터리가 얼마나 남는지 살펴보는 예시 · 편집부 도식","illustration":true},
-  "RW252:카메라": {"src":"/v2-content/rw-phone-review-camera.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"서로 다른 카메라로 같은 장면을 담아 저조도 등을 비교하는 예시 · 편집부 도식","illustration":true},
   "RW252:화면 밝기": {"src":"/v2-content/rw-phone-review-bright.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"실내와 햇빛이 드는 장소에서 화면 읽기 차이를 비교하는 예시 · 편집부 도식","illustration":true},
   "RW252:충전 속도": {"src":"/v2-content/rw-phone-review-charge.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"같은 시간 동안 실제 얼마나 채워지는지 비교하는 예시 · 편집부 도식","illustration":true},
   "RW252:발열": {"src":"/v2-content/rw-phone-review-heat.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"같은 작업 후 손에 닿는 부분의 열을 비교하는 예시 · 편집부 도식","illustration":true},
