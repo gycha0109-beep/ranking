@@ -5800,7 +5800,10 @@
     ],
     "sources": [
       "https://www.viz.com/slam-dunk",
-      "https://www.viz.com/haikyu"
+      "https://www.viz.com/haikyu",
+      "https://kmanga.kodansha.com/title/10071/episode/347659",
+      "https://e-comi.shogakukan.co.jp/books/091234910000d0000000",
+      "https://yenpress.com/series/yowamushi-pedal"
     ],
     "ai_assisted": true
   },
@@ -5989,7 +5992,15 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.viz.com/dragon-ball",
+      "https://www.viz.com/slam-dunk",
+      "https://www.viz.com/one-piece",
+      "https://www.viz.com/naruto",
+      "https://www.shogakukan.co.jp/pr/tencomi/doraemon/",
+      "https://licensing.kodansha.com/title/cardcaptor-sakura/",
+      "https://www.viz.com/case-closed"
+    ],
     "ai_assisted": true,
     "id": "RW160"
   },
@@ -8521,7 +8532,13 @@
         "note": "여행과 비밀"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.viz.com/dragon-ball",
+      "https://www.viz.com/one-piece",
+      "https://www.viz.com/hunter-x-hunter",
+      "https://www.viz.com/magi",
+      "https://www.viz.com/fullmetal-alchemist"
+    ],
     "ai_assisted": true,
     "id": "RW225"
   },

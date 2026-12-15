@@ -827,3 +827,17 @@ test('variety distinguishes remaking a special, watching with friends and partic
   assert.notEqual(detail.RW049['직업 체험'].description,detail.RW083['직업 체험'].description)
   assert.notEqual(detail.RW057['추리'].description,detail.RW083['추리'].description)
 })
+
+test('sports, childhood rereads and adventure entry points stay distinct',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW155','편집'],['RW160','참여'],['RW225','편집']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=row.items.length)
+  }
+  assert.notEqual(detail.RW155['슬램덩크'].description,detail.RW160['슬램덩크'].description)
+  for(const k of ['드래곤볼','원피스'])assert.notEqual(detail.RW160[k].description,detail.RW225[k].description)
+})
