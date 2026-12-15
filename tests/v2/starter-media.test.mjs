@@ -977,3 +977,18 @@ test('only relevant botanical observations and repeat photography photos overrid
   }
   for(const k of ['여행·지리:느낀 점','동물·자연:식물 이름','동물·자연:동일 구도'])assert.ok(illus[k]?.illustration,k)
 })
+
+test('Korea rail, Jeju scenery, and Busan local notes keep verified travel distinctions',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),d=load('starter-article-details')
+  for(const [id,type] of [['RW513','참여'],['RW517','편집'],['RW525','편집']]){
+    const r=rows.find(x=>x.id===id)
+    assert.equal(r.type,type)
+    assert.deepEqual(Object.keys(d[id]),r.items.map(i=>i.label))
+    assert.ok(r.sources.length>=1)
+  }
+  assert.match(d.RW513['경주'].description,/경주역.*바로 옆이 아닙니다/)
+  assert.match(d.RW517['한라산'].description,/통제·예약 안내/)
+  assert.match(d.RW525['감천문화마을'].description,/실제 주거지/)
+})

@@ -19815,7 +19815,13 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=177&vcontsId=1570427",
+      "https://www.korail.com/ticket/train/stationGuide/station/view?stationSeq=10281790",
+      "https://tour.jeonju.go.kr/index.jeonju?menuCd=DOM_000000106012001000",
+      "https://www.yeosu.go.kr/tour/travel/10tour/odongdo",
+      "https://donggu.go.kr/dg/tour/84/7/sights?tourAttracSeq=7"
+    ],
     "ai_assisted": true
   },
   {
@@ -19959,7 +19965,11 @@
       "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349",
       "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500343",
       "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500281",
-      "https://visitjeju.net/kr/detail/view?contentsid=CONT_000000000500685"
+      "https://visitjeju.net/kr/detail/view?contentsid=CONT_000000000500685",
+      "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=53eddfdf-086c-410e-893c-20258343ac79",
+      "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=f9bdb3d6-9efd-4136-a3d5-8bc3fed11cde",
+      "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=dbc3ef60-1fdd-4df6-bb41-6e9fadabf689",
+      "https://visithalla.jeju.go.kr/contents/contents.do?id=49"
     ],
     "ai_assisted": true
   },
