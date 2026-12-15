@@ -566,5 +566,33 @@
   "드라마:쌈 마이웨이": {
     "publisher": "KBS",
     "url": "https://world.kbs.co.kr/service/contents_view.htm?board_code=enter_showcase&board_seq=70103&lang=k"
+  },
+  "게임:위쳐 3: 와일드 헌트": {
+    "publisher": "Game Developers Choice Awards",
+    "url": "https://gamechoiceawards.com/archive-gdca-2016/"
+  },
+  "게임:언더테일": {
+    "publisher": "UNDERTALE",
+    "url": "https://undertale.com/"
+  },
+  "게임:레드 데드 리뎀션 2": {
+    "publisher": "Rockstar Games",
+    "url": "https://www.rockstargames.com/newswire/article/4k412883895ka4/Red-Dead-Redemption-2-Now-Available"
+  },
+  "게임:페르소나 5 로열": {
+    "publisher": "ATLUS",
+    "url": "https://persona.atlus.com/p5r/"
+  },
+  "게임:니어: 오토마타": {
+    "publisher": "Game Developers Choice Awards",
+    "url": "https://gamechoiceawards.com/archive-gdca-2018/"
+  },
+  "게임:파이널 판타지 X": {
+    "publisher": "PlayStation.Blog / Square Enix",
+    "url": "https://blog.playstation.com/2022/01/05/final-fantasy-x-and-x-2-producer-reflects-on-the-innovative-ps2-titles/"
+  },
+  "게임:드래곤 퀘스트 XI": {
+    "publisher": "Square Enix",
+    "url": "https://www.dq11.jp/talk/"
   }
 }
