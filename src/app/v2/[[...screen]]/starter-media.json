@@ -17927,6 +17927,640 @@
       "artist": "랭킹위키 편집부",
       "caption": "무향를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
       "illustration": true
+    },
+    "RW347:캔버스": {
+      "src": "/v2-content/rw-distance-347-canvas.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "캔버스의 비교 지점을 강조한 설명 그림: 두껍게 짠 천이 보이는 표면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW347:나일론": {
+      "src": "/v2-content/rw-distance-347-nylon.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "나일론의 비교 지점을 강조한 설명 그림: 실의 짜임과 코팅은 제품마다 다름 · 편집부 도식",
+      "illustration": true
+    },
+    "RW347:폴리에스터": {
+      "src": "/v2-content/rw-distance-347-poly.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "폴리에스터의 비교 지점을 강조한 설명 그림: 직조 방식에 따라 결이 다름 · 편집부 도식",
+      "illustration": true
+    },
+    "RW347:가죽": {
+      "src": "/v2-content/rw-distance-347-leather.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가죽의 비교 지점을 강조한 설명 그림: 표면 마감에 맞는 관리 방법 · 편집부 도식",
+      "illustration": true
+    },
+    "RW347:합성가죽": {
+      "src": "/v2-content/rw-distance-347-synthetic.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "합성가죽의 비교 지점을 강조한 설명 그림: 겉면의 가공층과 안감은 다를 수 있음 · 편집부 도식",
+      "illustration": true
+    },
+    "RW354:면": {
+      "src": "/v2-content/rw-distance-354-cotton.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "면의 비교 지점을 강조한 설명 그림: 직조나 편직 방식에 따라 질감이 달라짐 · 편집부 도식",
+      "illustration": true
+    },
+    "RW354:린넨": {
+      "src": "/v2-content/rw-distance-354-linen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "린넨의 비교 지점을 강조한 설명 그림: 고르지 않은 실의 결이 보이는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW354:폴리에스터": {
+      "src": "/v2-content/rw-distance-354-poly.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "폴리에스터의 비교 지점을 강조한 설명 그림: 직조와 열에 관한 세탁 표시 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW354:울": {
+      "src": "/v2-content/rw-distance-354-wool.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "울의 비교 지점을 강조한 설명 그림: 보풀이 나는 쪽과 세탁 표시를 비교 · 편집부 도식",
+      "illustration": true
+    },
+    "RW354:레이온": {
+      "src": "/v2-content/rw-distance-354-rayon.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "레이온의 비교 지점을 강조한 설명 그림: 물과 열에 대한 관리 표시를 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW355:데님 재킷": {
+      "src": "/v2-content/rw-distance-355-denim.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "데님 재킷의 비교 지점을 강조한 설명 그림: 짧은 여밈과 가슴 주머니 · 편집부 도식",
+      "illustration": true
+    },
+    "RW355:트렌치코트": {
+      "src": "/v2-content/rw-distance-355-trench.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "트렌치코트의 비교 지점을 강조한 설명 그림: 긴 길이와 앞쪽 여밈 · 편집부 도식",
+      "illustration": true
+    },
+    "RW355:가디건": {
+      "src": "/v2-content/rw-distance-355-cardigan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가디건의 비교 지점을 강조한 설명 그림: 앞으로 여닫는 형태의 니트 · 편집부 도식",
+      "illustration": true
+    },
+    "RW355:바람막이": {
+      "src": "/v2-content/rw-distance-355-wind.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "바람막이의 비교 지점을 강조한 설명 그림: 목과 바람이 드는 여밈을 보기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW355:블루종": {
+      "src": "/v2-content/rw-distance-355-blouson.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "블루종의 비교 지점을 강조한 설명 그림: 허리 끝이 짧게 모이는 편 · 편집부 도식",
+      "illustration": true
+    },
+    "RW355:블레이저": {
+      "src": "/v2-content/rw-distance-355-blazer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "블레이저의 비교 지점을 강조한 설명 그림: 앞판과 접힌 깃이 보이는 실루엣 · 편집부 도식",
+      "illustration": true
+    },
+    "RW355:후드 집업": {
+      "src": "/v2-content/rw-distance-355-hood.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "후드 집업의 비교 지점을 강조한 설명 그림: 후드와 앞쪽 지퍼가 함께 있음 · 편집부 도식",
+      "illustration": true
+    },
+    "RW356:흰색+검정": {
+      "src": "/v2-content/rw-distance-356-white-black.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "흰색+검정의 비교 지점을 강조한 설명 그림: 밝은 윗옷과 아주 어두운 하의 · 편집부 도식",
+      "illustration": true
+    },
+    "RW356:회색+검정": {
+      "src": "/v2-content/rw-distance-356-gray-black.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "회색+검정의 비교 지점을 강조한 설명 그림: 대비를 낮춘 무채색 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW356:네이비+흰색": {
+      "src": "/v2-content/rw-distance-356-navy-white.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "네이비+흰색의 비교 지점을 강조한 설명 그림: 진한 파랑과 선명한 밝은 면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW356:베이지+갈색": {
+      "src": "/v2-content/rw-distance-356-beige-brown.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "베이지+갈색의 비교 지점을 강조한 설명 그림: 따뜻한 색 안에서 밝기를 나눔 · 편집부 도식",
+      "illustration": true
+    },
+    "RW356:올리브+크림": {
+      "src": "/v2-content/rw-distance-356-olive-cream.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "올리브+크림의 비교 지점을 강조한 설명 그림: 탁한 초록과 따뜻한 밝은 면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW356:하늘색+회색": {
+      "src": "/v2-content/rw-distance-356-sky-gray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "하늘색+회색의 비교 지점을 강조한 설명 그림: 밝은 파랑을 회색과 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW358:올화이트": {
+      "src": "/v2-content/rw-distance-358-white.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "올화이트의 비교 지점을 강조한 설명 그림: 윗부분과 밑창이 모두 밝은 조합 · 편집부 도식",
+      "illustration": true
+    },
+    "RW358:올블랙": {
+      "src": "/v2-content/rw-distance-358-black.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "올블랙의 비교 지점을 강조한 설명 그림: 밑창도 어두운 색으로 이어짐 · 편집부 도식",
+      "illustration": true
+    },
+    "RW358:흰색+회색": {
+      "src": "/v2-content/rw-distance-358-gray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "흰색+회색의 비교 지점을 강조한 설명 그림: 흰색에 회색 부분이 보임 · 편집부 도식",
+      "illustration": true
+    },
+    "RW358:흰색+네이비": {
+      "src": "/v2-content/rw-distance-358-navy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "흰색+네이비의 비교 지점을 강조한 설명 그림: 밝은 바탕에 짙은 푸른 부분 · 편집부 도식",
+      "illustration": true
+    },
+    "RW358:베이지 톤": {
+      "src": "/v2-content/rw-distance-358-beige.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "베이지 톤의 비교 지점을 강조한 설명 그림: 차이가 크지 않은 따뜻한 두 색 · 편집부 도식",
+      "illustration": true
+    },
+    "RW358:강한 원색": {
+      "src": "/v2-content/rw-distance-358-bold.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "강한 원색의 비교 지점을 강조한 설명 그림: 멀리서도 대비가 눈에 띄는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW358:파스텔 톤": {
+      "src": "/v2-content/rw-distance-358-pastel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "파스텔 톤의 비교 지점을 강조한 설명 그림: 밝은 저채도 색을 겹친 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW359:가디건": {
+      "src": "/v2-content/rw-distance-359-cardigan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가디건의 비교 지점을 강조한 설명 그림: 빠르게 열고 닫으며 겹쳐 입기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW359:플리스": {
+      "src": "/v2-content/rw-distance-359-fleece.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "플리스의 비교 지점을 강조한 설명 그림: 겹쳐 입기 전 목과 손목을 보기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW359:울 코트": {
+      "src": "/v2-content/rw-distance-359-coat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "울 코트의 비교 지점을 강조한 설명 그림: 긴 기장으로 덮이는 범위 확인 · 편집부 도식",
+      "illustration": true
+    },
+    "RW359:숏패딩": {
+      "src": "/v2-content/rw-distance-359-padding.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "숏패딩의 비교 지점을 강조한 설명 그림: 허리 주변까지 오는 짧은 기장 · 편집부 도식",
+      "illustration": true
+    },
+    "RW359:롱패딩": {
+      "src": "/v2-content/rw-distance-359-longpadding.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "롱패딩의 비교 지점을 강조한 설명 그림: 오래 걸을 때 밑단 움직임을 보기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW360:스트레이트": {
+      "src": "/v2-content/rw-distance-360-straight.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스트레이트의 비교 지점을 강조한 설명 그림: 무릎과 밑단이 거의 같은 방향 · 편집부 도식",
+      "illustration": true
+    },
+    "RW360:슬림": {
+      "src": "/v2-content/rw-distance-360-slim.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "슬림의 비교 지점을 강조한 설명 그림: 허벅지와 밑단 모두 여유가 적음 · 편집부 도식",
+      "illustration": true
+    },
+    "RW360:와이드": {
+      "src": "/v2-content/rw-distance-360-wide.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "와이드의 비교 지점을 강조한 설명 그림: 밑단까지 넓은 폭을 유지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW360:테이퍼드": {
+      "src": "/v2-content/rw-distance-360-taper.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "테이퍼드의 비교 지점을 강조한 설명 그림: 발목으로 갈수록 좁아지는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW360:부츠컷": {
+      "src": "/v2-content/rw-distance-360-boot.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "부츠컷의 비교 지점을 강조한 설명 그림: 무릎 아래에서 다시 넓어짐 · 편집부 도식",
+      "illustration": true
+    },
+    "RW360:배기": {
+      "src": "/v2-content/rw-distance-360-baggy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "배기의 비교 지점을 강조한 설명 그림: 엉덩이와 허벅지 쪽이 넉넉함 · 편집부 도식",
+      "illustration": true
+    },
+    "RW360:릴랙스드": {
+      "src": "/v2-content/rw-distance-360-relax.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "릴랙스드의 비교 지점을 강조한 설명 그림: 몸에 덜 붙고 폭 변화가 크지 않음 · 편집부 도식",
+      "illustration": true
+    },
+    "RW361:슬립온": {
+      "src": "/v2-content/rw-distance-361-slip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "슬립온의 비교 지점을 강조한 설명 그림: 끈을 조이지 않고 신는 입구 · 편집부 도식",
+      "illustration": true
+    },
+    "RW361:벨크로": {
+      "src": "/v2-content/rw-distance-361-strap.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "벨크로의 비교 지점을 강조한 설명 그림: 가로 끈을 눌러 고정하는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW361:일반 끈": {
+      "src": "/v2-content/rw-distance-361-lace.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일반 끈의 비교 지점을 강조한 설명 그림: 교차하는 끈을 묶어 폭 조절 · 편집부 도식",
+      "illustration": true
+    },
+    "RW361:지퍼": {
+      "src": "/v2-content/rw-distance-361-zip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "지퍼의 비교 지점을 강조한 설명 그림: 당겨 올리면 열림과 닫힘이 바뀜 · 편집부 도식",
+      "illustration": true
+    },
+    "RW361:다이얼": {
+      "src": "/v2-content/rw-distance-361-dial.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다이얼의 비교 지점을 강조한 설명 그림: 다이얼과 와이어가 연결된 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW364:밴드 칼라": {
+      "src": "/v2-content/rw-distance-364-band.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "밴드 칼라의 비교 지점을 강조한 설명 그림: 목을 두르는 짧은 띠가 있고 접히지 않음 · 편집부 도식",
+      "illustration": true
+    },
+    "RW364:버튼다운": {
+      "src": "/v2-content/rw-distance-364-button.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "버튼다운의 비교 지점을 강조한 설명 그림: 깃 끝을 단추로 고정하는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW364:포인트 칼라": {
+      "src": "/v2-content/rw-distance-364-point.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "포인트 칼라의 비교 지점을 강조한 설명 그림: 깃 끝이 아래를 향하는 형태 · 편집부 도식",
+      "illustration": true
+    },
+    "RW364:스프레드 칼라": {
+      "src": "/v2-content/rw-distance-364-spread.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스프레드 칼라의 비교 지점을 강조한 설명 그림: 양쪽 깃 끝 간격이 넓게 벌어짐 · 편집부 도식",
+      "illustration": true
+    },
+    "RW364:윙 칼라": {
+      "src": "/v2-content/rw-distance-364-wing.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "윙 칼라의 비교 지점을 강조한 설명 그림: 앞 끝이 작게 접혀 날개처럼 보임 · 편집부 도식",
+      "illustration": true
+    },
+    "RW352:아디다스 삼바 OG": {
+      "src": "/v2-content/rw-v2-wake-87396d5f8c12cb39.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Adidas_Samba_OG.jpg",
+      "license": "CC0",
+      "artist": "LeDroider",
+      "caption": "아디다스 삼바 OG의 실물 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW352:나이키 에어 포스 1 '07": {
+      "src": "/v2-content/rw-v2-wake-a63a39b27bce7f56.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:NikeAirForceOne07.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Juicyfroot",
+      "caption": "나이키 에어 포스 1 ’07 실물 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "RW352:뉴발란스 574": {
+      "src": "/v2-content/rw-v2-wake-ff2c600b608f053c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:New_Balance_574.jpg",
+      "license": "CC0",
+      "artist": "LeDroider",
+      "caption": "뉴발란스 574 실물 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW352:반스 올드스쿨": {
+      "src": "/v2-content/rw-v2-wake-d2d4c76c7804f870.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Vans_Old_School.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Rindor",
+      "caption": "반스 올드스쿨 실물 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW352:아식스 GEL-KAYANO 14": {
+      "src": "/v2-content/rw-v2-wake-a5af6cb86b022200.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gel-Kayano_14_Artizia.jpg",
+      "license": "CC0",
+      "artist": "LeDroider",
+      "caption": "아식스 GEL-KAYANO 14 협업 제품 실물 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "RW349:핏": {
+      "src": "/v2-content/rw-distance-349-fit.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "핏을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW349:색상": {
+      "src": "/v2-content/rw-distance-349-color.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "색상을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW349:소재": {
+      "src": "/v2-content/rw-distance-349-material.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "소재을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW349:가격": {
+      "src": "/v2-content/rw-distance-349-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가격을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW349:세탁 편의": {
+      "src": "/v2-content/rw-distance-349-wash.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세탁 편의을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW349:활동성": {
+      "src": "/v2-content/rw-distance-349-motion.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "활동성을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW349:계절감": {
+      "src": "/v2-content/rw-distance-349-season.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "계절감을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW349:브랜드": {
+      "src": "/v2-content/rw-distance-349-brand.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "브랜드을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW357:기본 상의": {
+      "src": "/v2-content/rw-distance-357-top.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기본 상의을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW357:편한 하의": {
+      "src": "/v2-content/rw-distance-357-bottom.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "편한 하의을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW357:속옷·양말": {
+      "src": "/v2-content/rw-distance-357-socks.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "속옷·양말을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW357:가벼운 겉옷": {
+      "src": "/v2-content/rw-distance-357-cover.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가벼운 겉옷을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW357:잠옷": {
+      "src": "/v2-content/rw-distance-357-sleep.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "잠옷을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW357:추가 코디": {
+      "src": "/v2-content/rw-distance-357-extra.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "추가 코디을 볼 때의 선택 기준을 표현한 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
