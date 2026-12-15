@@ -10491,6 +10491,78 @@
       "artist": "Cloud2225",
       "caption": "검은 올리브를 토핑으로 올린 치킨 피자 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW206:번": {
+      "src": "/v2-content/rw-burger-firstbite-bun.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "단면에서 번 두께와 속재료 비율을 구분하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW206:패티": {
+      "src": "/v2-content/rw-burger-firstbite-patty.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "번과 별개로 볼 수 있도록 패티 층을 표시한 단면 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW206:소스": {
+      "src": "/v2-content/rw-burger-firstbite-sauce.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 샌드위치 단면 안에서 소스가 한쪽 또는 여러 층에 놓이는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW206:치즈": {
+      "src": "/v2-content/rw-burger-firstbite-cheese.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "치즈가 패티 위로 녹아 늘어진 위치를 표시한 단면 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW206:채소": {
+      "src": "/v2-content/rw-burger-firstbite-veg.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "패티 위 채소 층이 들어간 위치를 표시한 단면 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW206:식감": {
+      "src": "/v2-content/rw-burger-firstbite-texture.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 버거 단면에서 번과 채소, 패티의 식감이 겹치는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW206:크기": {
+      "src": "/v2-content/rw-burger-firstbite-size.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "버거의 가로 폭과 높이를 별도로 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW206:가격": {
+      "src": "/v2-content/rw-burger-firstbite-price.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "단품과 세트 결제금액을 구분해 비교하는 가상 주문 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
