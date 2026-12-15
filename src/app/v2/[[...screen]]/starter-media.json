@@ -1659,6 +1659,116 @@
       "artist": "랭킹위키 편집부",
       "caption": "촬영 구도를 설명한 자체 도해",
       "illustration": true
+    },
+    "경제·소비:좋은 커피": {
+      "src": "/v2-content/rw-twentyfourth-ed250b1e327125fb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_on_caf%C3%A9_table.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Ssu",
+      "caption": "카페 테이블 위 커피 한 잔 예시 · 크기 조정"
+    },
+    "경제·소비:맛있는 빵": {
+      "src": "/v2-content/rw-twentyfourth-41eeb21914ae395f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Nutrition, Food Safety & Health",
+      "caption": "잘라 놓은 사워도우 빵 예시 · 크기 조정"
+    },
+    "경제·소비:예쁜 문구": {
+      "src": "/v2-content/rw-twentyfourth-338006dc382e939e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Desk_with_notebook_pens_and_glasses.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Shixart1985",
+      "caption": "펼친 노트와 필기구 예시 · 크기 조정"
+    },
+    "경제·소비:책": {
+      "src": "/v2-content/rw-twentyfourth-ab1a40606a208bab.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_books.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Mannequin- from Basking Ridge, NJ, USA",
+      "caption": "책상에 놓인 오래된 책 예시 · 크기 조정"
+    },
+    "경제·소비:꽃": {
+      "src": "/v2-content/rw-twentyfourth-7cc7bbe198cd80bc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Flower_in_vase.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Slawomir.kudla",
+      "caption": "꽃병에 꽂아 둔 꽃 예시 · 크기 조정"
+    },
+    "경제·소비:편한 양말": {
+      "src": "/v2-content/rw-twentyfourth-8fd744c14f32a8fc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hand_knitted_socks.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Peterdownunder",
+      "caption": "손뜨개 울 양말 예시 · 크기 조정"
+    },
+    "경제·소비:좋아하는 음악": {
+      "src": "/v2-content/rw-twentyfourth-ce6b0f3412c25036.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Listening_to_vinyl_records_at_home.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Shixart1985",
+      "caption": "집에서 턴테이블로 음반을 재생하는 장면 예시 · 크기 조정"
+    },
+    "연애·인간관계:구체적인 인정": {
+      "src": "/v2-content/rw-twentyfifth-recognize.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "어떤 행동인지 구체적으로 인정하기",
+      "illustration": true
+    },
+    "연애·인간관계:변명 없는 설명": {
+      "src": "/v2-content/rw-twentyfifth-explain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "책임을 돌리지 않고 상황 설명하기",
+      "illustration": true
+    },
+    "연애·인간관계:재발 방지 행동": {
+      "src": "/v2-content/rw-twentyfifth-followthrough.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "말 이후에 실제로 바꾸는 행동",
+      "illustration": true
+    },
+    "연애·인간관계:진심 어린 표현": {
+      "src": "/v2-content/rw-twentyfifth-sincerity.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "거절이나 용서를 요구하지 않는 사과",
+      "illustration": true
+    },
+    "연애·인간관계:충분한 시간": {
+      "src": "/v2-content/rw-twentyfifth-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "상대가 생각할 시간과 거리",
+      "illustration": true
+    },
+    "연애·인간관계:상대의 감정 존중": {
+      "src": "/v2-content/rw-twentyfifth-respect.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "감정과 경계를 있는 그대로 인정하기",
+      "illustration": true
     }
   },
   "context": {}
