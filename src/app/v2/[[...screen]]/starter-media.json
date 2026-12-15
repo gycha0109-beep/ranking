@@ -13715,6 +13715,314 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "presentation": "contain",
       "caption": "대한제국기 서울 시가의 상점들(1900년대 초 추정) · Wellcome Library, London V0048609 · 크기 조정"
+    },
+    "RW022:수사팀": {
+      "src": "/v2-content/rw-distance-022-police.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로 모은 단서를 연결하는 수사팀 배치 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW022:의료팀": {
+      "src": "/v2-content/rw-distance-022-care.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "환자 상태를 중심에 두고 업무가 나뉘는 의료팀 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW022:법률팀": {
+      "src": "/v2-content/rw-distance-022-law.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사건 자료를 정리하고 법정과 상담을 준비하는 법률팀 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW022:스포츠 구단": {
+      "src": "/v2-content/rw-distance-022-sport.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "선수와 코치, 운영 맡은 사람이 함께 움직이는 구단의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW022:창업팀": {
+      "src": "/v2-content/rw-distance-022-startup.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "무엇을 만들지 정하고 제작과 판매를 나눠 맡는 창업팀의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW022:밴드": {
+      "src": "/v2-content/rw-distance-022-music.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다른 악기와 목소리가 함께 한 곡을 연주하는 밴드 · 편집부 도식",
+      "illustration": true
+    },
+    "RW022:소방대": {
+      "src": "/v2-content/rw-distance-022-fire.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시청자가 등장인물의 역할을 구분해 보는 가상의 소방대 · 편집부 도식",
+      "illustration": true
+    },
+    "RW040:든든한 친구": {
+      "src": "/v2-content/rw-distance-040-pal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물이 어려움을 겪을 때 가까운 친구가 곁에 남는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW040:능력 있는 라이벌": {
+      "src": "/v2-content/rw-distance-040-rival.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서로를 의식하며 상대의 실력을 끌어내는 라이벌 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW040:엉뚱한 동료": {
+      "src": "/v2-content/rw-distance-040-odd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같이 일하는 사람이 예상하지 못한 반응으로 분위기를 바꾸는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW040:현실적인 조언자": {
+      "src": "/v2-content/rw-distance-040-advice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "과한 기대를 줄이고 현실 가능한 판단을 돕는 인물의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW040:숨은 조력자": {
+      "src": "/v2-content/rw-distance-040-secret.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보이지 않는 곳에서 인물을 도운 행동이 나중에 드러나는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW040:성장하는 후배": {
+      "src": "/v2-content/rw-distance-040-junior.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "처음에는 배웠던 후배가 후반에 자신의 선택을 하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW042:비밀 공개": {
+      "src": "/v2-content/rw-distance-042-secret.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "모르는 인물에서 아는 인물로 이어지는 비밀 공개 장면의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW042:재회": {
+      "src": "/v2-content/rw-distance-042-reunion.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "다시 온 사람에서 기다린 사람로 이어지는 재회 장면의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW042:인물의 화해": {
+      "src": "/v2-content/rw-distance-042-peace.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "먼저 말함에서 다시 들음로 이어지는 인물의 화해 장면의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW042:첫 데이트": {
+      "src": "/v2-content/rw-distance-042-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "약속 장소에서 처음 나온 말로 이어지는 첫 데이트 장면의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW042:목표 달성": {
+      "src": "/v2-content/rw-distance-042-finish.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "예전 목표에서 이제 도착로 이어지는 목표 달성 장면의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW042:조연의 활약": {
+      "src": "/v2-content/rw-distance-042-aid.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "막힌 상황에서 도움을 줌로 이어지는 조연의 활약 장면의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW042:일상의 행복": {
+      "src": "/v2-content/rw-distance-042-daily.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 하루에서 함께한 시간로 이어지는 일상의 행복 장면의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:추리": {
+      "src": "/v2-content/rw-distance-035-mystery.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "단서가 하나씩 드러나는 추리 장르 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:로맨스": {
+      "src": "/v2-content/rw-distance-035-romance.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인물 관계가 중심인 로맨스 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:시대극": {
+      "src": "/v2-content/rw-distance-035-period.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "시대의 장소와 인물의 관계를 그린 시대극 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:의학": {
+      "src": "/v2-content/rw-distance-035-medical.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "의료진과 환자의 이야기를 듣는 의학 드라마 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:스포츠": {
+      "src": "/v2-content/rw-distance-035-sport.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "경기와 준비 과정이 함께 이어지는 스포츠 드라마 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:법정": {
+      "src": "/v2-content/rw-distance-035-court.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "자료와 주장이 맞서는 법정 드라마 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:판타지": {
+      "src": "/v2-content/rw-distance-035-fantasy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "현실에서 볼 수 없는 장소나 규칙을 가진 판타지 · 편집부 도식",
+      "illustration": true
+    },
+    "RW035:가족극": {
+      "src": "/v2-content/rw-distance-035-family.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같이 살거나 서로 자주 만나는 가족의 이야기 · 편집부 도식",
+      "illustration": true
+    },
+    "RW170:집 침대": {
+      "src": "/v2-content/rw-v2-wake-45392b259cd41441.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:I_love_to_read_in_my_bed.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Cathynka",
+      "caption": "집 침대에 기대어 인쇄물을 읽는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW170:도서관": {
+      "src": "/v2-content/rw-v2-wake-3d77eb5b5267b661.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Library_of_Congress_-_Reading_Room.jpg",
+      "license": "CC BY 2.0",
+      "artist": "m01229",
+      "caption": "미국 의회도서관의 열람실과 독서 자리 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW170:카페": {
+      "src": "/v2-content/rw-v2-wake-fd8fa7ba2695df5b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Man_reads_a_book_while_sitting_at_a_table_near_a_window_in_a_cafe.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Shixart1985",
+      "caption": "카페 창가에서 책을 읽는 사람 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW170:공원 벤치": {
+      "src": "/v2-content/rw-v2-wake-941c900b676c21e3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Me_reading_a_book_on_a_park.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Anne C",
+      "caption": "공원 벤치에 앉아 책을 읽는 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW170:기차": {
+      "src": "/v2-content/rw-v2-wake-995c4cff5940c76b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Train_interior_in_Italy.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Tiia Monto",
+      "caption": "기차 안에서 잠깐 책을 펼칠 수 있는 좌석의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW170:책방": {
+      "src": "/v2-content/rw-v2-wake-06a7a4628ac53598.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Room_Of_One%27s_Own_bookstore_interior.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Skvader",
+      "caption": "책을 둘러볼 수 있는 독립 서점 내부의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW170:호텔 객실": {
+      "src": "/v2-content/rw-v2-wake-35bcdb353e02d5e1.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Room_Interior_2026-10-13_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Yelderberry ( talk )",
+      "caption": "창가 좌석이 있는 호텔 객실. 책을 읽을 자리를 떠올릴 수 있는 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
