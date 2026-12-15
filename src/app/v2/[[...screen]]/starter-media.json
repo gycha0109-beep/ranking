@@ -15861,6 +15861,458 @@
       "artist": "PlotagonNoah",
       "caption": "지붕을 열 수 있는 컨버터블의 한 예인 마쓰다 MX-5 · 크기 조정의 지붕을 닫은 상태",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW325:건조대": {
+      "src": "/v2-content/rw-distance-325-rack.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "건조대의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW325:멀티탭": {
+      "src": "/v2-content/rw-distance-325-power.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "멀티탭의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW325:밀폐용기": {
+      "src": "/v2-content/rw-distance-325-container.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "밀폐용기의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW325:전동칫솔": {
+      "src": "/v2-content/rw-distance-325-brush.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전동칫솔의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW325:로봇청소기": {
+      "src": "/v2-content/rw-distance-325-robot.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "로봇청소기의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW325:세탁망": {
+      "src": "/v2-content/rw-distance-325-mesh.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세탁망의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW325:스탠드 조명": {
+      "src": "/v2-content/rw-distance-325-lamp.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스탠드 조명의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW325:빨래바구니": {
+      "src": "/v2-content/rw-distance-325-basket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빨래바구니의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW326:냄비": {
+      "src": "/v2-content/rw-distance-326-pot.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "냄비의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW326:프라이팬": {
+      "src": "/v2-content/rw-distance-326-pan.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "프라이팬의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW326:도마": {
+      "src": "/v2-content/rw-distance-326-board.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도마의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW326:주방칼": {
+      "src": "/v2-content/rw-distance-326-knife.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주방칼의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW326:뒤집개": {
+      "src": "/v2-content/rw-distance-326-spatula.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "뒤집개의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW326:밀폐용기": {
+      "src": "/v2-content/rw-distance-326-container.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "밀폐용기의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW329:밀봉 봉투": {
+      "src": "/v2-content/rw-distance-329-bag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "밀봉 봉투의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW329:밀폐 플라스틱 용기": {
+      "src": "/v2-content/rw-distance-329-plastic.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "밀폐 플라스틱 용기의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW329:유리 용기": {
+      "src": "/v2-content/rw-distance-329-glass.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "유리 용기의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW329:스테인리스 용기": {
+      "src": "/v2-content/rw-distance-329-steel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스테인리스 용기의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW329:전용 양념통": {
+      "src": "/v2-content/rw-distance-329-condiment.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "전용 양념통의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW332:빗자루": {
+      "src": "/v2-content/rw-distance-332-broom.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빗자루의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW332:청소기": {
+      "src": "/v2-content/rw-distance-332-vacuum.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "청소기의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW332:물걸레": {
+      "src": "/v2-content/rw-distance-332-mop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "물걸레의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW332:먼지 제거 롤러": {
+      "src": "/v2-content/rw-distance-332-lint.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "먼지 제거 롤러의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW332:극세사 천": {
+      "src": "/v2-content/rw-distance-332-cloth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "극세사 천의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW332:솔": {
+      "src": "/v2-content/rw-distance-332-scrub.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "솔의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW332:스퀴지": {
+      "src": "/v2-content/rw-distance-332-squeegee.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "스퀴지의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW333:빨래바구니": {
+      "src": "/v2-content/rw-distance-333-basket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빨래바구니의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW333:세탁망": {
+      "src": "/v2-content/rw-distance-333-mesh.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세탁망의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW333:세제 계량 도구": {
+      "src": "/v2-content/rw-distance-333-measure.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세제 계량 도구의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW333:건조대": {
+      "src": "/v2-content/rw-distance-333-rack.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "건조대의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW333:옷걸이": {
+      "src": "/v2-content/rw-distance-333-hanger.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "옷걸이의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW333:수납함": {
+      "src": "/v2-content/rw-distance-333-bin.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수납함의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW334:압축팩": {
+      "src": "/v2-content/rw-distance-334-vacbag.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "압축팩의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW334:접이식 테이블": {
+      "src": "/v2-content/rw-distance-334-table.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "접이식 테이블의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW334:문걸이 수납": {
+      "src": "/v2-content/rw-distance-334-door.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문걸이 수납의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW334:쌓는 수납함": {
+      "src": "/v2-content/rw-distance-334-stack.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "쌓는 수납함의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW334:벽 선반": {
+      "src": "/v2-content/rw-distance-334-shelf.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "벽 선반의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW334:침대 밑 수납": {
+      "src": "/v2-content/rw-distance-334-bed.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침대 밑 수납의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW334:옷걸이 연결고리": {
+      "src": "/v2-content/rw-distance-334-hooks.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "옷걸이 연결고리의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW337:펜꽂이": {
+      "src": "/v2-content/rw-distance-337-pens.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "펜꽂이의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW337:소형 트레이": {
+      "src": "/v2-content/rw-distance-337-tray.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "소형 트레이의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW337:서랍 정리함": {
+      "src": "/v2-content/rw-distance-337-drawer.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서랍 정리함의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW337:서류 트레이": {
+      "src": "/v2-content/rw-distance-337-trays.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "서류 트레이의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW337:파일 박스": {
+      "src": "/v2-content/rw-distance-337-files.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "파일 박스의 기본 형태와 쓰임을 보여 주는 편집부 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW304:해안도로": {
+      "src": "/v2-content/rw-v2-wake-c3566a663b68c81c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Highway_1_Big_Sur_California.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Fred Moore from Morro Bay, CA, USA",
+      "caption": "캘리포니아 빅서의 태평양 해안도로 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW304:논밭": {
+      "src": "/v2-content/rw-v2-wake-72132a3b26bb02e0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korea-Goheung-Rice_fields_in_rural_Goheung.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Steve46814",
+      "caption": "전남 고흥의 논 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW304:강변": {
+      "src": "/v2-content/rw-v2-wake-3a4dce89cc26128c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bicycle_path_of_Han_River,_Seoul.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "고영탁",
+      "caption": "서울 한강을 따라 이어지는 자전거도로 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW304:시골 마을": {
+      "src": "/v2-content/rw-v2-wake-7d299f0566ad02cb.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seongeup_Historic_Village.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Trainholic",
+      "caption": "제주 성읍민속마을의 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW304:산악도로": {
+      "src": "/v2-content/rw-v2-wake-f46c7cc9a5b74bab.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Stelvio_Pass_Bolzano_side_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "kallerna",
+      "caption": "이탈리아 스텔비오 고개의 볼차노 쪽 산악도로 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW304:도시 야경": {
+      "src": "/v2-content/rw-v2-wake-29ab863bdec6783b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_Cheonggyecheon_at_night.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Taken by Charles Lam",
+      "caption": "밤에 불이 켜진 서울 청계천 일대 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "RW304:숲길": {
+      "src": "/v2-content/rw-v2-wake-455ebdcc02bbf431.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Forest_road_in_fall.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Shixart1985",
+      "caption": "가을에 숲 사이로 이어지는 길 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
   },
   "context": {}
