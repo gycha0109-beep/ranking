@@ -588,3 +588,15 @@ test('self-study, class activities and explanations retain three distinct citize
   assert.equal(new Set(['RW446','RW450','RW456'].map(id=>detail[id]['퀴즈'].description)).size,3)
   assert.match(rows.find(x=>x.id==='RW450').title,/수업 시간이 가장 빨리/)
 })
+
+test('food selection and final delivery cost avoid creating any ranking of listings or prices',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW205','참여'],['RW209','편집'],['RW211','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW205['가격'].description,detail.RW209['최종 결제액'].description)
+})
