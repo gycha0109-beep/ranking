@@ -10563,6 +10563,79 @@
       "artist": "랭킹위키 편집부",
       "caption": "단품과 세트 결제금액을 구분해 비교하는 가상 주문 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW489:발카모니카 암각화": {
+      "src": "/v2-content/rw-v2-wake-611963636e61b13e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Figura_che_corre_-_R_35_-_Parco_di_Naquane_-_Capo_di_Ponte.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Laurom",
+      "caption": "나콰네 공원 35번 바위의 달리는 인물 암각화 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "RW489:산타 마리아 델레 그라치에 성당과 최후의 만찬": {
+      "src": "/v2-content/rw-v2-wake-bde9442d444abf95.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg",
+      "license": "Public domain",
+      "artist": "Leonardo da Vinci",
+      "caption": "밀라노 산타 마리아 델레 그라치에 수도원 식당의 레오나르도 다빈치 벽화 〈최후의 만찬〉 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW489:피렌체 역사 지구": {
+      "src": "/v2-content/rw-v2-wake-db6285a20b3b388c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Florence_old_city_center_(15276091396).jpg",
+      "license": "CC BY 2.0",
+      "artist": "Maarten Heerlien from Voorschoten, The Netherlands",
+      "caption": "산타 마리아 델 피오레 대성당과 주변 피렌체 옛 도심의 전경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW219:치킨 윙": {
+      "src": "/v2-content/rw-v2-wake-45f43929a53ecb00.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_wings_at_home.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "JIP",
+      "caption": "뼈가 있는 닭날개를 튀긴 치킨 윙의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW219:피클": {
+      "src": "/v2-content/rw-v2-wake-c04a5ebfde5de868.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Whole_pickled_cucumbers_in_a_glass_bowl.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Horacio Cambeiro",
+      "caption": "유리 그릇에 담긴 절인 오이 피클의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW219:마늘빵": {
+      "src": "/v2-content/rw-v2-wake-533e1b813d4354b6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Home_made_garlic_bread_2022.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Infrogmation of New Orleans",
+      "caption": "마늘을 넣어 구운 빵의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW219:샐러드": {
+      "src": "/v2-content/rw-v2-wake-a3d31d2fde6fb9f6.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Composed_salad.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Jim Heaphy (Cullen328)",
+      "caption": "시금치와 토마토 등 채소를 담은 샐러드의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW219:감자튀김": {
+      "src": "/v2-content/rw-v2-wake-5de189619ee8afc3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:French_fries.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sidg13",
+      "caption": "접시에 담아 낸 감자튀김 · 조리한 모습의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW219:콜라": {
+      "src": "/v2-content/rw-v2-wake-44c469e7dfc512b9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Glass_of_cola.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Corn cheese",
+      "caption": "잔에 담은 청량음료 콜라 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
