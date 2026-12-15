@@ -8100,6 +8100,181 @@
       "artist": "랭킹위키 편집부",
       "caption": "현재 조건과 외출 전 날씨를 훑는 가상 시계 화면 · 편집부 도식",
       "illustration": true
+    },
+    "RW246:만두": {
+      "src": "/v2-content/rw-v2-wake-97e7437358d8f810.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mandu_in_Korean_restaurant.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Lionel Allorge",
+      "caption": "익혀서 접시에 담은 한국식 만두의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW246:호떡": {
+      "src": "/v2-content/rw-v2-wake-d142679e9cf7fbe7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotteokfilling.jpg",
+      "license": "CC BY 2.0",
+      "artist": "keizie / 정희 강 from Seoul, Korea",
+      "caption": "속을 볼 수 있게 가른 호떡 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW246:붕어빵": {
+      "src": "/v2-content/rw-v2-wake-978a7fda4051c5a9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:%EB%B6%95%EC%96%B4%EB%B9%B5.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "승리하니",
+      "caption": "물고기 모양 틀에 구운 붕어빵 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW246:치즈스틱": {
+      "src": "/v2-content/rw-v2-wake-c5ac1d815073c38b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Oven-baked_mozzarella_sticks.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "BrokenSphere",
+      "caption": "오븐에 구운 모차렐라 치즈스틱 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW246:감자튀김": {
+      "src": "/v2-content/rw-v2-wake-5de189619ee8afc3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:French_fries.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sidg13",
+      "caption": "접시에 담아 낸 감자튀김 · 조리한 모습의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW246:핫도그": {
+      "src": "/v2-content/rw-v2-wake-397d34e176cabfe3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_corn_dog.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Aerous",
+      "caption": "꼬치에 꽂고 튀긴 한국식 핫도그 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW246:피자": {
+      "src": "/v2-content/rw-v2-wake-f4d5504f583a2712.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pizza_Margherita.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Nicholas Gemini",
+      "caption": "모차렐라와 토마토를 얹은 마르게리타 피자 · 조리한 모습의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW268:소보로빵": {
+      "src": "/v2-content/rw-v2-wake-b6398646c09c979e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Soboro-ppang.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ptko",
+      "caption": "표면에 소보로 반죽을 올린 소보로빵 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW268:크림빵": {
+      "src": "/v2-content/rw-v2-wake-b914e43b8eb5c0ec.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Cream_bread_1.jpg",
+      "license": "CC BY 2.0 kr",
+      "artist": "최손",
+      "caption": "빵 사이에 크림을 채운 크림빵 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en"
+    },
+    "RW268:단팥빵": {
+      "src": "/v2-content/rw-v2-wake-ce4ef49676b85e95.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danpat-ppang.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Hyeon-Jeong Suk",
+      "caption": "팥 앙금을 채운 한국식 단팥빵 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW268:슈크림빵": {
+      "src": "/v2-content/rw-v2-wake-d2c4bb3096cca150.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chou_cream_bread_1.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Lovely RANI",
+      "caption": "슈크림 필링을 넣은 빵 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW268:꽈배기": {
+      "src": "/v2-content/rw-v2-wake-a8f309cbfc314a03.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kkwabaegi.jpg",
+      "license": "CC BY 4.0",
+      "artist": "쪼끄미**",
+      "caption": "반죽을 꼬아 튀긴 꽈배기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "RW268:카스텔라": {
+      "src": "/v2-content/rw-v2-wake-b4c5ea4228a3cc51.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Castera.jpg",
+      "license": "Public domain",
+      "artist": "Totti",
+      "caption": "잘라 놓은 카스텔라 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW268:도넛": {
+      "src": "/v2-content/rw-v2-wake-ca4898357339aedd.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Danpat-doneot_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ptko",
+      "caption": "팥 앙금을 넣은 한국식 도넛의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW269:팝업": {
+      "src": "/v2-content/rw-app-friction-popup.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "본문 위를 가리는 여러 창을 연달아 닫아야 하는 가상 앱 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW269:작은 글씨": {
+      "src": "/v2-content/rw-app-friction-tiny.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "글자 크기와 줄 간격이 지나치게 작은 경우를 비교한 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW269:숨은 메뉴": {
+      "src": "/v2-content/rw-app-friction-menu.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 화면을 거쳐야 겨우 보이는 주요 메뉴를 나타낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW269:복잡한 가입": {
+      "src": "/v2-content/rw-app-friction-join.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "콘텐츠에 접근하려면 길고 반복적인 가입 단계를 거치는 화면의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW269:자동 재생": {
+      "src": "/v2-content/rw-app-friction-auto.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사용자가 누르기 전에 영상이 틀어지고 소리가 나는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW269:느린 화면 전환": {
+      "src": "/v2-content/rw-app-friction-loading.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보기 버튼을 누른 뒤 로딩 상태가 길게 남는 가상 앱 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW269:불명확한 버튼": {
+      "src": "/v2-content/rw-app-friction-button.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "무엇이 진행되고 무엇이 취소되는지 적혀 있지 않은 버튼 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
