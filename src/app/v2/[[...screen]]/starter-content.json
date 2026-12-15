@@ -6842,7 +6842,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=d34f6c25-f7e5-425d-8253-665dc76384c3"
+    ],
     "ai_assisted": true
   },
   {
@@ -7407,7 +7409,9 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://dtf.com/en-us/menu/kurobuta-pork-xiao-long-bao"
+    ],
     "ai_assisted": true,
     "id": "RW195"
   },

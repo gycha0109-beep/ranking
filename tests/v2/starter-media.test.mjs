@@ -1117,3 +1117,17 @@ test('cafe and toast guides retain exact menu order and credit toast rather than
   assert.match(image.caption,/블루베리잼/)
   assert.equal(image.licenseUrl,'https://creativecommons.org/publicdomain/zero/1.0/')
 })
+
+test('soup and dumpling product notes remain in original order and distinguish tableside cooking',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),d=load('starter-article-details')
+  for(const id of ['RW181','RW195','RW223']){
+    const a=rows.find(x=>x.id===id)
+    assert.deepEqual(Object.keys(d[id]),a.items.map(x=>x.label))
+  }
+  assert.match(d.RW181['돼지국밥'].description,/말 수/)
+  assert.match(d.RW195['샤오롱바오'].description,/숟가락/)
+  assert.match(d.RW223['샤브샤브'].description,/테이블에서 재료를 익혀/)
+  assert.ok(rows.find(x=>x.id==='RW195').sources.includes('https://dtf.com/en-us/menu/kurobuta-pork-xiao-long-bao'))
+})
