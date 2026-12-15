@@ -17567,6 +17567,366 @@
       "artist": "랭킹위키 편집부",
       "caption": "수납장의 분위기와 사용하는 장면을 표현한 개념 그림 · 편집부 도식",
       "illustration": true
+    },
+    "RW386:보증금·월세·관리비": {
+      "src": "/v2-content/rw-distance-386-cost.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보증금·월세·관리비에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW386:누수 흔적": {
+      "src": "/v2-content/rw-distance-386-leak.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "누수 흔적에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW386:난방·온수": {
+      "src": "/v2-content/rw-distance-386-heat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "난방·온수에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW386:수리 책임": {
+      "src": "/v2-content/rw-distance-386-repair.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수리 책임에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW386:환기·채광": {
+      "src": "/v2-content/rw-distance-386-air.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "환기·채광에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW386:소음": {
+      "src": "/v2-content/rw-distance-386-sound.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "소음에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW386:등기 및 계약 정보": {
+      "src": "/v2-content/rw-distance-386-agreement.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "등기 및 계약 정보에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW395:생활 소음 배려": {
+      "src": "/v2-content/rw-distance-395-sound.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "생활 소음 배려에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW395:공용공간 정리": {
+      "src": "/v2-content/rw-distance-395-shared.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공용공간 정리에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW395:분리수거": {
+      "src": "/v2-content/rw-distance-395-waste.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "분리수거에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW395:인사": {
+      "src": "/v2-content/rw-distance-395-hello.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "인사에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW395:사생활 존중": {
+      "src": "/v2-content/rw-distance-395-private.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사생활 존중에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW395:반려동물 관리": {
+      "src": "/v2-content/rw-distance-395-pet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반려동물 관리에 관한 관찰 항목의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW396:계절 의류": {
+      "src": "/v2-content/rw-distance-396-closet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "계절 의류에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW396:침구": {
+      "src": "/v2-content/rw-distance-396-blanket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "침구에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW396:신발": {
+      "src": "/v2-content/rw-distance-396-entry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "신발에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW396:창문 주변": {
+      "src": "/v2-content/rw-distance-396-curtain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "창문 주변에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW396:수납장": {
+      "src": "/v2-content/rw-distance-396-wall.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수납장에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW396:생활용품": {
+      "src": "/v2-content/rw-distance-396-basket.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "생활용품에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW397:미니멀": {
+      "src": "/v2-content/rw-distance-397-minimal.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빈 면의 여유를 살린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW397:우드톤": {
+      "src": "/v2-content/rw-distance-397-wood.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "나무에 가까운 색을 여러 면에 적용 · 편집부 도식",
+      "illustration": true
+    },
+    "RW397:인더스트리얼": {
+      "src": "/v2-content/rw-distance-397-industrial.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "콘크리트빛과 벽돌처럼 결을 보여 줌 · 편집부 도식",
+      "illustration": true
+    },
+    "RW397:빈티지": {
+      "src": "/v2-content/rw-distance-397-vintage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "채도가 낮은 가구와 오랜 물건의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW397:모던": {
+      "src": "/v2-content/rw-distance-397-modern.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "곧은 선과 명확한 대비를 살리는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW397:내추럴": {
+      "src": "/v2-content/rw-distance-397-natural.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "연한 바탕과 식물의 결을 보이는 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW397:컬러풀": {
+      "src": "/v2-content/rw-distance-397-color.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "색을 몇 군데에서 반복한 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW398:식사 시간": {
+      "src": "/v2-content/rw-distance-398-kitchen.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "식사 시간에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW398:가구 배치": {
+      "src": "/v2-content/rw-distance-398-living.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가구 배치에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW398:취미 공간": {
+      "src": "/v2-content/rw-distance-398-hobby.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "취미 공간에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW398:수면 시간": {
+      "src": "/v2-content/rw-distance-398-bed.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수면 시간에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW398:음악 감상": {
+      "src": "/v2-content/rw-distance-398-music.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "음악 감상에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW398:친구 초대": {
+      "src": "/v2-content/rw-distance-398-entry.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "친구 초대에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW398:혼자 쉬기": {
+      "src": "/v2-content/rw-distance-398-balcony.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "혼자 쉬기에 맞춰 집을 쓰는 모습을 알려 주는 설명 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW532:갓 지은 밥": {
+      "src": "/v2-content/rw-distance-532-rice.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "갓 지은 밥를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW532:빨래": {
+      "src": "/v2-content/rw-distance-532-rack.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빨래를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW532:커피": {
+      "src": "/v2-content/rw-distance-532-coffee.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "커피를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW532:빵": {
+      "src": "/v2-content/rw-distance-532-bread.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "빵를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW532:나무": {
+      "src": "/v2-content/rw-distance-532-tree.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "나무를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW532:비 오는 창가": {
+      "src": "/v2-content/rw-distance-532-rain.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "비 오는 창가를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW532:무향": {
+      "src": "/v2-content/rw-distance-532-silent.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "무향를 떠올리게 하는 공간이나 물건의 그림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
