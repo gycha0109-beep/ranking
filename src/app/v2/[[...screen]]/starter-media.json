@@ -10827,6 +10827,38 @@
       "artist": "Mobius6",
       "caption": "교촌치킨 허니콤보 사진 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW316:공유 자전거": {
+      "src": "/v2-content/rw-v2-wake-583dc380dcea3e5e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_bike_19991.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "*Youngjin",
+      "caption": "서울시 공유 자전거 따릉이의 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW316:버스": {
+      "src": "/v2-content/rw-v2-wake-37e2fcbdca8f3941.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_City_Bus_362.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "STA3816",
+      "caption": "서울 도심을 운행하는 시내버스 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW316:지하철": {
+      "src": "/v2-content/rw-v2-wake-1b02d5845476e51f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_Metro_Line_2_train_(VVVF)_arriving_at_Konkuk_Univ.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mtattrain",
+      "caption": "건대입구역에 들어오는 서울 지하철 2호선 열차 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW316:택시": {
+      "src": "/v2-content/rw-v2-wake-58315c619b1ae3fc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_taxis_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ilya Plekhanov",
+      "caption": "서울 시내 택시의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
