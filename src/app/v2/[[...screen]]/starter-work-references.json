@@ -350,5 +350,53 @@
   "영화:완득이": {
     "publisher": "영화진흥위원회",
     "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20112695"
+  },
+  "드라마:미생": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/misaeng/"
+  },
+  "드라마:우리들의 블루스": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/ourblues/"
+  },
+  "드라마:나의 아저씨": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/mymister/"
+  },
+  "드라마:비밀의 숲": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/stranger/"
+  },
+  "드라마:검색어를 입력하세요 WWW": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/searchwww/"
+  },
+  "드라마:디어 마이 프렌즈": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/dearmyfriends/about/"
+  },
+  "드라마:이번 생은 처음이라": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/tvnfirstlife/"
+  },
+  "드라마:미스터 션샤인": {
+    "publisher": "tvN",
+    "url": "https://tvn.cjenm.com/ko/mrsunshine/"
+  },
+  "드라마:청춘시대": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/youth/"
+  },
+  "드라마:대장금": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/daejanggum"
+  },
+  "드라마:선덕여왕": {
+    "publisher": "MBC",
+    "url": "https://program.imbc.com/seonduk"
+  },
+  "드라마:육룡이 나르샤": {
+    "publisher": "SBS",
+    "url": "https://programs.sbs.co.kr/drama/6dragons/about/53125"
   }
 }
