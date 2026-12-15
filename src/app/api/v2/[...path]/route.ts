@@ -93,12 +93,32 @@ function pageArgs(request: Request): Args {
   return { p_limit: limit, p_before: before, p_before_id: beforeId === null ? null : uuid(beforeId) }
 }
 
+function requireStarterCatalog() {
+  if (process.env.RW_V2_STARTER_PREVIEW !== '1' || process.env.RW_V2_STARTER_DB_READS !== '1')
+    throw new HttpError(404, 'NOT_FOUND')
+}
+function starterBookmark(mode:'state'|'set'|'list',id:string|null=null,enabled:boolean|null=null,offset:number|null=null,limit:number|null=null):Operation {
+  return { name:'v2_starter_bookmarks',args:{p_mode:mode,p_id:id,p_enabled:enabled,p_offset:offset,p_limit:limit} }
+}
+
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
+  if (method==='PUT' && path[0]==='starter' && path.length===3 && path[2]==='bookmark') {
+    sameOrigin(request)
+    requireStarterCatalog()
+    const id=text(path[1],5,/^rw[0-9]{3}$/i)
+    const body=await jsonBody(request)
+    if (typeof body.enabled!=='boolean') invalid()
+    return starterBookmark('set',id,body.enabled)
+  }
   if (method === 'GET') {
     if (path[0] === 'starter') {
-      if (process.env.RW_V2_STARTER_PREVIEW !== '1' || process.env.RW_V2_STARTER_DB_READS !== '1')
-        throw new HttpError(404, 'NOT_FOUND')
+      requireStarterCatalog()
+      if (path.length===2 && path[1]==='bookmarks') {
+        const query=new URL(request.url).searchParams
+        return starterBookmark('list',null,null,integer(Number(query.get('offset')??0),0,10000),integer(Number(query.get('limit')??24),1,30))
+      }
+      if (path.length===3 && path[2]==='bookmark') return starterBookmark('state',text(path[1],5,/^rw[0-9]{3}$/i))
       if (path.length === 3 && path[1] === 'origin') return { name:'v2_starter_post_origin', args:{ p_post:uuid(path[2]) }, publicRead:true }
       if (path.length === 3 && path[2] === 'posts') return { name:'v2_starter_reader_posts', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }
       if (path.length === 2) return { name:'v2_starter_get', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }

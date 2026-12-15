@@ -47,7 +47,7 @@ BEGIN
  OR has_function_privilege('authenticated',p.oid,'EXECUTE') <> (NOT p.proname=ANY(workers))
  OR NOT has_function_privilege('service_role',p.oid,'EXECUTE'))
  ),'Unexpected public RPC grants';
- -- All five new RPC signatures must exist; only the authoring wrapper may write.
+ -- All six starter RPC signatures must exist; only authenticated wrappers may write.
  ASSERT (
    SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
    WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\'
@@ -55,9 +55,10 @@ BEGIN
    AND (p.oid IN (
      'public.v2_starter_get(text)'::regprocedure,'public.v2_starter_search(text,text,text,integer,integer)'::regprocedure,
      'public.v2_starter_reader_posts(text)'::regprocedure,'public.v2_starter_post_origin(uuid)'::regprocedure
-   ) AND p.provolatile = 's' OR p.oid='public.v2_starter_create_post(text,text,text)'::regprocedure AND p.provolatile = 'v')
- )=5 AND (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
-   WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\')=5,
+   ) AND p.provolatile = 's' OR p.oid IN ('public.v2_starter_create_post(text,text,text)'::regprocedure,
+     'public.v2_starter_bookmarks(text,text,boolean,integer,integer)'::regprocedure) AND p.provolatile = 'v')
+ )=6 AND (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\')=6,
  'Starter RPC signature or volatility changed';
  ASSERT NOT EXISTS (
    SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
@@ -66,7 +67,8 @@ BEGIN
      'v2_starter.visible_reader_posts(text)'::regprocedure,'v2_starter.visible_origin(uuid)'::regprocedure
    )) OR has_function_privilege('authenticated',p.oid,'EXECUTE') <> (p.oid IN (
      'v2_starter.visible_reader_posts(text)'::regprocedure,'v2_starter.visible_origin(uuid)'::regprocedure,
-     'v2_starter.create_from_article(text,text,text)'::regprocedure
+     'v2_starter.create_from_article(text,text,text)'::regprocedure,
+     'v2_starter.actor_bookmarks(text,text,boolean,integer,integer)'::regprocedure
    )))
  ),'Unexpected starter helper grants';
  ASSERT NOT has_schema_privilege('anon','v2_starter','CREATE') AND NOT has_schema_privilege('authenticated','v2_starter','CREATE'),

@@ -24,3 +24,5 @@ jobs:
       - run: docker pull postgres:17.11
       - run: node scripts/verify-v2-storage-fixture.mjs
       - run: node tests/v2/starter-db/native-fixture.mjs
+      - run: npm ci --ignore-scripts --prefix tests/v2/starter-db
+      - run: npm test --prefix tests/v2/starter-db

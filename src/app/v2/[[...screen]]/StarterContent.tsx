@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
-import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users} from 'lucide-react'
+import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users,Bookmark} from 'lucide-react'
 import catalog from './starter-content.json'
 import details from './starter-details.json'
 import articleDetails from './starter-article-details.json'
@@ -56,7 +56,7 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
  <div className="rw-cover-hero"><StarterVisual category={x.category} topicId={x.id} label={fromDb?dbCover?.label:coverLabel} cover assetOverride={fromDb?dbCover?.media??null:undefined}/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} topicId={x.id} label={i.label} assetOverride={fromDb?dbItem(i)?.media??null:undefined}/>)}</div>}</div>
  {coverAsset&&<MediaCredit asset={coverAsset}/>}
  <div className="rw-detail-intro"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
- <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}<Share/></div>
+ <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<StarterBookmark key={x.id} id={x.id}/>}<Share/></div>
  <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
  <div className="rw-editorial-list">{x.items.map((item,i)=>{
  const rank=x.type==='객관'&&i>0&&item.note===previousValue?previousRank:i+1;previousValue=item.note;previousRank=rank
@@ -76,6 +76,59 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
 }
 const PAGE=24
 type ReadState<T>={url:string;value:T|null;failed:boolean}
+
+function StarterBookmark({id}:{id:string}){
+ const [saved,setSaved]=useState<boolean|null>(null),[signIn,setSignIn]=useState(false),[notice,setNotice]=useState('')
+ const [ready,setReady]=useState(false),[busy,setBusy]=useState(false)
+ const url='/api/v2/starter/'+encodeURIComponent(id)+'/bookmark'
+ useEffect(()=>{
+  const c=new AbortController()
+  void (async()=>{
+   try{
+    const r=await fetch(url,{cache:'no-store',signal:c.signal})
+    if(c.signal.aborted)return
+    if(r.status===401){setSignIn(true);return}
+    if(!r.ok)throw new Error()
+    const {data}=await r.json()
+    if(c.signal.aborted)return
+    if(typeof data?.saved!=='boolean')throw new Error()
+    setSaved(data.saved);setReady(true)
+   }catch{if(!c.signal.aborted)setNotice('저장 상태를 확인할 수 없습니다.')}
+  })()
+  return ()=>c.abort()
+ },[url])
+ async function toggle(){
+  if(busy||!ready||saved===null)return
+  setBusy(true);setNotice('')
+  try{
+   const r=await fetch(url,{method:'PUT',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!saved})})
+   if(r.status===401){setSignIn(true);setReady(false);return}
+   if(!r.ok)throw new Error()
+   const {data}=await r.json()
+   if(typeof data?.saved!=='boolean')throw new Error()
+   setSaved(data.saved)
+  }catch{setNotice('저장을 변경하지 못했습니다. 다시 시도해 주세요.')}
+  finally{setBusy(false)}
+ }
+ if(signIn)return <Link className="btn" href={'/login?next='+encodeURIComponent(href({id}))}><Bookmark size={17}/> 저장하려면 로그인</Link>
+ if(!ready)return notice?<small role="status">{notice}</small>:null
+ return <><button type="button" className="btn" aria-pressed={saved===true} disabled={busy} onClick={toggle}><Bookmark size={17} fill={saved?'currentColor':'none'}/>{saved?'저장됨':'저장'}</button>{notice&&<small role="status">{notice}</small>}</>
+}
+
+type SavedPage={items:Pick<StarterEntry,'id'|'type'|'category'|'title'>[];total:number}
+export function SavedStarterArticles(){
+ const [offset,setOffset]=useState(0)
+ const page=useStarterRead<SavedPage>('/api/v2/starter/bookmarks?limit=24&offset='+offset)
+ return <section className="panel" aria-label="저장한 랭킹 콘텐츠">
+  <h2>저장한 랭킹 콘텐츠</h2>
+  {!page?<p role="status">불러오는 중…</p>:page.failed?<p>저장한 콘텐츠를 불러올 수 없습니다.</p>:page.value?.items.length?
+   <ul>{page.value.items.map(x=><li key={x.id}><Badge entry={x}/>{' '}<Link className="textlink" href={href(x)}>{x.title}</Link>{' '}<small>{x.category}</small></li>)}</ul>:<p>저장한 랭킹 콘텐츠가 없습니다.</p>}
+  {(offset>0||(page.value?.total??0)>offset+24)&&<div className="headeractions">
+   <button type="button" className="btn" disabled={offset===0||!page} onClick={()=>setOffset(n=>Math.max(0,n-24))}>이전</button>
+   <button type="button" className="btn" disabled={(page.value?.total??0)<=offset+24||!page} onClick={()=>setOffset(n=>n+24)}>다음</button>
+  </div>}
+ </section>
+}
 
 function useStarterRead<T>(url:string,delayMs=0) {
  const [state,setState]=useState<ReadState<T>|null>(null)
