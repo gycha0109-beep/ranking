@@ -12266,6 +12266,177 @@
       "artist": "랭킹위키 편집부",
       "caption": "상황에 맞게 다른 지역의 역할을 채워 주는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW089:종료 직전 역전": {
+      "src": "/v2-content/rw-distance-089-late.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "종료 직전에 추가 득점이 이어져 앞서는 쪽이 바뀌는 상황 · 편집부 도식",
+      "illustration": true
+    },
+    "RW089:동점 상황의 결승 득점": {
+      "src": "/v2-content/rw-distance-089-tie.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동점이던 점수가 바뀐 뒤 마지막까지 그대로 유지되는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW089:긴 랠리": {
+      "src": "/v2-content/rw-distance-089-rally.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "네트를 사이에 두고 공이 여러 번 오가는 상황 · 편집부 도식",
+      "illustration": true
+    },
+    "RW089:완벽한 수비": {
+      "src": "/v2-content/rw-distance-089-save.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "상대의 공격이 수비를 만나 다른 쪽으로 벗어나는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW089:신기록 달성": {
+      "src": "/v2-content/rw-distance-089-record.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기존 기록을 넘었는지 비교해 보는 상황 · 편집부 도식",
+      "illustration": true
+    },
+    "RW089:언더독의 승리": {
+      "src": "/v2-content/rw-distance-089-surprise.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사전 전망과 실제 승자가 다르게 나타나는 운동 경기의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW094:선수 기량": {
+      "src": "/v2-content/rw-distance-094-skill.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "선수가 원하는 위치로 공을 보내는 정확도를 살펴보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW094:팀워크": {
+      "src": "/v2-content/rw-distance-094-team.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 선수가 위치를 바꾸며 공을 이어 가는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW094:전술": {
+      "src": "/v2-content/rw-distance-094-strategy.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공이 움직이는 쪽과 동료가 공간을 만드는 쪽을 함께 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW094:응원 분위기": {
+      "src": "/v2-content/rw-distance-094-crowd.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "관중석 가까이에서 응원이 이어지는 분위기 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW094:경기의 접전": {
+      "src": "/v2-content/rw-distance-094-close.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "후반까지 동점이 이어지는 경기의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW094:해설": {
+      "src": "/v2-content/rw-distance-094-talk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "듣고 있는 사람이 경기 중단 이유를 이해할 수 있도록 해설하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW094:경기장 시설": {
+      "src": "/v2-content/rw-distance-094-facility.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "장애물과 통로가 경기장 관람 경험에 영향을 줄 수 있는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW100:정확한 패스": {
+      "src": "/v2-content/rw-distance-100-pass.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "동료가 바로 받을 수 있는 공간으로 공을 보내는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW100:완벽한 착지": {
+      "src": "/v2-content/rw-distance-100-land.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "도약 후 균형을 잃지 않고 내려오는 동작의 방향 · 편집부 도식",
+      "illustration": true
+    },
+    "RW100:빠른 방향 전환": {
+      "src": "/v2-content/rw-distance-100-turn.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "진행하던 선수가 짧은 거리를 두고 방향을 바꾸는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW100:긴 랠리": {
+      "src": "/v2-content/rw-distance-100-rally.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공을 받아 넘기는 동작이 여러 차례 이어지는 경우 · 편집부 도식",
+      "illustration": true
+    },
+    "RW100:정교한 슈팅": {
+      "src": "/v2-content/rw-distance-100-shot.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "공을 보내기 어려운 위치를 노려 정확히 그쪽으로 보낸 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW100:팀의 연계": {
+      "src": "/v2-content/rw-distance-100-link.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 동료가 연속으로 움직이며 좋은 기회를 만드는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
