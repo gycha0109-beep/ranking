@@ -2336,6 +2336,142 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "artist": "Pattavina Pete, U.S. Fish and Wildlife Service",
       "caption": "물속에서 위쪽을 향해 헤엄치는 푸른바다거북 · 크기 조정"
+    },
+    "음식:콩나물무침": {
+      "src": "/v2-content/rw-banchan-b5773ef2111036ab.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kongnamul-muchim.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Dr 방원장",
+      "caption": "삶은 콩나물을 무친 반찬 · 크기 조정"
+    },
+    "음식:장조림": {
+      "src": "/v2-content/rw-banchan-0d3b7d44b0cc2a63.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jangjorim.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Hyeon-Jeong Suk",
+      "caption": "고기를 간장에 조린 장조림 · 크기 조정"
+    },
+    "음식:두부조림": {
+      "src": "/v2-content/rw-banchan-c2ec7b0c749d117a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dubu_jorim-01.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "angela n.",
+      "caption": "양념에 조리한 한국식 두부조림 · 크기 조정"
+    },
+    "음식:멸치볶음": {
+      "src": "/v2-content/rw-banchan-8226737d52bb2e52.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kkwari-gochu-myeolchi-bokkeum.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "차차PD",
+      "caption": "꽈리고추를 넣어 볶은 멸치볶음 · 크기 조정"
+    },
+    "음식:계란말이": {
+      "src": "/v2-content/rw-banchan-c69b8a470d882580.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyeran-mari.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Hyeon-Jeong Suk",
+      "caption": "김을 곁들인 계란말이의 예시 · 크기 조정"
+    },
+    "음식:김치": {
+      "src": "/v2-content/rw-banchan-f1c06483c070dcf0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Baechu_kimchi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "최광모",
+      "caption": "여러 종류의 김치 가운데 배추김치의 예시 · 크기 조정"
+    },
+    "음식:오이무침": {
+      "src": "/v2-content/rw-banchan-oi-9dd72ab2fc51416b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Oi_Muchim_%EC%98%A4%EC%9D%B4%EB%AC%B4%EC%B9%A81.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Valenzuela400",
+      "caption": "양념에 버무린 오이무침 · 크기 조정"
+    },
+    "음식:김치만두": {
+      "src": "/v2-content/rw-dumpling-faac5aecb9762559.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_Kimchi_Mandu.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Hankook12",
+      "caption": "김치를 소로 넣은 한국식 김치만두 · 크기 조정"
+    },
+    "음식:군만두": {
+      "src": "/v2-content/rw-dumpling-1498c9c93399415d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Gunmandu-01.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "by AZAdam",
+      "caption": "팬에 노릇하게 익힌 한국식 군만두 · 크기 조정"
+    },
+    "음식:물만두": {
+      "src": "/v2-content/rw-dumpling-03dd913ebe0d2a65.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Mulmandu_(boiled_dumplings).jpg",
+      "license": "CC BY-SA 2.0 kr",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+      "artist": "국립국어원",
+      "caption": "물에 삶아 건져 낸 한국식 물만두 · 크기 조정"
+    },
+    "음식:새우만두": {
+      "src": "/v2-content/rw-dumpling-c2bb54aa50d4c4a3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Shrimp_dumplings_at_DimDimSum_COEX.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Gayeong2133",
+      "caption": "새우를 소로 넣어 찐 딤섬식 새우만두의 예시 · 크기 조정"
+    },
+    "음식:샤오롱바오": {
+      "src": "/v2-content/rw-dumpling-62f9e9faeb268a27.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Xiao_long_bao_by_VirtualErn_in_Taipei.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "VirtualErn from Taipei",
+      "caption": "대나무 찜기에 담긴 중국식 샤오롱바오 · 크기 조정"
+    },
+    "음식:교자": {
+      "src": "/v2-content/rw-dumpling-9a34748b68215149.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gy%C5%8Dza_001.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Ocdp",
+      "caption": "바닥을 구워 내는 일본식 교자(야키교자)의 예시 · 크기 조정"
+    },
+    "음식:고기만두": {
+      "src": "/v2-content/rw-dumpling-259887937c262193.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gogi-mandu.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "lazy fri13th",
+      "caption": "고기를 소로 넣은 한국식 고기만두 · 크기 조정"
+    },
+    "음식:어묵": {
+      "src": "/v2-content/rw-bunsik-c9946009994a0d9c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Korean_fishcake_bunsik_eoumuk_01.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Hankook12",
+      "caption": "국물에 담아 낸 분식집 어묵 · 크기 조정"
+    },
+    "음식:오징어튀김": {
+      "src": "/v2-content/rw-bunsik-4380ba24fd82b436.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ojingeo-twigim.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "stu_spivack",
+      "caption": "오징어를 튀겨 낸 오징어튀김 · 크기 조정"
+    },
+    "음식:김말이": {
+      "src": "/v2-content/rw-bunsik-gim-958dcb35d7e93d4f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gimmari_%EA%B9%80%EB%A7%90%EC%9D%B4C1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Valenzuela400",
+      "caption": "김에 속을 말아 바삭하게 튀긴 김말이 · 크기 조정"
     }
   },
   "context": {}
