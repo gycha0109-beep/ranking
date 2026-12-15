@@ -682,5 +682,29 @@
   "음악:페퍼톤스 - 공원여행": {
     "publisher": "Apple Music",
     "url": "https://music.apple.com/us/album/sounds-good/1623109655"
+  },
+  "드라마:킹덤": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/title/80180171"
+  },
+  "드라마:괴물": {
+    "publisher": "JTBC",
+    "url": "https://tv.jtbc.co.kr/plan/pr10011282"
+  },
+  "드라마:악의 마음을 읽는 자들": {
+    "publisher": "SBS",
+    "url": "https://programs.sbs.co.kr/drama/throughthedarkness/main"
+  },
+  "드라마:라이프 온 마스(한국판)": {
+    "publisher": "TVING",
+    "url": "https://www.tving.com/contents/P000569739"
+  },
+  "드라마:하이에나": {
+    "publisher": "SBS",
+    "url": "https://programs.sbs.co.kr/drama/hyena/main"
+  },
+  "드라마:소년심판": {
+    "publisher": "Netflix",
+    "url": "https://www.netflix.com/title/81312802"
   }
 }
