@@ -1049,3 +1049,23 @@ test('effective item descriptions are distinct across published starter article 
   assert.match(d.RW175['기차'].description,/같은 칸.*다음 역/);
   assert.match(d.RW532['나무'].description,/나무 가구에서 나는 은은한 향/);
 })
+
+test('only relevant outerwear and winter hat photos override illustrations and include usable credits',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  const items=load('starter-media').items,illus=load('starter-illustrations');
+  for(const id of ['RW355','RW359','RW366']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,id==='RW359'?'편집':'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const k of ['RW355:데님 재킷','RW359:울 코트','RW366:비니']){
+    assert.match(items[k].src,/^\/v2-content\/rw-layered-/);
+    assert.match(items[k].source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(items[k].licenseUrl,/creativecommons\.org/);
+    assert.ok(items[k].artist);
+    assert.equal(illus[k],undefined);
+  }
+  for(const k of ['RW355:후드 집업','RW359:플리스','RW366:귀마개'])assert.ok(illus[k]?.illustration,k)
+})
