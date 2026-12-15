@@ -14,7 +14,10 @@ const themes:Record<string,[LucideIcon,string,string,string]> = {
 }
 export const themeFor=(category:string)=>themes[category]??themes['취미·일상·유머']
 const registeredAsset=(category:string,label:string)=>registry.items[category+':'+label]
-export const starterPhotoFor=(category:string,label:string)=>{const asset=registeredAsset(category,label);return asset&&!asset.illustration?asset:undefined}
+export const starterPhotoFor=(category:string,label:string)=>{
+ const result=resolveStarterAsset(registry,category,label)
+ return result?.bucket==='items'&&!result.asset.previewOnly&&!result.asset.illustration?result.asset:undefined
+}
 export const starterIllustrationFor=(category:string,label:string)=>{const asset=registeredAsset(category,label);return asset?.illustration?asset:undefined}
 export const visualFor=(category:string,label?:string)=>label?((process.env.NODE_ENV==='development'?(posters[category+':'+label]??(category==='영화'?posters[label]:undefined)):undefined)??resolveStarterAsset(registry,category,label)?.asset):registry.categories[category]
 const scenes:Record<string,number>={'기생충':0,'극한직업':1,'괴물':2,'암살':3,'택시운전사':4,'명량':5}

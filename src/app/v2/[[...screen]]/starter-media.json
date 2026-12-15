@@ -3621,6 +3621,160 @@
       "artist": "Zeynel Cebeci",
       "caption": "날 때 몸 뒤로 길고 가는 다리를 뻗는 장다리물떼새 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "여행·지리:일출": {
+      "src": "/v2-content/rw-v2-wake-87821171104941b5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Full-orbed_sunrise_over_East_Sea_in_South_Korea.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Clementina",
+      "caption": "동해 수평선 위로 둥근 해가 떠오르는 시간 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "여행·지리:야경": {
+      "src": "/v2-content/rw-v2-wake-e2ee9aed27bde77e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoul_night_skyline_2018.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Takipoint123",
+      "caption": "밤에 한강과 서울 시가지 너머가 보이는 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "여행·지리:시장 풍경": {
+      "src": "/v2-content/rw-v2-wake-e245269da6f0babf.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gwangjang_Market,_Seoul_02.jpg",
+      "license": "CC0",
+      "artist": "Bgag",
+      "caption": "서울 광장시장에서 본 시장 통로와 가게들 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "여행·지리:지역 음식": {
+      "src": "/v2-content/rw-v2-wake-f8dee275953a5ea3.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bibimbap_in_Jeonju.jpg",
+      "license": "CC BY 3.0",
+      "artist": "Douglas Paul Perkins",
+      "caption": "전주에서 차려 낸 비빔밥 한 그릇 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "여행·지리:기차 창밖": {
+      "src": "/v2-content/rw-v2-wake-8ec5a374b7b2de37.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Swiss_landscape_taken_from_a_train.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Hajinishere",
+      "caption": "스위스에서 열차 창밖으로 보이는 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "여행·지리:거리 건축": {
+      "src": "/v2-content/rw-v2-wake-bbd69893b63de9b0.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Backstreet_in_Gamcheon,_Busan,_Korea.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Ken Eckert",
+      "caption": "부산 감천의 주택과 골목을 거리에서 촬영한 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "presentation": "contain"
+    },
+    "여행·지리:자연 풍경": {
+      "src": "/v2-content/rw-v2-wake-f1ff948f5689106d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Seoraksan_National_Park,_landscape.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Olga Lipunova",
+      "caption": "설악산 국립공원에서 본 산과 숲의 풍경 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "동물·자연:색": {
+      "src": "/v2-content/rw-v2-wake-66bb00ddc56062ac.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_Hibiscus_Flower.png",
+      "license": "CC BY-SA 4.0",
+      "artist": "RASHMIKANT PUROHIT",
+      "caption": "노란 꽃잎과 붉은 중심을 함께 살펴볼 수 있는 하이비스커스 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:꽃잎": {
+      "src": "/v2-content/rw-v2-wake-c48e49577785b58a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hibiscus-flower-front.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "CeruleanPanda",
+      "caption": "정면 사진에서 꽃잎의 모양과 겹침이 드러나는 하이비스커스 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:중심 구조": {
+      "src": "/v2-content/rw-v2-wake-fb5b30edd850c844.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hibiscus_stamens.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Bhashkarunirachana",
+      "caption": "하이비스커스 꽃의 중심에서 수술과 암술을 가까이 본 모습 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:잎": {
+      "src": "/v2-content/rw-v2-wake-be448b1ff608591c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Multiflora_rose_hips_and_leaves.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Slknight",
+      "caption": "찔레나무의 잎 모양과 가장자리를 함께 볼 수 있는 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:줄기": {
+      "src": "/v2-content/rw-v2-wake-ad26d60d5a755ff2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rose_Prickles.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "JJ Harrison ( https://www.jjharrison.com.au/ )",
+      "caption": "장미 줄기의 표면과 가시처럼 보이는 돌기 사진 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "동물·자연:주변 환경": {
+      "src": "/v2-content/rw-v2-wake-dad3f7a9254552f8.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Wildflowers_Among_the_Rocks.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Soonduggyhuppy",
+      "caption": "바위가 있는 야외 공간에서 꽃과 주변 식생을 함께 담은 사례 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "동물·자연:가지 배열": {
+      "src": "/v2-content/rw-recovery-food-022aaf2a27adb2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Oak_branches_winter.JPG",
+      "artist": "gunthercox",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "잎이 떨어진 겨울 참나무에서 가지가 갈라지고 뻗는 모습 · 크기 조정"
+    },
+    "동물·자연:수피": {
+      "src": "/v2-content/rw-recovery-food-c555a1a3478b4a.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Norway_Maple_bark.JPG",
+      "artist": "Roger Griffith (Rosser1954)",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "caption": "스코틀랜드에서 촬영한 성숙한 유럽단풍나무의 수피 · 크기 조정"
+    },
+    "동물·자연:전체 수형": {
+      "src": "/v2-content/rw-recovery-food-8757115e6016f7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Quercus_robur_-_alone_tree.jpg",
+      "artist": "Bartosz Cuber",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "줄기부터 넓게 펼쳐진 수관까지 보이는 홀로 선 유럽참나무 · 크기 조정"
+    },
+    "동물·자연:꽃": {
+      "src": "/v2-content/rw-recovery-food-61aa692116d82f.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Branch_of_an_apple_tree_with_flowers.jpg",
+      "artist": "W.carter",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "스웨덴 브라스타드의 사과나무 가지에 핀 꽃 · 크기 조정"
+    },
+    "동물·자연:열매": {
+      "src": "/v2-content/rw-recovery-food-fcbb990e52d955.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ripe_apples_on_tree.jpg",
+      "artist": "Jengod",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "로스앤젤레스에서 사과나무에 열려 익어가는 사과 · 크기 조정"
+    },
+    "동물·자연:잎 형태": {
+      "src": "/v2-content/rw-recovery-food-3975c23ce571a2.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Maple_leaf.jpg",
+      "artist": "Ruslan V. Sushko",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "유럽단풍나무 잎의 갈라진 가장자리와 뾰족한 끝 · 크기 조정"
     }
   },
   "context": {}
