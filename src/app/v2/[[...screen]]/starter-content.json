@@ -9596,7 +9596,10 @@
         "note": "책과 문서 작업을 함께 활용"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://help.kobo.com/hc/en-us/articles/360019676973-Identify-your-Kobo-eReader-or-Kobo-tablet",
+      "https://support.apple.com/en-us/111886"
+    ],
     "ai_assisted": true
   },
   {
@@ -9893,7 +9896,10 @@
         "note": "광학 뷰파인더와 렌즈"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx100m7/specifications",
+      "https://imaging.nikon.com/imaging/lineup/dslr/d3500/"
+    ],
     "ai_assisted": true,
     "id": "RW263"
   },
@@ -9967,7 +9973,10 @@
         "note": "여럿이 보는 화면"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-your-screen-resolution-and-layout-in-windows",
+      "https://support.microsoft.com/en-us/windows/experience/snap-your-windows"
+    ],
     "ai_assisted": true,
     "id": "RW265"
   },

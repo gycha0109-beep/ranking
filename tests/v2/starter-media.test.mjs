@@ -600,3 +600,16 @@ test('food selection and final delivery cost avoid creating any ranking of listi
   }
   assert.notEqual(detail.RW205['가격'].description,detail.RW209['최종 결제액'].description)
 })
+
+test('reader, camera and display guides compare different uses of the same mobile hardware',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW255','RW263','RW265']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'편집')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    assert.ok(row.sources.length>=2)
+  }
+  assert.equal(new Set(['RW255','RW263','RW265'].map(id=>detail[id]['스마트폰'].description)).size,3)
+})
