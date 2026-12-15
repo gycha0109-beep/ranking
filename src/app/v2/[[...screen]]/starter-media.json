@@ -6783,6 +6783,89 @@
       "artist": "작자 미상 / The Metropolitan Museum of Art",
       "caption": "실물 유물 예시: 설형문자로 보리와 밀에 대한 지급 약속을 새긴 점토판 · 크기 조정",
       "presentation": "contain"
+    },
+    "역사:야쿠시마": {
+      "src": "/v2-content/rw-japan-unesco-257786df77063d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jomon_Sugi.jpg",
+      "artist": "JoshBerglund19",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "야쿠시마의 조몬 삼나무 · 크기 조정"
+    },
+    "역사:시라카미 산지": {
+      "src": "/v2-content/rw-japan-unesco-adc8b33760b8f4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sirakami_santi.JPG",
+      "artist": "らんで",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "후타쓰모리에서 바라본 시라카미 산지 · 크기 조정"
+    },
+    "역사:고도 교토의 문화재": {
+      "src": "/v2-content/rw-japan-unesco-7154263e56ba71.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_1.jpg",
+      "artist": "Felix Filnkössl",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "고도 교토 문화재를 구성하는 교토의 기요미즈데라 · 크기 조정"
+    },
+    "역사:히로시마 평화 기념관": {
+      "src": "/v2-content/rw-japan-unesco-0849fbadd1194d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Atomic_Bomb_Dome_in_Hiroshima.jpg",
+      "artist": "CrypticToad",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "히로시마 평화 기념관 등재 유산인 원폭 돔 · 크기 조정"
+    },
+    "역사:호류지 지역 불교 건조물": {
+      "src": "/v2-content/rw-japan-unesco-3d8de4f0d48797.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Horyu-ji_Kondo_and_Five-story_Pagoda_2022.jpg",
+      "artist": "ONO Masanobu",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "나라현 호류지 서원의 금당과 오층탑 · 크기 조정"
+    },
+    "역사:히메지성": {
+      "src": "/v2-content/rw-japan-unesco-678397f2e9366d.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Himeji_castle.jpg",
+      "artist": "Drivephotographer",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "효고현 히메지성 천수각 · 크기 조정"
+    },
+    "역사:시라카와고와 고카야마 역사마을": {
+      "src": "/v2-content/rw-v2-wake-7568187d5f9a4222.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Suganuma_Gassho_village_-_Flickr_-_tsuda.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "tsuda from Tsushima, Aichi, Japan",
+      "caption": "시라카와고·고카야마 역사마을의 구성지인 고카야마 스가누마 갓쇼즈쿠리 마을 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "역사:나침반": {
+      "source": "https://www.metmuseum.org/art/collection/search/188858",
+      "artist": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "src": "/v2-content/rw-invention-246a27ae84d4df13.webp",
+      "caption": "방향을 잡는 나침반이 달린 18세기 휴대용 해시계 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:전구": {
+      "source": "https://access.si.edu/object/nmah_704361",
+      "artist": "Smithsonian Institution, National Museum of American History",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "/v2-content/rw-invention-77233f6e15fa379b.webp",
+      "caption": "에디슨의 초기 백열전구 실물, 스미스소니언 국립미국사박물관 소장 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:자동차": {
+      "source": "https://access.si.edu/object/nmah_739493",
+      "artist": "Smithsonian Institution, National Museum of American History",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "src": "/v2-content/rw-invention-03b488ed29863d0c.webp",
+      "caption": "1926년 포드 모델 T 로드스터 실물, 스미스소니언 국립미국사박물관 소장 · 크기 조정",
+      "presentation": "contain"
     }
   },
   "context": {}
