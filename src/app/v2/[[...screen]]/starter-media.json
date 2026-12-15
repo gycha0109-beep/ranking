@@ -4603,6 +4603,132 @@
       "artist": "랭킹위키 편집부",
       "caption": "한 덩어리로 갈라지지 않고 결을 따라 얇은 층이 떨어지는 느낌을 그린 예시 · 편집부 도식",
       "illustration": true
+    },
+    "전자기기:운영체제와 앱 호환성": {
+      "src": "/v2-content/rw-laptop-check-compat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "꼭 필요한 앱이 해당 운영체제와 기기에서 실행되는지 먼저 확인하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:프로세서": {
+      "src": "/v2-content/rw-laptop-check-cpu.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "앱마다 필요한 연산이 달라 어떤 작업을 자주 하는지 먼저 잡는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:메모리": {
+      "src": "/v2-content/rw-laptop-check-ram.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "문서나 편집기처럼 동시에 열어둘 앱을 기준으로 메모리 여유를 판단하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:저장공간": {
+      "src": "/v2-content/rw-laptop-check-storage.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "설치할 앱과 파일, 저장 여유를 따로 잡아 필요한 용량을 가늠하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:화면": {
+      "src": "/v2-content/rw-laptop-check-display.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 크기의 화면에서도 해상도와 표시 배율에 따라 작업 공간이 달라지는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "전자기기:무게 및 배터리": {
+      "src": "/v2-content/rw-laptop-check-weight.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "노트북과 충전기를 함께 들고 다니는 무게와 외부 사용 시간을 따로 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "외식·프랜차이즈:바 좌석": {
+      "src": "/v2-content/rw-v2-wake-93fdbcdc7b43b06c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunny%27s_Bar_Interior.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Tessa Bury",
+      "caption": "써니스 바에서 카운터를 바라보고 나란히 앉는 좌석 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "외식·프랜차이즈:소파": {
+      "src": "/v2-content/rw-v2-wake-b62cc18b78ada875.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Restaurant_booth.jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "Luigi Anzivino",
+      "caption": "푹신한 소파형 좌석과 테이블이 있는 레스토랑 부스 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "외식·프랜차이즈:일반 테이블": {
+      "src": "/v2-content/rw-v2-wake-2c2f858952383cd7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Restaurant%E2%80%99s_table.jpg",
+      "license": "CC0",
+      "artist": "Shinetungalag",
+      "caption": "일반 테이블과 의자 배치의 예시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "외식·프랜차이즈:창가": {
+      "src": "/v2-content/rw-v2-wake-014c8b9b8f5f777c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern_cafe_interior_design_with_empty_tables_and_stylish_decor_located_in_an_urban_area.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Shixart1985",
+      "caption": "큰 창 가까이에 테이블이 놓인 창가 자리의 예시 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "음식:태국 음식": {
+      "src": "/v2-content/rw-cuisine-70fc76f5599cb5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pad_Thai_in_Thailand.jpg",
+      "artist": "Douglas Perkins",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "caption": "태국에서 제공된 팟타이 · 크기 조정"
+    },
+    "음식:베트남 음식": {
+      "src": "/v2-content/rw-cuisine-c3cbe5f8d160b7.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_b%C3%B2%2C_C%E1%BA%A7u_Gi%E1%BA%A5y%2C_H%C3%A0_N%E1%BB%99i.jpg",
+      "artist": "Codename5281",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "caption": "베트남 하노이 꺼우저이구에서 제공된 쇠고기 쌀국수 포보 · 크기 조정"
+    },
+    "음식:일본 음식": {
+      "src": "/v2-content/rw-cuisine-dc97fbca67171c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tuna_nigiri_on_a_plate%2C_Kanazawa.jpg",
+      "artist": "NevinThompson",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "일본 가나자와에서 담아 낸 참치 니기리 스시 · 크기 조정"
+    },
+    "음식:한국 음식": {
+      "src": "/v2-content/rw-fourth-c95d4457e67fbad4.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Sous Chef",
+      "caption": "한국 음식의 한 예인 비빔밥 · 크기 조정"
+    },
+    "음식:중국 음식": {
+      "src": "/v2-content/rw-recovery-food-39f5fa83bd2d8b.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg",
+      "artist": "Sichuanfoodlover",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "중국 쓰촨식 마파두부의 예 · 크기 조정"
     }
   },
   "context": {}
