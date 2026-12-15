@@ -123,9 +123,9 @@ export function SavedStarterArticles(){
   <h2>저장한 랭킹 콘텐츠</h2>
   {!page?<p role="status">불러오는 중…</p>:page.failed?<p>저장한 콘텐츠를 불러올 수 없습니다.</p>:page.value?.items.length?
    <ul>{page.value.items.map(x=><li key={x.id}><Badge entry={x}/>{' '}<Link className="textlink" href={href(x)}>{x.title}</Link>{' '}<small>{x.category}</small></li>)}</ul>:<p>저장한 랭킹 콘텐츠가 없습니다.</p>}
-  {(offset>0||(page.value?.total??0)>offset+24)&&<div className="headeractions">
+  {(offset>0||(page?.value?.total??0)>offset+24)&&<div className="headeractions">
    <button type="button" className="btn" disabled={offset===0||!page} onClick={()=>setOffset(n=>Math.max(0,n-24))}>이전</button>
-   <button type="button" className="btn" disabled={(page.value?.total??0)<=offset+24||!page} onClick={()=>setOffset(n=>n+24)}>다음</button>
+   <button type="button" className="btn" disabled={(page?.value?.total??0)<=offset+24||!page} onClick={()=>setOffset(n=>n+24)}>다음</button>
   </div>}
  </section>
 }

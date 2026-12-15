@@ -325,6 +325,10 @@ try {
       if(!$env:NEXT_PUBLIC_SUPABASE_ANON_KEY -or !$env:SUPABASE_SERVICE_ROLE_KEY){throw 'Local auth keys missing'}
       $env:NEXT_PUBLIC_SITE_URL='http://127.0.0.1:3047'
       $env:RANKINGWIKI_V2_ENABLED='1'
+      # Exercise starter engagement only for the full isolated browser run.
+      $withStarterBrowser=$WithDockerApp -and !$Preview -and !$SafetyUIOnly -and !$DiscoveryUIOnly -and !$WithLoad
+      $env:RW_V2_STARTER_PREVIEW=if($withStarterBrowser){'1'}else{'0'}
+      $env:RW_V2_STARTER_DB_READS=$env:RW_V2_STARTER_PREVIEW
       $env:RW_UI_FIXTURE_CONTAINER=$container
       $env:ADMIN_BOOTSTRAP_EMAIL=''
       $env:NEXT_TELEMETRY_DISABLED='1'
@@ -355,7 +359,7 @@ try {
           $env:RW_V2_VISUAL_PREVIEW=if($Preview){'1'}else{'0'}
           $env:RANKINGWIKI_V2_RF1_ENABLED='0'
           $env:RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED='0'
-          & docker run -d --name $dockerApp --label "rankingwiki.fixture=$id" --network $network -p 127.0.0.1:3047:3047 --cap-drop ALL --security-opt no-new-privileges --env NEXT_PUBLIC_SUPABASE_URL --env NEXT_PUBLIC_SUPABASE_ANON_KEY --env NEXT_PUBLIC_SITE_URL --env SUPABASE_SERVICE_ROLE_KEY --env RANKINGWIKI_V2_ENABLED --env RANKINGWIKI_V2_RF1_ENABLED --env RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED --env RW_FIXTURE_KONG --env RW_V2_VISUAL_PREVIEW --env ADMIN_BOOTSTRAP_EMAIL $image
+          & docker run -d --name $dockerApp --label "rankingwiki.fixture=$id" --network $network -p 127.0.0.1:3047:3047 --cap-drop ALL --security-opt no-new-privileges --env NEXT_PUBLIC_SUPABASE_URL --env NEXT_PUBLIC_SUPABASE_ANON_KEY --env NEXT_PUBLIC_SITE_URL --env SUPABASE_SERVICE_ROLE_KEY --env RANKINGWIKI_V2_ENABLED --env RANKINGWIKI_V2_RF1_ENABLED --env RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED --env RW_FIXTURE_KONG --env RW_V2_VISUAL_PREVIEW --env RW_V2_STARTER_PREVIEW --env RW_V2_STARTER_DB_READS --env ADMIN_BOOTSTRAP_EMAIL $image
           RequireExit 'Start Docker app'
         } else {
           $appLog=Join-Path $work 'next-app.log'

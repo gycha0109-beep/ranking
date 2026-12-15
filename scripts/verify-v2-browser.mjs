@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import { randomUUID } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
+import { readStarterSeed, starterFixtureBatch } from './v2-starter-catalog-seed.mjs'
 const base='http://127.0.0.1:3047'
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL
 const container=process.env.RW_UI_FIXTURE_CONTAINER
@@ -23,6 +24,16 @@ if(!/^[a-f0-9-]{36}$/.test(moderator))throw Error('invalid fixture user')
 execFileSync('docker',['exec',container,'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-c',"INSERT INTO public.user_roles(user_id,role) VALUES('"+moderator+"','moderator')"],{stdio:'ignore'})
 const browser=await chromium.launch({headless:true,...(process.env.RW_CHROME_PATH?{executablePath:process.env.RW_CHROME_PATH}:{})})
 const seen=[]
+const starterBrowser=process.env.RW_V2_STARTER_PREVIEW==='1'&&process.env.RW_V2_STARTER_DB_READS==='1'
+let starterSample
+if(starterBrowser){
+  starterSample=readStarterSeed().find(row=>row.id==='RW001')
+  assert.ok(starterSample)
+  // The named disposable, loopback-only test container was checked above.
+  execFileSync('docker',['exec','-i',container,'psql','-X','-q','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1'],{
+    input:'BEGIN;\n'+starterFixtureBatch([starterSample])+'\nUPDATE v2_starter.read_gate SET enabled=true WHERE singleton;\nCOMMIT;\n',stdio:['pipe','ignore','pipe']
+  })
+}
 const discoveryOnly=process.argv.includes('--discovery-only')
 const safetyOnly=process.argv.includes('--safety-only')
 const communityOnly=process.argv.includes('--community-only')
@@ -74,6 +85,29 @@ try{
    await a.getByRole('link',{name:'RPG stories',exact:true}).waitFor()
    await a.goto(base+'/v2/recommended')
    await a.getByRole('link',{name:'RPG stories',exact:true}).waitFor()
+ })
+ if(starterBrowser)await check('starter bookmark is private and persists across browser reload',async()=>{
+   const endpoint='starter/rw001/bookmark'
+   assert.equal((await p.request.get(base+'/api/v2/'+endpoint)).status(),401)
+   await p.goto(base+'/v2/starter/rw001')
+   await p.getByRole('link',{name:'저장하려면 로그인',exact:true}).waitFor()
+   await a.goto(base+'/v2/starter/rw001')
+   const save=a.getByRole('button',{name:'저장',exact:true})
+   await save.click()
+   await a.getByRole('button',{name:'저장됨',exact:true}).waitFor()
+   await a.reload()
+   await a.getByRole('button',{name:'저장됨',exact:true}).waitFor()
+   assert.deepEqual(await json(m,endpoint),{saved:false})
+   assert.deepEqual(await json(m,'starter/bookmarks'),{items:[],total:0})
+   await a.setViewportSize({width:390,height:844})
+   try{
+     await a.goto(base+'/v2/saved')
+     const section=a.getByRole('region',{name:'저장한 랭킹 콘텐츠'})
+     await section.getByRole('link',{name:starterSample.title,exact:true}).click()
+     await a.getByRole('button',{name:'저장됨',exact:true}).click()
+     await a.getByRole('button',{name:'저장',exact:true}).waitFor()
+     assert.deepEqual(await json(a,'starter/bookmarks'),{items:[],total:0})
+   }finally{await a.setViewportSize({width:1440,height:900})}
  })
  await check('comment approval and removal through browser',async()=>{
    await a.goto(base+'/v2/post/author-a/games')
