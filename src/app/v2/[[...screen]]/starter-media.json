@@ -14599,6 +14599,204 @@
       "artist": "랭킹위키 편집부",
       "caption": "공연 시간과 중간 휴식, 종료 뒤 일정을 따로 확인하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW077:슈만 - 트로이메라이": {
+      "src": "/v2-content/rw-v2-wake-5acc606a523645d9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Schumann_Traeumerei_Hoehepunkte.png",
+      "license": "CC0",
+      "artist": "User:DocNöck",
+      "caption": "슈만 트로이메라이 악보의 일부에 주요 선율을 표시한 자료 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "presentation": "contain"
+    },
+    "RW077:사티 - 짐노페디 1번": {
+      "src": "/v2-content/rw-v2-wake-d778e761dfc39628.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Gymnop%C3%A9die_1_d%27Erik_Satie,_autographe.jpg",
+      "license": "Public domain",
+      "artist": "Erik Satie",
+      "caption": "에리크 사티가 직접 작성한 짐노페디 1번 악보 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW077:쇼팽 - 녹턴 Op.9 No.2": {
+      "src": "/v2-content/rw-v2-wake-ebd993dcdcffa646.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chopin_nocturne_op9_2a.png",
+      "license": "Public domain",
+      "artist": "Chopin, Karl Klindworth (1830-1916) Franz Xaver Scharwenka (1850-1924)",
+      "caption": "쇼팽 녹턴 Op.9 No.2의 악보 일부 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW077:드뷔시 - 달빛": {
+      "src": "/v2-content/rw-v2-wake-76dd7f47e04a4b65.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Debussy)_-_first_edition,_1905.jpg",
+      "license": "Public domain",
+      "artist": "Claude Debussy",
+      "caption": "1905년 베르가마스크 모음곡 초판에 실린 드뷔시 달빛 악보 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW077:베토벤 - 월광 소나타 1악장": {
+      "src": "/v2-content/rw-v2-wake-753baed8e5ef813c.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Beethoven_Piano_Sonata_Op_27_No._2,_first_movement_opening_bars.png",
+      "license": "Public domain",
+      "artist": "Beethoven",
+      "caption": "베토벤 월광 소나타 1악장의 첫 몇 마디를 옮긴 악보 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "presentation": "contain"
+    },
+    "RW064:무가사 피아노": {
+      "src": "/v2-content/rw-distance-064-piano.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가사 없이 피아노 소리의 흐름을 듣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW064:앰비언트": {
+      "src": "/v2-content/rw-distance-064-ambient.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "배경에 오래 머무는 소리를 듣는 앰비언트의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW064:재즈 연주곡": {
+      "src": "/v2-content/rw-distance-064-jazz.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보컬 없이 편성과 악기 소리를 듣는 재즈 연주곡의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW064:영화 OST 연주곡": {
+      "src": "/v2-content/rw-distance-064-score.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가사 없이 장면의 감정을 전달하는 영화 음악의 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW064:가사 있는 팝": {
+      "src": "/v2-content/rw-distance-064-pop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "노랫말이 함께 들리는 팝 음악을 듣는 상황의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW074:인디 팝": {
+      "src": "/v2-content/rw-distance-074-indie.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "산책할 때 가볍게 따라갈 수 있는 인디 팝의 감상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW074:재즈": {
+      "src": "/v2-content/rw-distance-074-jazz.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "재즈 악기들이 번갈아 공간을 채울 때 발맞추지 않고 듣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW074:클래식": {
+      "src": "/v2-content/rw-distance-074-classic.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "길게 이어지는 한 악장을 골라 걸으면서 듣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW074:포크": {
+      "src": "/v2-content/rw-distance-074-folk.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가사나 어쿠스틱 악기의 소리를 중심으로 듣는 포크의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW074:힙합": {
+      "src": "/v2-content/rw-distance-074-hip.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "비트와 말의 리듬이 함께 들리는 힙합을 걸으면서 듣는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW074:록": {
+      "src": "/v2-content/rw-distance-074-rock.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기타와 드럼이 두드러지는 록 음악의 감상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW074:전자음악": {
+      "src": "/v2-content/rw-distance-074-elec.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "주기적으로 반복되는 비트로 일정하게 걷는 상황의 예 · 편집부 도식",
+      "illustration": true
+    },
+    "RW080:앰비언트": {
+      "src": "/v2-content/rw-distance-080-ambient.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반복 박보다 오래 이어지는 음의 질감을 설명하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW080:다운템포": {
+      "src": "/v2-content/rw-distance-080-down.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여유 있게 이어지는 낮은 밀도의 비트를 그린 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW080:신스팝": {
+      "src": "/v2-content/rw-distance-080-synth.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "신스 소리가 두드러지는 팝 구조를 나타낸 개념 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW080:하우스": {
+      "src": "/v2-content/rw-distance-080-house.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "일정한 간격으로 나오는 킥이 박의 중심을 잡는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW080:드럼 앤 베이스": {
+      "src": "/v2-content/rw-distance-080-dnb.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "세분된 드럼과 두드러지는 베이스의 역할을 설명하는 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
