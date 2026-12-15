@@ -305,3 +305,44 @@ test('laundry photos cover exact objects and keep unattributed mesh bag illustra
     assert.notEqual(details.RW325[label].description,details.RW333[label].description)
   }
 })
+
+test('historical examples answer the walk, architecture and source reading questions separately',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const articles=load('starter-content'), details=load('starter-article-details')
+  for(const [id,type] of [['RW477','참여'],['RW485','편집'],['RW487','편집'],['RW491','참여']]){
+    const actual=articles.find(x=>x.id===id)
+    assert.equal(actual.type,type)
+    assert.deepEqual(Object.keys(details[id]),actual.items.map(i=>i.label))
+    assert.ok(actual.sources.length>=4&&actual.sources.every(s=>new URL(s).protocol==='https:'))
+  }
+  for(const label of ['궁궐','사찰','성곽'])assert.notEqual(details.RW477[label].description,details.RW485[label].description)
+  for(const label of ['일기','편지','지도'])assert.notEqual(details.RW487[label].description,details.RW491[label].description)
+})
+
+test('cosmetic package reading and repurchase choices use different prompts',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'), detail=load('starter-article-details')
+  for(const [id,type] of [['RW367','편집'],['RW377','참여'],['RW531','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+    if(id!=='RW531')assert.ok(row.sources.some(v=>new URL(v).hostname==='www.mfds.go.kr'))
+  }
+  assert.equal(new Set(['RW367','RW377','RW531'].map(id=>detail[id].가격.description)).size,3)
+  for(const label of ['가격','전성분','사용 방법','사용기한'])assert.notEqual(detail.RW367[label].description,detail.RW377[label].description)
+})
+
+test('home and hobby citizen prompts keep topic-specific context without rank numbers',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'), detail=load('starter-article-details')
+  for(const id of ['RW388','RW401','RW577','RW584']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.ok(row.items.every(x=>!x.note))
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  for(const [a,b] of [['RW388','RW401'],['RW577','RW584']])for(const label of Object.keys(detail[a]).filter(k=>detail[b][k]))assert.notEqual(detail[a][label].description,detail[b][label].description)
+})

@@ -18098,7 +18098,13 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://royal.khs.go.kr/ROYAL/contents/menuInfo-gbg.do?grpCode=gbg",
+      "https://whc.unesco.org/en/list/817",
+      "https://whc.unesco.org/en/list/1324/",
+      "https://encykorea.aks.ac.kr/Article/E0002881",
+      "https://seoul284.org/cms/content/view/253"
+    ],
     "ai_assisted": true
   },
   {
@@ -18430,7 +18436,13 @@
         "note": "조선 왕실의 신주를 모시고 제례를 지내는 장소입니다. 생활 공간이 아니므로 긴 지붕선과 비워 둔 마당이 의례를 어떻게 담는지 보는 편이 맞습니다."
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://whc.unesco.org/en/list/1498/",
+      "https://whc.unesco.org/en/list/1562",
+      "https://whc.unesco.org/en/list/738",
+      "https://whc.unesco.org/en/list/817",
+      "https://royal.khs.go.kr/ROYAL/contents/menuInfo-gbg.do?grpCode=gbg"
+    ],
     "ai_assisted": true,
     "id": "RW485"
   },
@@ -18508,7 +18520,13 @@
         "note": "공적 편찬 기록"
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://encykorea.aks.ac.kr/Article/E0046282",
+      "https://encykorea.aks.ac.kr/Article/E0013664",
+      "https://www.metmuseum.org/art/collection/search/381436",
+      "https://www.metmuseum.org/art/collection/search/747571",
+      "https://encykorea.aks.ac.kr/Article/E0005582"
+    ],
     "ai_assisted": true,
     "id": "RW487"
   },
@@ -18650,7 +18668,12 @@
         "note": ""
       }
     ],
-    "sources": [],
+    "sources": [
+      "https://www.metmuseum.org/art/collection/search/381436",
+      "https://www.metmuseum.org/art/collection/search/322004",
+      "https://www.metmuseum.org/art/collection/search/548888",
+      "https://encykorea.aks.ac.kr/Article/E0036994"
+    ],
     "ai_assisted": true,
     "id": "RW491"
   },
