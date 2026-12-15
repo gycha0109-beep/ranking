@@ -1,7 +1,10 @@
 {
   "name": "rankingwiki-v2-starter-db-test",
   "private": true,
-  "scripts": { "test": "node roundtrip.mjs" },
+  "scripts": {
+    "test": "node roundtrip.mjs && node catalog.mjs",
+    "test:browser": "node browser.mjs"
+  },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3"
   }

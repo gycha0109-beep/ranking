@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict'
+import {spawn} from 'node:child_process'
+import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs'
+import {createServer as http} from 'node:http'
+import {createServer as tcp} from 'node:net'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {PGlite} from '@electric-sql/pglite'
+import {seedStarterTransaction} from '../../../scripts/v2-starter-catalog-seed.mjs'
+
+const browser=process.env.RW_STARTER_CHROMIUM
+assert(browser&&existsSync(browser),'Set RW_STARTER_CHROMIUM to the path of a local Chromium executable')
+const root=fileURLToPath(new URL('../../../',import.meta.url))
+const migration=new URL('../../../supabase/migrations/20261215081343_v2_starter_catalog.sql',import.meta.url)
+const db=new PGlite()
+const wait=(ms)=>new Promise(resolve=>setTimeout(resolve,ms))
+const timeout=(promise,ms)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(Error('timed out')),ms).unref())])
+const listen=server=>new Promise((resolve,reject)=>{
+ server.once('error',reject);server.listen(0,'127.0.0.1',()=>resolve(server.address().port))
+})
+const close=server=>new Promise(resolve=>server.close(resolve))
+const profile=mkdtempSync(join(tmpdir(),'rw-starter-db-chrome-'))
+let app,chrome,ws,server
+let appLog=''
+const query=async(endpoint,args)=>db.transaction(async tx=>{
+ await tx.exec('SET LOCAL ROLE anon')
+ const result=endpoint==='v2_starter_get'
+  ?await tx.query('SELECT public.v2_starter_get($1) AS value',[args.p_id])
+  :await tx.query('SELECT public.v2_starter_search($1,$2,$3,$4,$5) AS value',
+   [args.p_query,args.p_category,args.p_kind,args.p_offset,args.p_limit])
+ return result.rows[0]?.value??null
+})
+const rpcNames=new Set(['v2_starter_search','v2_starter_get'])
+const hits=[]
+try{
+ await db.exec('CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN;')
+ await db.exec(readFileSync(migration,'utf8'))
+ await db.transaction(seedStarterTransaction)
+ await db.exec("UPDATE v2_starter.read_gate SET enabled=true; UPDATE v2_starter.documents SET title='격리시험 전용 표식' WHERE id='RW001'")
+ // Loopback adapter emulates only the two read RPC transports. Both invoke the
+ // actual migration and RLS in PostgreSQL; there is no remote Supabase connection.
+ server=http(async(req,res)=>{
+  res.setHeader('content-type','application/json')
+  const endpoint=req.url?.split('?')[0]?.split('/').at(-1)
+  if(req.method!=='POST'||!req.url?.startsWith('/rest/v1/rpc/')||!rpcNames.has(endpoint)){
+   res.statusCode=404;res.end('{"code":"P0002","message":"not wired in this fixture"}');return
+  }
+  try{
+   let body=''
+   for await(const chunk of req){body+=chunk;if(body.length>8192)throw Error('oversize body')}
+   hits.push(endpoint)
+   res.end(JSON.stringify(await query(endpoint,JSON.parse(body))))
+  }catch{res.statusCode=500;res.end('{"code":"XX000","message":"fixture RPC failed"}')}
+ })
+ const port=await listen(server)
+ const holder=tcp();const appPort=await listen(holder);await close(holder)
+ const base='http://127.0.0.1:'+appPort
+ const fixtureEnv=Object.fromEntries(Object.entries(process.env).filter(([name])=>
+  !/^(SUPABASE_|NEXT_PUBLIC_SUPABASE_|RW_V2_SUPABASE_|DATABASE_URL$|POSTGRES|PGHOST$|PGPORT$|PGDATABASE$|PGUSER$|PGPASSWORD$)/i.test(name)))
+
+ app=spawn(process.execPath,[join(root,'node_modules/next/dist/bin/next'),'dev','--webpack','--hostname','127.0.0.1','--port',String(appPort)],{
+  cwd:root,stdio:['ignore','pipe','pipe'],
+  env:{...fixtureEnv,SUPABASE_SERVICE_ROLE_KEY:'',NEXT_TELEMETRY_DISABLED:'1',RANKINGWIKI_V2_ENABLED:'1',RW_V2_STARTER_PREVIEW:'1',RW_V2_STARTER_DB_READS:'1',
+   NEXT_PUBLIC_SITE_URL:base,NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:'+port,NEXT_PUBLIC_SUPABASE_ANON_KEY:'isolated-fixture-no-token'},
+ })
+ for(const output of [app.stdout,app.stderr])output.on('data',chunk=>{appLog=(appLog+String(chunk)).slice(-8000)})
+ for(let i=0;i<100;i++){
+  try{const response=await fetch(base+'/api/v2/starter?limit=1');assert.equal(response.status,200);break}catch{}
+  if(app.exitCode!==null||i===99)throw Error('Web server unavailable: '+appLog)
+  await wait(300)
+ }
+ chrome=spawn(browser,['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking',
+  '--no-first-run','--user-data-dir='+profile,'--remote-debugging-port=0','about:blank'],{stdio:['ignore','ignore','pipe']})
+ const devtools=await timeout(new Promise((resolve,reject)=>{
+  let stderr=''
+  chrome.stderr.on('data',chunk=>{
+   stderr+=String(chunk);const match=stderr.match(/DevTools listening on (ws:\/\/127\.0\.0\.1:\d+)/)
+   if(match)resolve(match[1].replace(/^ws:/,'http:'))
+  })
+  chrome.once('exit',code=>reject(Error('Chromium exited: '+code)))
+ }),20000)
+ const [tab]=await(await fetch(devtools+'/json/list')).json()
+ ws=new WebSocket(tab.webSocketDebuggerUrl)
+ await timeout(new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})}),5000)
+ let id=0;const pending=new Map()
+ ws.onmessage=msg=>{const data=JSON.parse(msg.data);const cb=pending.get(data.id);if(cb){pending.delete(data.id);cb(data)}}
+ const cdp=(method,params={})=>timeout(new Promise((resolve,reject)=>{
+  const i=++id;pending.set(i,result=>result.error?reject(Error(result.error.message)):resolve(result.result));ws.send(JSON.stringify({id:i,method,params}))
+ }),15000)
+ const js=async expression=>(await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result?.value
+ const until=async(expression)=>{
+  for(let i=0;i<80;i++){
+   const result=await js(expression);if(result)return result
+   await wait(220)
+  }
+  throw Error('Page condition not met: '+expression+'\n'+await js('location.href+" "+document.body.innerText.slice(0,1100)'))
+ }
+ for(const width of [1440,390]){
+  await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:false,deviceScaleFactor:1})
+  await cdp('Page.navigate',{url:base+'/v2/starter?q='+encodeURIComponent('격리시험 전용 표식')})
+  await until("document.querySelector('.rw-result-count')?.textContent.includes('총 1개')&&document.querySelector('.rw-discovery-card h3')?.textContent==='격리시험 전용 표식'")
+  await js("document.querySelector('.rw-discovery-card').click(); true")
+  await until("location.pathname.endsWith('/rw001')&&document.querySelector('.rw-content-detail h1')?.textContent==='격리시험 전용 표식'&&document.querySelectorAll('.rw-rank-card').length===6")
+  await until("document.querySelectorAll('.rw-rank-card .rw-media-credit a').length>=6")
+  assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px horizontal overflow')
+  console.log(width+'px: search → detail → database image credits')
+ }
+ let denied=await fetch(base+'/api/v2/starter/bad')
+ assert.equal(denied.status,422)
+ denied=await fetch(base+'/api/v2/starter?limit=31')
+ assert.equal(denied.status,422)
+ await db.exec('UPDATE v2_starter.read_gate SET enabled=false')
+ denied=await fetch(base+'/api/v2/starter/rw001')
+ assert.equal(denied.status,404)
+ assert.deepEqual((await (await fetch(base+'/api/v2/starter')).json()).data,{items:[],total:0})
+ assert(hits.includes('v2_starter_get')&&hits.includes('v2_starter_search'))
+ console.log('Application requests reached the actual isolated catalog SQL. Production and hosted Supabase were not contacted.')
+}finally{
+ ws?.close()
+ chrome?.kill()
+ app?.kill()
+ if(server)await close(server)
+ await db.close()
+ rmSync(profile,{recursive:true,force:true,maxRetries:2})
+}

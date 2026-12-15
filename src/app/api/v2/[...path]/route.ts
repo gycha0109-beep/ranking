@@ -96,6 +96,19 @@ function pageArgs(request: Request): Args {
 async function operation(request: Request, path: string[]): Promise<Operation> {
   const method = request.method
   if (method === 'GET') {
+    if (path[0] === 'starter' && path.length <= 2) {
+      if (process.env.RW_V2_STARTER_PREVIEW !== '1' || process.env.RW_V2_STARTER_DB_READS !== '1')
+        throw new HttpError(404, 'NOT_FOUND')
+      if (path.length === 2) return { name:'v2_starter_get', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }
+      const query=new URL(request.url).searchParams
+      return { name:'v2_starter_search', args:{
+        p_query:text(query.get('q')??'',200),
+        p_category:text(query.get('category')??'',80),
+        p_kind:text(query.get('kind')??'',2,/^(?:편집|객관|참여)?$/),
+        p_offset:integer(Number(query.get('offset')??0),0,10000),
+        p_limit:integer(Number(query.get('limit')??24),1,30),
+      }, publicRead:true }
+    }
     if (path.length===1 && path[0]==='home-visuals') {
       const query=new URL(request.url).searchParams
       const ids=(key:string,max:number)=>{
@@ -263,7 +276,7 @@ async function handle(request: Request, context: Context) {
     }
     const { data, error } = await db.rpc(op.name, op.args)
     if (error) throw mapDatabaseError(error.code)
-    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
+    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
     if(op.name==='v2_browse' && data && typeof op.args.p_query==='string')return reply({data:await semanticSupplement(op.args.p_query,data)})
     return reply({ data }, op.created ? 201 : 200)
   } catch (error) {

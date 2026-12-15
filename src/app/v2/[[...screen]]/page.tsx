@@ -12,12 +12,13 @@ export default async function Page({params,searchParams}: {params:Promise<{scree
   const {screen=[]}=await params
   const [view='home', a, b]=screen
   const starterEnabled=process.env.RW_V2_STARTER_PREVIEW==='1'
+  const starterDbEnabled=starterEnabled&&process.env.RW_V2_STARTER_DB_READS==='1'
   const starterEntry=starterCatalog.find(x=>x.id.toLowerCase()===a?.toLowerCase())
-  const starterRoute=(view==='starter'&&screen.length<=2&&(!a||!!starterEntry))||(view==='create-starter'&&screen.length===2&&!!starterEntry&&starterEntry.type!=='객관')
+  const starterRoute=(view==='starter'&&screen.length<=2&&(!a||!!starterEntry||(starterDbEnabled&&/^rw[0-9]{3}$/i.test(a))))||(view==='create-starter'&&screen.length===2&&!!starterEntry&&starterEntry.type!=='객관')
   if((view==='starter'||view==='create-starter')&&(!starterEnabled||!starterRoute))notFound()
   if (!(starterRoute||(['home','discover','mine','create','review','following','saved','recommended','notifications','taste'].includes(view)&&screen.length<=1) ||
     (['topic','profile','edit','item','create-topic'].includes(view)&&screen.length===2) || (view==='post'&&screen.length===3))) notFound()
   const query=(await searchParams).q
   const initialQuery=typeof query==="string"?query.slice(0,200):""
-  return <Workspace key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} starterEnabled={starterEnabled} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/>
+  return <Workspace key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/>
 }

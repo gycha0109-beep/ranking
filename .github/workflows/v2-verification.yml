@@ -23,3 +23,4 @@ jobs:
       - run: npx eslint src/lib/v2 tests/v2/*.test.mjs
       - run: docker pull postgres:17.11
       - run: node scripts/verify-v2-storage-fixture.mjs
+      - run: node tests/v2/starter-db/native-fixture.mjs
