@@ -6391,6 +6391,66 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "artist": "Ashy Minivet",
       "caption": "백제역사유적지구의 구성 유산인 공주 공산성, 서문 금서루 · 크기 조정"
+    },
+    "역사:지도": {
+      "src": "/v2-content/rw-met-ffac4665f163b6e6.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/381436",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "Antonio Tempesta / The Metropolitan Museum of Art",
+      "caption": "안토니오 템페스타가 제작한 로마 시가지 고지도 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:편지": {
+      "src": "/v2-content/rw-met-ef9d82349c989b11.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/747571",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "Eugène Delacroix / The Metropolitan Museum of Art",
+      "caption": "외젠 들라크루아가 피에르 마리 피에트리에게 보낸 편지 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:상거래 기록": {
+      "src": "/v2-content/rw-met-913ad0741183eb9b.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/322004",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "작자 미상 / The Metropolitan Museum of Art",
+      "caption": "보리와 밀에 대한 지급 약속을 설형문자로 기록한 고대 점토판 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:그림": {
+      "src": "/v2-content/rw-met-328545f961139a4c.webp",
+      "source": "https://www.metmuseum.org/art/collection/search/548888",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "artist": "작자 미상 / The Metropolitan Museum of Art",
+      "caption": "이집트 신왕국 시대 석회암 위에 그린 인물 스케치 · 크기 조정",
+      "presentation": "contain"
+    },
+    "역사:한옥": {
+      "src": "/v2-content/rw-history-aks-hanok.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0069054",
+      "artist": "한국민족문화대백과사전(한국학중앙연구원)",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "경주 양동마을의 전통 가옥 송첨종택(서백당) · 출처: [경주 양동마을 서백당] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:옛 마을": {
+      "src": "/v2-content/rw-history-aks-hanok.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0069054",
+      "artist": "한국민족문화대백과사전(한국학중앙연구원)",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "경주 양동마을에 남은 조선 전기 주택의 한 예인 송첨종택(서백당) · 출처: [경주 양동마을 서백당] 한국민족문화대백과사전 · 크기 조정"
+    },
+    "역사:한국의 역사마을: 하회와 양동": {
+      "src": "/v2-content/rw-history-aks-hanok.webp",
+      "source": "https://encykorea.aks.ac.kr/Article/E0069054",
+      "artist": "한국민족문화대백과사전(한국학중앙연구원)",
+      "license": "공공누리 제1유형",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "caption": "세계유산을 구성하는 양동마을의 한 가옥인 송첨종택(서백당) · 출처: [경주 양동마을 서백당] 한국민족문화대백과사전 · 크기 조정"
     }
   },
   "context": {}
