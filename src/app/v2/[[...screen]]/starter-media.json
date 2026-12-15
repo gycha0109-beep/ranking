@@ -11628,6 +11628,78 @@
       "artist": "Corn cheese",
       "caption": "잔에 담은 청량음료 콜라 · 크기 조정",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW125:자유형": {
+      "src": "/v2-content/rw-v2-wake-b12acf057918f3af.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:FrontCrawlSwimming.JPG",
+      "license": "Public domain",
+      "artist": "Chris 73",
+      "caption": "자유형 경기에서 흔히 쓰이는 크롤 영법의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW125:배영": {
+      "src": "/v2-content/rw-v2-wake-f48902746a9539a5.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Backstroke_race.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Douglaseru",
+      "caption": "등을 물 쪽으로 향하고 팔을 교대로 움직이는 배영 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW125:평영": {
+      "src": "/v2-content/rw-v2-wake-1a22070ab8dbc546.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Swimming.breaststroke.arp.750pix.jpg",
+      "license": "Public domain",
+      "artist": "Adrian Pingstone at en.wikipedia",
+      "caption": "두 팔을 동시에 움직이며 앞으로 나아가는 평영의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "RW125:접영": {
+      "src": "/v2-content/rw-v2-wake-421fe227a8f1ad13.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Butterfly-Stroke.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Schwimmschule Steiner",
+      "caption": "두 팔을 동시에 수면 위로 움직이는 접영의 예 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW099:쇼트트랙": {
+      "src": "/v2-content/rw-v2-wake-1dab5edc8e36b795.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Short_track_speed_skating_at_the_2014_Winter_Olympics4.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Pawel Maryanov",
+      "caption": "2014년 동계 올림픽 쇼트트랙 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "RW099:컬링": {
+      "src": "/v2-content/rw-v2-wake-36b7b1f4af966e99.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Women%27s_tournament_curling,_2014_Winter_Olympics,_Round_robin.JPG",
+      "license": "CC BY-SA 3.0",
+      "artist": "Sander van Ginkel",
+      "caption": "2014년 동계 올림픽 여자 컬링 예선 경기 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "RW099:스피드스케이팅": {
+      "src": "/v2-content/rw-v2-wake-0e3eeb266ffad003.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_US_Speedskating_Long_Track_Championships_21_(Men%27s_Elimination_Mass_Start).jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Michael Barera",
+      "caption": "2023년 미국 롱트랙 스피드스케이팅 선수권의 매스스타트 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW099:크로스컨트리": {
+      "src": "/v2-content/rw-v2-wake-b7a430a7b992935e.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2020-12-20_Men%27s_Teamsprint_Final_at_FIS_Cross-Country_World_Cup_2020-21_in_Dresden_by_Sandro_Halank%E2%80%93045.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Sandro Halank , Wikimedia Commons",
+      "caption": "2020년 드레스덴 크로스컨트리 월드컵 남자 팀 스프린트 결승에서 출발을 앞둔 선수들 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "RW099:스노보드 하프파이프": {
+      "src": "/v2-content/rw-v2-wake-5ee00970689aa9d9.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:2020-01-20_Snowboarding_at_the_2020_Winter_Youth_Olympics_%E2%80%93_Women%27s_Halfpipe_%E2%80%93_Final_%E2%80%93_1st_run_(Martin_Rulsch)_36.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Martin Rulsch , Wikimedia Commons",
+      "caption": "2020년 청소년 동계 올림픽 여자 스노보드 하프파이프 결승 · 크기 조정",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
   "context": {}
