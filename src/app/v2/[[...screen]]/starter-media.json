@@ -6942,6 +6942,105 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "caption": "지금도 쓰이는 이동 방식인 도보: 덴마크 코펜하겐 거리의 보행자 · 크기 조정"
+    },
+    "RW499:관찰 날짜": {
+      "src": "/v2-content/rw-science-moon-date.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "달 관찰 기록에 날짜 칸을 두는 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW499:시간": {
+      "src": "/v2-content/rw-science-moon-time.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "관찰 시각을 시계와 숫자로 함께 표현한 가상 기록 · 편집부 도식",
+      "illustration": true
+    },
+    "RW499:관찰 위치": {
+      "src": "/v2-content/rw-science-moon-site.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 자리를 찾아갈 수 있도록 앞 건물과 관찰 방향을 기록하는 가상 지도 · 편집부 도식",
+      "illustration": true
+    },
+    "RW499:달의 모양": {
+      "src": "/v2-content/rw-science-moon-shape.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "보이는 밝은 쪽과 윤곽을 스케치한 달 관찰 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW499:구름 상태": {
+      "src": "/v2-content/rw-science-moon-cloud.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "얇은 구름 띠가 달의 일부를 가린 가상 관찰 장면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW499:추가 메모": {
+      "src": "/v2-content/rw-science-moon-note.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "기준 건물 위 달 높이를 다음 관찰과 비교할 수 있게 메모한 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW598:현장 사진": {
+      "src": "/v2-content/rw-science-maps-field.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 가상 구릉을 눈높이의 능선과 탐방로로 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW598:지형도": {
+      "src": "/v2-content/rw-science-maps-topo.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 가상 구릉을 등고선과 높이 숫자로 보여주는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW598:항공사진": {
+      "src": "/v2-content/rw-science-maps-air.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 가상 구릉과 길을 위에서 내려다본 좁은 촬영 범위 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW598:위성 영상": {
+      "src": "/v2-content/rw-science-maps-sat.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 가상 구릉을 넓은 산림과 물길 속에서 보여주는 영상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW598:지질도": {
+      "src": "/v2-content/rw-science-maps-rock.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "같은 가상 구릉을 색과 경계선으로 나눈 지질도 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
