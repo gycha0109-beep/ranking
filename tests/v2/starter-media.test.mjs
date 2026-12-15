@@ -923,3 +923,17 @@ test('only relevant train and transfer photos override illustrations and include
   }
   for(const k of ['RW312:역방향 좌석','RW320:목적지 도착','RW323:엘리베이터'])assert.ok(illus[k]?.illustration,k)
 })
+
+test('first car, automotive styling, and comfort notes use the intended situations',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const [id,type] of [['RW289','참여'],['RW290','참여'],['RW297','참여']]){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,type)
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.match(detail.RW289['주차 편의성'].description,/문을 열고/)
+  assert.match(detail.RW290['헤드램프'].description,/켜지는 빛/)
+  assert.match(detail.RW297['후방 카메라'].description,/화면만 보고/)
+})
