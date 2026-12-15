@@ -6152,6 +6152,105 @@
       "artist": "랭킹위키 편집부",
       "caption": "평소 경로가 막힐 때를 대비해 공항행 대체 노선을 표시한 가상 지도 · 편집부 도식",
       "illustration": true
+    },
+    "RW312:창가": {
+      "src": "/v2-content/rw-train-seats-window.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "객실 외벽의 창에 붙은 좌석과 안쪽 좌석을 구분한 배치 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW312:통로": {
+      "src": "/v2-content/rw-train-seats-aisle.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "객실 가운데 통로에 바로 닿는 자리의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW312:진행 방향 좌석": {
+      "src": "/v2-content/rw-train-seats-forward.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "열차의 진행 화살표와 같은 쪽을 바라보는 자리의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW312:역방향 좌석": {
+      "src": "/v2-content/rw-train-seats-reverse.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "열차가 진행하는 쪽과 반대쪽을 바라보는 자리의 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW312:조용한 칸": {
+      "src": "/v2-content/rw-train-seats-quiet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "별도로 지정된 객차에서 정숙 안내를 찾는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW312:출입문 가까운 자리": {
+      "src": "/v2-content/rw-train-seats-door.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "객실 출입문까지의 거리가 짧은 좌석 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW321:일반 지정석": {
+      "src": "/v2-content/rw-train-seats-reserved.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "승차권에 표시된 자리 번호를 객실 배치와 맞춰 보는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW321:자유석": {
+      "src": "/v2-content/rw-train-seats-open.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "자유석으로 지정된 구역에서 빈 좌석을 고르는 가상의 배치 · 편집부 도식",
+      "illustration": true
+    },
+    "RW321:테이블석": {
+      "src": "/v2-content/rw-train-seats-table.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "테이블 하나를 사이에 두고 두 방향의 좌석이 마주 보는 배치 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW321:컴파트먼트": {
+      "src": "/v2-content/rw-train-seats-compartment.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "통로와 칸막이로 나뉜 작은 객실의 배치 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW321:침대칸": {
+      "src": "/v2-content/rw-train-seats-sleeper.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "좌석이 아닌 눕는 침상이 마련된 장거리 객실의 예시 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
