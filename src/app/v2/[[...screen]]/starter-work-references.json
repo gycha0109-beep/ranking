@@ -398,5 +398,13 @@
   "드라마:육룡이 나르샤": {
     "publisher": "SBS",
     "url": "https://programs.sbs.co.kr/drama/6dragons/about/53125"
+  },
+  "영화:서울의 봄": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20212866"
+  },
+  "영화:신세계": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20124401"
   }
 }
