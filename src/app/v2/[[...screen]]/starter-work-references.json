@@ -414,5 +414,53 @@
   "영화:셔터 아일랜드": {
     "publisher": "Paramount",
     "url": "https://www.paramount.com/movies/shutter-island"
+  },
+  "영화:나 홀로 집에": {
+    "publisher": "20th Century Studios",
+    "url": "https://family.20thcenturystudios.com/movies/home-alone"
+  },
+  "영화:러브 액츄얼리": {
+    "publisher": "Working Title Films",
+    "url": "https://www.workingtitlefilms.com/film/love-actually/"
+  },
+  "영화:이터널 선샤인": {
+    "publisher": "Focus Features",
+    "url": "https://www.focusfeatures.com/eternal_sunshine_of_the_spotless_mind"
+  },
+  "영화:작은 아씨들(2019)": {
+    "publisher": "Sony Pictures",
+    "url": "https://www.sonypictures.com/movies/littlewomen"
+  },
+  "영화:겨울왕국": {
+    "publisher": "Disney",
+    "url": "https://movies.disney.com/frozen"
+  },
+  "영화:크레이머 대 크레이머": {
+    "publisher": "Sony Pictures",
+    "url": "https://www.sonypictures.com/movies/kramervskramer"
+  },
+  "영화:어 퓨 굿 맨": {
+    "publisher": "Sony Pictures",
+    "url": "https://www.sonypictures.com/movies/afewgoodmen"
+  },
+  "영화:필라델피아": {
+    "publisher": "Sony Pictures",
+    "url": "https://www.sonypictures.com/movies/philadelphia"
+  },
+  "영화:라따뚜이": {
+    "publisher": "Pixar",
+    "url": "https://www.pixar.com/ratatouille"
+  },
+  "영화:줄리 & 줄리아": {
+    "publisher": "Sony Pictures",
+    "url": "https://www.sonypictures.com/movies/juliejulia"
+  },
+  "영화:바베트의 만찬": {
+    "publisher": "Criterion Collection",
+    "url": "https://www.criterion.com/films/27894-babettes-feast"
+  },
+  "영화:리틀 포레스트(한국판)": {
+    "publisher": "영화진흥위원회",
+    "url": "https://www.koreanfilm.or.kr/eng/news/news.jsp?blbdComCd=601006&mode=VIEW&seq=4537"
   }
 }
