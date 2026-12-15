@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+<title id="title">언더테일: 같은 만남, 다른 선택</title><desc id="desc">적을 만났을 때 공격하거나 행동과 대화로 다른 길을 찾아볼 수 있다는 플레이 방식 설명도. 실제 게임 화면이나 줄거리 결말을 재현하지 않았다.</desc>
+<rect width="960" height="600" rx="34" fill="#e5e6ef"/><rect x="27" y="26" width="906" height="548" rx="24" fill="none" stroke="#4f5a78" opacity=".49"/>
+<path d="M57 124h846m-846 349h846" stroke="#5a6278" opacity=".43"/>
+<g stroke="#67627c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M480 253v34m-223 37 223-37 223 37m-430-50 207 13 207-13"/><path d="m248 316 9 8 11-7m424 0 11 7 9-8"/></g>
+<g fill="#f7f0e3" stroke="#646685" stroke-width="4"><circle cx="480" cy="217" r="42"/><rect x="138" y="335" width="246" height="88" rx="26"/><rect x="576" y="335" width="246" height="88" rx="26"/></g>
+<g fill="#484a67" font-family="Noto Sans KR, Malgun Gothic, sans-serif"><text x="57" y="79" font-size="36" font-weight="800">같은 만남, 다른 선택</text><text x="59" y="111" font-size="20">언더테일 · 재플레이에서 달라지는 지점</text><text x="480" y="225" text-anchor="middle" font-size="21" font-weight="750">조우</text><text x="261" y="389" text-anchor="middle" font-size="25" font-weight="750">공격을 택하기</text><text x="699" y="389" text-anchor="middle" font-size="25" font-weight="750">행동과 대화로 풀기</text><text x="59" y="517" font-size="21">지난번에 고르지 않은 행동으로 같은 상황을 다시 볼 수 있습니다.</text><text x="59" y="547" font-size="16">랭킹위키 편집부 · 실제 게임 화면이나 결말이 아닌 선택 구조 설명도</text></g>
+</svg>
