@@ -9403,6 +9403,177 @@
       "artist": "랭킹위키 편집부",
       "caption": "침구를 접은 상태의 부피와 수납칸 깊이를 비교하는 예시 · 편집부 도식",
       "illustration": true
+    },
+    "RW346:교통카드": {
+      "src": "/v2-content/rw-transit-payment-card.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "가방에서도 꺼내 단말기에 댈 수 있는 실물 교통카드 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW346:스마트폰 결제": {
+      "src": "/v2-content/rw-transit-payment-phone.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴대전화로 개찰 단말기에 결제하는 상황의 가상 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW346:승차권 앱": {
+      "src": "/v2-content/rw-transit-payment-app.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "휴대전화에서 미리 산 모바일 승차권을 불러오는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW346:일일 패스": {
+      "src": "/v2-content/rw-transit-payment-day.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "하루 안에 여러 번 타는 계획에 일일 이용권을 붙인 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW346:정기권": {
+      "src": "/v2-content/rw-transit-payment-pass.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "반복되는 이동 요일을 묶어 정기 이용권으로 비교하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW346:현장 승차권": {
+      "src": "/v2-content/rw-transit-payment-single.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "역에서 그날 쓸 일회용 승차권을 발권하는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW280:개인 가계부": {
+      "src": "/v2-content/rw-app-use-280-budget.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "수입·지출을 한 줄씩 입력하고 생활비 범주별로 확인하는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW280:식단 기록": {
+      "src": "/v2-content/rw-app-use-280-diet.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "먹은 음식을 아침과 저녁처럼 시간대로 구분해 기록하는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW280:여행 일정표": {
+      "src": "/v2-content/rw-app-use-280-travel.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "날짜별로 이동과 식당 예약을 놓아 보는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW280:운동 기록": {
+      "src": "/v2-content/rw-app-use-280-fitness.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "운동 이름, 반복 횟수와 체감 부담을 구분해 적는 예시 · 편집부 도식",
+      "illustration": true
+    },
+    "RW280:독서 기록": {
+      "src": "/v2-content/rw-app-use-280-read.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "읽던 책과 남은 위치 및 메모를 나누어 보는 가상 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW280:습관 관리": {
+      "src": "/v2-content/rw-app-use-280-habit.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "여러 날 중 한 칸을 쉬어도 이어서 표시할 수 있는 가상 습관 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW280:사진 정리": {
+      "src": "/v2-content/rw-app-use-280-photo.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "사진을 날짜·장소별 묶음으로 만드는 가상 앱 화면 · 편집부 도식",
+      "illustration": true
+    },
+    "RW284:쇼핑 행사": {
+      "src": "/v2-content/rw-app-use-284-shop.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "필요하지 않은 행사 쿠폰을 재차 권하는 가상 알림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW284:게임 접속 유도": {
+      "src": "/v2-content/rw-app-use-284-game.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "게임에 돌아오면 보상을 받는다고 권하는 가상 알림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW284:뉴스 속보": {
+      "src": "/v2-content/rw-app-use-284-news.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "긴급한 새 소식과 관심사 추천을 구분한 가상 알림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW284:커뮤니티 추천": {
+      "src": "/v2-content/rw-app-use-284-community.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "내 글에 직접 온 답장이 아니라 인기 게시물을 추천하는 가상 알림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW284:앱 사용 권유": {
+      "src": "/v2-content/rw-app-use-284-return.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "오래 열지 않은 앱에 돌아오라고 권하는 가상 알림 · 편집부 도식",
+      "illustration": true
+    },
+    "RW284:소셜 반응": {
+      "src": "/v2-content/rw-app-use-284-social.svg",
+      "source": "",
+      "license": "",
+      "licenseUrl": "",
+      "artist": "랭킹위키 편집부",
+      "caption": "좋아요·팔로우처럼 개별 반응이 연달아 오는 가상 알림 · 편집부 도식",
+      "illustration": true
     }
   },
   "context": {}
