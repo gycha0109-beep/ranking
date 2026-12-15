@@ -814,3 +814,16 @@ test('stew, tofu cooking, and habitual side dishes have distinct choices and kee
   assert.notEqual(detail.RW185['순두부찌개'].description,detail.RW193['순두부찌개'].description)
   assert.notEqual(detail.RW193['두부조림'].description,detail.RW201['두부조림'].description)
 })
+
+test('variety distinguishes remaking a special, watching with friends and participating for a month',()=>{
+  const folder='../../src/app/v2/[[...screen]]/'
+  const load=name=>JSON.parse(readFileSync(new URL(folder+name+'.json',import.meta.url),'utf8'))
+  const rows=load('starter-content'),detail=load('starter-article-details')
+  for(const id of ['RW049','RW057','RW083']){
+    const row=rows.find(x=>x.id===id)
+    assert.equal(row.type,'참여')
+    assert.deepEqual(Object.keys(detail[id]),row.items.map(i=>i.label))
+  }
+  assert.notEqual(detail.RW049['직업 체험'].description,detail.RW083['직업 체험'].description)
+  assert.notEqual(detail.RW057['추리'].description,detail.RW083['추리'].description)
+})
