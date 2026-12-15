@@ -159,15 +159,19 @@ try{
     return (await r.json()).data
    }
    assert.equal((await a.request.get(base+'/api/v2/'+endpoint)).status(),403)
+   // Reuse the disposable story topic. A newly created topic remains pending for
+   // a worker after its last member is hidden, which would pollute withdrawal tests.
+   const existing=(await json(p,'browse')).topics.find(t=>t.question.intent==='story')
+   assert.ok(existing,'seeded story topic missing')
+   const initial=await json(p,'topics/'+existing.id)
    const slug='starter-topic-'+randomUUID()
    const post=await write(a,'posts','POST',{slug,starter_id:fixture},{'Idempotency-Key':slug})
    const rev=await write(a,'posts/'+post+'/draft','PUT',{title:'Starter topic synthetic ranking',criteria_text:'Fixture preference',locale:'ko-KR',visibility:'public',
     entries:[{item_id:'11111111-1111-4111-8111-111111111111',label:'Game A'},{item_id:'22222222-2222-4222-8222-222222222222',label:'Game B'}]},{'If-Match':'0'})
    const v=await write(a,'posts/'+post+'/publish','POST',undefined,{'If-Match':String(rev)})
    await write(m,'moderation/publications/'+v.version_id,'PUT',{approve:true})
-   const question={subject:'Starter browser fixture',intent:'explicit choice',method:'subjective',direction:'higher',candidates:'open',
-     limits:Object.fromEntries(['scope','platform','market','budget','period','edition'].map(k=>[k,{kind:'any'}]))}
-   const tid=await write(m,'moderation/questions/'+v.version_id,'PUT',{question})
+   const tid=await write(m,'moderation/questions/'+v.version_id,'PUT',{question:existing.question})
+   assert.equal(tid,existing.id)
    assert.deepEqual(await json(m,endpoint),{linked:null,candidates:[]})
    await write(a,'topics/'+tid+'/contribution','PUT',{post_id:post})
    assert.deepEqual(await json(p,current),{topic:null})
@@ -189,7 +193,9 @@ try{
    await p.reload()
    await p.getByText('아직 연결된 시민 통합 순위가 없습니다.',{exact:true}).waitFor()
    await write(m,endpoint,'PUT',{decision:'unlink',topic_id:tid,reason:'Fixture cleanup'})
+   await write(m,'moderation/questions/'+v.version_id+'/revoke','POST',{reason:'Remove browser fixture membership'})
    await write(a,'posts/'+post+'/hide','POST')
+   assert.deepEqual(await json(p,'topics/'+tid),initial)
  })
  await check('comment approval and removal through browser',async()=>{
    await a.goto(base+'/v2/post/author-a/games')
