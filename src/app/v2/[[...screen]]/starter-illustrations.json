@@ -187,7 +187,6 @@
   "RW275:DOCX": {"src":"/v2-content/rw-file-home-format-docx.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"글자 스타일과 표를 편집할 수 있는 워드 문서 예시 · 편집부 도식","illustration":true},
   "RW275:ODT": {"src":"/v2-content/rw-file-home-format-odt.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"열어서 편집할 수 있는 오픈도큐먼트 문서 예시 · 편집부 도식","illustration":true},
   "RW275:PDF": {"src":"/v2-content/rw-file-home-format-pdf.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"받는 사람도 같은 쪽 배치를 보는 최종 문서 예시 · 편집부 도식","illustration":true},
-  "RW285:정확한 문구 검색": {"src":"/v2-content/rw-tools-search-quote.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"따옴표로 묶은 문구가 연속으로 나오는 문서를 찾는 예시 · 편집부 도식","illustration":true},
   "RW285:키워드 검색": {"src":"/v2-content/rw-tools-search-words.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"찾는 글에 들어갈 핵심 단어를 먼저 입력하는 예시 · 편집부 도식","illustration":true},
   "RW285:필터 검색": {"src":"/v2-content/rw-tools-search-filter.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"검색 범위를 12월 자료와 PDF로 좁히는 예시 · 편집부 도식","illustration":true},
   "RW285:태그 탐색": {"src":"/v2-content/rw-tools-search-tag.svg","source":"","license":"","licenseUrl":"","artist":"랭킹위키 편집부","caption":"문서 제목이 아니라 연결된 꼬리표를 눌러 찾는 예시 · 편집부 도식","illustration":true},
