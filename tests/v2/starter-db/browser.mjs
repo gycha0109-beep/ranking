@@ -17,7 +17,7 @@ const browser=process.env.RW_STARTER_CHROMIUM
 assert(browser&&existsSync(browser),'Set RW_STARTER_CHROMIUM to the path of a local Chromium executable')
 const root=fileURLToPath(new URL('../../../',import.meta.url))
 if(citizenMode&&catalogOnly)throw Error('fixture modes must be independent')
-let citizen,authChoices
+let citizen,authChoices,browseFailure=false
 const migrations=['20261212143538_v2_personal_ranking_storage','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources','20261216093000_v2_starter_reference_related']
 const sourceArticle=readStarterSeed().find(row=>row.type==='참여')
 const sourcePath=sourceArticle.id.toLowerCase()
@@ -117,6 +117,7 @@ try{
    for await(const chunk of req){body+=chunk;if(body.length>8192)throw Error('oversize body')}
    hits.push(endpoint)
    const args=JSON.parse(body)
+   if(browseFailure&&endpoint==='v2_browse'){res.statusCode=500;res.end('{"code":"XX000","message":"deliberate fixture browse failure"}');return}
    res.end(JSON.stringify(authRpc?await authFixture.runFixtureRpc(db,endpoint,args,actor):await query(endpoint,args)))
   }catch(e){res.statusCode=500;res.end(JSON.stringify({code:e.code??'XX000',message:'fixture RPC failed'}))}
  })
@@ -198,7 +199,26 @@ try{
   assert.equal(await js("document.querySelectorAll('.rankrow .rankname').length"),0)
   assert(hits.includes('v2_get_topic')&&hits.includes('v2_starter_citizen_topic')&&hits.includes('v2_starter_topic_sources'))
  }
- if(engagementMode)await authFixture.checkAuthBrowser({base,sourcePath,cdp,js,until,choices:authChoices})
+ if(engagementMode){
+  const queryText=encodeURIComponent('격리시험 전용 표식')
+  let res=await fetch(base+'/api/v2/browse?q='+queryText)
+  assert.equal(res.status,200)
+  assert.deepEqual((await res.json()).data,{posts:[],topics:[]})
+  browseFailure=true
+  res=await fetch(base+'/api/v2/browse?q='+queryText)
+  assert.equal(res.status,500)
+  for(const width of [1440,390]){
+   await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:false,deviceScaleFactor:1})
+   await cdp('Page.navigate',{url:base+'/v2/discover?q='+queryText})
+   await until("document.querySelector('.rw-discovery-card h3')?.textContent==='격리시험 전용 표식'&&document.body.innerText.includes('시민 랭킹을 불러오지 못했습니다.')")
+   console.log(width+'px: browse failed but exact starter search stayed available')
+  }
+  browseFailure=false
+  await authFixture.checkAuthBrowser({base,sourcePath,cdp,js,until,choices:authChoices})
+  res=await fetch(base+'/api/v2/browse?q='+encodeURIComponent('격리 시민 UI 발행'))
+  assert.equal(res.status,200)
+  assert.equal((await res.json()).data.posts[0].title,'격리 시민 UI 발행')
+ }
  for(const width of (citizenMode||engagementMode?[]:[1440,390])){
   await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:false,deviceScaleFactor:1})
   await cdp('Page.navigate',{url:base+'/v2/starter?q='+encodeURIComponent('격리시험 전용 표식')})

@@ -39,7 +39,7 @@ const api={
 }
 export async function installAuthFixture(db,article,migrate){
  await db.exec("CREATE ROLE service_role NOLOGIN; ALTER TABLE public.items ADD COLUMN item_type text DEFAULT 'work',ADD COLUMN slug text")
- for(const m of ['20261212161310_v2_topic_persistence','20261212163100_v2_browse_ui','20261212170757_v2_community','20261213052733_v2_assisted_review_and_reports',
+ for(const m of ['20261212161310_v2_topic_persistence','20261212163100_v2_browse_ui','20261212170757_v2_community','20261213052733_v2_assisted_review_and_reports','20261213084330_v2_public_read_indexes','20261213092724_v2_browse_snapshot_work_bound',
   '20261215091157_v2_starter_bookmarks','20261215092031_v2_starter_recommendations','20261215092602_v2_starter_comments','20261215092941_v2_starter_citizen_topics'])await migrate(m)
  for(const [i,handle] of ['browser-author','browser-other','browser-reviewer'].entries()){
   await db.transaction(async tx=>{
@@ -150,4 +150,11 @@ export async function checkAuthBrowser({base,sourcePath,cdp,js,until,choices}){
  await session(null);await navigate(article)
  await until("document.querySelector('[aria-label=\"이 글에서 출발한 개인 랭킹\"]')?.innerText.includes('격리 시민 UI 발행')")
  console.log('390px authenticated: original → actual editor item pick → requested publication → separate moderator UI approval → public origin ↔ reader listing')
+ await session(actors.other);await navigate('/v2/recommended')
+ await until("document.body.innerText.includes('추천 랭킹')&&document.body.innerText.includes('격리 시민 UI 발행')")
+ const feed=(await response('feed/recommended')).data
+ assert.deepEqual(feed.map(p=>[p.title,p.reason]),[['격리 시민 UI 발행','recent']])
+ assert(feed.every(p=>!p.id.startsWith('RW')))
+ console.log('Default recommendation algorithm returns approved citizen content; starter likes are not feed results')
+
 }
