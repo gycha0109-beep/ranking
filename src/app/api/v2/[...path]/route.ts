@@ -141,6 +141,7 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
         const query=new URL(request.url).searchParams
         return starterBookmark('list',null,null,integer(Number(query.get('offset')??0),0,10000),integer(Number(query.get('limit')??24),1,30))
       }
+      if (path.length===3 && path[2]==='reference-related') return {name:'v2_starter_reference_related',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
       if (path.length===3 && path[2]==='recommendation') return {name:'v2_starter_recommendation_count',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
       if (path.length===3 && path[2]==='recommendation-state') return {name:'v2_starter_recommendation',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i),p_enabled:null}}
       if (path.length===3 && path[2]==='comments') return {name:'v2_starter_list_comments',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
@@ -336,7 +337,7 @@ async function handle(request: Request, context: Context) {
     }
     const { data, error } = await db.rpc(op.name, op.args)
     if (error) throw mapDatabaseError(error.code)
-    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get','v2_starter_recommendation_count','v2_starter_list_comments','v2_starter_citizen_topic'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
+    if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get','v2_starter_reference_related','v2_starter_recommendation_count','v2_starter_list_comments','v2_starter_citizen_topic'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
     if(op.name==='v2_browse' && data && typeof op.args.p_query==='string')return reply({data:await semanticSupplement(op.args.p_query,data)})
     return reply({ data }, op.created ? 201 : 200)
   } catch (error) {

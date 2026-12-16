@@ -73,7 +73,7 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
  <p className="rw-ranking-note">{x.type==='참여'?'이 목록은 무순위 후보입니다. 시민 통합 순위와 별개입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
  {fromDb&&x.type==='참여'&&<StarterCitizenTopic id={x.id}/>}
  {fromDb&&x.type!=='객관'&&<StarterReaderPosts id={x.id}/>}
- <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{related(x).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
+ <StarterRelatedBottom entry={x} fromDb={fromDb}/></article>
 }
 const PAGE=24
 type ReadState<T>={url:string;value:T|null;failed:boolean}
@@ -195,6 +195,18 @@ function useStarterRead<T>(url:string,delayMs=0) {
   return ()=>{window.clearTimeout(timer);controller.abort()}
  },[url,delayMs])
  return state?.url===url?state:null
+}
+
+type StarterReferenceRelated={items:{id:string;matching_references:number}[]}
+function StarterRelatedBottom({entry,fromDb}:{entry:StarterEntry|ApiDetail;fromDb:boolean}){
+ const result=useStarterRead<StarterReferenceRelated>(fromDb?'/api/v2/starter/'+encodeURIComponent(entry.id)+'/reference-related':'')
+ const contextual=related(entry).slice(0,3)
+ const verified=Array.isArray(result?.value?.items)?result.value.items.flatMap(item=>{
+  const candidate=starterById(item.id)
+  return candidate&&candidate.id!==entry.id&&Number.isSafeInteger(item.matching_references)&&item.matching_references>0?[candidate]:[]
+ }):[]
+ const links=[...new Map([...verified,...contextual].map(card=>[card.id,card])).values()].slice(0,3)
+ return <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{links.map(r=><Card key={r.id} entry={r}/>)}</div></section>
 }
 
 type CitizenTopicLink={id:string;question:{subject:string;intent:string};state:string;rankedAuthors:number|null}

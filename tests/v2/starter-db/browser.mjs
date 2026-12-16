@@ -9,10 +9,11 @@ import {fileURLToPath} from 'node:url'
 import {PGlite} from '@electric-sql/pglite'
 import {readStarterSeed,seedStarterTransaction} from '../../../scripts/v2-starter-catalog-seed.mjs'
 
+const catalogOnly=process.env.RW_STARTER_CATALOG_ONLY==='1'
 const browser=process.env.RW_STARTER_CHROMIUM
 assert(browser&&existsSync(browser),'Set RW_STARTER_CHROMIUM to the path of a local Chromium executable')
 const root=fileURLToPath(new URL('../../../',import.meta.url))
-const migrations=['20261212143538_v2_personal_ranking_storage','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources']
+const migrations=['20261212143538_v2_personal_ranking_storage','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources','20261216093000_v2_starter_reference_related']
 const sourceArticle=readStarterSeed().find(row=>row.type==='참여')
 const sourcePath=sourceArticle.id.toLowerCase()
 const testAuthor='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
@@ -37,6 +38,8 @@ const query=async(endpoint,args)=>db.transaction(async tx=>{
  await tx.exec('SET LOCAL ROLE anon')
  const result=endpoint==='v2_starter_get'
   ?await tx.query('SELECT public.v2_starter_get($1) AS value',[args.p_id])
+  :endpoint==='v2_starter_reference_related'
+  ?await tx.query('SELECT public.v2_starter_reference_related($1) AS value',[args.p_id])
   :endpoint==='v2_starter_reader_posts'
   ?await tx.query('SELECT public.v2_starter_reader_posts($1) AS value',[args.p_id])
   :endpoint==='v2_starter_post_origin'
@@ -45,7 +48,7 @@ const query=async(endpoint,args)=>db.transaction(async tx=>{
    [args.p_query,args.p_category,args.p_kind,args.p_offset,args.p_limit])
  return result.rows[0]?.value??null
 })
-const rpcNames=new Set(['v2_starter_search','v2_starter_get','v2_starter_reader_posts','v2_starter_post_origin'])
+const rpcNames=new Set(['v2_starter_search','v2_starter_get','v2_starter_reader_posts','v2_starter_post_origin','v2_starter_reference_related'])
 const hits=[]
 try{
  await db.exec(readFileSync(new URL('../storage_fixture.sql',import.meta.url),'utf8'))
@@ -53,6 +56,8 @@ try{
  await db.transaction(seedStarterTransaction)
  await db.exec("UPDATE v2_starter.read_gate SET enabled=true; UPDATE v2_starter.documents SET title='격리시험 전용 표식' WHERE id='RW001'")
  await db.exec('UPDATE private.v2_feature_gate SET enabled=true')
+ if(catalogOnly) await db.exec("UPDATE v2_starter.options SET work_reference=null WHERE document_id='RW004'")
+ if(!catalogOnly){
  const versions=await fixtureActor(testAuthor,async tx=>{
   await tx.query("SELECT public.v2_set_author_handle('author-a')")
   const result=[]
@@ -69,6 +74,7 @@ try{
  })
  ;[publicPost,pendingPost]=versions.map(x=>x.post)
  await fixtureActor(testModerator,tx=>tx.query('SELECT public.v2_review_publication($1,true)',[versions[0].version]))
+ }
  // Loopback adapter emulates only the starter read RPC transports. They invoke the
  // actual migration and RLS in PostgreSQL; there is no remote Supabase connection.
  server=http(async(req,res)=>{
@@ -135,6 +141,9 @@ try{
   await until("location.pathname.endsWith('/rw001')&&document.querySelector('.rw-content-detail h1')?.textContent==='격리시험 전용 표식'&&document.querySelectorAll('.rw-rank-card').length===6")
   await until("document.querySelectorAll('.rw-rank-card .rw-media-credit a').length>=6")
   assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px horizontal overflow')
+  await until(`document.querySelector('.rw-related-bottom .rw-discovery-card')?.getAttribute('href')==='${catalogOnly?'/v2/starter/rw007':'/v2/starter/rw004'}'`)
+  console.log(width+'px: search → detail → image credits → source-linked related cards')
+  if(catalogOnly) continue
   await cdp('Page.navigate',{url:base+'/v2/starter/'+sourcePath})
   const list='[aria-label="이 글에서 출발한 개인 랭킹"]'
   const section='document.querySelector('+JSON.stringify(list)+')'
@@ -143,9 +152,11 @@ try{
   assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px article horizontal overflow')
   console.log(width+'px: search → detail → database image credits and reviewed reader list')
  }
+ if(!catalogOnly){
  const origin=await (await fetch(base+'/api/v2/starter/origin/'+publicPost)).json()
  assert.equal(origin.data.id,sourceArticle.id)
  assert.equal((await (await fetch(base+'/api/v2/starter/origin/'+pendingPost)).json()).data,null)
+ }
  let denied=await fetch(base+'/api/v2/starter/bad')
  assert.equal(denied.status,422)
  denied=await fetch(base+'/api/v2/starter?limit=31')
@@ -154,7 +165,8 @@ try{
  denied=await fetch(base+'/api/v2/starter/rw001')
  assert.equal(denied.status,404)
  assert.deepEqual((await (await fetch(base+'/api/v2/starter')).json()).data,{items:[],total:0})
- assert(hits.includes('v2_starter_get')&&hits.includes('v2_starter_search'))
+ assert.equal((await fetch(base+'/api/v2/starter/rw001/reference-related')).status,404)
+ assert(hits.includes('v2_starter_get')&&hits.includes('v2_starter_search')&&hits.includes('v2_starter_reference_related'))
  console.log('Application requests reached the actual isolated catalog SQL. Production and hosted Supabase were not contacted.')
 }finally{
  ws?.close()
