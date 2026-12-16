@@ -9,13 +9,15 @@ import {fileURLToPath} from 'node:url'
 import {PGlite} from '@electric-sql/pglite'
 import {readStarterSeed,seedStarterTransaction} from '../../../scripts/v2-starter-catalog-seed.mjs'
 
-const citizenMode=process.env.RW_STARTER_CITIZEN_E2E==='1'
-const catalogOnly=process.env.RW_STARTER_CATALOG_ONLY==='1'&&!citizenMode
+const engagementMode=process.env.RW_STARTER_AUTH_E2E==='1'
+const authFixture=engagementMode?await import('./auth-browser-fixture.mjs'):null
+const citizenMode=process.env.RW_STARTER_CITIZEN_E2E==='1'&&!engagementMode
+const catalogOnly=process.env.RW_STARTER_CATALOG_ONLY==='1'&&!citizenMode&&!engagementMode
 const browser=process.env.RW_STARTER_CHROMIUM
 assert(browser&&existsSync(browser),'Set RW_STARTER_CHROMIUM to the path of a local Chromium executable')
 const root=fileURLToPath(new URL('../../../',import.meta.url))
 if(citizenMode&&catalogOnly)throw Error('fixture modes must be independent')
-let citizen
+let citizen,authChoices
 const migrations=['20261212143538_v2_personal_ranking_storage','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources','20261216093000_v2_starter_reference_related']
 const sourceArticle=readStarterSeed().find(row=>row.type==='참여')
 const sourcePath=sourceArticle.id.toLowerCase()
@@ -77,7 +79,8 @@ try{
   const {citizenWindow}=await import('./citizen-e2e.mjs')
   citizen=await citizenWindow(db,sourceArticle)
  }
- if(!catalogOnly&&!citizenMode){
+ if(engagementMode)authChoices=await authFixture.installAuthFixture(db,sourceArticle,m=>db.exec(readFileSync(new URL('../../../supabase/migrations/'+m+'.sql',import.meta.url),'utf8')))
+ if(!catalogOnly&&!citizenMode&&!engagementMode){
  const versions=await fixtureActor(testAuthor,async tx=>{
   await tx.query("SELECT public.v2_set_author_handle('author-a')")
   const result=[]
@@ -100,15 +103,22 @@ try{
  server=http(async(req,res)=>{
   res.setHeader('content-type','application/json')
   const endpoint=req.url?.split('?')[0]?.split('/').at(-1)
-  if(req.method!=='POST'||!req.url?.startsWith('/rest/v1/rpc/')||!rpcNames.has(endpoint)){
+  const actor=authFixture?.fixtureAuth(req.headers.authorization)
+  if(engagementMode&&req.method==='GET'&&req.url?.split('?')[0]==='/auth/v1/user'){
+   if(!actor){res.statusCode=401;res.end(JSON.stringify({code:'invalid_token',message:'fixture credentials required'}));return}
+   res.end(JSON.stringify(actor));return
+  }
+  const authRpc=authFixture?.handlesFixtureRpc(endpoint)
+  if(req.method!=='POST'||!req.url?.startsWith('/rest/v1/rpc/')||(!rpcNames.has(endpoint)&&!authRpc)){
    res.statusCode=404;res.end('{"code":"P0002","message":"not wired in this fixture"}');return
   }
   try{
    let body=''
    for await(const chunk of req){body+=chunk;if(body.length>8192)throw Error('oversize body')}
    hits.push(endpoint)
-   res.end(JSON.stringify(await query(endpoint,JSON.parse(body))))
-  }catch{res.statusCode=500;res.end('{"code":"XX000","message":"fixture RPC failed"}')}
+   const args=JSON.parse(body)
+   res.end(JSON.stringify(authRpc?await authFixture.runFixtureRpc(db,endpoint,args,actor):await query(endpoint,args)))
+  }catch(e){res.statusCode=500;res.end(JSON.stringify({code:e.code??'XX000',message:'fixture RPC failed'}))}
  })
  const port=await listen(server)
  const holder=tcp();const appPort=await listen(holder);await close(holder)
@@ -188,7 +198,8 @@ try{
   assert.equal(await js("document.querySelectorAll('.rankrow .rankname').length"),0)
   assert(hits.includes('v2_get_topic')&&hits.includes('v2_starter_citizen_topic')&&hits.includes('v2_starter_topic_sources'))
  }
- for(const width of (citizenMode?[]:[1440,390])){
+ if(engagementMode)await authFixture.checkAuthBrowser({base,sourcePath,cdp,js,until,choices:authChoices})
+ for(const width of (citizenMode||engagementMode?[]:[1440,390])){
   await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:false,deviceScaleFactor:1})
   await cdp('Page.navigate',{url:base+'/v2/starter?q='+encodeURIComponent('격리시험 전용 표식')})
   await until("document.querySelector('.rw-result-count')?.textContent.includes('총 1개')&&document.querySelector('.rw-discovery-card h3')?.textContent==='격리시험 전용 표식'")
@@ -209,7 +220,7 @@ try{
   assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px article horizontal overflow')
   console.log(width+'px: search → detail → database image credits and reviewed reader list')
  }
- if(!catalogOnly&&!citizenMode){
+ if(!catalogOnly&&!citizenMode&&!engagementMode){
  const origin=await (await fetch(base+'/api/v2/starter/origin/'+publicPost)).json()
  assert.equal(origin.data.id,sourceArticle.id)
  assert.equal((await (await fetch(base+'/api/v2/starter/origin/'+pendingPost)).json()).data,null)
@@ -223,7 +234,7 @@ try{
  assert.equal(denied.status,404)
  assert.deepEqual((await (await fetch(base+'/api/v2/starter')).json()).data,{items:[],total:0})
  assert.equal((await fetch(base+'/api/v2/starter/rw001/reference-related')).status,404)
- if(!citizenMode) assert(hits.includes('v2_starter_get')&&hits.includes('v2_starter_search')&&hits.includes('v2_starter_reference_related'))
+ if(!citizenMode&&!engagementMode) assert(hits.includes('v2_starter_get')&&hits.includes('v2_starter_search')&&hits.includes('v2_starter_reference_related'))
  console.log('Application requests reached the actual isolated catalog SQL. Production and hosted Supabase were not contacted.')
 }finally{
  ws?.close()
