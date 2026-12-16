@@ -171,7 +171,7 @@ try{
     await screen(width)
     await cdp('Page.navigate',{url:base+'/v2/starter/'+sourcePath})
     await until('document.querySelector('+JSON.stringify(tlink)+')?.textContent.includes("시민 통합 주제 보기")')
-    assert(await js('document.querySelector("[aria-label=\"시민 통합 순위\"]").innerText.includes("3명 기준")'))
+    await until('document.querySelector('+JSON.stringify(tlink)+')?.closest("section").innerText.includes("3명 기준")')
     assert(await js("document.querySelector('.rw-rank-heading h2')?.textContent.includes('무순위')"))
     await js('document.querySelector('+JSON.stringify(tlink)+').click(); true')
     await until('location.pathname==='+JSON.stringify(topicPath)+'&&document.querySelector(".rankname")?.textContent==='+JSON.stringify(citizen.a))
@@ -197,6 +197,8 @@ try{
   await until("document.querySelectorAll('.rw-rank-card .rw-media-credit a').length>=6")
   assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px horizontal overflow')
   await until(`document.querySelector('.rw-related-bottom .rw-discovery-card')?.getAttribute('href')==='${catalogOnly?'/v2/starter/rw007':'/v2/starter/rw004'}'`)
+  assert.deepEqual(await js("[...document.querySelectorAll('.rw-related-panel .rw-related-link')].slice(0,3).map(a=>a.getAttribute('href'))"),await js("[...document.querySelectorAll('.rw-related-bottom .rw-discovery-card')].map(a=>a.getAttribute('href'))"))
+
   console.log(width+'px: search → detail → image credits → source-linked related cards')
   if(catalogOnly) continue
   await cdp('Page.navigate',{url:base+'/v2/starter/'+sourcePath})

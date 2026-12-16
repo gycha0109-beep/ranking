@@ -37,11 +37,11 @@ function Card({entry:x}:{entry:CardEntry}){
  const imageLabel=x.items.find(i=>visualFor(x.category,i.label,x.id))?.label??(x.category==='영화'?x.items.find(i=>['기생충','극한직업','괴물','암살','택시운전사','명량'].includes(i.label))?.label:undefined)
  return <Link className="rw-discovery-card" href={href(x)}><div className="rw-discovery-image"><StarterVisual category={x.category} topicId={x.id} label={imageLabel} cover={!imageLabel} assetOverride={x.cover}/><div className="rw-card-badge"><Badge entry={x}/></div><span className="rw-card-category">{x.category}</span></div><div className="rw-discovery-body"><h3>{x.title}</h3><p>{x.body}</p><div className="rw-card-preview">{x.items.slice(0,3).map((i,n)=><div key={i.label}><b>{x.type==='참여'?'·':x.type==='객관'?x.items.findIndex(v=>v.note===i.note)+1:n+1}</b><span>{i.label}</span></div>)}</div><footer><span>{x.option_count??x.items.length}개 항목</span><b>{x.type==='참여'?'참여하기':'랭킹 보기'} <ArrowUpRight size={13}/></b></footer></div></Link>
 }
-export function StarterRelated({id}:{id?:string}){
+export function StarterRelated({id,verifiedIds}:{id?:string;verifiedIds?:string[]}){
  const x=starterById(id);if(!x)return null
- return <><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{related(x).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} topicId={r.id} label={r.items.find(i=>visualFor(r.category,i.label,r.id))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
+ return <><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{contextualRelated(x,verifiedIds).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} topicId={r.id} label={r.items.find(i=>visualFor(r.category,i.label,r.id))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
 }
-function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boolean}){
+function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|ApiDetail;fromDb?:boolean;verifiedIds?:string[]}){
  const dbItem=(i:StarterEntry['items'][number])=>fromDb?(i as ApiDetailItem):null
  const ordered=x.type!=='참여';let previousValue='',previousRank=0
  const references=x.items.flatMap(i=>{const ref=fromDb?dbItem(i)?.reference:officialReferences[x.category+':'+i.label];return ref?[{...ref,name:i.label}]:[]})
@@ -73,7 +73,7 @@ function Detail({entry:x,fromDb=false}:{entry:StarterEntry|ApiDetail;fromDb?:boo
  <p className="rw-ranking-note">{x.type==='참여'?'이 목록은 무순위 후보입니다. 시민 통합 순위와 별개입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
  {fromDb&&x.type==='참여'&&<StarterCitizenTopic id={x.id}/>}
  {fromDb&&x.type!=='객관'&&<StarterReaderPosts id={x.id}/>}
- <StarterRelatedBottom entry={x} fromDb={fromDb}/></article>
+ <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{contextualRelated(x,verifiedIds).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
 }
 const PAGE=24
 type ReadState<T>={url:string;value:T|null;failed:boolean}
@@ -198,15 +198,14 @@ function useStarterRead<T>(url:string,delayMs=0) {
 }
 
 type StarterReferenceRelated={items:{id:string;matching_references:number}[]}
-function StarterRelatedBottom({entry,fromDb}:{entry:StarterEntry|ApiDetail;fromDb:boolean}){
- const result=useStarterRead<StarterReferenceRelated>(fromDb?'/api/v2/starter/'+encodeURIComponent(entry.id)+'/reference-related':'')
- const contextual=related(entry).slice(0,3)
- const verified=Array.isArray(result?.value?.items)?result.value.items.flatMap(item=>{
-  const candidate=starterById(item.id)
-  return candidate&&candidate.id!==entry.id&&Number.isSafeInteger(item.matching_references)&&item.matching_references>0?[candidate]:[]
- }):[]
- const links=[...new Map([...verified,...contextual].map(card=>[card.id,card])).values()].slice(0,3)
- return <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{links.map(r=><Card key={r.id} entry={r}/>)}</div></section>
+export function useStarterReferenceRelated(id?:string):string[]{
+ const result=useStarterRead<StarterReferenceRelated>(id?'/api/v2/starter/'+encodeURIComponent(id)+'/reference-related':'')
+ return Array.isArray(result?.value?.items)?result.value.items.flatMap(item=>
+  typeof item?.id==='string'&&Number.isSafeInteger(item.matching_references)&&item.matching_references>0?[item.id]:[]):[]
+}
+function contextualRelated(entry:StarterEntry|ApiDetail,verifiedIds:string[]=[]){
+ const verified=verifiedIds.map(starterById).filter((candidate):candidate is StarterEntry=>!!candidate&&candidate.id!==entry.id)
+ return [...new Map([...verified,...related(entry)].map(card=>[card.id,card])).values()]
 }
 
 type CitizenTopicLink={id:string;question:{subject:string;intent:string};state:string;rankedAuthors:number|null}
@@ -231,7 +230,7 @@ function StarterReaderPosts({id}:{id:string}){
  </section>
 }
 
-export function StarterCatalog({id,initialQuery='',fromDb=false}:{id?:string;initialQuery?:string;fromDb?:boolean}){
+export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds}:{id?:string;initialQuery?:string;fromDb?:boolean;verifiedIds?:string[]}){
  const [category,setCategory]=useState(''),[query,setQuery]=useState(initialQuery),[kind,setKind]=useState(''),[page,setPage]=useState(1)
  const entry=starterById(id);const categories=[...new Set(starterEntries.map(x=>x.category))]
  const filtered=useMemo(()=>starterEntries.filter(x=>(!category||x.category===category)&&(!kind||x.type===kind)&&(!query||[x.title,x.category,x.criteria,...x.items.map(i=>i.label)].join(' ').toLowerCase().includes(query.toLowerCase()))),[category,kind,query])
@@ -241,7 +240,7 @@ export function StarterCatalog({id,initialQuery='',fromDb=false}:{id?:string;ini
  if(fromDb&&id){
   if(!dbDetail)return <div className="panel" role="status">콘텐츠를 불러오는 중입니다.</div>
   if(dbDetail.failed||!dbDetail.value)return <div className="panel">콘텐츠를 불러올 수 없습니다. <Link href="/v2/starter">목록으로</Link></div>
-  return <Detail entry={dbDetail.value} fromDb/>
+  return <Detail entry={dbDetail.value} fromDb verifiedIds={verifiedIds}/>
  }
  if(id&&!entry)return <div className="panel">콘텐츠를 찾을 수 없습니다. <Link href="/v2/starter">목록으로</Link></div>
  if(entry)return <Detail entry={entry}/>
