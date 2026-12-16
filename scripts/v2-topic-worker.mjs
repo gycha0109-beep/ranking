@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 
 const source = readFileSync(new URL('../src/lib/v2/aggregate-core.ts', import.meta.url), 'utf8')
@@ -40,7 +41,7 @@ function httpRpc() {
     return response.json()
   }
 }
-async function run(rpc,limit) {
+export async function runTopicWorker(rpc,limit) {
   const topics=await rpc('v2_pending_topics',{p_limit:limit})
   if(!Array.isArray(topics)||topics.length>limit||topics.some(t=>!uuid.test(t)))throw Error('invalid topic list')
   const stats={pending:topics.length,completed:0,stale:0,failed:0}
@@ -59,11 +60,11 @@ async function run(rpc,limit) {
   }
   return stats
 }
-try {
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) try {
   const args=process.argv.slice(2)
   const container=args[0]==='--fixture-container'?args[1]:null
   if(args.length && (!container||args.length!==2))throw Error('invalid arguments')
-  const stats=await run(container?fixtureRpc(container):httpRpc(),20)
+  const stats=await runTopicWorker(container?fixtureRpc(container):httpRpc(),20)
   console.log(JSON.stringify(stats))
   if(stats.failed)process.exitCode=1
 }catch{console.error('topic worker failed');process.exitCode=1}

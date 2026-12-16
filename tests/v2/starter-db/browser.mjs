@@ -9,10 +9,13 @@ import {fileURLToPath} from 'node:url'
 import {PGlite} from '@electric-sql/pglite'
 import {readStarterSeed,seedStarterTransaction} from '../../../scripts/v2-starter-catalog-seed.mjs'
 
-const catalogOnly=process.env.RW_STARTER_CATALOG_ONLY==='1'
+const citizenMode=process.env.RW_STARTER_CITIZEN_E2E==='1'
+const catalogOnly=process.env.RW_STARTER_CATALOG_ONLY==='1'&&!citizenMode
 const browser=process.env.RW_STARTER_CHROMIUM
 assert(browser&&existsSync(browser),'Set RW_STARTER_CHROMIUM to the path of a local Chromium executable')
 const root=fileURLToPath(new URL('../../../',import.meta.url))
+if(citizenMode&&catalogOnly)throw Error('fixture modes must be independent')
+let citizen
 const migrations=['20261212143538_v2_personal_ranking_storage','20261215081343_v2_starter_catalog','20261215082136_v2_starter_post_sources','20261216093000_v2_starter_reference_related']
 const sourceArticle=readStarterSeed().find(row=>row.type==='참여')
 const sourcePath=sourceArticle.id.toLowerCase()
@@ -40,6 +43,16 @@ const query=async(endpoint,args)=>db.transaction(async tx=>{
   ?await tx.query('SELECT public.v2_starter_get($1) AS value',[args.p_id])
   :endpoint==='v2_starter_reference_related'
   ?await tx.query('SELECT public.v2_starter_reference_related($1) AS value',[args.p_id])
+  :endpoint==='v2_get_topic'
+  ?await tx.query('SELECT public.v2_get_topic($1) AS value',[args.p_topic])
+  :endpoint==='v2_topic_item_labels'
+  ?await tx.query('SELECT public.v2_topic_item_labels($1) AS value',[args.p_topic])
+  :endpoint==='v2_starter_topic_sources'
+  ?await tx.query('SELECT public.v2_starter_topic_sources($1) AS value',[args.p_topic])
+  :endpoint==='v2_starter_citizen_topic'
+  ?await tx.query('SELECT public.v2_starter_citizen_topic($1) AS value',[args.p_id])
+  :endpoint==='v2_browse'
+  ?await tx.query('SELECT public.v2_browse($1,$2) AS value',[args.p_query,args.p_limit])
   :endpoint==='v2_starter_reader_posts'
   ?await tx.query('SELECT public.v2_starter_reader_posts($1) AS value',[args.p_id])
   :endpoint==='v2_starter_post_origin'
@@ -49,6 +62,7 @@ const query=async(endpoint,args)=>db.transaction(async tx=>{
  return result.rows[0]?.value??null
 })
 const rpcNames=new Set(['v2_starter_search','v2_starter_get','v2_starter_reader_posts','v2_starter_post_origin','v2_starter_reference_related'])
+if(citizenMode)for(const name of ['v2_get_topic','v2_topic_item_labels','v2_starter_topic_sources','v2_starter_citizen_topic','v2_browse'])rpcNames.add(name)
 const hits=[]
 try{
  await db.exec(readFileSync(new URL('../storage_fixture.sql',import.meta.url),'utf8'))
@@ -57,7 +71,13 @@ try{
  await db.exec("UPDATE v2_starter.read_gate SET enabled=true; UPDATE v2_starter.documents SET title='격리시험 전용 표식' WHERE id='RW001'")
  await db.exec('UPDATE private.v2_feature_gate SET enabled=true')
  if(catalogOnly) await db.exec("UPDATE v2_starter.options SET work_reference=null WHERE document_id='RW004'")
- if(!catalogOnly){
+ if(citizenMode){
+  await db.exec("CREATE ROLE service_role NOLOGIN; ALTER TABLE public.items ADD COLUMN item_type text DEFAULT 'work',ADD COLUMN slug text")
+  for(const m of ['20261212161310_v2_topic_persistence','20261212163100_v2_browse_ui','20261215092941_v2_starter_citizen_topics','20261215094256_v2_starter_citizen_reverse_links']) await db.exec(readFileSync(new URL('../../../supabase/migrations/'+m+'.sql',import.meta.url),'utf8'))
+  const {citizenWindow}=await import('./citizen-e2e.mjs')
+  citizen=await citizenWindow(db,sourceArticle)
+ }
+ if(!catalogOnly&&!citizenMode){
  const versions=await fixtureActor(testAuthor,async tx=>{
   await tx.query("SELECT public.v2_set_author_handle('author-a')")
   const result=[]
@@ -133,7 +153,42 @@ try{
   }
   throw Error('Page condition not met: '+expression+'\n'+await js('location.href+" "+document.body.innerText.slice(0,1100)'))
  }
- for(const width of [1440,390]){
+ if(citizenMode){
+  const widths=[1440,390]
+  const screen=width=>cdp('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:false,deviceScaleFactor:1})
+  const topicPath='/v2/topic/'+citizen.topicId
+  const tlink='[aria-label="시민 통합 순위"] a[href="'+topicPath+'"]'
+  const sourceLink='[aria-label="이 주제로 이끈 참여 글"] a[href="/v2/starter/'+sourcePath+'"]'
+  for(const width of widths){
+    await screen(width)
+    await cdp('Page.navigate',{url:base+topicPath})
+    await until("document.body.innerText.includes('아직 통합 순위가 없습니다')")
+    assert.equal(await js("document.querySelectorAll('.rankrow .rankname').length"),0)
+  }
+  await citizen.selectThird()
+  await citizen.rank()
+  for(const width of widths){
+    await screen(width)
+    await cdp('Page.navigate',{url:base+'/v2/starter/'+sourcePath})
+    await until('document.querySelector('+JSON.stringify(tlink)+')?.textContent.includes("시민 통합 주제 보기")')
+    assert(await js('document.querySelector("[aria-label=\"시민 통합 순위\"]").innerText.includes("3명 기준")'))
+    assert(await js("document.querySelector('.rw-rank-heading h2')?.textContent.includes('무순위')"))
+    await js('document.querySelector('+JSON.stringify(tlink)+').click(); true')
+    await until('location.pathname==='+JSON.stringify(topicPath)+'&&document.querySelector(".rankname")?.textContent==='+JSON.stringify(citizen.a))
+    assert.deepEqual(await js("[...document.querySelectorAll('.rankrow .rankname')].map(x=>x.textContent)"),[citizen.a,citizen.b])
+    assert(await js('Boolean(document.querySelector('+JSON.stringify(sourceLink)+'))'))
+    assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px horizontal overflow')
+    await js('document.querySelector('+JSON.stringify(sourceLink)+').click(); true')
+    await until('location.pathname.endsWith('+JSON.stringify('/'+sourcePath)+')&&document.querySelector(".rw-rank-heading h2")?.textContent.includes("무순위")')
+    console.log(width+'px: unpublished hidden → two authors unrated → three ranked → return to unranked source')
+  }
+  await citizen.withdraw()
+  await cdp('Page.navigate',{url:base+topicPath})
+  await until("document.body.innerText.includes('아직 통합 순위가 없습니다')")
+  assert.equal(await js("document.querySelectorAll('.rankrow .rankname').length"),0)
+  assert(hits.includes('v2_get_topic')&&hits.includes('v2_starter_citizen_topic')&&hits.includes('v2_starter_topic_sources'))
+ }
+ for(const width of (citizenMode?[]:[1440,390])){
   await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:false,deviceScaleFactor:1})
   await cdp('Page.navigate',{url:base+'/v2/starter?q='+encodeURIComponent('격리시험 전용 표식')})
   await until("document.querySelector('.rw-result-count')?.textContent.includes('총 1개')&&document.querySelector('.rw-discovery-card h3')?.textContent==='격리시험 전용 표식'")
@@ -152,7 +207,7 @@ try{
   assert(await js('document.documentElement.scrollWidth<=innerWidth'),width+'px article horizontal overflow')
   console.log(width+'px: search → detail → database image credits and reviewed reader list')
  }
- if(!catalogOnly){
+ if(!catalogOnly&&!citizenMode){
  const origin=await (await fetch(base+'/api/v2/starter/origin/'+publicPost)).json()
  assert.equal(origin.data.id,sourceArticle.id)
  assert.equal((await (await fetch(base+'/api/v2/starter/origin/'+pendingPost)).json()).data,null)
@@ -166,7 +221,7 @@ try{
  assert.equal(denied.status,404)
  assert.deepEqual((await (await fetch(base+'/api/v2/starter')).json()).data,{items:[],total:0})
  assert.equal((await fetch(base+'/api/v2/starter/rw001/reference-related')).status,404)
- assert(hits.includes('v2_starter_get')&&hits.includes('v2_starter_search')&&hits.includes('v2_starter_reference_related'))
+ if(!citizenMode) assert(hits.includes('v2_starter_get')&&hits.includes('v2_starter_search')&&hits.includes('v2_starter_reference_related'))
  console.log('Application requests reached the actual isolated catalog SQL. Production and hosted Supabase were not contacted.')
 }finally{
  ws?.close()

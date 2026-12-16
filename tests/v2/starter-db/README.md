@@ -20,3 +20,7 @@
 `GET /api/v2/starter/RW001/reference-related`는 기존 카탈로그의 같은 분류·같은 후보와 같은 공식 URL·발행자가 모두 일치하는 경우에만 관련성을 반환한다. 제목이나 사진 재사용만으로 항목 또는 시민 추천을 병합하지 않는다. 저장된 문서 상세 하단은 이 결과를 먼저 표시하고, 자료가 없거나 읽지 못하면 원래 관련 글을 보여 준다. 기존 읽기 스위치와 권한을 사용하며 스키마 기본값은 꺼져 있다.
 
 `RW_STARTER_CATALOG_ONLY=1 RW_STARTER_CHROMIUM=/path/to/chromium npm run test:browser --prefix tests/v2/starter-db`는 가상 계정과 게시글을 생성하지 않고, 격리된 600개 원본의 검색·상세·출처·관련 글 순서를 두 화면 폭에서 확인한다. 연관성은 DB의 공식 URL 한 곳을 격리 시험에서 제거해 대조한다.
+
+## 시민 참여 → 대표 순위 → 공개 집계 검증
+
+`RW_STARTER_CITIZEN_E2E=1 RW_STARTER_CHROMIUM=/path/to/chromium npm run test:browser --prefix tests/v2/starter-db`는 루프백 브라우저와 격리 PGlite만 사용한다. 합성 작성자 세 명은 테스트 DB에서만 생성되며 카탈로그 등록 데이터에는 포함되지 않는다. 실제 SQL 권한으로 원본에서 글 작성·공개 심사, 질문 확인, 작성자 대표 선택, 제3자 원본 연결을 수행하고 실제 집계 워커의 같은 함수로 결과를 생성한다. 작성자 둘은 순위 없음, 세 명의 비교 후 공개 순위·원본 간 역링크, 대표 철회 후 기존 3인 결과 비노출을 확인한다. 확인된 원본 이외의 후보를 자동 추정하거나 운영 DB에 반영하지 않는다.
