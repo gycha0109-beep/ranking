@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
+import { recordV2Signup } from '@/lib/v2/launch-analytics-auth'
 
 type AuthErrorLike = {
   code?: string
@@ -86,7 +87,7 @@ export async function signIn(formData: FormData) {
   }
 
   const supabase = await createClient()
-  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
 
   if (error) {
     return { ok: false, error: authErrorMessage(error, '로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.') }
@@ -94,6 +95,7 @@ export async function signIn(formData: FormData) {
 
   await ensureBootstrapAdminRole()
 
+  if(data.user) await recordV2Signup('login',data.user,formData.get('analyticsContext'))
   revalidatePath('/', 'layout')
   return { ok: true }
 }
@@ -126,6 +128,7 @@ export async function signUp(formData: FormData) {
     await ensureBootstrapAdminRole()
   }
 
+  if(data.user?.identities?.length) await recordV2Signup(data.session?'immediate':'requested',data.user,formData.get('analyticsContext'))
   return { ok: true, message: '회원가입이 완료되었습니다. 이메일 인증이 필요한 경우 이메일을 확인해 주세요.' }
 }
 
