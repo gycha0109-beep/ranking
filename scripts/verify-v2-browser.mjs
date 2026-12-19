@@ -346,5 +346,15 @@ try{
  })
  }
 
+ await check('actual sign out clears browser authorization and allows login again',async()=>{
+   await a.goto(base+'/v2/mine')
+   await a.getByRole('button',{name:'로그아웃',exact:true}).click()
+   await a.waitForURL(base+'/v2')
+   assert.equal((await a.request.get(base+'/api/v2/me/handle')).status(),401)
+   await a.goto(base+'/v2/mine')
+   await a.getByRole('link',{name:'로그인',exact:true}).waitFor()
+   await login(a,authorEmail,'/v2/mine')
+   assert.equal(await json(a,'me/handle'),writerHandle)
+ })
  console.log('BROWSER_AUTH_UI_PASS='+seen.length)
 }finally{await browser.close()}
