@@ -30,7 +30,7 @@ type ApiDetailItem=StarterEntry['items'][number]&{
  reference:{publisher:string;url:string}|null
  media:StarterAsset|null
 }
-type ApiDetail=Omit<StarterEntry,'items'>&{items:ApiDetailItem[]}
+export type StarterArticle=Omit<StarterEntry,'items'>&{items:ApiDetailItem[]}
 type CatalogPage={items:CardEntry[];total:number}
 
 function Card({entry:x}:{entry:CardEntry}){
@@ -41,7 +41,7 @@ export function StarterRelated({id,verifiedIds}:{id?:string;verifiedIds?:string[
  const x=starterById(id);if(!x)return null
  return <><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{contextualRelated(x,verifiedIds).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} topicId={r.id} label={r.items.find(i=>visualFor(r.category,i.label,r.id))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
 }
-function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|ApiDetail;fromDb?:boolean;verifiedIds?:string[]}){
+function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|StarterArticle;fromDb?:boolean;verifiedIds?:string[]}){
  const dbItem=(i:StarterEntry['items'][number])=>fromDb?(i as ApiDetailItem):null
  const ordered=x.type!=='참여';let previousValue='',previousRank=0
  const references=x.items.flatMap(i=>{const ref=fromDb?dbItem(i)?.reference:officialReferences[x.category+':'+i.label];return ref?[{...ref,name:i.label}]:[]})
@@ -203,7 +203,7 @@ export function useStarterReferenceRelated(id?:string):string[]{
  return Array.isArray(result?.value?.items)?result.value.items.flatMap(item=>
   typeof item?.id==='string'&&Number.isSafeInteger(item.matching_references)&&item.matching_references>0?[item.id]:[]):[]
 }
-function contextualRelated(entry:StarterEntry|ApiDetail,verifiedIds:string[]=[]){
+function contextualRelated(entry:StarterEntry|StarterArticle,verifiedIds:string[]=[]){
  const verified=verifiedIds.map(starterById).filter((candidate):candidate is StarterEntry=>!!candidate&&candidate.id!==entry.id)
  return [...new Map([...verified,...related(entry)].map(card=>[card.id,card])).values()]
 }
@@ -230,14 +230,15 @@ function StarterReaderPosts({id}:{id:string}){
  </section>
 }
 
-export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds}:{id?:string;initialQuery?:string;fromDb?:boolean;verifiedIds?:string[]}){
+export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds,initialArticle}:{id?:string;initialQuery?:string;fromDb?:boolean;verifiedIds?:string[];initialArticle?:StarterArticle}){
  const [category,setCategory]=useState(''),[query,setQuery]=useState(initialQuery),[kind,setKind]=useState(''),[page,setPage]=useState(1)
  const entry=starterById(id);const categories=[...new Set(starterEntries.map(x=>x.category))]
  const filtered=useMemo(()=>starterEntries.filter(x=>(!category||x.category===category)&&(!kind||x.type===kind)&&(!query||[x.title,x.category,x.criteria,...x.items.map(i=>i.label)].join(' ').toLowerCase().includes(query.toLowerCase()))),[category,kind,query])
  const params=new URLSearchParams({q:query,category,kind,offset:String((page-1)*PAGE),limit:String(PAGE)})
  const dbPage=useStarterRead<CatalogPage>(fromDb&&!id?'/api/v2/starter?'+params:'',160)
- const dbDetail=useStarterRead<ApiDetail>(fromDb&&id?'/api/v2/starter/'+encodeURIComponent(id):'')
+ const dbDetail=useStarterRead<StarterArticle>(fromDb&&id&&!initialArticle?'/api/v2/starter/'+encodeURIComponent(id):'')
  if(fromDb&&id){
+  if(initialArticle)return <Detail entry={initialArticle} fromDb verifiedIds={verifiedIds}/>
   if(!dbDetail)return <div className="panel" role="status">콘텐츠를 불러오는 중입니다.</div>
   if(dbDetail.failed||!dbDetail.value)return <div className="panel">콘텐츠를 불러올 수 없습니다. <Link href="/v2/starter">목록으로</Link></div>
   return <Detail entry={dbDetail.value} fromDb verifiedIds={verifiedIds}/>
