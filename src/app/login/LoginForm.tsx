@@ -35,6 +35,7 @@ export default function LoginForm() {
       const formData = new FormData()
       formData.append('email', email)
       formData.append('password', password)
+      if (nextPath === '/v2' || nextPath.startsWith('/v2/')) formData.set('analyticsContext','v2')
 
       if (isLogin) {
         const result = await signIn(formData)

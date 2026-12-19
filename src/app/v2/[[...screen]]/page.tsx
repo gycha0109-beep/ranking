@@ -5,6 +5,7 @@ import { isV2StarterIndexingEnabled, v2StarterPath } from '@/lib/search-index-po
 import { serializeJsonLd } from '@/lib/seo'
 import { getPublishedStarterArticle, starterArticleJsonLd, starterArticleMetadata } from '@/lib/v2/starter-article-seo'
 import Workspace from './Workspace'
+import { v2AnalyticsConfig } from '@/lib/v2/launch-analytics-server'
 import { createPublicClient } from '@/lib/supabase/public'
 import type {StarterEntry} from './StarterContent'
 import starterCatalog from './starter-content.json'
@@ -44,5 +45,5 @@ export default async function Page({params,searchParams}: {params:Promise<{scree
   }
   const query=(await searchParams).q
   const initialQuery=typeof query==="string"?query.slice(0,200):""
-  return <>{article&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(starterArticleJsonLd(article))}}/>}<Workspace starterArticle={article??undefined} key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled} starterEditorEntry={editorEntry} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/></>
+  return <>{article&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(starterArticleJsonLd(article))}}/>}<Workspace analyticsEnabled={!!v2AnalyticsConfig()} starterArticle={article??undefined} key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled} starterEditorEntry={editorEntry} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/></>
 }

@@ -1,4 +1,6 @@
 'use client'
+import { recordV2Analytics, useV2EditorialView } from '@/components/telemetry/V2LaunchAnalytics'
+import { publicArticleId } from '@/lib/v2/launch-analytics-contract'
 import Link from 'next/link'
 import {useEffect,useMemo,useState} from 'react'
 import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users,Bookmark,Heart} from 'lucide-react'
@@ -18,7 +20,7 @@ const label=(t:string)=>t==='참여'?'시민 참여 주제':t==='객관'?'객관
 const href=(x:Pick<StarterEntry,'id'>)=>'/v2/starter/'+x.id.toLowerCase()
 const createHref=(x:Pick<StarterEntry,'id'>)=>'/v2/create-starter/'+x.id.toLowerCase()
 const related=(x:StarterEntry)=>{const labels=new Set(x.items.map(i=>i.label));return starterEntries.filter(r=>r.id!==x.id&&r.category===x.category).map(r=>({r,n:r.items.filter(i=>labels.has(i.label)).length})).sort((a,b)=>b.n-a.n).slice(0,5).map(v=>v.r)}
-function Share(){const [copied,setCopied]=useState(false);return <button className="btn secondary" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true)}catch{setCopied(false)}}}><Share2 size={16}/>{copied?'링크 복사됨':'공유'}</button>}
+function Share({id}:{id:string}){const [copied,setCopied]=useState(false);return <button className="btn secondary" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true);const articleId=publicArticleId(id);if(articleId)recordV2Analytics({event:'link_copied',articleId})}catch{setCopied(false)}}}><Share2 size={16}/>{copied?'링크 복사됨':'공유'}</button>}
 function Badge({entry:x}:{entry:Pick<StarterEntry,'type'>}){return <span className={'rw-kind '+(x.type==='참여'?'community':x.type==='객관'?'data':'editorial')}>{label(x.type)}</span>}
 type CardEntry=Pick<StarterEntry,'id'|'type'|'category'|'title'|'body'|'items'> & {
  option_count?:number
@@ -42,6 +44,7 @@ export function StarterRelated({id,verifiedIds}:{id?:string;verifiedIds?:string[
  return <><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{contextualRelated(x,verifiedIds).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} topicId={r.id} label={r.items.find(i=>visualFor(r.category,i.label,r.id))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
 }
 function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|StarterArticle;fromDb?:boolean;verifiedIds?:string[]}){
+ useV2EditorialView(fromDb?x.id:undefined)
  const dbItem=(i:StarterEntry['items'][number])=>fromDb?(i as ApiDetailItem):null
  const ordered=x.type!=='참여';let previousValue='',previousRank=0
  const references=x.items.flatMap(i=>{const ref=fromDb?dbItem(i)?.reference:officialReferences[x.category+':'+i.label];return ref?[{...ref,name:i.label}]:[]})
@@ -56,7 +59,7 @@ function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|StarterAr
  <div className="rw-cover-hero"><StarterVisual category={x.category} topicId={x.id} label={fromDb?dbCover?.label:coverLabel} cover assetOverride={fromDb?dbCover?.media??null:undefined}/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} topicId={x.id} label={i.label} assetOverride={fromDb?dbItem(i)?.media??null:undefined}/>)}</div>}</div>
  {coverAsset&&<MediaCredit asset={coverAsset}/>}
  <div className="rw-detail-intro"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
- <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<><StarterRecommend key={x.id+'-recommend'} id={x.id}/><StarterBookmark key={x.id} id={x.id}/></>}<Share/></div>
+ <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<><StarterRecommend key={x.id+'-recommend'} id={x.id}/><StarterBookmark key={x.id} id={x.id}/></>}<Share id={x.id}/></div>
  <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
  <div className="rw-editorial-list">{x.items.map((item,i)=>{
  const rank=x.type==='객관'&&i>0&&item.note===previousValue?previousRank:i+1;previousValue=item.note;previousRank=rank
