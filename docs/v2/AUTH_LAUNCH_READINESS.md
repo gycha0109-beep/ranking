@@ -18,3 +18,9 @@
 - 현재 Vercel Ranking 프로젝트는 V2 Preview 배포/커스텀 환경이 없고, 운영 Supabase의 DB 브랜치도 없다. 연결 조직의 [Supabase Free](https://supabase.com/docs/guides/platform/billing-on-supabase) 2개 슬롯이 모두 활성 프로젝트로 차 있고, 다른 프로젝트에는 Ranking V1/V2 스키마가 없다. 이미 쓰는 프로젝트를 임의로 중지하거나 재사용하지 않는다.
 - 비용 없는 보호된 원격 검증이 필요하면 소유자가 사용 가능하다고 확인한 별도 Supabase 프로젝트가 먼저 필요하다. [Vercel Preview](https://vercel.com/docs/deployments/environments)의 테스트 전용 브랜치에만 해당 URL/공개 키·격리 플래그를 적용하고, Vercel Authentication/비색인을 유지한다. 운영 URL/키·인증 DB를 연결하지 않는다.
 - 분리된 호스트를 마련하지 않는 경우 이 로컬 검증을 유지하고, 운영 배포 승인 및 별도 외부 메일 검증 승인을 받은 후 통제된 첫 가입 확인을 실행한다.
+
+## 추가 읽기 전용 운영 확인 (2026-12-20 KST)
+
+- Supabase CLI의 공식 config diff를 별도 로컬 비교 설정으로 실행했다. 운영 Site URL은 기존 랭킹위키의 확정 HTTPS 주소와 일치한다. 커스텀 SMTP는 비활성 상태이고 서버 호스트가 비어 있으며, Send Email hook도 비활성이다. 원격 값을 내려받거나 Auth 설정을 바꾸지 않았다. 메일 비밀번호나 다른 인증 공급자의 키는 조회 결과에 출력하지 않았다.
+- 운영 이메일 인증은 필수다. [Supabase 기본 메일 정책](https://supabase.com/docs/guides/auth/auth-smtp)에 따르면 일반 외부 주소에는 기본 SMTP로 인증 메일을 보낼 수 없다. 운영용 발신 경로를 연결하고 실제 외부 주소에서 가입·수신·링크·로그인·로그아웃을 확인하기 전에는 일반 회원 가입을 공개하지 않는다. 이메일 확인을 끄거나 임의로 가입자를 확인 처리하는 것으로 대신하지 않는다.
+- 운영 Auth가 기존 서비스와 공유되는 점을 고려해, 이미 있는 발신 서비스 및 주소를 우선 사용한다. 인증메일 발신자 변경의 공유 범위와 기존 리디렉션을 확인한 후에만 별도 승인으로 적용한다. 공개 V2 배포 승인은 그 다음이다.
