@@ -12,7 +12,7 @@ const cookie={httpOnly:true,secure:true,sameSite:'lax' as const,path:'/',maxAge:
 export async function recordV2Signup(action:Action,user:User,context:FormDataEntryValue|null) {
   try{
     const config=v2AnalyticsConfig()
-    if(context!=='v2'||!config||user.email?.toLowerCase().endsWith('@example.com')||user.app_metadata?.telemetry_class==='qa_internal') return
+    if((action!=='login'&&context!=='v2')||!config||user.email?.toLowerCase().endsWith('@example.com')||user.app_metadata?.telemetry_class==='qa_internal') return
     const req=await headers()
     if(req.get('origin')!==config.origin||req.get('x-rankingwiki-production-e2e')==='readonly-v1') return
     const jar=await cookies()
