@@ -32,7 +32,7 @@ SELECT 'V2 SECURITY CATALOG PASS' AS result;
 -- Fail closed when a new endpoint widens the anonymous or worker boundary.
 DO $$
 DECLARE
- anonymous_read text[]:=ARRAY['v2_browse','v2_community_counts','v2_declaration_available','v2_get_item','v2_get_public_post','v2_get_topic','v2_home_visuals','v2_list_author_posts','v2_list_comments','v2_related_posts','v2_starter_citizen_topic','v2_starter_get','v2_starter_list_comments','v2_starter_post_origin','v2_starter_reader_posts','v2_starter_recommendation_count','v2_starter_search','v2_starter_topic_sources','v2_suggest_items','v2_topic_item_labels'];
+ anonymous_read text[]:=ARRAY['v2_browse','v2_community_counts','v2_declaration_available','v2_get_item','v2_get_public_post','v2_get_topic','v2_home_visuals','v2_list_author_posts','v2_list_comments','v2_related_posts','v2_starter_citizen_topic','v2_starter_get','v2_starter_list_comments','v2_starter_post_origin','v2_starter_reader_posts','v2_starter_recommendation_count','v2_starter_reference_related','v2_starter_search','v2_starter_topic_sources','v2_suggest_items','v2_topic_item_labels'];
  workers text[]:=ARRAY['v2_claim_semantic_job','v2_commit_topic_snapshot','v2_complete_semantic_job','v2_fail_semantic_job','v2_find_semantic_candidates','v2_get_topic_work','v2_pending_topics','v2_question_sources','v2_reconcile_semantic_jobs','v2_release_question_claim','v2_search_embedding','v2_store_question_suggestion'];
 BEGIN
  ASSERT NOT EXISTS (
@@ -47,13 +47,14 @@ BEGIN
  OR has_function_privilege('authenticated',p.oid,'EXECUTE') <> (NOT p.proname=ANY(workers))
  OR NOT has_function_privilege('service_role',p.oid,'EXECUTE'))
  ),'Unexpected public RPC grants';
- -- All thirteen starter RPC signatures must exist; only authenticated wrappers may write.
+ -- All fourteen starter RPC signatures must exist; only authenticated wrappers may write.
  ASSERT (
    SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
    WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\'
    AND NOT p.prosecdef
    AND (p.oid IN (
      'public.v2_starter_get(text)'::regprocedure,'public.v2_starter_search(text,text,text,integer,integer)'::regprocedure,
+     'public.v2_starter_reference_related(text)'::regprocedure,
      'public.v2_starter_reader_posts(text)'::regprocedure,'public.v2_starter_post_origin(uuid)'::regprocedure,
      'public.v2_starter_recommendation_count(text)'::regprocedure,'public.v2_starter_list_comments(text)'::regprocedure,'public.v2_starter_citizen_topic(text)'::regprocedure,'public.v2_starter_topic_sources(uuid)'::regprocedure
    ) AND p.provolatile = 's' OR p.oid IN ('public.v2_starter_create_post(text,text,text)'::regprocedure,
@@ -61,8 +62,8 @@ BEGIN
      'public.v2_starter_recommendation(text,boolean)'::regprocedure,
      'public.v2_starter_actor_comments(text,text,text,text)'::regprocedure,
      'public.v2_starter_review_citizen_topic(text,text,uuid,text)'::regprocedure) AND p.provolatile = 'v')
- )=13 AND (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
-   WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\')=13,
+ )=14 AND (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE n.nspname='public' AND p.proname LIKE 'v2\_starter\_%' ESCAPE '\')=14,
  'Starter RPC signature or volatility changed';
  ASSERT NOT EXISTS (
    SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
