@@ -3,12 +3,14 @@ import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
 
-const source = readFileSync(new URL('../src/lib/v2/aggregate-core.ts', import.meta.url), 'utf8')
-const { aggregate } = await import('data:text/javascript;base64,' + Buffer.from(ts.transpileModule(source, {
-  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
-}).outputText).toString('base64'))
-const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const hash = /^[a-f0-9]{64}$/
+async function loadTs(relative) {
+  const source=readFileSync(new URL(relative, import.meta.url),'utf8')
+  return import('data:text/javascript;base64,'+Buffer.from(ts.transpileModule(source,{
+    compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext},
+  }).outputText).toString('base64'))
+}
+const { aggregate } = await loadTs('../src/lib/v2/aggregate-core.ts')
+const { runTopicBatch } = await loadTs('../src/lib/v2/topic-worker-core.ts')
 const quote = v => "'" + String(v).replaceAll("'", "''") + "'"
 
 function fixtureRpc(container) {
@@ -41,24 +43,8 @@ function httpRpc() {
     return response.json()
   }
 }
-export async function runTopicWorker(rpc,limit) {
-  const topics=await rpc('v2_pending_topics',{p_limit:limit})
-  if(!Array.isArray(topics)||topics.length>limit||topics.some(t=>!uuid.test(t)))throw Error('invalid topic list')
-  const stats={pending:topics.length,completed:0,stale:0,failed:0}
-  for(const topic of topics) {
-    try {
-      const work=await rpc('v2_get_topic_work',{p_topic:topic})
-      if(!work){stats.stale++;continue}
-      if(work.topicId!==topic||!hash.test(work.inputHash)||!Array.isArray(work.members))throw Error('invalid work')
-      // Inputs are authoritative server rows; never use client/model approval flags.
-      const members=work.members
-      if(members.length>10000||members.some(m=>!uuid.test(m.postId)||!uuid.test(m.versionId)||!uuid.test(m.authorId)||typeof m.selected!=='boolean'||!Array.isArray(m.itemIds)||m.itemIds.some(i=>!uuid.test(i))))throw Error('invalid members')
-      const result=aggregate(members.filter(m=>m.selected).map(m=>({authorId:m.authorId,versionId:m.versionId,itemIds:m.itemIds})))
-      const accepted=await rpc('v2_commit_topic_snapshot',{p_topic:topic,p_input_hash:work.inputHash,p_result:result})
-      if(accepted===true)stats.completed++;else stats.stale++
-    }catch{stats.failed++}
-  }
-  return stats
+export function runTopicWorker(rpc,limit) {
+  return runTopicBatch(rpc,aggregate,limit)
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) try {
   const args=process.argv.slice(2)

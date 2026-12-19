@@ -10,3 +10,4 @@
 !src/lib/
 !src/lib/v2/
 !src/lib/v2/aggregate-core.ts
+!src/lib/v2/topic-worker-core.ts
