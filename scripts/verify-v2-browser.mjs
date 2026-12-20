@@ -16,9 +16,12 @@ const {chromium}=require(process.env.RW_PLAYWRIGHT_MODULE)
 const admin=createClient(url,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}})
 const password='Fixture-'+randomUUID()+'!'
 const authorEmail='ui-writer-'+randomUUID().slice(0,8)+'@example.com'
+const twinEmail='ui-twin-'+randomUUID().slice(0,8)+'@example.com'
+const publicName='동일한 한글 이름'
 const reviewerEmail='ui-reviewer-'+randomUUID().slice(0,8)+'@example.com'
-async function user(email){const {data,error}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{display_name:'UI fixture'}});if(error||!data.user)throw Error('fixture account creation failed');return data.user.id}
+async function user(email){const {data,error}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{display_name:email===reviewerEmail?'UI fixture':publicName}});if(error||!data.user)throw Error('fixture account creation failed');return data.user.id}
 await user(authorEmail)
+await user(twinEmail)
 const moderator=await user(reviewerEmail)
 if(!/^[a-f0-9-]{36}$/.test(moderator))throw Error('invalid fixture user')
 execFileSync('docker',['exec',container,'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-c',"INSERT INTO public.user_roles(user_id,role) VALUES('"+moderator+"','moderator')"],{stdio:'ignore'})
@@ -39,7 +42,7 @@ if(starterBrowser){
 const discoveryOnly=process.argv.includes('--discovery-only')
 const safetyOnly=process.argv.includes('--safety-only')
 const communityOnly=process.argv.includes('--community-only')
-const writerHandle='ui-writer-'+randomUUID().slice(0,8)
+let writerHandle=''
 async function check(label,fn){await fn();seen.push(label);console.log('PASS '+label)}
 async function login(page,email,next){await page.goto(base+'/login?next='+encodeURIComponent(next));await page.locator('#email').fill(email);await page.locator('#password').fill(password);await page.getByRole('button',{name:'로그인',exact:true}).click();await page.waitForURL('**'+next,{timeout:45000})}
 async function json(page,endpoint){const r=await page.request.get(base+'/api/v2/'+endpoint);assert.equal(r.status(),200);return (await r.json()).data}
@@ -56,7 +59,20 @@ try{
  }
  const context=await browser.newContext({viewport:{width:1440,height:900}})
  const a=await context.newPage()
- await check('actual login and author handle',async()=>{await login(a,authorEmail,'/v2/mine');await a.getByLabel('작성자 이름').fill(writerHandle);await a.getByRole('button',{name:'설정',exact:true}).click();await a.getByText('@'+writerHandle,{exact:true}).waitFor()})
+ await check('confirmed member writes without a second author name',async()=>{
+   await login(a,authorEmail,'/v2/mine')
+   await a.getByText(publicName,{exact:true}).first().waitFor()
+   assert.equal(await a.getByLabel('작성자 이름',{exact:true}).count(),0)
+   assert.deepEqual(await json(a,'me/identity'),{handle:null,display_name:publicName})
+   await a.goto(base+'/v2/create')
+   await a.getByLabel('제목',{exact:true}).fill('First automatic draft')
+   await a.getByRole('button',{name:'초안 저장',exact:true}).click()
+   await a.waitForURL('**/v2/edit/*')
+   const author=await json(a,'me/identity')
+   assert.equal(author.display_name,publicName)
+   assert.match(author.handle,/^rw-[a-f0-9]{27}$/)
+   writerHandle=author.handle
+ })
  const reviewer=await browser.newContext({viewport:{width:1440,height:900}})
  const m=await reviewer.newPage()
  if(!communityOnly&&!discoveryOnly&&!safetyOnly) {
@@ -67,6 +83,45 @@ try{
  let published
  await check('public article and personal blog',async()=>{const b=await json(p,'browse');published=b.posts.find(x=>x.id===postId);assert.ok(published);await p.goto(base+'/v2/post/'+published.handle+'/'+published.slug);await p.getByRole('heading',{name:'UI fixture RPG',exact:true}).waitFor();assert.ok((await p.locator('.rankrow').first().innerText()).includes('Game B'));await p.goto(base+'/v2/profile/'+writerHandle);await p.getByRole('link',{name:'UI fixture RPG',exact:true}).waitFor()})
  await check('fork creates independent draft',async()=>{await a.goto(base+'/v2/post/author-a/games');await a.getByRole('button',{name:/내 순위로 다시 만들기/}).click();await a.waitForURL('**/v2/edit/*');await a.getByLabel('제목',{exact:true}).waitFor();assert.equal(await a.getByLabel('제목',{exact:true}).inputValue(),'Favorite RPG games');assert.notEqual(a.url().split('/').at(-1),postId)})
+ await check('duplicate Korean names keep independent URLs and can fork and comment',async()=>{
+   const extra=await browser.newContext()
+   try{
+     const t=await extra.newPage()
+     await login(t,twinEmail,'/v2/mine')
+     await t.getByText(publicName,{exact:true}).first().waitFor()
+     assert.equal(await t.getByLabel('작성자 이름',{exact:true}).count(),0)
+     assert.equal((await json(t,'me/identity')).handle,null)
+     await t.goto(base+'/v2/post/author-a/games')
+     await t.getByLabel('댓글 작성').fill('Two distinct author identities fixture')
+     await t.getByRole('button',{name:'댓글 등록',exact:true}).click()
+     await t.getByText('Two distinct author identities fixture',{exact:true}).waitFor()
+     const twin=await json(t,'me/identity')
+     assert.equal(twin.display_name,publicName)
+     assert.match(twin.handle,/^rw-[a-f0-9]{27}$/)
+     assert.notEqual(writerHandle,twin.handle)
+     await t.getByRole('button',{name:/내 순위로 다시 만들기/}).click()
+     await t.waitForURL('**/v2/edit/*')
+     await t.getByLabel('제목',{exact:true}).fill('Duplicate display name fixture publication')
+     await t.getByRole('button',{name:'랭킹 발행하기',exact:true}).click()
+     await t.getByText('발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.',{exact:true}).waitFor()
+     const twinPost=t.url().split('/').at(-1)
+     await m.goto(base+'/v2/review')
+     await m.locator('.draftrow').filter({hasText:'Duplicate display name fixture publication'}).getByRole('button',{name:'검수',exact:true}).click()
+     await m.getByRole('button',{name:'공개 승인',exact:true}).click()
+     await m.getByText('공개 승인했습니다. 평가 질문 검수로 이동할 수 있습니다.',{exact:true}).waitFor()
+     for(const h of [writerHandle,twin.handle]){
+       await p.goto(base+'/v2/profile/'+h)
+       await p.getByRole('heading',{name:publicName,exact:true}).waitFor()
+     }
+     const legacy=await json(p,'users/author-a/posts/games')
+     assert.equal(legacy.handle,'author-a')
+     assert.ok(!(await p.locator('body').innerText()).includes(twinEmail))
+     await t.goto(base+'/v2/edit/'+twinPost)
+     t.once('dialog',d=>d.accept())
+     await t.getByRole('button',{name:'게시글 숨기기',exact:true}).click()
+     await t.getByText('숨김 상태입니다.',{exact:true}).waitFor()
+   } finally {await extra.close()}
+ })
  await check('hide removes published content immediately',async()=>{await a.goto(base+'/v2/edit/'+postId);await a.getByRole('button',{name:'게시글 숨기기',exact:true}).waitFor();a.once('dialog',d=>d.accept());await a.getByRole('button',{name:'게시글 숨기기',exact:true}).click();await a.getByText('숨김 상태입니다.',{exact:true}).waitFor();const b=await json(p,'browse');assert.ok(!b.posts.some(x=>x.id===postId))})
  }else if(!discoveryOnly){await login(m,reviewerEmail,'/v2/review')}
  if(!discoveryOnly&&!safetyOnly){

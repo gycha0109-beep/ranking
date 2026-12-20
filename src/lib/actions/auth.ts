@@ -103,11 +103,14 @@ export async function signIn(formData: FormData) {
 export async function signUp(formData: FormData) {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
-  const displayName = formData.get('displayName') as string
+  const rawName = formData.get('displayName')
+  const displayName = typeof rawName === 'string' ? rawName.trim() : ''
 
   if (!email || !password || !displayName) {
     return { ok: false, error: '모든 필수 항목을 기입해 주세요.' }
   }
+
+  if(Array.from(displayName).length>40||/[<>@\p{Cc}]/u.test(displayName))return {ok:false,error:'공개 이름은 이메일 주소나 제어 문자를 제외한 40자 이내로 입력해 주세요.'}
 
   const supabase = await createClient()
   const { data, error } = await supabase.auth.signUp({

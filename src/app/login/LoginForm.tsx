@@ -110,7 +110,7 @@ export default function LoginForm() {
             {!isLogin && (
               <div>
                 <label htmlFor="display-name" className="mb-2 block text-sm font-bold text-slate-800">
-                  이름 또는 닉네임
+                  공개 이름 또는 닉네임
                 </label>
                 <div className="relative">
                   <User className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
@@ -119,7 +119,8 @@ export default function LoginForm() {
                     type="text"
                     required
                     autoComplete="nickname"
-                    placeholder="표시할 이름"
+                    maxLength={40}
+                    placeholder="랭킹과 댓글에 표시할 이름"
                     value={displayName}
                     onChange={(event) => setDisplayName(event.target.value)}
                     className="w-full rounded-xl border border-slate-300 bg-white py-3.5 pl-12 pr-4 text-sm text-slate-950 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"

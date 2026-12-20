@@ -4,6 +4,11 @@ import { semanticSupplement } from '@/lib/v2/semantic-search'
 import { createClient } from '@/lib/supabase/server'
 import { createPublicClient } from '@/lib/supabase/public'
 
+import { decorateAuthorLabels } from '@/lib/v2/author-labels'
+
+const autoAuthor = new Set(['v2_create_post','v2_starter_create_post','v2_fork_post','v2_propose_item','v2_create_comment','v2_starter_actor_comments'])
+const authorReads = new Set(['v2_browse','v2_get_topic','v2_get_item','v2_get_public_post','v2_list_author_posts','v2_list_comments','v2_starter_list_comments','v2_starter_reader_posts','v2_related_posts','v2_community_feed','v2_notifications','v2_comment_review_queue','v2_publication_queue'])
+
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
@@ -198,6 +203,7 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     if (path.length === 1 && path[0] === 'browse') return { name: 'v2_browse', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 24 }, publicRead: true }
     if (path.length === 2 && path[0] === 'items' && path[1] === 'suggest') return { name: 'v2_suggest_items', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 10 }, publicRead: true }
     if (path.length === 2 && path[0] === 'me' && path[1] === 'handle') return { name: 'v2_my_handle', args: {} }
+    if (path.length === 2 && path[0] === 'me' && path[1] === 'identity') return { name: 'v2_my_author_identity', args: {} }
     if (path.length===3 && path[0]==='topics' && path[2]==='starter-sources') {
       requireStarterCatalog()
       return {name:'v2_starter_topic_sources',args:{p_topic:uuid(path[1])},publicRead:true}
@@ -273,10 +279,6 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     const b = await jsonBody(request)
     return { name: 'v2_confirm_question', args: { p_version: uuid(path[2]), p_question: record(b.question) } }
   }
-  if (method === 'PUT' && path.length === 2 && path[0] === 'me' && path[1] === 'handle') {
-    const b = await jsonBody(request)
-    return { name: 'v2_set_author_handle', args: { p_handle: text(b.handle, 30, HANDLE) } }
-  }
   if (method === 'POST' && path.length === 2 && path[0] === 'items' && path[1] === 'proposals') {
     const b = await jsonBody(request)
     return { name: 'v2_propose_item', args: { p_label: text(b.label, 200), p_type: text(b.type, 80), p_discriminator: text(b.discriminator ?? '', 200) }, created: true }
@@ -330,16 +332,20 @@ async function handle(request: Request, context: Context) {
       const { data, error } = await db.auth.getUser()
       if (error || !data.user || data.user.is_anonymous) throw new HttpError(401, 'AUTH_REQUIRED')
     }
+    if(!op.publicRead && request.method==='POST' && autoAuthor.has(op.name)){
+      const ensured=await db.rpc('v2_ensure_author_identity')
+      if(ensured.error)throw mapDatabaseError(ensured.error.code)
+    }
     if(op.name==='v2_community_feed' && op.args.p_mode==='recommended' && process.env.RANKINGWIKI_V2_RF1_ENABLED==='1'){
       const inputs=await db.rpc('v2_rf1_inputs')
       if(inputs.error)throw mapDatabaseError(inputs.error.code)
-      return reply({data:rankV2Feed(inputs.data).posts})
+      return reply({data:await decorateAuthorLabels(rankV2Feed(inputs.data).posts)})
     }
     const { data, error } = await db.rpc(op.name, op.args)
     if (error) throw mapDatabaseError(error.code)
     if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get','v2_starter_reference_related','v2_starter_recommendation_count','v2_starter_list_comments','v2_starter_citizen_topic'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
-    if(op.name==='v2_browse' && data && typeof op.args.p_query==='string')return reply({data:await semanticSupplement(op.args.p_query,data)})
-    return reply({ data }, op.created ? 201 : 200)
+    if(op.name==='v2_browse' && data && typeof op.args.p_query==='string')return reply({data:await decorateAuthorLabels(await semanticSupplement(op.args.p_query,data))})
+    return reply({ data:request.method==='GET'&&authorReads.has(op.name)?await decorateAuthorLabels(data):data }, op.created ? 201 : 200)
   } catch (error) {
     return error instanceof HttpError ? reply({ error: error.code }, error.status) : reply({ error: 'INTERNAL_ERROR' }, 500)
   }

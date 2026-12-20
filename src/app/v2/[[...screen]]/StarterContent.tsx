@@ -2,6 +2,7 @@
 import { recordV2Analytics, useV2EditorialView } from '@/components/telemetry/V2LaunchAnalytics'
 import { publicArticleId } from '@/lib/v2/launch-analytics-contract'
 import Link from 'next/link'
+import { displayAuthorName } from '@/lib/v2/author-display'
 import {useEffect,useMemo,useState} from 'react'
 import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users,Bookmark,Heart} from 'lucide-react'
 import catalog from './starter-content.json'
@@ -230,13 +231,13 @@ function StarterCitizenTopic({id}:{id:string}){
     <Link className="textlink" href={'/v2/topic/'+encodeURIComponent(topic.id)}>시민 통합 주제 보기 <ChevronRight size={15}/></Link></>:<p className="muted">아직 연결된 시민 통합 순위가 없습니다.</p>}
  </section>
 }
-type ReaderPost={id:string;title:string;handle:string;slug:string}
+type ReaderPost={id:string;title:string;handle:string;display_name?:string;slug:string}
 function StarterReaderPosts({id}:{id:string}){
  const rs=useStarterRead<ReaderPost[]>('/api/v2/starter/'+encodeURIComponent(id)+'/posts')
  return <section className="panel" aria-label="이 글에서 출발한 개인 랭킹"><h2>이 글에서 출발한 개인 랭킹</h2>
   <p className="muted">공개 승인된 글만 표시하며, 통합 순위 집계와는 별개입니다.</p>
   {!rs?<p role="status">공개 글을 불러오는 중입니다.</p>:rs.failed?<p role="status">공개 글을 불러오지 못했습니다.</p>
-   :rs.value?.length?<ul>{rs.value.map(post=><li key={post.id}><Link className="textlink" href={'/v2/post/'+encodeURIComponent(post.handle)+'/'+encodeURIComponent(post.slug)}>{post.title}</Link> <small>@{post.handle}</small></li>)}</ul>
+   :rs.value?.length?<ul>{rs.value.map(post=><li key={post.id}><Link className="textlink" href={'/v2/post/'+encodeURIComponent(post.handle)+'/'+encodeURIComponent(post.slug)}>{post.title}</Link> <small>{displayAuthorName(post.handle,post.display_name)}</small></li>)}</ul>
    :<p>아직 공개된 개인 랭킹이 없습니다.</p>}
  </section>
 }
