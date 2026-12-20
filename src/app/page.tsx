@@ -3,6 +3,9 @@ import { ArrowRight, CalendarDays, Clock3, Flame, Grid3X3, Sparkles } from 'luci
 import SafeImage from '@/components/SafeImage'
 import { getHomePresentationData, type HomeFeaturedSlide, type HomeRankingSummary } from '@/lib/queries/home'
 
+import V2Page from './v2/[[...screen]]/page'
+import { v2Only } from '@/lib/v2/single-site'
+
 export const revalidate = 0
 
 const HOME_CARD_IMAGES = {
@@ -130,7 +133,10 @@ function AnotherNumberOne({ ranking }: { ranking: HomeFeaturedSlide }) {
   )
 }
 
-export default async function HomePage() {
+export default async function HomePage({searchParams}: {
+  searchParams: Promise<{q?: string | string[]}>
+}) {
+  if (v2Only()) return V2Page({params: Promise.resolve({}), searchParams})
   const { featuredSlides, recentRankings, categories } = await getHomePresentationData()
   const populated = categories.filter((category) => category.ranking_count > 0)
   const visibleCategories = (populated.length ? populated : categories).slice(0, 9)

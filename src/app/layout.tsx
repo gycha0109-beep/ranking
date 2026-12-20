@@ -7,6 +7,8 @@ import LikeDock from '@/components/engagement/LikeDock'
 import ProductTelemetry from '@/components/telemetry/ProductTelemetry'
 import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo'
 
+import { v2Only } from '@/lib/v2/single-site'
+
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
 const bingSiteVerification = process.env.BING_SITE_VERIFICATION?.trim()
 const naverSiteVerification = process.env.NAVER_SITE_VERIFICATION?.trim()
@@ -48,6 +50,11 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  if (v2Only()) return (
+    <html lang="ko" className="h-full antialiased">
+      <body className="min-h-full">{children}</body>
+    </html>
+  )
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
