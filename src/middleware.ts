@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isCanonicalSearchHost, isV2StarterIndexingEnabled } from '@/lib/search-index-policy'
 
 const PRODUCTION_E2E_HEADER = 'x-rankingwiki-production-e2e'
 const PRODUCTION_E2E_MARKER = 'readonly-v1'
@@ -21,7 +22,11 @@ function applyRobotsHeader(response: NextResponse, request: NextRequest) {
   const searchSurface = pathname === '/search'
   const categoryVariant = pathname.startsWith('/categories/') && ['sort', 'cursor', 'facet'].some((key) => request.nextUrl.searchParams.has(key))
 
-  if (privateSurface) response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  const host = request.headers.get('host')
+  const v2 = pathname === '/v2' || pathname.startsWith('/v2/')
+  const v2Article = /^\/v2\/starter\/rw[0-9]{3}$/i.test(pathname)
+  if (!isCanonicalSearchHost(host) || privateSurface || (v2 && (!v2Article || !isV2StarterIndexingEnabled(host))))
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
   else if (searchSurface || categoryVariant) response.headers.set('X-Robots-Tag', 'noindex, follow')
   return response
 }
@@ -42,7 +47,9 @@ export async function middleware(request: NextRequest) {
   // V2 route handlers own authentication, cookie refresh, origin checks and
   // RPC authorization. Do not call Auth twice for the same API request.
   if (request.nextUrl.pathname.startsWith('/api/v2/')) {
-    return NextResponse.next({ request })
+    const response = NextResponse.next({ request })
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+    return response
   }
 
   let supabaseResponse = NextResponse.next({ request })

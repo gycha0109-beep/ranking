@@ -3,7 +3,7 @@ FROM node:24-bookworm@sha256:9d266751ca3d7fdbe651c878ffd5ad0a42fed49a18c28350926
 WORKDIR /app
 RUN npm install --no-save --no-audit --no-fund --ignore-scripts typescript@5.9.3
 COPY scripts/v2-runtime.py scripts/v2-worker-cycle.py scripts/v2-topic-worker.mjs scripts/v2-embedding-worker.py scripts/benchmark_v2_models.py /app/scripts/
-COPY src/lib/v2/aggregate-core.ts /app/src/lib/v2/aggregate-core.ts
+COPY src/lib/v2/aggregate-core.ts src/lib/v2/topic-worker-core.ts /app/src/lib/v2/
 ENV PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 HF_HUB_DISABLE_TELEMETRY=1
 USER node
 ENTRYPOINT ["python3","/app/scripts/v2-runtime.py"]

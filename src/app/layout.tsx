@@ -9,14 +9,16 @@ import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo'
 
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
 const bingSiteVerification = process.env.BING_SITE_VERIFICATION?.trim()
+const naverSiteVerification = process.env.NAVER_SITE_VERIFICATION?.trim()
 
 const searchEngineVerification: Metadata['verification'] =
-  googleSiteVerification || bingSiteVerification
+  googleSiteVerification || bingSiteVerification || naverSiteVerification
     ? {
         ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
-        ...(bingSiteVerification
-          ? { other: { 'msvalidate.01': bingSiteVerification } }
-          : {}),
+        other: {
+          ...(bingSiteVerification ? { 'msvalidate.01': bingSiteVerification } : {}),
+          ...(naverSiteVerification ? { 'naver-site-verification': naverSiteVerification } : {}),
+        },
       }
     : undefined
 

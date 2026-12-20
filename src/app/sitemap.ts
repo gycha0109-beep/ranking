@@ -1,4 +1,7 @@
 import type { MetadataRoute } from 'next'
+import { headers } from 'next/headers'
+import { isCanonicalSearchHost, isV2StarterIndexingEnabled } from '@/lib/search-index-policy'
+import { hasCompletePublishedStarterCatalog, starterArticlePaths } from '@/lib/v2/starter-article-seo'
 import { absoluteUrl, getPublicSitemapRows } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -9,7 +12,12 @@ function lastModified(row: any) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const rows = await getPublicSitemapRows()
+  const requestHost = (await headers()).get('host')
+  if (!isCanonicalSearchHost(requestHost)) return []
+  const [rows, includeStarter] = await Promise.all([
+    getPublicSitemapRows(),
+    isV2StarterIndexingEnabled(requestHost) ? hasCompletePublishedStarterCatalog() : false,
+  ])
   const entries: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/'), changeFrequency: 'daily', priority: 1 },
     { url: absoluteUrl('/categories'), changeFrequency: 'weekly', priority: 0.8 },
@@ -51,5 +59,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
+  if (includeStarter) for (const path of starterArticlePaths) entries.push({url:absoluteUrl(path)})
   return entries
 }

@@ -1,5 +1,8 @@
 'use client'
+import { recordV2Analytics, useV2EditorialView } from '@/components/telemetry/V2LaunchAnalytics'
+import { publicArticleId } from '@/lib/v2/launch-analytics-contract'
 import Link from 'next/link'
+import { displayAuthorName } from '@/lib/v2/author-display'
 import {useEffect,useMemo,useState} from 'react'
 import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users,Bookmark,Heart} from 'lucide-react'
 import catalog from './starter-content.json'
@@ -18,7 +21,7 @@ const label=(t:string)=>t==='참여'?'시민 참여 주제':t==='객관'?'객관
 const href=(x:Pick<StarterEntry,'id'>)=>'/v2/starter/'+x.id.toLowerCase()
 const createHref=(x:Pick<StarterEntry,'id'>)=>'/v2/create-starter/'+x.id.toLowerCase()
 const related=(x:StarterEntry)=>{const labels=new Set(x.items.map(i=>i.label));return starterEntries.filter(r=>r.id!==x.id&&r.category===x.category).map(r=>({r,n:r.items.filter(i=>labels.has(i.label)).length})).sort((a,b)=>b.n-a.n).slice(0,5).map(v=>v.r)}
-function Share(){const [copied,setCopied]=useState(false);return <button className="btn secondary" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true)}catch{setCopied(false)}}}><Share2 size={16}/>{copied?'링크 복사됨':'공유'}</button>}
+function Share({id}:{id:string}){const [copied,setCopied]=useState(false);return <button className="btn secondary" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true);const articleId=publicArticleId(id);if(articleId)recordV2Analytics({event:'link_copied',articleId})}catch{setCopied(false)}}}><Share2 size={16}/>{copied?'링크 복사됨':'공유'}</button>}
 function Badge({entry:x}:{entry:Pick<StarterEntry,'type'>}){return <span className={'rw-kind '+(x.type==='참여'?'community':x.type==='객관'?'data':'editorial')}>{label(x.type)}</span>}
 type CardEntry=Pick<StarterEntry,'id'|'type'|'category'|'title'|'body'|'items'> & {
  option_count?:number
@@ -30,7 +33,7 @@ type ApiDetailItem=StarterEntry['items'][number]&{
  reference:{publisher:string;url:string}|null
  media:StarterAsset|null
 }
-type ApiDetail=Omit<StarterEntry,'items'>&{items:ApiDetailItem[]}
+export type StarterArticle=Omit<StarterEntry,'items'>&{items:ApiDetailItem[]}
 type CatalogPage={items:CardEntry[];total:number}
 
 function Card({entry:x}:{entry:CardEntry}){
@@ -41,9 +44,18 @@ export function StarterRelated({id,verifiedIds}:{id?:string;verifiedIds?:string[
  const x=starterById(id);if(!x)return null
  return <><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{contextualRelated(x,verifiedIds).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} topicId={r.id} label={r.items.find(i=>visualFor(r.category,i.label,r.id))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
 }
-function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|ApiDetail;fromDb?:boolean;verifiedIds?:string[]}){
+function editorialPositions(items:ReadonlyArray<{note:string}>,tieByNote:boolean){
+ const values:number[]=[]
+ for(let i=0;i<items.length;i++){
+  values.push(tieByNote&&i>0&&items[i].note===items[i-1].note?values[i-1]:i+1)
+ }
+ return values
+}
+function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|StarterArticle;fromDb?:boolean;verifiedIds?:string[]}){
+ useV2EditorialView(fromDb?x.id:undefined)
  const dbItem=(i:StarterEntry['items'][number])=>fromDb?(i as ApiDetailItem):null
- const ordered=x.type!=='참여';let previousValue='',previousRank=0
+ const ordered=x.type!=='참여'
+ const ranks=editorialPositions(x.items,x.type==='객관')
  const references=x.items.flatMap(i=>{const ref=fromDb?dbItem(i)?.reference:officialReferences[x.category+':'+i.label];return ref?[{...ref,name:i.label}]:[]})
  const sources=x.sources.filter(url=>!references.some(ref=>ref.url===url))
  const coverLabel=(x.items.find(i=>starterPhotoFor(x.category,i.label,x.id))??x.items.find(i=>starterIllustrationFor(x.category,i.label,x.id)))?.label
@@ -56,10 +68,10 @@ function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|ApiDetail
  <div className="rw-cover-hero"><StarterVisual category={x.category} topicId={x.id} label={fromDb?dbCover?.label:coverLabel} cover assetOverride={fromDb?dbCover?.media??null:undefined}/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} topicId={x.id} label={i.label} assetOverride={fromDb?dbItem(i)?.media??null:undefined}/>)}</div>}</div>
  {coverAsset&&<MediaCredit asset={coverAsset}/>}
  <div className="rw-detail-intro"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
- <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<><StarterRecommend key={x.id+'-recommend'} id={x.id}/><StarterBookmark key={x.id} id={x.id}/></>}<Share/></div>
+ <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<><StarterRecommend key={x.id+'-recommend'} id={x.id}/><StarterBookmark key={x.id} id={x.id}/></>}<Share id={x.id}/></div>
  <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
  <div className="rw-editorial-list">{x.items.map((item,i)=>{
- const rank=x.type==='객관'&&i>0&&item.note===previousValue?previousRank:i+1;previousValue=item.note;previousRank=rank
+ const rank=ranks[i]
  const info=fromDb?dbItem(item):topicDetails[x.id]?.[item.label]??enriched[x.category]?.[item.label];const asset=fromDb?dbItem(item)?.media:visualFor(x.category,item.label,x.id)
  return <section className={'rw-rank-card '+(!ordered?'unranked':'')+(x.type==='객관'?' fact':'')} key={item.label}>
  {ordered?<div className={'rw-rank-number '+(rank<=3?'top-rank':'')}>{rank===1&&<Crown size={18}/>}<b>{rank}</b></div>:<div className="rw-rank-number unranked"><span>·</span></div>}
@@ -203,7 +215,7 @@ export function useStarterReferenceRelated(id?:string):string[]{
  return Array.isArray(result?.value?.items)?result.value.items.flatMap(item=>
   typeof item?.id==='string'&&Number.isSafeInteger(item.matching_references)&&item.matching_references>0?[item.id]:[]):[]
 }
-function contextualRelated(entry:StarterEntry|ApiDetail,verifiedIds:string[]=[]){
+function contextualRelated(entry:StarterEntry|StarterArticle,verifiedIds:string[]=[]){
  const verified=verifiedIds.map(starterById).filter((candidate):candidate is StarterEntry=>!!candidate&&candidate.id!==entry.id)
  return [...new Map([...verified,...related(entry)].map(card=>[card.id,card])).values()]
 }
@@ -219,25 +231,26 @@ function StarterCitizenTopic({id}:{id:string}){
     <Link className="textlink" href={'/v2/topic/'+encodeURIComponent(topic.id)}>시민 통합 주제 보기 <ChevronRight size={15}/></Link></>:<p className="muted">아직 연결된 시민 통합 순위가 없습니다.</p>}
  </section>
 }
-type ReaderPost={id:string;title:string;handle:string;slug:string}
+type ReaderPost={id:string;title:string;handle:string;display_name?:string;slug:string}
 function StarterReaderPosts({id}:{id:string}){
  const rs=useStarterRead<ReaderPost[]>('/api/v2/starter/'+encodeURIComponent(id)+'/posts')
  return <section className="panel" aria-label="이 글에서 출발한 개인 랭킹"><h2>이 글에서 출발한 개인 랭킹</h2>
   <p className="muted">공개 승인된 글만 표시하며, 통합 순위 집계와는 별개입니다.</p>
   {!rs?<p role="status">공개 글을 불러오는 중입니다.</p>:rs.failed?<p role="status">공개 글을 불러오지 못했습니다.</p>
-   :rs.value?.length?<ul>{rs.value.map(post=><li key={post.id}><Link className="textlink" href={'/v2/post/'+encodeURIComponent(post.handle)+'/'+encodeURIComponent(post.slug)}>{post.title}</Link> <small>@{post.handle}</small></li>)}</ul>
+   :rs.value?.length?<ul>{rs.value.map(post=><li key={post.id}><Link className="textlink" href={'/v2/post/'+encodeURIComponent(post.handle)+'/'+encodeURIComponent(post.slug)}>{post.title}</Link> <small>{displayAuthorName(post.handle,post.display_name)}</small></li>)}</ul>
    :<p>아직 공개된 개인 랭킹이 없습니다.</p>}
  </section>
 }
 
-export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds}:{id?:string;initialQuery?:string;fromDb?:boolean;verifiedIds?:string[]}){
+export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds,initialArticle}:{id?:string;initialQuery?:string;fromDb?:boolean;verifiedIds?:string[];initialArticle?:StarterArticle}){
  const [category,setCategory]=useState(''),[query,setQuery]=useState(initialQuery),[kind,setKind]=useState(''),[page,setPage]=useState(1)
  const entry=starterById(id);const categories=[...new Set(starterEntries.map(x=>x.category))]
  const filtered=useMemo(()=>starterEntries.filter(x=>(!category||x.category===category)&&(!kind||x.type===kind)&&(!query||[x.title,x.category,x.criteria,...x.items.map(i=>i.label)].join(' ').toLowerCase().includes(query.toLowerCase()))),[category,kind,query])
  const params=new URLSearchParams({q:query,category,kind,offset:String((page-1)*PAGE),limit:String(PAGE)})
  const dbPage=useStarterRead<CatalogPage>(fromDb&&!id?'/api/v2/starter?'+params:'',160)
- const dbDetail=useStarterRead<ApiDetail>(fromDb&&id?'/api/v2/starter/'+encodeURIComponent(id):'')
+ const dbDetail=useStarterRead<StarterArticle>(fromDb&&id&&!initialArticle?'/api/v2/starter/'+encodeURIComponent(id):'')
  if(fromDb&&id){
+  if(initialArticle)return <Detail entry={initialArticle} fromDb verifiedIds={verifiedIds}/>
   if(!dbDetail)return <div className="panel" role="status">콘텐츠를 불러오는 중입니다.</div>
   if(dbDetail.failed||!dbDetail.value)return <div className="panel">콘텐츠를 불러올 수 없습니다. <Link href="/v2/starter">목록으로</Link></div>
   return <Detail entry={dbDetail.value} fromDb verifiedIds={verifiedIds}/>

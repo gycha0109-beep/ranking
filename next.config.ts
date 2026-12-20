@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { isProductionSearchDeployment } from "./src/lib/search-index-policy";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -9,11 +10,16 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    "/v2/starter-share/[id]": ["./public/v2-search/RankingWikiHangul-Bold.ttf"],
+  },
   async headers() {
     return [
       {
         source: "/:path*",
-        headers: securityHeaders,
+        headers: isProductionSearchDeployment() ? securityHeaders : [
+          ...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
       },
     ];
   },
