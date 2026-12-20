@@ -4,6 +4,8 @@ import { isCanonicalSearchHost, isV2StarterIndexingEnabled } from '@/lib/search-
 import { hasCompletePublishedStarterCatalog, starterArticlePaths } from '@/lib/v2/starter-article-seo'
 import { absoluteUrl, getPublicSitemapRows } from '@/lib/seo'
 
+import { v2Only } from '@/lib/v2/single-site'
+
 export const dynamic = 'force-dynamic'
 
 function lastModified(row: any) {
@@ -14,6 +16,13 @@ function lastModified(row: any) {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const requestHost = (await headers()).get('host')
   if (!isCanonicalSearchHost(requestHost)) return []
+  if (v2Only()) {
+    const entries: MetadataRoute.Sitemap = [{url: absoluteUrl('/'), changeFrequency: 'daily', priority: 1}]
+    if (isV2StarterIndexingEnabled(requestHost) && await hasCompletePublishedStarterCatalog()) {
+      for (const path of starterArticlePaths) entries.push({url:absoluteUrl(path)})
+    }
+    return entries
+  }
   const [rows, includeStarter] = await Promise.all([
     getPublicSitemapRows(),
     isV2StarterIndexingEnabled(requestHost) ? hasCompletePublishedStarterCatalog() : false,

@@ -2,6 +2,8 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isCanonicalSearchHost, isV2StarterIndexingEnabled } from '@/lib/search-index-policy'
 
+import { isCurrentAsset, isCurrentSitePath, v2Only } from '@/lib/v2/single-site'
+
 const PRODUCTION_E2E_HEADER = 'x-rankingwiki-production-e2e'
 const PRODUCTION_E2E_MARKER = 'readonly-v1'
 
@@ -41,6 +43,17 @@ function suppressReadOnlyProductionE2ETelemetry(request: NextRequest) {
 }
 
 export async function middleware(request: NextRequest) {
+  if (v2Only()) {
+    const path = request.nextUrl.pathname
+    if (!isCurrentSitePath(path) ||
+        (path === '/_next/image' && !isCurrentAsset(request.nextUrl.searchParams.get('url') ?? ''))) {
+      return new NextResponse(null, {
+        status: 404,
+        headers: {'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store'},
+      })
+    }
+    if (isCurrentAsset(path) || path === '/_next/image' || path === '/api/private/v2-topic-tick') return NextResponse.next()
+  }
   const suppressedTelemetry = suppressReadOnlyProductionE2ETelemetry(request)
   if (suppressedTelemetry) return suppressedTelemetry
 
@@ -102,5 +115,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  matcher: ['/((?!_next/static|favicon.ico|robots.txt|sitemap.xml).*)'],
 }
