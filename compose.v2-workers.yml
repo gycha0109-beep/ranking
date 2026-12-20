@@ -1,0 +1,56 @@
+name: rankingwiki-v2-workers
+x-worker: &worker
+  profiles: ["approved-runtime"]
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=128m,mode=1777
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: "on-failure:5"
+  stop_grace_period: 200s
+  environment:
+    RW_V2_RUNTIME_ENABLED: "${RW_V2_RUNTIME_ENABLED:-0}"
+    RW_V2_HOSTED_WORKER_APPROVED: "${RW_V2_HOSTED_WORKER_APPROVED:-0}"
+    RW_V2_SUPABASE_URL: "https://yjdubukqkcvkymabskzd.supabase.co"
+    RW_V2_SERVICE_ROLE_KEY_FILE: /run/secrets/rw_service_key
+  secrets: [rw_service_key]
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+services:
+  ranking:
+    <<: *worker
+    build:
+      context: .
+      dockerfile: Dockerfile.v2-worker
+      target: topic
+    command: ["--role","topic"]
+    cpus: 1.0
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD","python3","/app/scripts/v2-runtime.py","--role","topic","--health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 150s
+  embedding:
+    <<: *worker
+    build:
+      context: .
+      dockerfile: Dockerfile.v2-worker
+      target: embedding
+    command: ["--role","embedding"]
+    cpus: 2.0
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD","python3","/app/scripts/v2-runtime.py","--role","embedding","--health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 210s
+secrets:
+  rw_service_key:
+    file: "${RW_V2_WORKER_SECRET_FILE:-./.local-only-worker-key-required}"

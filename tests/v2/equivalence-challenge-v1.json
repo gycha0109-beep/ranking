@@ -1,0 +1,1246 @@
+{
+  "version": "v2-equivalence-challenge-v1",
+  "provenance": "Assistant-authored synthetic challenge, frozen before inference; not independently human-labeled. Group split fixed by index before scoring. Item pools are illustrative identifiers, not verified eligibility or actual rankings.",
+  "groups": [
+    {
+      "id": "rpg",
+      "split": "development",
+      "query": "역대 싱글플레이 RPG 게임 중 개인적으로 가장 재미있었던 작품",
+      "positive": [
+        "지금까지 해 본 싱글 RPG 가운데 재미를 가장 높게 평가한 게임",
+        "싱글플레이 롤플레잉 게임의 역대 개인 재미 순위"
+      ],
+      "negative": [
+        {
+          "text": "싱글 RPG의 전투 난이도 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "싱글 RPG 중 스토리가 가장 뛰어난 게임",
+          "reason": "criterion"
+        },
+        {
+          "text": "2025년 출시 싱글 RPG 재미 순위",
+          "reason": "period"
+        }
+      ],
+      "items": [
+        "엘든 링",
+        "위쳐 3",
+        "발더스 게이트 3",
+        "스카이림",
+        "드래곤 퀘스트 XI",
+        "페르소나 5"
+      ]
+    },
+    {
+      "id": "phone",
+      "split": "challenge",
+      "query": "2025년 국내 판매 100만원 이하 스마트폰의 체감 카메라 만족도",
+      "positive": [
+        "한국에서 2025년에 100만원까지 구매 가능한 휴대폰 중 카메라 체감 만족도",
+        "2025 국내 100만 원 이하 스마트폰 촬영 만족도 개인 순위"
+      ],
+      "negative": [
+        {
+          "text": "2025 국내 100만원 이하 스마트폰 배터리 만족도",
+          "reason": "criterion"
+        },
+        {
+          "text": "2025 국내 150만원 이하 스마트폰 카메라 만족도",
+          "reason": "budget"
+        },
+        {
+          "text": "2025 미국 판매 스마트폰 카메라 만족도",
+          "reason": "market"
+        }
+      ],
+      "items": [
+        "갤럭시 S24",
+        "아이폰 16",
+        "픽셀 9",
+        "갤럭시 A55",
+        "샤오미 14",
+        "아이폰 SE"
+      ]
+    },
+    {
+      "id": "ramen",
+      "split": "development",
+      "query": "서울에서 먹어 본 일본식 돈코츠 라멘의 국물 맛 순위",
+      "positive": [
+        "서울 돈코츠 라멘 중 개인적으로 국물이 가장 맛있는 곳",
+        "서울 소재 돈코츠 라멘집 육수 풍미 개인 평가"
+      ],
+      "negative": [
+        {
+          "text": "서울 돈코츠 라멘집 가성비 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "부산 돈코츠 라멘 국물 맛 순위",
+          "reason": "market"
+        },
+        {
+          "text": "서울 일본식 쇼유 라멘 국물 맛 순위",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "하카타분코",
+        "멘야하나비",
+        "라멘무라",
+        "오레노라멘",
+        "라멘트럭",
+        "니코니코라멘"
+      ]
+    },
+    {
+      "id": "film",
+      "split": "challenge",
+      "query": "1990년대 한국 개봉 공포영화 중 체감 공포 순위",
+      "positive": [
+        "한국에서 1990~1999년에 개봉한 공포 영화의 개인적인 무서움 순위",
+        "90년대 국내 개봉 호러물 가운데 가장 무섭게 느낀 영화"
+      ],
+      "negative": [
+        {
+          "text": "1990년대 국내 개봉 공포 영화 완성도 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "2000년대 한국 개봉 공포 영화 체감 공포 순위",
+          "reason": "period"
+        },
+        {
+          "text": "1990년대 한국 제작 공포영화 체감 공포 순위",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "링",
+        "여고괴담",
+        "스크림",
+        "식스 센스",
+        "세븐",
+        "블레어 위치"
+      ]
+    },
+    {
+      "id": "keyboard",
+      "split": "development",
+      "query": "10만원 이하 기계식 키보드의 타건감 개인 선호",
+      "positive": [
+        "기계식 키보드 중 가격 10만 원까지의 타건감 만족도",
+        "10만원을 넘지 않는 기계식 키보드 타이핑 느낌 순위"
+      ],
+      "negative": [
+        {
+          "text": "10만원 이하 기계식 키보드 소음 적은 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "20만원 이하 기계식 키보드 타건감 선호",
+          "reason": "budget"
+        },
+        {
+          "text": "10만원 이하 무접점 키보드 타건감 선호",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "레오폴드 FC750R",
+        "앱코 K660",
+        "COX CK87",
+        "Keychron C1",
+        "체리 MX Board 3.0S",
+        "몬스타기어 닌자"
+      ]
+    },
+    {
+      "id": "coffee",
+      "split": "challenge",
+      "query": "집에서 핸드드립하기 좋은 원두의 산미 맛 선호",
+      "positive": [
+        "홈 핸드드립용 커피 원두 중 산미가 맛있다고 느낀 순위",
+        "가정용 드립커피 원두 산미 풍미 개인 취향"
+      ],
+      "negative": [
+        {
+          "text": "핸드드립 원두의 가격 대비 만족도",
+          "reason": "criterion"
+        },
+        {
+          "text": "에스프레소 원두의 산미 맛 선호",
+          "reason": "scope"
+        },
+        {
+          "text": "핸드드립 원두의 산미 강도가 높은 순서",
+          "reason": "criterion"
+        }
+      ],
+      "items": [
+        "예가체프",
+        "케냐 AA",
+        "과테말라 안티구아",
+        "콜롬비아 수프리모",
+        "코스타리카 타라주",
+        "브라질 산토스"
+      ]
+    },
+    {
+      "id": "seoul",
+      "split": "development",
+      "query": "서울 지하철역 주변 혼자 살기 좋은 동네 개인 평가",
+      "positive": [
+        "서울 역세권 1인 거주 생활 만족도 순위",
+        "혼자 사는 사람 관점에서 살기 좋은 서울 지하철 역세권"
+      ],
+      "negative": [
+        {
+          "text": "서울 역세권 가족 거주 만족도",
+          "reason": "scope"
+        },
+        {
+          "text": "수도권 전체 역세권 1인 거주 만족도",
+          "reason": "market"
+        },
+        {
+          "text": "서울 역세권 중 월세가 가장 싼 곳",
+          "reason": "criterion"
+        }
+      ],
+      "items": [
+        "신림",
+        "합정",
+        "왕십리",
+        "성수",
+        "망원",
+        "공덕"
+      ]
+    },
+    {
+      "id": "anime",
+      "split": "challenge",
+      "query": "TV 애니메이션 오프닝 곡 중 음악 자체의 개인 선호",
+      "positive": [
+        "텔레비전 애니 주제가 오프닝 음악 취향 순위",
+        "애니메이션 TV판 오프닝 노래만 듣고 가장 좋았던 곡"
+      ],
+      "negative": [
+        {
+          "text": "TV 애니 오프닝 영상 연출 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "극장판 애니 주제가 음악 선호",
+          "reason": "scope"
+        },
+        {
+          "text": "TV 애니 엔딩 곡 음악 선호",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "잔혹한 천사의 테제",
+        "홍련화",
+        "아이돌",
+        "실루엣",
+        "Butter-Fly",
+        "Again"
+      ]
+    },
+    {
+      "id": "book",
+      "split": "development",
+      "query": "번역본으로 읽은 추리소설의 반전 만족도",
+      "positive": [
+        "한국어 번역 추리 소설 중 결말 반전이 만족스러웠던 작품",
+        "번역된 미스터리 소설의 트릭 공개와 반전 개인 만족도"
+      ],
+      "negative": [
+        {
+          "text": "번역 추리소설 문장력 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "원서로 읽은 추리소설의 반전 만족도",
+          "reason": "edition"
+        },
+        {
+          "text": "한국 창작 추리소설의 반전 만족도",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "그리고 아무도 없었다",
+        "용의자 X의 헌신",
+        "오리엔트 특급 살인",
+        "셜록 홈즈",
+        "악의",
+        "나미야 잡화점의 기적"
+      ]
+    },
+    {
+      "id": "music",
+      "split": "challenge",
+      "query": "2010년대 발매 국내 힙합 앨범 중 개인 음악 완성도 평가",
+      "positive": [
+        "2010~2019년 한국 힙합 음반 음악적 완성도 개인 순위",
+        "10년대 국내 힙합 앨범 음악 완성도 취향 평가"
+      ],
+      "negative": [
+        {
+          "text": "2010년대 국내 힙합 앨범 음원 판매량 순위",
+          "reason": "method"
+        },
+        {
+          "text": "2020년대 국내 힙합 앨범 음악 완성도",
+          "reason": "period"
+        },
+        {
+          "text": "2010년대 미국 힙합 앨범 음악 완성도",
+          "reason": "market"
+        }
+      ],
+      "items": [
+        "E SENS The Anecdote",
+        "빈지노 12",
+        "다이나믹 듀오",
+        "에픽하이",
+        "팔로알토",
+        "저스디스"
+      ]
+    },
+    {
+      "id": "train",
+      "split": "development",
+      "query": "일본 여행 중 장거리 철도 좌석 편안함 개인 평가",
+      "positive": [
+        "일본 장거리 열차에서 직접 느낀 좌석 안락함 순위",
+        "일본 장거리 기차의 앉는 편안함 개인 만족도"
+      ],
+      "negative": [
+        {
+          "text": "일본 장거리 철도 정시성 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "한국 장거리 철도 좌석 편안함",
+          "reason": "market"
+        },
+        {
+          "text": "일본 시내 통근 전철 좌석 편안함",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "노조미",
+        "히카리",
+        "고다마",
+        "하야부사",
+        "고마치",
+        "선라이즈 이즈모"
+      ]
+    },
+    {
+      "id": "shoes",
+      "split": "challenge",
+      "query": "남성 러닝화 중 10km 달릴 때 쿠션 만족도",
+      "positive": [
+        "남자용 러닝화의 10킬로미터 러닝 충격 흡수 개인 체감",
+        "10km 달리기용 남성 러닝화 쿠셔닝 취향 순위"
+      ],
+      "negative": [
+        {
+          "text": "남성 러닝화 10km 기록 단축 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "남성 러닝화 마라톤 풀코스 쿠션 만족도",
+          "reason": "scope"
+        },
+        {
+          "text": "여성 러닝화 10km 쿠션 만족도",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "페가수스",
+        "노바블라스트",
+        "젤 님버스",
+        "1080",
+        "클리프톤",
+        "고스트"
+      ]
+    },
+    {
+      "id": "board",
+      "split": "development",
+      "query": "4명이 즐기는 보드게임 중 웃음과 재미 개인 평가",
+      "positive": [
+        "네 명이 플레이할 때 가장 재미있게 웃었던 보드게임",
+        "4인 보드게임의 개인적 파티 재미 순위"
+      ],
+      "negative": [
+        {
+          "text": "4인 보드게임 전략적 깊이 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "2인 보드게임 웃음과 재미 평가",
+          "reason": "scope"
+        },
+        {
+          "text": "4인 카드게임 중 실력 비중 순위",
+          "reason": "criterion"
+        }
+      ],
+      "items": [
+        "딕싯",
+        "코드네임",
+        "텔레스트레이션",
+        "스플렌더",
+        "카탄",
+        "티켓 투 라이드"
+      ]
+    },
+    {
+      "id": "laptop",
+      "split": "challenge",
+      "query": "국내 150만원 이하 대학생 노트북 휴대성 개인 평가",
+      "positive": [
+        "한국 150만 원 이하 대학생용 랩톱 들고 다니기 편한 순위",
+        "국내 판매가 150만원까지 대학생 노트북의 이동 편의 만족도"
+      ],
+      "negative": [
+        {
+          "text": "국내 150만원 이하 대학생 노트북 게임 성능 평가",
+          "reason": "criterion"
+        },
+        {
+          "text": "국내 200만원 이하 대학생 노트북 휴대성 평가",
+          "reason": "budget"
+        },
+        {
+          "text": "미국 150만원 이하 대학생 노트북 휴대성 평가",
+          "reason": "market"
+        }
+      ],
+      "items": [
+        "그램",
+        "갤럭시 북",
+        "맥북 에어",
+        "아이디어패드",
+        "젠북",
+        "스위프트"
+      ]
+    },
+    {
+      "id": "soccer",
+      "split": "development",
+      "query": "프리미어리그 2023-24 시즌 실제 득점이 많은 선수",
+      "positive": [
+        "EPL 23/24 시즌 선수별 공식 골 수 내림차순",
+        "2023~2024 잉글랜드 프리미어리그 득점왕 순위 실제 득점"
+      ],
+      "negative": [
+        {
+          "text": "2023-24 EPL 선수 실제 도움 수 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "2024-25 EPL 실제 득점 순위",
+          "reason": "period"
+        },
+        {
+          "text": "2023-24 EPL 개인적으로 최고였던 공격수",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "홀란",
+        "파머",
+        "이삭",
+        "왓킨스",
+        "솔란케",
+        "살라"
+      ]
+    },
+    {
+      "id": "drama",
+      "split": "challenge",
+      "query": "완결된 한국 드라마 중 마지막 회의 개인 만족도",
+      "positive": [
+        "끝까지 방영된 한국 드라마 결말 만족 순위",
+        "완결 한국 드라마의 최종회가 가장 마음에 든 작품"
+      ],
+      "negative": [
+        {
+          "text": "완결 한국 드라마 첫 회 몰입도 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "방영 중 한국 드라마 마지막 회 만족도",
+          "reason": "scope"
+        },
+        {
+          "text": "완결 일본 드라마 마지막 회 만족도",
+          "reason": "market"
+        }
+      ],
+      "items": [
+        "미생",
+        "나의 아저씨",
+        "시그널",
+        "응답하라 1988",
+        "도깨비",
+        "슬기로운 의사생활"
+      ]
+    },
+    {
+      "id": "camera",
+      "split": "development",
+      "query": "풀프레임 미러리스 카메라의 야간 사진 체감 품질",
+      "positive": [
+        "풀프레임 미러리스 바디 야경 촬영 결과물 개인 만족도",
+        "풀프레임 미러리스의 밤 사진 품질 체감 평가"
+      ],
+      "negative": [
+        {
+          "text": "풀프레임 미러리스 동영상 품질 평가",
+          "reason": "criterion"
+        },
+        {
+          "text": "APS-C 미러리스 야간 사진 체감 품질",
+          "reason": "scope"
+        },
+        {
+          "text": "풀프레임 미러리스 야간 사진 객관적 SNR 측정값",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "Sony A7 IV",
+        "Canon R6 II",
+        "Nikon Z6 III",
+        "Panasonic S5 II",
+        "Sony A7C II",
+        "Nikon Zf"
+      ]
+    },
+    {
+      "id": "food",
+      "split": "challenge",
+      "query": "편의점 냉장 삼각김밥의 맛 개인 선호",
+      "positive": [
+        "편의점에서 파는 냉장 삼각 김밥 중 맛이 좋았던 것",
+        "냉장 편의점 삼각김밥 맛 취향 순위"
+      ],
+      "negative": [
+        {
+          "text": "편의점 냉장 삼각김밥 단백질 함량 순위",
+          "reason": "method"
+        },
+        {
+          "text": "편의점 냉동 볶음밥 맛 선호",
+          "reason": "scope"
+        },
+        {
+          "text": "편의점 냉장 삼각김밥 가격이 싼 순위",
+          "reason": "criterion"
+        }
+      ],
+      "items": [
+        "참치마요",
+        "전주비빔",
+        "불고기",
+        "김치볶음",
+        "치킨마요",
+        "스팸마요"
+      ]
+    },
+    {
+      "id": "travel",
+      "split": "development",
+      "query": "동남아 해변 도시 5일 혼자 여행의 휴양 만족도",
+      "positive": [
+        "동남아 바닷가 도시 4박5일 솔로 여행에서 쉬기 좋았던 순위",
+        "동남아 해안 도시 5일 1인 휴식 여행 개인 평가"
+      ],
+      "negative": [
+        {
+          "text": "동남아 해변 도시 5일 혼자 여행 파티 만족도",
+          "reason": "criterion"
+        },
+        {
+          "text": "동남아 해변 도시 한 달 살기 휴양 만족도",
+          "reason": "period"
+        },
+        {
+          "text": "일본 해변 도시 5일 혼자 여행 휴양 만족도",
+          "reason": "market"
+        }
+      ],
+      "items": [
+        "다낭",
+        "나트랑",
+        "파타야",
+        "푸켓",
+        "보라카이",
+        "코타키나발루"
+      ]
+    },
+    {
+      "id": "webtoon",
+      "split": "challenge",
+      "query": "완결 네이버 웹툰 중 작화 개인 선호",
+      "positive": [
+        "네이버에서 연재가 끝난 웹툰 그림체 취향 순위",
+        "네이버 완결 웹툰의 그림 표현에 대한 주관적 평가"
+      ],
+      "negative": [
+        {
+          "text": "완결 네이버 웹툰 스토리 개인 선호",
+          "reason": "criterion"
+        },
+        {
+          "text": "연재 중 네이버 웹툰 작화 선호",
+          "reason": "scope"
+        },
+        {
+          "text": "완결 카카오 웹툰 작화 선호",
+          "reason": "platform"
+        }
+      ],
+      "items": [
+        "나 혼자만 레벨업",
+        "신의 탑",
+        "유미의 세포들",
+        "마음의 소리",
+        "치즈인더트랩",
+        "스위트홈"
+      ]
+    },
+    {
+      "id": "mouse",
+      "split": "development",
+      "query": "FPS 게임용 무선 마우스의 손에 맞는 그립감 평가",
+      "positive": [
+        "무선 FPS 게이밍 마우스 손에 잡히는 편안함 순위",
+        "FPS를 할 때 무선 마우스 그립 체감 만족도"
+      ],
+      "negative": [
+        {
+          "text": "FPS 무선 마우스 센서 지연 측정 순위",
+          "reason": "method"
+        },
+        {
+          "text": "유선 FPS 마우스 그립감 평가",
+          "reason": "scope"
+        },
+        {
+          "text": "사무용 무선 마우스 그립감 평가",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "G Pro X Superlight",
+        "Viper V3 Pro",
+        "DeathAdder V3 Pro",
+        "Pulsar X2",
+        "Lamzu Atlantis",
+        "Zowie U2"
+      ]
+    },
+    {
+      "id": "film2",
+      "split": "challenge",
+      "query": "극장판 실사 배트맨 영화의 악역 연기 개인 평가",
+      "positive": [
+        "실사 배트맨 극장 영화 속 빌런 배우 연기 선호",
+        "영화관 개봉 실사 배트맨 영화의 악역 연기 만족도"
+      ],
+      "negative": [
+        {
+          "text": "실사 배트맨 극장 영화 액션 연출 평가",
+          "reason": "criterion"
+        },
+        {
+          "text": "애니메이션 배트맨 영화 악역 연기 평가",
+          "reason": "scope"
+        },
+        {
+          "text": "실사 배트맨 TV 시리즈 악역 연기 평가",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "다크 나이트",
+        "배트맨 비긴즈",
+        "더 배트맨",
+        "배트맨 리턴즈",
+        "배트맨 포에버",
+        "다크 나이트 라이즈"
+      ]
+    },
+    {
+      "id": "hotel",
+      "split": "development",
+      "query": "제주도 1박 15만원 이하 숙소의 침대 편안함",
+      "positive": [
+        "제주 1박당 15만 원까지 숙소에서 잔 침대 만족도",
+        "제주 숙박비 하루 15만원 이하 객실 침구 안락함 개인 평가"
+      ],
+      "negative": [
+        {
+          "text": "제주 1박 15만원 이하 숙소 조식 만족도",
+          "reason": "criterion"
+        },
+        {
+          "text": "제주 1박 25만원 이하 숙소 침대 편안함",
+          "reason": "budget"
+        },
+        {
+          "text": "부산 1박 15만원 이하 숙소 침대 편안함",
+          "reason": "market"
+        }
+      ],
+      "items": [
+        "제주시 비즈니스호텔",
+        "서귀포 게스트하우스",
+        "애월 펜션",
+        "중문 호텔",
+        "성산 리조트",
+        "함덕 숙소"
+      ]
+    },
+    {
+      "id": "guitar",
+      "split": "challenge",
+      "query": "일렉기타 클린톤의 개인 소리 취향",
+      "positive": [
+        "전기 기타에서 디스토션 없이 낸 클린 소리 선호",
+        "일렉 기타 클린 사운드 개인 만족도"
+      ],
+      "negative": [
+        {
+          "text": "일렉기타 하이게인 톤 개인 선호",
+          "reason": "criterion"
+        },
+        {
+          "text": "어쿠스틱 기타 소리 취향",
+          "reason": "scope"
+        },
+        {
+          "text": "일렉기타 클린톤 최대 출력 측정값",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "Stratocaster",
+        "Telecaster",
+        "Les Paul",
+        "SG",
+        "PRS Custom 24",
+        "Jazzmaster"
+      ]
+    },
+    {
+      "id": "fitness",
+      "split": "development",
+      "query": "집에서 맨몸으로 하는 하체 운동의 체감 어려움 높은 순위",
+      "positive": [
+        "장비 없는 홈트 하체 운동 중 개인적으로 가장 힘든 것",
+        "가정에서 기구 없이 하는 다리 운동의 어려운 순서"
+      ],
+      "negative": [
+        {
+          "text": "집 맨몸 하체 운동의 체감 쉬움 높은 순위",
+          "reason": "direction"
+        },
+        {
+          "text": "헬스장 기구 하체 운동 체감 어려움",
+          "reason": "scope"
+        },
+        {
+          "text": "집 맨몸 하체 운동 근비대 만족도",
+          "reason": "criterion"
+        }
+      ],
+      "items": [
+        "스쿼트",
+        "런지",
+        "불가리안 스플릿 스쿼트",
+        "스텝업",
+        "힙 브리지",
+        "카프 레이즈"
+      ]
+    },
+    {
+      "id": "game2",
+      "split": "challenge",
+      "query": "닌텐도 스위치판 2인 협동게임의 개인 재미",
+      "positive": [
+        "스위치에서 둘이 협력 플레이하는 게임 재미 평가",
+        "Nintendo Switch 버전 2인 코옵 게임 즐거움 취향"
+      ],
+      "negative": [
+        {
+          "text": "스위치 2인 대전게임 재미 평가",
+          "reason": "scope"
+        },
+        {
+          "text": "PC판 2인 협동게임 재미 평가",
+          "reason": "platform"
+        },
+        {
+          "text": "스위치 4인 협동게임 재미 평가",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "It Takes Two",
+        "Overcooked 2",
+        "Unravel Two",
+        "Moving Out",
+        "컵헤드",
+        "슈퍼 마리오 원더"
+      ]
+    },
+    {
+      "id": "bread",
+      "split": "development",
+      "query": "서울 빵집의 기본 소금빵 겉바속촉 식감 평가",
+      "positive": [
+        "서울에서 사 먹은 플레인 소금빵의 식감 선호",
+        "서울 베이커리 기본 소금빵 바삭하고 촉촉한 식감 만족도"
+      ],
+      "negative": [
+        {
+          "text": "서울 소금빵 가격 대비 맛 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "부산 기본 소금빵 식감 평가",
+          "reason": "market"
+        },
+        {
+          "text": "서울 크루아상 식감 평가",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "성수 베이커리",
+        "연남 베이커리",
+        "망원 베이커리",
+        "잠실 베이커리",
+        "서촌 베이커리",
+        "강남 베이커리"
+      ]
+    },
+    {
+      "id": "language",
+      "split": "challenge",
+      "query": "한국어 화자가 독학한 일본어 입문 교재의 이해 쉬움",
+      "positive": [
+        "한국인 일본어 초보 독학 책 설명이 쉬운 순위",
+        "한국어 사용자용 일본어 입문 독학 교재 이해 편의 평가"
+      ],
+      "negative": [
+        {
+          "text": "한국어 화자 일본어 입문 교재 문제 난이도",
+          "reason": "criterion"
+        },
+        {
+          "text": "한국어 화자 중국어 입문 독학 교재 이해 쉬움",
+          "reason": "scope"
+        },
+        {
+          "text": "영어 화자 일본어 입문 독학 교재 이해 쉬움",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "일본어 첫걸음",
+        "민나노 니혼고",
+        "Genki",
+        "일본어 무작정 따라하기",
+        "다락원 입문",
+        "해커스 일본어"
+      ]
+    },
+    {
+      "id": "desk",
+      "split": "development",
+      "query": "책상 위 27인치 모니터의 문서 작업 글자 선명도 체감",
+      "positive": [
+        "27형 모니터 사무 문서 텍스트 가독성 개인 만족도",
+        "27인치 데스크톱 디스플레이 문서 작업 글자 또렷함 평가"
+      ],
+      "negative": [
+        {
+          "text": "27인치 모니터 게임 움직임 선명도",
+          "reason": "criterion"
+        },
+        {
+          "text": "32인치 모니터 문서 작업 글자 선명도",
+          "reason": "scope"
+        },
+        {
+          "text": "27인치 모니터 실제 픽셀 밀도 수치 순위",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "Dell U2723QE",
+        "LG 27UP850",
+        "Samsung S27A800",
+        "BenQ PD2705U",
+        "ASUS ProArt",
+        "AOC Q27G"
+      ]
+    },
+    {
+      "id": "movie3",
+      "split": "challenge",
+      "query": "영어권 로맨틱 코미디 영화 중 다시 보고 싶은 정도",
+      "positive": [
+        "영어로 제작된 로코 영화의 개인 재관람 의향 순위",
+        "영어권 로맨스 코미디 영화 재감상 취향"
+      ],
+      "negative": [
+        {
+          "text": "영어권 로맨틱 코미디 영화 웃긴 정도 평가",
+          "reason": "criterion"
+        },
+        {
+          "text": "한국 로맨틱 코미디 영화 재관람 의향",
+          "reason": "market"
+        },
+        {
+          "text": "영어권 로맨틱 코미디 영화 흥행수익 순위",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "노팅 힐",
+        "러브 액츄얼리",
+        "10일 안에 남자 친구에게 차이는 법",
+        "어바웃 타임",
+        "프리티 우먼",
+        "500일의 썸머"
+      ]
+    },
+    {
+      "id": "car",
+      "split": "development",
+      "query": "국내 판매 소형 SUV 뒷좌석 승차감 개인 평가",
+      "positive": [
+        "한국 시장 소형 SUV 2열 탑승 편안함 순위",
+        "국내에서 판매하는 소형 스포츠유틸리티차량 뒷자리 승차 만족도"
+      ],
+      "negative": [
+        {
+          "text": "국내 소형 SUV 운전석 승차감 평가",
+          "reason": "scope"
+        },
+        {
+          "text": "국내 중형 SUV 뒷좌석 승차감 평가",
+          "reason": "scope"
+        },
+        {
+          "text": "국내 소형 SUV 실제 복합 연비 순위",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "셀토스",
+        "코나",
+        "트랙스 크로스오버",
+        "티볼리",
+        "XM3",
+        "니로"
+      ]
+    },
+    {
+      "id": "garden",
+      "split": "challenge",
+      "query": "실내에서 키우는 관엽식물 관리 쉬움 개인 경험",
+      "positive": [
+        "집 안 관엽 식물 중 초보가 기르기 편했던 종류",
+        "실내 잎보기 식물의 관리 편의 개인 순위"
+      ],
+      "negative": [
+        {
+          "text": "실내 관엽식물 성장 속도 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "실외 정원 관엽식물 관리 쉬움",
+          "reason": "scope"
+        },
+        {
+          "text": "실내 관엽식물 관리 어려움 높은 순위",
+          "reason": "direction"
+        }
+      ],
+      "items": [
+        "스투키",
+        "몬스테라",
+        "스킨답서스",
+        "산세베리아",
+        "고무나무",
+        "아레카야자"
+      ]
+    },
+    {
+      "id": "audio",
+      "split": "development",
+      "query": "유선 밀폐형 헤드폰으로 듣는 보컬 음색 개인 선호",
+      "positive": [
+        "밀폐형 유선 헤드폰에서 느낀 사람 목소리 톤 취향",
+        "케이블 연결 밀폐형 헤드폰 보컬 소리 만족도"
+      ],
+      "negative": [
+        {
+          "text": "유선 밀폐형 헤드폰 저음 선호",
+          "reason": "criterion"
+        },
+        {
+          "text": "무선 밀폐형 헤드폰 보컬 음색 선호",
+          "reason": "scope"
+        },
+        {
+          "text": "유선 개방형 헤드폰 보컬 음색 선호",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "DT 770 Pro",
+        "M50x",
+        "MDR-7506",
+        "HD 620S",
+        "K371",
+        "Meze 99 Classics"
+      ]
+    },
+    {
+      "id": "museum",
+      "split": "challenge",
+      "query": "서울 미술관 상설 전시 관람 개인 만족도",
+      "positive": [
+        "서울 소재 미술관의 상설전에서 느낀 만족 순위",
+        "서울 미술관 늘 볼 수 있는 전시 컬렉션 관람 만족도"
+      ],
+      "negative": [
+        {
+          "text": "서울 미술관 특별 기획전 관람 만족도",
+          "reason": "scope"
+        },
+        {
+          "text": "부산 미술관 상설전 만족도",
+          "reason": "market"
+        },
+        {
+          "text": "서울 미술관 방문객 수 순위",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "국립현대미술관 서울",
+        "리움미술관",
+        "서울시립미술관",
+        "간송미술관",
+        "아모레퍼시픽미술관",
+        "대림미술관"
+      ]
+    },
+    {
+      "id": "app",
+      "split": "development",
+      "query": "안드로이드 무료 메모 앱의 빠른 기록 편의",
+      "positive": [
+        "Android에서 무료로 메모할 때 가장 빠르고 편하게 기록한 앱",
+        "안드로이드 무료 노트 앱의 즉시 입력 체감 사용성"
+      ],
+      "negative": [
+        {
+          "text": "안드로이드 무료 메모 앱 장기 정리 편의",
+          "reason": "criterion"
+        },
+        {
+          "text": "iOS 무료 메모 앱 빠른 기록 편의",
+          "reason": "platform"
+        },
+        {
+          "text": "안드로이드 유료 메모 앱 빠른 기록 편의",
+          "reason": "budget"
+        }
+      ],
+      "items": [
+        "Google Keep",
+        "Samsung Notes",
+        "OneNote",
+        "Simplenote",
+        "Notion",
+        "Joplin"
+      ]
+    },
+    {
+      "id": "dessert",
+      "split": "challenge",
+      "query": "한국 카페에서 먹은 말차 디저트의 쌉싸름한 맛 선호",
+      "positive": [
+        "국내 카페 말차 디저트에서 느끼는 씁쓸한 풍미 취향",
+        "한국 카페 녹차 말차 디저트의 쌉쌀한 맛 개인 평가"
+      ],
+      "negative": [
+        {
+          "text": "한국 카페 말차 디저트 단맛 선호",
+          "reason": "criterion"
+        },
+        {
+          "text": "일본 카페 말차 디저트 쌉싸름한 맛 선호",
+          "reason": "market"
+        },
+        {
+          "text": "한국 카페 초콜릿 디저트 쌉싸름한 맛 선호",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "말차 케이크",
+        "말차 아이스크림",
+        "말차 롤",
+        "말차 티라미수",
+        "말차 쿠키",
+        "말차 푸딩"
+      ]
+    },
+    {
+      "id": "bike",
+      "split": "development",
+      "query": "출퇴근용 접이식 자전거의 접고 펴기 편한 정도",
+      "positive": [
+        "통근에 쓰는 폴딩 바이크 접이 조작 편의 개인 평가",
+        "출퇴근 접이식 자전거 폴딩과 전개 체감 편의 순위"
+      ],
+      "negative": [
+        {
+          "text": "출퇴근 접이식 자전거 주행 속도 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "여행용 접이식 자전거 접고 펴기 편의",
+          "reason": "scope"
+        },
+        {
+          "text": "출퇴근 접이식 자전거 객관적 접는 시간 초 단위 순위",
+          "reason": "method"
+        }
+      ],
+      "items": [
+        "Brompton",
+        "Dahon Mariner",
+        "Tern Link",
+        "Birdy",
+        "Strida",
+        "Hummingbird"
+      ]
+    },
+    {
+      "id": "puzzle",
+      "split": "challenge",
+      "query": "오프라인 혼자 즐기는 퍼즐 게임의 체감 난이도",
+      "positive": [
+        "인터넷 없이 싱글 플레이하는 퍼즐 게임 어려움 개인 순위",
+        "오프라인 1인 퍼즐 게임을 풀기 힘들었던 정도"
+      ],
+      "negative": [
+        {
+          "text": "오프라인 1인 퍼즐 게임 쉬운 정도 순위",
+          "reason": "direction"
+        },
+        {
+          "text": "온라인 멀티 퍼즐 게임 체감 난이도",
+          "reason": "scope"
+        },
+        {
+          "text": "오프라인 1인 퍼즐 게임 이야기 완성도",
+          "reason": "criterion"
+        }
+      ],
+      "items": [
+        "Baba Is You",
+        "The Witness",
+        "Portal 2",
+        "Stephen's Sausage Roll",
+        "Patrick's Parabox",
+        "The Talos Principle"
+      ]
+    },
+    {
+      "id": "fashion",
+      "split": "development",
+      "query": "겨울 남성 울 코트의 보온 체감 개인 평가",
+      "positive": [
+        "남자 겨울용 울 소재 코트에서 느낀 따뜻함 순위",
+        "남성 겨울 울 코트의 주관적 보온 만족도"
+      ],
+      "negative": [
+        {
+          "text": "남성 겨울 울 코트 디자인 선호",
+          "reason": "criterion"
+        },
+        {
+          "text": "여성 겨울 울 코트 보온 체감",
+          "reason": "scope"
+        },
+        {
+          "text": "남성 겨울 패딩 보온 체감",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "더플 코트",
+        "체스터 코트",
+        "발마칸 코트",
+        "피코트",
+        "폴로 코트",
+        "오버핏 코트"
+      ]
+    },
+    {
+      "id": "rice",
+      "split": "challenge",
+      "query": "가정용 전기밥솥으로 지은 백미의 밥맛 개인 선호",
+      "positive": [
+        "집에서 전기 밥솥에 지은 흰쌀밥 맛 취향 순위",
+        "가정용 전기밥솥 백미 취사 맛 만족도"
+      ],
+      "negative": [
+        {
+          "text": "가정용 전기밥솥 백미 취사 시간 순위",
+          "reason": "criterion"
+        },
+        {
+          "text": "가정용 전기밥솥 현미 밥맛 개인 선호",
+          "reason": "scope"
+        },
+        {
+          "text": "가정용 냄비로 지은 백미 밥맛 선호",
+          "reason": "scope"
+        }
+      ],
+      "items": [
+        "쿠쿠 IH",
+        "쿠첸 IH",
+        "쿠쿠 열판",
+        "조지루시",
+        "타이거",
+        "샤오미 밥솥"
+      ]
+    }
+  ]
+}

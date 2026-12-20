@@ -1,0 +1,2001 @@
+{
+  "corpus": "v2-equivalence-challenge-v1",
+  "sha256": "df00bb2f259e2861e133673d3786a19413156047f9bb1574021d5913e3bc84f8",
+  "model": "dragonkue/multilingual-e5-small-ko-v2@fcfc26bf355882620c48df58be112275bd756f50",
+  "documents": 200,
+  "provenance": "Assistant-authored synthetic challenge, frozen before inference; not independently human-labeled. Group split fixed by index before scoring. Item pools are illustrative identifiers, not verified eligibility or actual rankings.",
+  "metrics": {
+    "development": {
+      "queries": 20,
+      "pairs": 100,
+      "recall_at_1": 0.7,
+      "recall_at_5": 1.0,
+      "both_in_top5": 20,
+      "hard_negative_beats_best_positive": 6,
+      "thresholds": [
+        {
+          "threshold": 0.75,
+          "tp": 27,
+          "fp": 41,
+          "fn": 13,
+          "tn": 19,
+          "precision": 0.39705882352941174,
+          "recall": 0.675,
+          "precision_wilson95_lower_descriptive": 0.2892852184169712,
+          "false_positive_reasons": {
+            "criterion": 11,
+            "market": 5,
+            "scope": 16,
+            "budget": 3,
+            "edition": 1,
+            "method": 2,
+            "period": 1,
+            "direction": 1,
+            "platform": 1
+          }
+        },
+        {
+          "threshold": 0.8,
+          "tp": 15,
+          "fp": 25,
+          "fn": 25,
+          "tn": 35,
+          "precision": 0.375,
+          "recall": 0.375,
+          "precision_wilson95_lower_descriptive": 0.24222773535791722,
+          "false_positive_reasons": {
+            "criterion": 5,
+            "market": 3,
+            "scope": 9,
+            "budget": 3,
+            "edition": 1,
+            "method": 1,
+            "period": 1,
+            "direction": 1,
+            "platform": 1
+          }
+        },
+        {
+          "threshold": 0.85,
+          "tp": 6,
+          "fp": 6,
+          "fn": 34,
+          "tn": 54,
+          "precision": 0.5,
+          "recall": 0.15,
+          "precision_wilson95_lower_descriptive": 0.2537781703934222,
+          "false_positive_reasons": {
+            "criterion": 2,
+            "budget": 2,
+            "scope": 2
+          }
+        },
+        {
+          "threshold": 0.9,
+          "tp": 1,
+          "fp": 2,
+          "fn": 39,
+          "tn": 58,
+          "precision": 0.3333333333333333,
+          "recall": 0.025,
+          "precision_wilson95_lower_descriptive": 0.061490315276160515,
+          "false_positive_reasons": {
+            "criterion": 1,
+            "budget": 1
+          }
+        },
+        {
+          "threshold": 0.95,
+          "tp": 0,
+          "fp": 0,
+          "fn": 40,
+          "tn": 60,
+          "precision": null,
+          "recall": 0.0,
+          "precision_wilson95_lower_descriptive": null,
+          "false_positive_reasons": {}
+        },
+        {
+          "threshold": 0.98,
+          "tp": 0,
+          "fp": 0,
+          "fn": 40,
+          "tn": 60,
+          "precision": null,
+          "recall": 0.0,
+          "precision_wilson95_lower_descriptive": null,
+          "false_positive_reasons": {}
+        }
+      ]
+    },
+    "challenge": {
+      "queries": 20,
+      "pairs": 100,
+      "recall_at_1": 0.4,
+      "recall_at_5": 1.0,
+      "both_in_top5": 18,
+      "hard_negative_beats_best_positive": 12,
+      "thresholds": [
+        {
+          "threshold": 0.75,
+          "tp": 24,
+          "fp": 42,
+          "fn": 16,
+          "tn": 18,
+          "precision": 0.36363636363636365,
+          "recall": 0.6,
+          "precision_wilson95_lower_descriptive": 0.2580681194062094,
+          "false_positive_reasons": {
+            "criterion": 10,
+            "budget": 2,
+            "market": 6,
+            "period": 1,
+            "scope": 18,
+            "method": 2,
+            "platform": 2,
+            "direction": 1
+          }
+        },
+        {
+          "threshold": 0.8,
+          "tp": 15,
+          "fp": 20,
+          "fn": 25,
+          "tn": 40,
+          "precision": 0.42857142857142855,
+          "recall": 0.375,
+          "precision_wilson95_lower_descriptive": 0.27984333081678914,
+          "false_positive_reasons": {
+            "budget": 2,
+            "criterion": 7,
+            "period": 1,
+            "scope": 8,
+            "market": 2
+          }
+        },
+        {
+          "threshold": 0.85,
+          "tp": 1,
+          "fp": 7,
+          "fn": 39,
+          "tn": 53,
+          "precision": 0.125,
+          "recall": 0.025,
+          "precision_wilson95_lower_descriptive": 0.02241690886329618,
+          "false_positive_reasons": {
+            "budget": 2,
+            "scope": 3,
+            "market": 1,
+            "criterion": 1
+          }
+        },
+        {
+          "threshold": 0.9,
+          "tp": 1,
+          "fp": 0,
+          "fn": 39,
+          "tn": 60,
+          "precision": 1.0,
+          "recall": 0.025,
+          "precision_wilson95_lower_descriptive": 0.20654329147389294,
+          "false_positive_reasons": {}
+        },
+        {
+          "threshold": 0.95,
+          "tp": 0,
+          "fp": 0,
+          "fn": 40,
+          "tn": 60,
+          "precision": null,
+          "recall": 0.0,
+          "precision_wilson95_lower_descriptive": null,
+          "false_positive_reasons": {}
+        },
+        {
+          "threshold": 0.98,
+          "tp": 0,
+          "fp": 0,
+          "fn": 40,
+          "tn": 60,
+          "precision": null,
+          "recall": 0.0,
+          "precision_wilson95_lower_descriptive": null,
+          "false_positive_reasons": {}
+        }
+      ]
+    },
+    "all": {
+      "queries": 40,
+      "pairs": 200,
+      "recall_at_1": 0.55,
+      "recall_at_5": 1.0,
+      "both_in_top5": 38,
+      "hard_negative_beats_best_positive": 18,
+      "thresholds": [
+        {
+          "threshold": 0.75,
+          "tp": 51,
+          "fp": 83,
+          "fn": 29,
+          "tn": 37,
+          "precision": 0.3805970149253731,
+          "recall": 0.6375,
+          "precision_wilson95_lower_descriptive": 0.3028004403078444,
+          "false_positive_reasons": {
+            "criterion": 21,
+            "budget": 5,
+            "market": 11,
+            "scope": 34,
+            "period": 2,
+            "edition": 1,
+            "method": 4,
+            "platform": 3,
+            "direction": 2
+          }
+        },
+        {
+          "threshold": 0.8,
+          "tp": 30,
+          "fp": 45,
+          "fn": 50,
+          "tn": 75,
+          "precision": 0.4,
+          "recall": 0.375,
+          "precision_wilson95_lower_descriptive": 0.296623430781706,
+          "false_positive_reasons": {
+            "criterion": 12,
+            "budget": 5,
+            "market": 5,
+            "scope": 17,
+            "period": 2,
+            "edition": 1,
+            "method": 1,
+            "direction": 1,
+            "platform": 1
+          }
+        },
+        {
+          "threshold": 0.85,
+          "tp": 7,
+          "fp": 13,
+          "fn": 73,
+          "tn": 107,
+          "precision": 0.35,
+          "recall": 0.0875,
+          "precision_wilson95_lower_descriptive": 0.1811895478679446,
+          "false_positive_reasons": {
+            "budget": 4,
+            "scope": 5,
+            "market": 1,
+            "criterion": 3
+          }
+        },
+        {
+          "threshold": 0.9,
+          "tp": 2,
+          "fp": 2,
+          "fn": 78,
+          "tn": 118,
+          "precision": 0.5,
+          "recall": 0.025,
+          "precision_wilson95_lower_descriptive": 0.15003570882017145,
+          "false_positive_reasons": {
+            "criterion": 1,
+            "budget": 1
+          }
+        },
+        {
+          "threshold": 0.95,
+          "tp": 0,
+          "fp": 0,
+          "fn": 80,
+          "tn": 120,
+          "precision": null,
+          "recall": 0.0,
+          "precision_wilson95_lower_descriptive": null,
+          "false_positive_reasons": {}
+        },
+        {
+          "threshold": 0.98,
+          "tp": 0,
+          "fp": 0,
+          "fn": 80,
+          "tn": 120,
+          "precision": null,
+          "recall": 0.0,
+          "precision_wilson95_lower_descriptive": null,
+          "false_positive_reasons": {}
+        }
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "id": "rpg-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8237648010253906
+    },
+    {
+      "id": "rpg-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7732738256454468
+    },
+    {
+      "id": "rpg-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7023298144340515
+    },
+    {
+      "id": "rpg-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8092353343963623
+    },
+    {
+      "id": "rpg-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "period",
+      "similarity": 0.7157597541809082
+    },
+    {
+      "id": "phone-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.9232532978057861
+    },
+    {
+      "id": "phone-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.823589563369751
+    },
+    {
+      "id": "phone-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7937600612640381
+    },
+    {
+      "id": "phone-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "budget",
+      "similarity": 0.8510210514068604
+    },
+    {
+      "id": "phone-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.7992379069328308
+    },
+    {
+      "id": "ramen-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8501133918762207
+    },
+    {
+      "id": "ramen-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7935982346534729
+    },
+    {
+      "id": "ramen-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7932995557785034
+    },
+    {
+      "id": "ramen-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.8173902034759521
+    },
+    {
+      "id": "ramen-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8326650857925415
+    },
+    {
+      "id": "film-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8311731815338135
+    },
+    {
+      "id": "film-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6894161701202393
+    },
+    {
+      "id": "film-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8270108103752136
+    },
+    {
+      "id": "film-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "period",
+      "similarity": 0.8440406918525696
+    },
+    {
+      "id": "film-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8985950946807861
+    },
+    {
+      "id": "keyboard-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8737717866897583
+    },
+    {
+      "id": "keyboard-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7652807235717773
+    },
+    {
+      "id": "keyboard-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7647944688796997
+    },
+    {
+      "id": "keyboard-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "budget",
+      "similarity": 0.834965705871582
+    },
+    {
+      "id": "keyboard-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8461023569107056
+    },
+    {
+      "id": "coffee-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8123319149017334
+    },
+    {
+      "id": "coffee-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7695976495742798
+    },
+    {
+      "id": "coffee-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7220178842544556
+    },
+    {
+      "id": "coffee-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.728375256061554
+    },
+    {
+      "id": "coffee-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8021979331970215
+    },
+    {
+      "id": "seoul-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6796935796737671
+    },
+    {
+      "id": "seoul-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8073678612709045
+    },
+    {
+      "id": "seoul-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.6418921947479248
+    },
+    {
+      "id": "seoul-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.618659496307373
+    },
+    {
+      "id": "seoul-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.5672390460968018
+    },
+    {
+      "id": "anime-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.771677553653717
+    },
+    {
+      "id": "anime-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7891765832901001
+    },
+    {
+      "id": "anime-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.6668482422828674
+    },
+    {
+      "id": "anime-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7282137870788574
+    },
+    {
+      "id": "anime-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7938728332519531
+    },
+    {
+      "id": "book-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8413289189338684
+    },
+    {
+      "id": "book-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7581361532211304
+    },
+    {
+      "id": "book-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.6861871480941772
+    },
+    {
+      "id": "book-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "edition",
+      "similarity": 0.8344460725784302
+    },
+    {
+      "id": "book-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7967430353164673
+    },
+    {
+      "id": "music-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8237490653991699
+    },
+    {
+      "id": "music-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8060169219970703
+    },
+    {
+      "id": "music-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.7464213967323303
+    },
+    {
+      "id": "music-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "period",
+      "similarity": 0.7382344007492065
+    },
+    {
+      "id": "music-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.7684355974197388
+    },
+    {
+      "id": "train-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7443863153457642
+    },
+    {
+      "id": "train-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7964579463005066
+    },
+    {
+      "id": "train-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7133445739746094
+    },
+    {
+      "id": "train-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.7904836535453796
+    },
+    {
+      "id": "train-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7641720771789551
+    },
+    {
+      "id": "shoes-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7610331773757935
+    },
+    {
+      "id": "shoes-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8121020793914795
+    },
+    {
+      "id": "shoes-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7398682832717896
+    },
+    {
+      "id": "shoes-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.763126015663147
+    },
+    {
+      "id": "shoes-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8353388905525208
+    },
+    {
+      "id": "board-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8554280996322632
+    },
+    {
+      "id": "board-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7962969541549683
+    },
+    {
+      "id": "board-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.6901453733444214
+    },
+    {
+      "id": "board-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8325045108795166
+    },
+    {
+      "id": "board-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.6727147102355957
+    },
+    {
+      "id": "laptop-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6906232833862305
+    },
+    {
+      "id": "laptop-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7984508275985718
+    },
+    {
+      "id": "laptop-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8373781442642212
+    },
+    {
+      "id": "laptop-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "budget",
+      "similarity": 0.8696209192276001
+    },
+    {
+      "id": "laptop-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.8801359534263611
+    },
+    {
+      "id": "soccer-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6591743230819702
+    },
+    {
+      "id": "soccer-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.716307520866394
+    },
+    {
+      "id": "soccer-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.6936981678009033
+    },
+    {
+      "id": "soccer-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "period",
+      "similarity": 0.6378007531166077
+    },
+    {
+      "id": "soccer-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.6681135892868042
+    },
+    {
+      "id": "drama-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.777406632900238
+    },
+    {
+      "id": "drama-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.809956431388855
+    },
+    {
+      "id": "drama-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.6807005405426025
+    },
+    {
+      "id": "drama-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.790921688079834
+    },
+    {
+      "id": "drama-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.7770373821258545
+    },
+    {
+      "id": "camera-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7452782988548279
+    },
+    {
+      "id": "camera-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8665196895599365
+    },
+    {
+      "id": "camera-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7528903484344482
+    },
+    {
+      "id": "camera-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7979041337966919
+    },
+    {
+      "id": "camera-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.8031076192855835
+    },
+    {
+      "id": "food-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8287384510040283
+    },
+    {
+      "id": "food-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8392888307571411
+    },
+    {
+      "id": "food-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.7842631340026855
+    },
+    {
+      "id": "food-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7884120941162109
+    },
+    {
+      "id": "food-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8080660104751587
+    },
+    {
+      "id": "travel-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7738082408905029
+    },
+    {
+      "id": "travel-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8426216840744019
+    },
+    {
+      "id": "travel-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.9094947576522827
+    },
+    {
+      "id": "travel-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "period",
+      "similarity": 0.8003613948822021
+    },
+    {
+      "id": "travel-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.849545955657959
+    },
+    {
+      "id": "webtoon-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.659660816192627
+    },
+    {
+      "id": "webtoon-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7159156799316406
+    },
+    {
+      "id": "webtoon-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8430491089820862
+    },
+    {
+      "id": "webtoon-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7885879278182983
+    },
+    {
+      "id": "webtoon-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "platform",
+      "similarity": 0.7843347787857056
+    },
+    {
+      "id": "mouse-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7840225696563721
+    },
+    {
+      "id": "mouse-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8331173658370972
+    },
+    {
+      "id": "mouse-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.7218825817108154
+    },
+    {
+      "id": "mouse-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8248533606529236
+    },
+    {
+      "id": "mouse-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7997177839279175
+    },
+    {
+      "id": "film2-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7198078036308289
+    },
+    {
+      "id": "film2-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7867389917373657
+    },
+    {
+      "id": "film2-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7512707114219666
+    },
+    {
+      "id": "film2-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8135168552398682
+    },
+    {
+      "id": "film2-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8119184970855713
+    },
+    {
+      "id": "hotel-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.9060864448547363
+    },
+    {
+      "id": "hotel-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8224040269851685
+    },
+    {
+      "id": "hotel-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8519200086593628
+    },
+    {
+      "id": "hotel-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "budget",
+      "similarity": 0.9010099172592163
+    },
+    {
+      "id": "hotel-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.8157310485839844
+    },
+    {
+      "id": "guitar-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6173649430274963
+    },
+    {
+      "id": "guitar-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7488927245140076
+    },
+    {
+      "id": "guitar-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7209383845329285
+    },
+    {
+      "id": "guitar-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.6427291631698608
+    },
+    {
+      "id": "guitar-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.6937242150306702
+    },
+    {
+      "id": "fitness-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7494757771492004
+    },
+    {
+      "id": "fitness-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6650620698928833
+    },
+    {
+      "id": "fitness-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "direction",
+      "similarity": 0.8415812849998474
+    },
+    {
+      "id": "fitness-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7352374792098999
+    },
+    {
+      "id": "fitness-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7729729413986206
+    },
+    {
+      "id": "game2-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7438072562217712
+    },
+    {
+      "id": "game2-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6606088280677795
+    },
+    {
+      "id": "game2-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.742444634437561
+    },
+    {
+      "id": "game2-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "platform",
+      "similarity": 0.7665812969207764
+    },
+    {
+      "id": "game2-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7593861818313599
+    },
+    {
+      "id": "bread-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.724216103553772
+    },
+    {
+      "id": "bread-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8474268913269043
+    },
+    {
+      "id": "bread-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7145503759384155
+    },
+    {
+      "id": "bread-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.783115565776825
+    },
+    {
+      "id": "bread-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.6297868490219116
+    },
+    {
+      "id": "language-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7269827127456665
+    },
+    {
+      "id": "language-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7788528203964233
+    },
+    {
+      "id": "language-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7842456102371216
+    },
+    {
+      "id": "language-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8636885285377502
+    },
+    {
+      "id": "language-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.881395697593689
+    },
+    {
+      "id": "desk-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7285556793212891
+    },
+    {
+      "id": "desk-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7723811864852905
+    },
+    {
+      "id": "desk-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.6833785772323608
+    },
+    {
+      "id": "desk-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.827369749546051
+    },
+    {
+      "id": "desk-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.6101328134536743
+    },
+    {
+      "id": "movie3-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6377577185630798
+    },
+    {
+      "id": "movie3-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8336780667304993
+    },
+    {
+      "id": "movie3-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8322255611419678
+    },
+    {
+      "id": "movie3-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.7460390329360962
+    },
+    {
+      "id": "movie3-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.7725980281829834
+    },
+    {
+      "id": "car-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.678859293460846
+    },
+    {
+      "id": "car-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7591654062271118
+    },
+    {
+      "id": "car-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8212730884552002
+    },
+    {
+      "id": "car-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8534570932388306
+    },
+    {
+      "id": "car-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.6802730560302734
+    },
+    {
+      "id": "garden-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6879643797874451
+    },
+    {
+      "id": "garden-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7091479301452637
+    },
+    {
+      "id": "garden-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7172642946243286
+    },
+    {
+      "id": "garden-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7738473415374756
+    },
+    {
+      "id": "garden-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "direction",
+      "similarity": 0.7609573602676392
+    },
+    {
+      "id": "audio-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8039464950561523
+    },
+    {
+      "id": "audio-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7440661191940308
+    },
+    {
+      "id": "audio-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8284873366355896
+    },
+    {
+      "id": "audio-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8552989959716797
+    },
+    {
+      "id": "audio-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.8466790914535522
+    },
+    {
+      "id": "museum-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8064875602722168
+    },
+    {
+      "id": "museum-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7894617319107056
+    },
+    {
+      "id": "museum-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7705209255218506
+    },
+    {
+      "id": "museum-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.7728387117385864
+    },
+    {
+      "id": "museum-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.7099214792251587
+    },
+    {
+      "id": "app-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8846588134765625
+    },
+    {
+      "id": "app-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6911377906799316
+    },
+    {
+      "id": "app-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8107956647872925
+    },
+    {
+      "id": "app-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "platform",
+      "similarity": 0.8428077697753906
+    },
+    {
+      "id": "app-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "budget",
+      "similarity": 0.8814218044281006
+    },
+    {
+      "id": "dessert-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8340160846710205
+    },
+    {
+      "id": "dessert-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8342469930648804
+    },
+    {
+      "id": "dessert-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.8723721504211426
+    },
+    {
+      "id": "dessert-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "market",
+      "similarity": 0.8479528427124023
+    },
+    {
+      "id": "dessert-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7953246831893921
+    },
+    {
+      "id": "bike-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6627707481384277
+    },
+    {
+      "id": "bike-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7801022529602051
+    },
+    {
+      "id": "bike-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7513025403022766
+    },
+    {
+      "id": "bike-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7957168817520142
+    },
+    {
+      "id": "bike-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "method",
+      "similarity": 0.7562766075134277
+    },
+    {
+      "id": "puzzle-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.6899888515472412
+    },
+    {
+      "id": "puzzle-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7280383110046387
+    },
+    {
+      "id": "puzzle-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "direction",
+      "similarity": 0.7030529975891113
+    },
+    {
+      "id": "puzzle-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7923496961593628
+    },
+    {
+      "id": "puzzle-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7363824248313904
+    },
+    {
+      "id": "fashion-0",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7881757020950317
+    },
+    {
+      "id": "fashion-1",
+      "split": "development",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8495427966117859
+    },
+    {
+      "id": "fashion-2",
+      "split": "development",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7696678638458252
+    },
+    {
+      "id": "fashion-3",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.789060115814209
+    },
+    {
+      "id": "fashion-4",
+      "split": "development",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.7709705829620361
+    },
+    {
+      "id": "rice-0",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.7197176814079285
+    },
+    {
+      "id": "rice-1",
+      "split": "challenge",
+      "equivalent": true,
+      "reason": "equivalent",
+      "similarity": 0.8084654808044434
+    },
+    {
+      "id": "rice-2",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "criterion",
+      "similarity": 0.7463774681091309
+    },
+    {
+      "id": "rice-3",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.816323459148407
+    },
+    {
+      "id": "rice-4",
+      "split": "challenge",
+      "equivalent": false,
+      "reason": "scope",
+      "similarity": 0.831855833530426
+    }
+  ],
+  "retrieval": [
+    {
+      "id": "rpg",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "phone",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "ramen",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "film",
+      "split": "challenge",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "keyboard",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "coffee",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "seoul",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "anime",
+      "split": "challenge",
+      "first_positive": 2,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "book",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "music",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "train",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "shoes",
+      "split": "challenge",
+      "first_positive": 2,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "board",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "laptop",
+      "split": "challenge",
+      "first_positive": 4,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "soccer",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "drama",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "camera",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "food",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "travel",
+      "split": "development",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "webtoon",
+      "split": "challenge",
+      "first_positive": 4,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "mouse",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "film2",
+      "split": "challenge",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "hotel",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "guitar",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": false,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "fitness",
+      "split": "development",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "game2",
+      "split": "challenge",
+      "first_positive": 3,
+      "both_in_top5": false,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "bread",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "language",
+      "split": "challenge",
+      "first_positive": 4,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "desk",
+      "split": "development",
+      "first_positive": 2,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "movie3",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "car",
+      "split": "development",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "garden",
+      "split": "challenge",
+      "first_positive": 4,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "audio",
+      "split": "development",
+      "first_positive": 4,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "museum",
+      "split": "challenge",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "app",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "dessert",
+      "split": "challenge",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "bike",
+      "split": "development",
+      "first_positive": 2,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "puzzle",
+      "split": "challenge",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    },
+    {
+      "id": "fashion",
+      "split": "development",
+      "first_positive": 1,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": false
+    },
+    {
+      "id": "rice",
+      "split": "challenge",
+      "first_positive": 3,
+      "both_in_top5": true,
+      "hard_negative_beats_best_positive": true
+    }
+  ],
+  "approval_gate": {
+    "authorized": false,
+    "reason": "retrieval-only scores, synthetic author-labeled challenge; no independent validation of complete question extraction or real-user equivalence"
+  },
+  "elapsed_seconds": 11.17
+}

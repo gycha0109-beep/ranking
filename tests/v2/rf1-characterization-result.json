@@ -1,0 +1,1896 @@
+{
+  "corpusHash": "df00bb2f259e2861e133673d3786a19413156047f9bb1574021d5913e3bc84f8",
+  "posts": 200,
+  "scenarios": 80,
+  "provenance": "Synthetic derived item pools, deterministic mock authors/dates/counts, no independent naturalistic user judgments. Family overlap is a descriptive proxy, not relevance truth.",
+  "invariants": {
+    "determinism": true,
+    "savedExclusion": true,
+    "authorCap": true,
+    "explorationOff": true
+  },
+  "means": {
+    "cold": {
+      "rf1": {
+        "familyInTop10": 0.25,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0.25,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0.25,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    "saved": {
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8.675,
+        "oldestDaysTop10": 69.475
+      },
+      "recency": {
+        "familyInTop10": 0.15,
+        "sharedItemsInTop10": 0.15,
+        "authorsTop10": 9.925,
+        "oldestDaysTop10": 7.2
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8.675,
+        "oldestDaysTop10": 69.425
+      }
+    }
+  },
+  "runs": [
+    {
+      "group": "rpg",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "rpg",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 85
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 85
+      }
+    },
+    {
+      "group": "phone",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "phone",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 61
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 61
+      }
+    },
+    {
+      "group": "ramen",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "ramen",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 76
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 76
+      }
+    },
+    {
+      "group": "film",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "film",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 87
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 1,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 87
+      }
+    },
+    {
+      "group": "keyboard",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "keyboard",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 82
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 82
+      }
+    },
+    {
+      "group": "coffee",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "coffee",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 85
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 85
+      }
+    },
+    {
+      "group": "seoul",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "seoul",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 86
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 86
+      }
+    },
+    {
+      "group": "anime",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "anime",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 89
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 89
+      }
+    },
+    {
+      "group": "book",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "book",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 58
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 58
+      }
+    },
+    {
+      "group": "music",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "music",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 78
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 78
+      }
+    },
+    {
+      "group": "train",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "train",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 85
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 85
+      }
+    },
+    {
+      "group": "shoes",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "shoes",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 72
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 72
+      }
+    },
+    {
+      "group": "board",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "board",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 72
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 1,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 72
+      }
+    },
+    {
+      "group": "laptop",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "laptop",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 64
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 64
+      }
+    },
+    {
+      "group": "soccer",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "soccer",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 85
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 9
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 85
+      }
+    },
+    {
+      "group": "drama",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "drama",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 75
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 1,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 75
+      }
+    },
+    {
+      "group": "camera",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "camera",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 78
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 78
+      }
+    },
+    {
+      "group": "food",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "food",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 80
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 1,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 80
+      }
+    },
+    {
+      "group": "travel",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "travel",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 65
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 65
+      }
+    },
+    {
+      "group": "webtoon",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "webtoon",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 70
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 70
+      }
+    },
+    {
+      "group": "mouse",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "mouse",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 7,
+        "oldestDaysTop10": 61
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 7,
+        "oldestDaysTop10": 61
+      }
+    },
+    {
+      "group": "film2",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "film2",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 41
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 41
+      }
+    },
+    {
+      "group": "hotel",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "hotel",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 80
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 9
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 80
+      }
+    },
+    {
+      "group": "guitar",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "guitar",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 73
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 73
+      }
+    },
+    {
+      "group": "fitness",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "fitness",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 75
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 9
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 75
+      }
+    },
+    {
+      "group": "game2",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "game2",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 71
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 71
+      }
+    },
+    {
+      "group": "bread",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "bread",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 88
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 88
+      }
+    },
+    {
+      "group": "language",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "language",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 50
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 50
+      }
+    },
+    {
+      "group": "desk",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "desk",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 54
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 1,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 54
+      }
+    },
+    {
+      "group": "movie3",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "movie3",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 47
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 47
+      }
+    },
+    {
+      "group": "car",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "car",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 87
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 87
+      }
+    },
+    {
+      "group": "garden",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "garden",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 76
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 76
+      }
+    },
+    {
+      "group": "audio",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "audio",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 42
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 42
+      }
+    },
+    {
+      "group": "museum",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "museum",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 39
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 9
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 39
+      }
+    },
+    {
+      "group": "app",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "app",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 73
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 73
+      }
+    },
+    {
+      "group": "dessert",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "dessert",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 72
+      },
+      "recency": {
+        "familyInTop10": 1,
+        "sharedItemsInTop10": 1,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 72
+      }
+    },
+    {
+      "group": "bike",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "bike",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 53
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 53
+      }
+    },
+    {
+      "group": "puzzle",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "puzzle",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 60
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 60
+      }
+    },
+    {
+      "group": "fashion",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "fashion",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 82
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 8,
+        "oldestDaysTop10": 80
+      }
+    },
+    {
+      "group": "rice",
+      "mode": "cold",
+      "maturity": "EMPTY",
+      "rf1": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      }
+    },
+    {
+      "group": "rice",
+      "mode": "saved",
+      "maturity": "EMERGING",
+      "rf1": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 22
+      },
+      "recency": {
+        "familyInTop10": 0,
+        "sharedItemsInTop10": 0,
+        "authorsTop10": 10,
+        "oldestDaysTop10": 7
+      },
+      "followOverlap": {
+        "familyInTop10": 3,
+        "sharedItemsInTop10": 3,
+        "authorsTop10": 9,
+        "oldestDaysTop10": 22
+      }
+    }
+  ]
+}

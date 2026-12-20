@@ -1,0 +1,1478 @@
+{
+  "기생충": {
+    "src": "/api/v2-poster-preview/20183782",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20183782",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "기생충 공식 포스터",
+    "previewOnly": true
+  },
+  "극한직업": {
+    "src": "/api/v2-poster-preview/20182530",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20182530",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "극한직업 공식 포스터",
+    "previewOnly": true
+  },
+  "괴물": {
+    "src": "/api/v2-poster-preview/20060151",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20060151",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "괴물 공식 포스터",
+    "previewOnly": true
+  },
+  "암살": {
+    "src": "/api/v2-poster-preview/20148851",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20148851",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "암살 공식 포스터",
+    "previewOnly": true
+  },
+  "택시운전사": {
+    "src": "/api/v2-poster-preview/20162869",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20162869",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "택시운전사 공식 포스터",
+    "previewOnly": true
+  },
+  "명량": {
+    "src": "/api/v2-poster-preview/20129370",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20129370",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "명량 공식 포스터",
+    "previewOnly": true
+  },
+  "영화:식스 센스": {
+    "src": "/api/v2-poster-preview/9b597ff34b3db7a8",
+    "source": "https://en.wikipedia.org/wiki/The_Sixth_Sense",
+    "artist": "Wikipedia 작품 정보 · 영화 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "식스 센스 작품 포스터",
+    "previewOnly": true
+  },
+  "영화:셔터 아일랜드": {
+    "src": "/api/v2-poster-preview/700ce18118af42ae",
+    "source": "https://en.wikipedia.org/wiki/Shutter_Island_(film)",
+    "artist": "Wikipedia 작품 정보 · 영화 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "셔터 아일랜드 작품 포스터",
+    "previewOnly": true
+  },
+  "영화:유주얼 서스펙트": {
+    "src": "/api/v2-poster-preview/9d4a38c4e2fbd238",
+    "source": "https://en.wikipedia.org/wiki/The_Usual_Suspects",
+    "artist": "Wikipedia 작품 정보 · 영화 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "유주얼 서스펙트 작품 포스터",
+    "previewOnly": true
+  },
+  "영화:프레스티지": {
+    "src": "/api/v2-poster-preview/ceaf3aa6a082b09f",
+    "source": "https://en.wikipedia.org/wiki/The_Prestige",
+    "artist": "Wikipedia 작품 정보 · 영화 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "프레스티지 작품 포스터",
+    "previewOnly": true
+  },
+  "영화:써니": {
+    "src": "/api/v2-poster-preview/a40fe72cebe13762",
+    "source": "https://en.wikipedia.org/wiki/Sunny_(2011_film)",
+    "artist": "Wikipedia 작품 정보 · 영화 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "써니 작품 포스터",
+    "previewOnly": true
+  },
+  "영화:완득이": {
+    "src": "/api/v2-poster-preview/26c9abde19b37db4",
+    "source": "https://en.wikipedia.org/wiki/Punch_(2011_film)",
+    "artist": "Wikipedia 작품 정보 · 영화 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "완득이 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:쌈 마이웨이": {
+    "src": "/api/v2-poster-preview/1e4ab7f735f06b86",
+    "source": "https://www.tvmaze.com/shows/26158/fight-for-my-way",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "쌈 마이웨이 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:드림하이": {
+    "src": "/api/v2-poster-preview/0f4465ca04f8faf3",
+    "source": "https://www.tvmaze.com/shows/3633/dream-high",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "드림하이 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:학교 2013": {
+    "src": "/api/v2-poster-preview/9606a795b9bdf558",
+    "source": "https://www.tvmaze.com/shows/8296/school-2013",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "학교 2013 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:스물다섯 스물하나": {
+    "src": "/api/v2-poster-preview/9877b6df47587ba9",
+    "source": "https://www.tvmaze.com/shows/59683/twenty-five-twenty-one",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "스물다섯 스물하나 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:시그널": {
+    "src": "/api/v2-poster-preview/549763b9ebfeece1",
+    "source": "https://www.tvmaze.com/shows/9440/signal",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "시그널 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:비밀의 숲": {
+    "src": "/api/v2-poster-preview/043aac18fd9f9d24",
+    "source": "https://www.tvmaze.com/shows/28517/stranger",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "비밀의 숲 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:스타트업": {
+    "src": "/api/v2-poster-preview/664d15b324953d74",
+    "source": "https://www.tvmaze.com/shows/49929/start-up",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "스타트업 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:킹덤": {
+    "src": "/api/v2-poster-preview/f6ffcb6b86cb267a",
+    "source": "https://www.tvmaze.com/shows/26153/kingdom",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "킹덤 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:오징어 게임": {
+    "src": "/api/v2-poster-preview/063dca865b567339",
+    "source": "https://www.tvmaze.com/shows/43687/squid-game",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "오징어 게임 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:이태원 클라쓰": {
+    "src": "/api/v2-poster-preview/9b1f5b890dd5b84d",
+    "source": "https://www.tvmaze.com/shows/45540/itaewon-class",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "이태원 클라쓰 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:응답하라 1988": {
+    "src": "/api/v2-poster-preview/bcb841010b62fb79",
+    "source": "https://www.tvmaze.com/shows/7269/answer-me-1988",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "응답하라 1988 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:더 글로리": {
+    "src": "/api/v2-poster-preview/0d20e9c25865efc7",
+    "source": "https://www.tvmaze.com/shows/65502/the-glory",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "더 글로리 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:미생": {
+    "src": "/api/v2-poster-preview/6fce75713f32c61d",
+    "source": "https://www.tvmaze.com/shows/19069/incomplete-life",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "미생 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:슬기로운 의사생활": {
+    "src": "/api/v2-poster-preview/3718a538f8a9fc9f",
+    "source": "https://www.tvmaze.com/shows/46260/hospital-playlist",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "슬기로운 의사생활 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:나의 아저씨": {
+    "src": "/api/v2-poster-preview/7ce99c9b5a0ce3e4",
+    "source": "https://www.tvmaze.com/shows/33840/my-mister",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "나의 아저씨 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:우리들의 블루스": {
+    "src": "/api/v2-poster-preview/841fee396878ea44",
+    "source": "https://www.tvmaze.com/shows/60704/our-blues",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "우리들의 블루스 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:악의 마음을 읽는 자들": {
+    "src": "/api/v2-poster-preview/dd309a66046b9995",
+    "source": "https://www.tvmaze.com/shows/59400/through-the-darkness",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "악의 마음을 읽는 자들 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:괴물": {
+    "src": "/api/v2-poster-preview/1e47663edc4c9363",
+    "source": "https://www.tvmaze.com/shows/52863/beyond-evil",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "괴물 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:멜로가 체질": {
+    "src": "/api/v2-poster-preview/90b846e0ea010f93",
+    "source": "https://www.tvmaze.com/shows/41295/be-melodramatic",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "멜로가 체질 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:라이프 온 마스(한국판)": {
+    "src": "/api/v2-poster-preview/e543afa5ad759941",
+    "source": "https://www.tvmaze.com/shows/36188/life-on-mars",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "라이프 온 마스(한국판) 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:디어 마이 프렌즈": {
+    "src": "/api/v2-poster-preview/c7b781165ab081cb",
+    "source": "https://www.tvmaze.com/shows/14831/dear-my-friends",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "디어 마이 프렌즈 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:이상한 변호사 우영우": {
+    "src": "/api/v2-poster-preview/181f640c9657e01d",
+    "source": "https://www.tvmaze.com/shows/62357/extraordinary-attorney-woo",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "이상한 변호사 우영우 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:청춘시대": {
+    "src": "/api/v2-poster-preview/c8b077baffda7319",
+    "source": "https://www.tvmaze.com/shows/18609/age-of-youth",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "청춘시대 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:소년심판": {
+    "src": "/api/v2-poster-preview/daf0a04c96556276",
+    "source": "https://www.tvmaze.com/shows/60169/juvenile-justice",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "소년심판 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:선덕여왕": {
+    "src": "/api/v2-poster-preview/13690def4dfb5f4a",
+    "source": "https://www.tvmaze.com/shows/15845/queen-seon-deok",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "선덕여왕 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:검색어를 입력하세요 WWW": {
+    "src": "/api/v2-poster-preview/e286e7e94209a6fc",
+    "source": "https://www.tvmaze.com/shows/42068/search-www",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "검색어를 입력하세요 WWW 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:하이에나": {
+    "src": "/api/v2-poster-preview/89d07fa8e8bf6d08",
+    "source": "https://www.tvmaze.com/shows/45681/hyena",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "하이에나 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:대장금": {
+    "src": "/api/v2-poster-preview/4466f2f499c0e751",
+    "source": "https://www.tvmaze.com/shows/12432/jewel-in-the-palace",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "대장금 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:미스터 션샤인": {
+    "src": "/api/v2-poster-preview/21a90b1fd93965bf",
+    "source": "https://www.tvmaze.com/shows/33837/mr-sunshine",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "미스터 션샤인 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:육룡이 나르샤": {
+    "src": "/api/v2-poster-preview/0ff1ad71ee271c46",
+    "source": "https://www.tvmaze.com/shows/6201/six-flying-dragons",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "육룡이 나르샤 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:이번 생은 처음이라": {
+    "src": "/api/v2-poster-preview/3e85dab05a258763",
+    "source": "https://www.tvmaze.com/shows/31843/because-this-is-my-first-life",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "이번 생은 처음이라 작품 포스터",
+    "previewOnly": true
+  },
+  "드라마:파스타": {
+    "src": "/api/v2-poster-preview/d3f4d75b2573c749",
+    "source": "https://www.tvmaze.com/shows/16379/pasta",
+    "artist": "TVmaze · 방송사/제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "파스타 작품 포스터",
+    "previewOnly": true
+  },
+  "영화:살인의 추억": {
+    "src": "/api/v2-poster-preview/20030046",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20030046",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "살인의 추억 공식 포스터",
+    "previewOnly": true
+  },
+  "영화:서울의 봄": {
+    "src": "/api/v2-poster-preview/20212866",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20212866",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "서울의 봄 공식 포스터",
+    "previewOnly": true
+  },
+  "영화:신세계": {
+    "src": "/api/v2-poster-preview/20124401",
+    "source": "https://www.koreanfilm.or.kr/eng/films/index/filmsView.jsp?movieCd=20124401",
+    "artist": "영화 제작·배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "신세계 공식 포스터",
+    "previewOnly": true
+  },
+  "게임:위쳐 3: 와일드 헌트": {
+    "src": "/api/v2-poster-preview/2636d8aa95076a1c",
+    "source": "https://store.steampowered.com/app/292030/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "위쳐 3: 와일드 헌트 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:파이널 판타지 X": {
+    "src": "/api/v2-poster-preview/a2ab6f707f604451",
+    "source": "https://store.steampowered.com/app/359870/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "파이널 판타지 X 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:페르소나 5 로열": {
+    "src": "/api/v2-poster-preview/dea85cc2de7c8920",
+    "source": "https://store.steampowered.com/app/1687950/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "페르소나 5 로열 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:니어: 오토마타": {
+    "src": "/api/v2-poster-preview/648bdeeb28f192a8",
+    "source": "https://store.steampowered.com/app/524220/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "니어: 오토마타 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:포탈 2": {
+    "src": "/api/v2-poster-preview/3fdfc4bd14acb359",
+    "source": "https://store.steampowered.com/app/620/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "포탈 2 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:발더스 게이트 3": {
+    "src": "/api/v2-poster-preview/9918210761f2b338",
+    "source": "https://store.steampowered.com/app/1086940/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "발더스 게이트 3 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:엘든 링": {
+    "src": "/api/v2-poster-preview/443d570c8b38824a",
+    "source": "https://store.steampowered.com/app/1245620/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "엘든 링 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:언더테일": {
+    "src": "/api/v2-poster-preview/c2335480fa7c5b75",
+    "source": "https://store.steampowered.com/app/391540/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "언더테일 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:레드 데드 리뎀션 2": {
+    "src": "/api/v2-poster-preview/7692c11799af3c37",
+    "source": "https://store.steampowered.com/app/1174180/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "레드 데드 리뎀션 2 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:잇 테이크 투": {
+    "src": "/api/v2-poster-preview/c48664b82edd59f3",
+    "source": "https://store.steampowered.com/app/1426210/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "잇 테이크 투 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:언래블 투": {
+    "src": "/api/v2-poster-preview/a146f202c9afdd91",
+    "source": "https://store.steampowered.com/app/1225570/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "언래블 투 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:오버쿡드! 2": {
+    "src": "/api/v2-poster-preview/a8edad3277152e33",
+    "source": "https://store.steampowered.com/app/728880/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "오버쿡드! 2 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:드래곤 퀘스트 XI": {
+    "src": "/api/v2-poster-preview/04b405fe845f1c1b",
+    "source": "https://store.steampowered.com/app/1295510/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "드래곤 퀘스트 XI 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:스타듀 밸리": {
+    "src": "/api/v2-poster-preview/d4ed62f52b1cd394",
+    "source": "https://store.steampowered.com/app/413150/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "스타듀 밸리 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:The Witness": {
+    "src": "/api/v2-poster-preview/036dfa3793a353b8",
+    "source": "https://store.steampowered.com/app/210970/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "The Witness 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:포탈": {
+    "src": "/api/v2-poster-preview/8d2c51420db89d55",
+    "source": "https://store.steampowered.com/app/400/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "포탈 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Baba Is You": {
+    "src": "/api/v2-poster-preview/5cd2683b46b34690",
+    "source": "https://store.steampowered.com/app/736260/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Baba Is You 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Return of the Obra Dinn": {
+    "src": "/api/v2-poster-preview/10a131ac41681a00",
+    "source": "https://store.steampowered.com/app/653530/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Return of the Obra Dinn 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:룬 팩토리 4 스페셜": {
+    "src": "/api/v2-poster-preview/a7a59f53c55ebda1",
+    "source": "https://store.steampowered.com/app/1580240/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "룬 팩토리 4 스페셜 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:목장이야기 미네랄 타운의 친구들": {
+    "src": "/api/v2-poster-preview/3ed11908c0cd8b37",
+    "source": "https://store.steampowered.com/app/978780/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "목장이야기 미네랄 타운의 친구들 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:포샤의 마이 타임": {
+    "src": "/api/v2-poster-preview/924504975d3a5a67",
+    "source": "https://store.steampowered.com/app/666140/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "포샤의 마이 타임 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Into the Breach": {
+    "src": "/api/v2-poster-preview/3cbbb47c5a2aaf68",
+    "source": "https://store.steampowered.com/app/590380/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Into the Breach 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:XCOM 2": {
+    "src": "/api/v2-poster-preview/bc7f7909c46332fb",
+    "source": "https://store.steampowered.com/app/268500/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "XCOM 2 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:문명 VI": {
+    "src": "/api/v2-poster-preview/2d8cd2aedf2ce8cd",
+    "source": "https://store.steampowered.com/app/289070/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "문명 VI 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Banished": {
+    "src": "/api/v2-poster-preview/15e4e4387ee0b040",
+    "source": "https://store.steampowered.com/app/242920/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Banished 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Townscaper": {
+    "src": "/api/v2-poster-preview/513fd7c3b1648c22",
+    "source": "https://store.steampowered.com/app/1291340/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Townscaper 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Anno 1800": {
+    "src": "/api/v2-poster-preview/e6ff1b3f42fd1c7c",
+    "source": "https://store.steampowered.com/app/916440/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Anno 1800 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Cities: Skylines": {
+    "src": "/api/v2-poster-preview/bb270acfd460e72d",
+    "source": "https://store.steampowered.com/app/255710/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Cities: Skylines 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:Frostpunk": {
+    "src": "/api/v2-poster-preview/486959649a503627",
+    "source": "https://store.steampowered.com/app/323190/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Frostpunk 작품 이미지",
+    "previewOnly": true
+  },
+  "게임:DJMAX RESPECT V": {
+    "src": "/api/v2-poster-preview/c77f086fa60f68b8",
+    "source": "https://store.steampowered.com/app/960170/",
+    "artist": "Steam · 게임 제작/배급사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "DJMAX RESPECT V 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:강철의 연금술사 BROTHERHOOD": {
+    "src": "/api/v2-poster-preview/bf9780f971743b21",
+    "source": "https://anilist.co/anime/5114",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "강철의 연금술사 BROTHERHOOD 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:원피스": {
+    "src": "/api/v2-poster-preview/537ad71acf683335",
+    "source": "https://anilist.co/anime/21",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "원피스 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:장송의 프리렌": {
+    "src": "/api/v2-poster-preview/b89258e27b6ebe89",
+    "source": "https://anilist.co/anime/154587",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "장송의 프리렌 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:메이드 인 어비스": {
+    "src": "/api/v2-poster-preview/00cb627495725678",
+    "source": "https://anilist.co/anime/97986",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "메이드 인 어비스 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:카우보이 비밥": {
+    "src": "/api/v2-poster-preview/ff7cbd56d1e8dd14",
+    "source": "https://anilist.co/anime/1",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "카우보이 비밥 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:헌터×헌터(2011)": {
+    "src": "/api/v2-poster-preview/0c3f9c452920c315",
+    "source": "https://anilist.co/anime/11061",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "헌터×헌터(2011) 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:장송의 프리렌 1기": {
+    "src": "/api/v2-poster-preview/b89258e27b6ebe89",
+    "source": "https://anilist.co/anime/154587",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "장송의 프리렌 1기 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:진격의 거인 1기": {
+    "src": "/api/v2-poster-preview/c1bc86f700f2981d",
+    "source": "https://anilist.co/anime/16498",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "진격의 거인 1기 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:귀멸의 칼날 1기": {
+    "src": "/api/v2-poster-preview/3ad4ed58f5bfe95a",
+    "source": "https://anilist.co/anime/101922",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "귀멸의 칼날 1기 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:하이큐!! 1기": {
+    "src": "/api/v2-poster-preview/d76a3ea47d16513a",
+    "source": "https://anilist.co/anime/20464",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "하이큐!! 1기 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:하이큐!!": {
+    "src": "/api/v2-poster-preview/d76a3ea47d16513a",
+    "source": "https://anilist.co/anime/20464",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "하이큐!! 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:슬램덩크": {
+    "src": "/api/v2-poster-preview/918d68b6310e141a",
+    "source": "https://anilist.co/anime/170",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "슬램덩크 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:모브사이코 100 1기": {
+    "src": "/api/v2-poster-preview/0c7ef7a76f4849ec",
+    "source": "https://anilist.co/anime/21507",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "모브사이코 100 1기 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:바람이 강하게 불고 있다": {
+    "src": "/api/v2-poster-preview/ec7d3a83d9fa6d6a",
+    "source": "https://anilist.co/anime/101903",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "바람이 강하게 불고 있다 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:겁쟁이 페달": {
+    "src": "/api/v2-poster-preview/f5f7f6a3fcdc1c61",
+    "source": "https://anilist.co/anime/18179",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "겁쟁이 페달 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:유리!!! on ICE": {
+    "src": "/api/v2-poster-preview/a55dae1b05a99983",
+    "source": "https://anilist.co/anime/21709",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "유리!!! on ICE 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:슈타인즈 게이트": {
+    "src": "/api/v2-poster-preview/94bcb62c1137978a",
+    "source": "https://anilist.co/anime/9253",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "슈타인즈 게이트 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:카드캡터 사쿠라": {
+    "src": "/api/v2-poster-preview/c5e0f5d4ce7f6c50",
+    "source": "https://anilist.co/anime/232",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "카드캡터 사쿠라 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:마법사의 신부": {
+    "src": "/api/v2-poster-preview/8de0712add2025c5",
+    "source": "https://anilist.co/anime/98436",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "마법사의 신부 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:던전밥": {
+    "src": "/api/v2-poster-preview/d837a442fc16b789",
+    "source": "https://anilist.co/anime/153518",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "던전밥 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:봇치 더 록!": {
+    "src": "/api/v2-poster-preview/2f640f075c0c3d53",
+    "source": "https://anilist.co/anime/130003",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "봇치 더 록! 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:케이온!": {
+    "src": "/api/v2-poster-preview/083958f00b1c903d",
+    "source": "https://anilist.co/anime/5680",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "케이온! 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:4월은 너의 거짓말": {
+    "src": "/api/v2-poster-preview/db58673cbc6e36ba",
+    "source": "https://anilist.co/anime/20665",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "4월은 너의 거짓말 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:노다메 칸타빌레": {
+    "src": "/api/v2-poster-preview/99e2dca3ed07ad0b",
+    "source": "https://anilist.co/anime/1698",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "노다메 칸타빌레 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:울려라! 유포니엄": {
+    "src": "/api/v2-poster-preview/26e6374487e1cae0",
+    "source": "https://anilist.co/anime/20912",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "울려라! 유포니엄 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:마녀 배달부 키키": {
+    "src": "/api/v2-poster-preview/c12d545591e4b98f",
+    "source": "https://anilist.co/anime/512",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "마녀 배달부 키키 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:너의 이름은.": {
+    "src": "/api/v2-poster-preview/85c7c17907324d06",
+    "source": "https://anilist.co/anime/21519",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "너의 이름은. 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:시간을 달리는 소녀": {
+    "src": "/api/v2-poster-preview/72e254b8f3e96497",
+    "source": "https://anilist.co/anime/2236",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "시간을 달리는 소녀 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:센과 치히로의 행방불명": {
+    "src": "/api/v2-poster-preview/19c6987f971b0cfd",
+    "source": "https://anilist.co/anime/199",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "센과 치히로의 행방불명 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:천공의 성 라퓨타": {
+    "src": "/api/v2-poster-preview/161d9c7c05d07a1c",
+    "source": "https://anilist.co/anime/513",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "천공의 성 라퓨타 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:명탐정 코난": {
+    "src": "/api/v2-poster-preview/865772f306dd5029",
+    "source": "https://anilist.co/anime/235",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "명탐정 코난 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:약속의 네버랜드 1기": {
+    "src": "/api/v2-poster-preview/311f1106e82077d9",
+    "source": "https://anilist.co/anime/101759",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "약속의 네버랜드 1기 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:빙과": {
+    "src": "/api/v2-poster-preview/bb95cd133c14f432",
+    "source": "https://anilist.co/anime/12189",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "빙과 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:철완 아톰": {
+    "src": "/api/v2-poster-preview/96bcb78a3b48977e",
+    "source": "https://anilist.co/anime/2747",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "철완 아톰 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:몬스터": {
+    "src": "/api/v2-poster-preview/2b7cdde4173b27cf",
+    "source": "https://anilist.co/anime/19",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "몬스터 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:기동전사 건담": {
+    "src": "/api/v2-poster-preview/be4f40a61954ca58",
+    "source": "https://anilist.co/anime/80",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "기동전사 건담 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:신세기 에반게리온": {
+    "src": "/api/v2-poster-preview/aabe69c477a2deb4",
+    "source": "https://anilist.co/anime/30",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "신세기 에반게리온 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:코드 기아스": {
+    "src": "/api/v2-poster-preview/5872a961038d3dda",
+    "source": "https://anilist.co/anime/1575",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "코드 기아스 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:이세계 식당": {
+    "src": "/api/v2-poster-preview/c4b90f53a96957a8",
+    "source": "https://anilist.co/anime/97617",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "이세계 식당 작품 이미지",
+    "previewOnly": true
+  },
+  "애니메이션:식극의 소마": {
+    "src": "/api/v2-poster-preview/6e28f2c4530267b0",
+    "source": "https://anilist.co/anime/20923",
+    "artist": "AniList · 애니메이션 제작사",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "식극의 소마 작품 이미지",
+    "previewOnly": true
+  },
+  "음악:박효신 - 야생화": {
+    "src": "/api/v2-poster-preview/7a0d4cd9ede4973c",
+    "source": "https://music.apple.com/us/album/wild-flower/1523257571?i=1523257572&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Wild Flower - Single 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:성시경 - 거리에서": {
+    "src": "/api/v2-poster-preview/64a1a1910b06d12c",
+    "source": "https://music.apple.com/us/album/%EA%B1%B0%EB%A6%AC%EC%97%90%EC%84%9C/1543850903?i=1543850904&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "The Ballads 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:윤하 - 사건의 지평선": {
+    "src": "/api/v2-poster-preview/e867054f6aedf402",
+    "source": "https://music.apple.com/us/album/event-horizon/1616649347?i=1616649362&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "YOUNHA 6th Album Repackage 'END THEORY : Final Edition' 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:DAY6 - 한 페이지가 될 수 있게": {
+    "src": "/api/v2-poster-preview/00a6ef784e82f9e5",
+    "source": "https://music.apple.com/us/album/time-of-our-life/1689325535?i=1689325541&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "The Book of Us : Gravity - EP 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:아이유 - 마음": {
+    "src": "/api/v2-poster-preview/60a968ea0d910ac3",
+    "source": "https://music.apple.com/us/album/heart/995855731?i=995855732&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Heart - Single 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:이적 - 걱정말아요 그대": {
+    "src": "/api/v2-poster-preview/b9082e88d589c397",
+    "source": "https://music.apple.com/us/album/dont-worry/1639307678?i=1639308035&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Reply 1988 (Original Television Soundtrack) 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:박효신 - 눈의 꽃": {
+    "src": "/api/v2-poster-preview/4d432a21fc88e0da",
+    "source": "https://music.apple.com/us/album/%EB%88%88%EC%9D%98-%EA%BD%83/1449538000?i=1449538002&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Sorry, I Love You (Original Television Soundtrack) 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:성시경 - 두 사람": {
+    "src": "/api/v2-poster-preview/3910f860be724a5c",
+    "source": "https://music.apple.com/us/album/%EB%91%90-%EC%82%AC%EB%9E%8C/1543850397?i=1543850531&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "다시 꿈꾸고 싶다 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:윤하 - 오르트구름": {
+    "src": "/api/v2-poster-preview/889a8abca5ce22ec",
+    "source": "https://music.apple.com/us/album/oort-cloud/1594292081?i=1594292084&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "YOUNHA 6th Album 'END THEORY' 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:국카스텐 - 거울": {
+    "src": "/api/v2-poster-preview/d2d40365b0de7647",
+    "source": "https://music.apple.com/us/album/mirror/1654481442?i=1654481443&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Guckkasten 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:DAY6 - 예뻤어": {
+    "src": "/api/v2-poster-preview/112fda904a22432e",
+    "source": "https://music.apple.com/us/album/you-were-beautiful/1689198298?i=1689198306&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Every DAY6 February - Single 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:사랑했지만": {
+    "src": "/api/v2-poster-preview/c74043829f15c86d",
+    "source": "https://music.apple.com/us/album/%EC%82%AC%EB%9E%91%ED%96%88%EC%A7%80%EB%A7%8C/1501123926?i=1501123930&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "김광석 다시 부르기 I 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:옛사랑": {
+    "src": "/api/v2-poster-preview/ff5bd5afbbe364ea",
+    "source": "https://music.apple.com/us/album/%EC%98%9B-%EC%82%AC%EB%9E%91/1823608077?i=1823608078&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "이문세 7집 [VII] 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:이 밤이 지나면": {
+    "src": "/api/v2-poster-preview/8487a9e7849bbd65",
+    "source": "https://music.apple.com/us/album/%EC%9D%B4-%EB%B0%A4%EC%9D%B4-%EC%A7%80%EB%82%98%EB%A9%B4/1449554274?i=1449554336&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "On the Turning Away 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:너에게로 또 다시": {
+    "src": "/api/v2-poster-preview/9cc37d3854cdf6c2",
+    "source": "https://music.apple.com/us/album/%EB%84%88%EC%97%90%EA%B2%8C%EB%A1%9C-%EB%98%90-%EB%8B%A4%EC%8B%9C/1617968177?i=1617968178&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "너에게로 또 다시 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:그대 내 맘에 들어오면은": {
+    "src": "/api/v2-poster-preview/4a658109d1119ff7",
+    "source": "https://music.apple.com/us/album/if-you-come-into-my-heart/1739833310?i=1739833315&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Jo Duck Bai's 5th Album (If You Come Into My Heart) 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Bill Evans - Waltz for Debby": {
+    "src": "/api/v2-poster-preview/ec6ae3f069a5d5c7",
+    "source": "https://music.apple.com/us/album/waltz-for-debby/1443195132?i=1443195687&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "New Jazz Conceptions 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Dave Brubeck Quartet - Take Five": {
+    "src": "/api/v2-poster-preview/6d1814058b70849e",
+    "source": "https://music.apple.com/us/album/take-five/158515135?i=158516134&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Jazz: The Definitive Performances 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Miles Davis - So What": {
+    "src": "/api/v2-poster-preview/8397a665b68f9e9e",
+    "source": "https://music.apple.com/us/album/so-what/268443092?i=268443097&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Kind of Blue 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:John Coltrane - Naima": {
+    "src": "/api/v2-poster-preview/bdfd65a6b9d8bf76",
+    "source": "https://music.apple.com/us/album/naima/266601952?i=266603249&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "A Giant Step In Jazz 앨범 아트",
+    "previewOnly": true
+  },
+  "음악:Duke Ellington - Take the A Train": {
+    "src": "/api/v2-poster-preview/e46ff5fadf8fba43",
+    "source": "https://music.apple.com/us/album/take-the-a-train/204123042?i=204123464&uo=4",
+    "artist": "Apple Music · 음반 권리자",
+    "license": "로컬 디자인 확인용 · 공개 이용권 미확정",
+    "licenseUrl": "",
+    "caption": "Ellington Uptown 앨범 아트",
+    "previewOnly": true
+  },
+  "스포츠:미로슬라프 클로제": {
+    "src": "/api/v2-poster-preview/3573c3d90d63f606",
+    "source": "https://commons.wikimedia.org/wiki/File:2016209185719_2016-07-27_Champions_for_Charity_-_Sven_-_1D_X_-_0149_-_DV3P4742_mod.jpg",
+    "artist": "Sven Mandel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "미로슬라프 클로제 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:호나우두(브라질)": {
+    "src": "/api/v2-poster-preview/8f6618e51d96af28",
+    "source": "https://commons.wikimedia.org/wiki/File:051119SMcC0014.jpg",
+    "artist": "Web Summit",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "호나우두(브라질) 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:게르트 뮐러": {
+    "src": "/api/v2-poster-preview/97fd7d4412e7109b",
+    "source": "https://commons.wikimedia.org/wiki/File:Gerd_M%C3%BCller_c1973_(cropped).jpg",
+    "artist": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "게르트 뮐러 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:쥐스트 퐁텐": {
+    "src": "/api/v2-poster-preview/7905c52e1fac7091",
+    "source": "https://commons.wikimedia.org/wiki/File:Just_Fontaine_en_1958.jpg",
+    "artist": "Panini",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "쥐스트 퐁텐 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:펠레": {
+    "src": "/api/v2-poster-preview/d3f369b2632c74e9",
+    "source": "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg",
+    "artist": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "펠레 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:이탈리아": {
+    "src": "/api/v2-poster-preview/7c92b8b93ddb89b3",
+    "source": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_50.jpg",
+    "artist": "MichaelEmilio",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "caption": "이탈리아 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:프랑스": {
+    "src": "/api/v2-poster-preview/6b812b7f86b9ea18",
+    "source": "https://commons.wikimedia.org/wiki/File:France_national_football_team_2018.jpg",
+    "artist": "Кирилл Венедиктов",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "프랑스 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:우루과이": {
+    "src": "/api/v2-poster-preview/c5491d9224b2570e",
+    "source": "https://commons.wikimedia.org/wiki/File:Uruguay_national_football_team_1930.jpg",
+    "artist": "Unknown author Unknown author",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "우루과이 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:축구": {
+    "src": "/api/v2-poster-preview/08627d25d8613a7f",
+    "source": "https://commons.wikimedia.org/wiki/File:Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Yacine_Brahimi_(Alg)_face_%C3%A0_Taron_Voskanyan_(Arm).jpg",
+    "artist": "Clément Bucco-Lechat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "축구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:야구": {
+    "src": "/api/v2-poster-preview/8394edc15550f91d",
+    "source": "https://commons.wikimedia.org/wiki/File:Zack_Greinke_on_July_29,_2009.jpg",
+    "artist": "Keith Allison on Flickr",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "야구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:농구": {
+    "src": "/api/v2-poster-preview/04a4adca57ca9995",
+    "source": "https://commons.wikimedia.org/wiki/File:Dream_Team_at_the_1992_Summer_Olympics.JPEG",
+    "artist": "Ken Hackman, U.S. Air Force",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "농구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:배구": {
+    "src": "/api/v2-poster-preview/985a5007b4b54aa1",
+    "source": "https://commons.wikimedia.org/wiki/File:Triple_block_(Serbia_vs_China,_Grand_Prix_2017).jpg",
+    "artist": "Jeffrey Ng from Hong Kong",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "배구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:테니스": {
+    "src": "/api/v2-poster-preview/b5243e380030bb4b",
+    "source": "https://commons.wikimedia.org/wiki/File:Roger_Federer_2.jpg",
+    "artist": "Aleksmot at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "테니스 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:아이스하키": {
+    "src": "/api/v2-poster-preview/d121ff5a707107fa",
+    "source": "https://commons.wikimedia.org/wiki/File:NLA,_Lausanne_HC_vs._Rapperswil-Jona_Lakers,_11th_November_2014_03.JPG",
+    "artist": "Fabien Perissinotto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "아이스하키 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:육상": {
+    "src": "/api/v2-poster-preview/46fb49aaf0d5ca75",
+    "source": "https://commons.wikimedia.org/wiki/File:Naisten_400_m_aidat.jpg",
+    "artist": "Lumijaguaari",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "육상 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:마라톤": {
+    "src": "/api/v2-poster-preview/c048fac2122b610c",
+    "source": "https://commons.wikimedia.org/wiki/File:Berlin_marathon.jpg",
+    "artist": "KJohansson",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "caption": "마라톤 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:하프 마라톤": {
+    "src": "/api/v2-poster-preview/e8e1c77747220a27",
+    "source": "https://commons.wikimedia.org/wiki/File:Nychalfmarathon.jpg",
+    "artist": "Jason Q",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "하프 마라톤 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:5000 m 달리기": {
+    "src": "/api/v2-poster-preview/b2da957ffa286868",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka07_D6A_M5000M_Heat2.jpg",
+    "artist": "Eckhard Pecher ( Arcimboldo )",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "caption": "5000 m 달리기 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:1500 m 달리기": {
+    "src": "/api/v2-poster-preview/2ed091c80f636680",
+    "source": "https://commons.wikimedia.org/wiki/File:Carlos_ga...jpg",
+    "artist": "Elporfavor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "1500 m 달리기 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:100 m 달리기": {
+    "src": "/api/v2-poster-preview/94a6d044aa8a3929",
+    "source": "https://commons.wikimedia.org/wiki/File:Leichtathletik_WM_2013_Moskau_100_m_Vorlauf.jpg",
+    "artist": "Tobi 87",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "100 m 달리기 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:100m": {
+    "src": "/api/v2-poster-preview/94a6d044aa8a3929",
+    "source": "https://commons.wikimedia.org/wiki/File:Leichtathletik_WM_2013_Moskau_100_m_Vorlauf.jpg",
+    "artist": "Tobi 87",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "100m 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:400m 웨이드 판 니커르크": {
+    "src": "/api/v2-poster-preview/03d7db9289eb0c11",
+    "source": "https://commons.wikimedia.org/wiki/File:Wayde_van_Niekerk_080817_London_2017ceopped.jpg",
+    "artist": "Erik van Leeuwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "400m 웨이드 판 니커르크 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:탁구": {
+    "src": "/api/v2-poster-preview/83496a99e365653a",
+    "source": "https://commons.wikimedia.org/wiki/File:Mondial_Ping_-_Men%27s_Singles_-_Round_4_-_Kenta_Matsudaira-Vladimir_Samsonov_-_57.jpg",
+    "artist": "Pierre-Yves Beaudouin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "탁구 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:스쿼시": {
+    "src": "/api/v2-poster-preview/21f320299d6adbf7",
+    "source": "https://commons.wikimedia.org/wiki/File:Squash_court.JPG",
+    "artist": "No machine-readable author provided. Jensbn~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "caption": "스쿼시 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:피클볼": {
+    "src": "/api/v2-poster-preview/60c415c4ef660a03",
+    "source": "https://commons.wikimedia.org/wiki/File:Pickleball_Players.jpg",
+    "artist": "TheVillagesFL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "피클볼 관련 사진",
+    "previewOnly": true
+  },
+  "스포츠:패들": {
+    "src": "/api/v2-poster-preview/5fc5d00d515e20b3",
+    "source": "https://commons.wikimedia.org/wiki/File:Padelspel_i_Bagartorp_1000_Solnabilder.jpg",
+    "artist": "Sniper Zeta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "패들 관련 사진",
+    "previewOnly": true
+  }
+}

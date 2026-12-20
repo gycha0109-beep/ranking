@@ -1,0 +1,18 @@
+# Disposable synthetic staging image. Never build with hosted credentials.
+FROM node:24-bookworm AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
+ENV NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:55421
+ENV NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3047
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY" && SUPABASE_SERVICE_ROLE_KEY=fixture-build-placeholder RANKINGWIKI_V2_ENABLED=0 npm run build
+FROM node:24-bookworm AS runtime
+WORKDIR /app
+COPY --from=build --chown=node:node /app /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+USER node
+EXPOSE 3047
+CMD ["node","scripts/v2-docker-app.mjs"]

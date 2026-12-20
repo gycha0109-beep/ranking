@@ -1,0 +1,13 @@
+**
+!scripts/
+!scripts/v2-runtime.py
+!scripts/v2-worker-cycle.py
+!scripts/v2-topic-worker.mjs
+!scripts/v2-embedding-worker.py
+!scripts/benchmark_v2_models.py
+!scripts/v2-worker-requirements.txt
+!src/
+!src/lib/
+!src/lib/v2/
+!src/lib/v2/aggregate-core.ts
+!src/lib/v2/topic-worker-core.ts

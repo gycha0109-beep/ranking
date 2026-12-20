@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" role="img" aria-labelledby="t d">
+ <title id="t">고추장찌개 한 그릇</title><desc id="d">고추장 국물에 감자, 두부와 대파를 넣은 모습을 그린 편집부 설명도</desc>
+ <defs><linearGradient id="s" x2="1" y2="1"><stop stop-color="#db5431"/><stop offset="1" stop-color="#991c20"/></linearGradient><linearGradient id="pot" x2="1" y2="1"><stop stop-color="#534137"/><stop offset="1" stop-color="#201a1b"/></linearGradient><clipPath id="c"><ellipse cx="440" cy="271" rx="225" ry="159"/></clipPath><pattern id="p" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 22h44m-22-22v44" stroke="#824321" stroke-opacity=".08" stroke-width="1"/></pattern></defs>
+ <path fill="#f8e9db" d="M0 0h880v540H0z"/><path fill="url(#p)" d="M0 0h880v540H0z"/>
+ <ellipse cx="450" cy="451" rx="277" ry="46" fill="#6b3924" opacity=".14"/>
+ <path d="M231 273h-66a27 27 0 0 0 0 54h56m418-54h74a27 27 0 0 1 0 54h-61" fill="none" stroke="#3b2c27" stroke-width="23" stroke-linecap="round"/>
+ <ellipse cx="440" cy="290" rx="247" ry="180" fill="#292021"/><ellipse cx="440" cy="271" rx="249" ry="179" fill="url(#pot)"/><ellipse cx="440" cy="271" rx="230" ry="164" fill="#672323"/><ellipse cx="440" cy="271" rx="225" ry="159" fill="url(#s)"/>
+ <g clip-path="url(#c)">
+ <path fill="none" stroke-linecap="round" d="M224 227c96-64 270-84 402 8m-361 109c84 37 205 42 340-2M261 278c109 28 276 3 382 16" stroke="#ff9b52" stroke-width="11" opacity=".4"/>
+ <g stroke="#ea9462" stroke-width="3">
+ <path d="m305 181 60-24 39 34-6 59-63 16-36-39z" fill="#ffd77e"/><path d="m305 181 45 25 54-15m-54 15-15 60" fill="none"/>
+ <path d="m507 308 61-23 37 30-10 52-63 14-30-29z" fill="#ffcb70"/><path d="m507 308 38 26 60-19m-60 19-13 47" fill="none"/>
+ </g>
+ <g stroke="#d0a68c" stroke-width="3">
+ <path d="m480 167 63 6 26 41-36 35-63-7-26-38z" fill="#f5e0be"/><path d="m444 204 68 3 31-34m-31 34 21 42" fill="none"/>
+ <path d="m314 304 62-16 40 36-5 49-68 14-36-34z" fill="#fff0ce"/><path d="m314 304 36 34 66-14m-66 14-7 49" fill="none"/>
+ <path d="m497 255 43-13 30 21-5 29-43 14-27-23z" fill="#fee6c5"/>
+ </g>
+ <g stroke="#6a933d" stroke-width="17" stroke-linecap="round"><path d="m413 235 47 17m-64 45 32-16m26 63 25-26m-227-67 39-17m272-17 46-15"/></g>
+ <g stroke="#abd06b" stroke-width="8" stroke-linecap="round"><path d="m430 230 43 15m-55 58 24-16m40 58 23-26m-250-59 32-17m297-24 35-12"/></g>
+ <g fill="#ffd5a1" opacity=".61"><circle cx="268" cy="285" r="4"/><circle cx="284" cy="310" r="7"/><circle cx="599" cy="267" r="5"/><circle cx="614" cy="248" r="7"/><circle cx="429" cy="370" r="5"/><circle cx="467" cy="292" r="5"/><circle cx="411" cy="151" r="4"/></g>
+ </g>
+ <path d="M399 112c-21-21 15-31-5-54m48 43c-23-24 19-37-7-57m50 67c-17-15 14-31-3-53" fill="none" stroke="#fcfaf5" stroke-width="8" stroke-linecap="round" opacity=".94"/>
+ <text x="440" y="503" text-anchor="middle" fill="#6b3a29" font-family="sans-serif" font-size="23" font-weight="700">고추장 국물 · 감자 · 두부 · 대파</text>
+</svg>

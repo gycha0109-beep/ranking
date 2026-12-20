@@ -3,6 +3,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
+import { recordV2Signup } from '@/lib/v2/launch-analytics-auth'
 
 type AuthErrorLike = {
   code?: string
@@ -86,7 +87,7 @@ export async function signIn(formData: FormData) {
   }
 
   const supabase = await createClient()
-  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
 
   if (error) {
     return { ok: false, error: authErrorMessage(error, '로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.') }
@@ -94,6 +95,7 @@ export async function signIn(formData: FormData) {
 
   await ensureBootstrapAdminRole()
 
+  if(data.user) await recordV2Signup('login',data.user,formData.get('analyticsContext'))
   revalidatePath('/', 'layout')
   return { ok: true }
 }
@@ -101,12 +103,24 @@ export async function signIn(formData: FormData) {
 export async function signUp(formData: FormData) {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
-  const displayName = formData.get('displayName') as string
+  const rawName = formData.get('displayName')
+  const displayName = typeof rawName === 'string' ? rawName.trim() : ''
+  const nameKey = displayName.normalize('NFKC').replace(/[\s\u200B-\u200D\uFEFF]/gu, '')
 
   if (!email || !password || !displayName) {
     return { ok: false, error: '모든 필수 항목을 기입해 주세요.' }
   }
 
+  if(!nameKey||Array.from(displayName).length>40||/[<>@\p{Cc}]/u.test(displayName+nameKey))return {ok:false,error:'공개 이름은 이메일 주소나 제어 문자를 제외한 40자 이내로 입력해 주세요.'}
+
+  const checkNickname = process.env.RANKINGWIKI_V2_ENABLED === '1'
+  const duplicate = '이미 사용 중인 닉네임입니다. 다른 닉네임을 입력해 주세요.'
+  const nicknameTaken = () => createAdminClient().rpc('v2_signup_nickname_taken',{p_name:displayName})
+  if (checkNickname) {
+    const {data:taken,error:checkError} = await nicknameTaken()
+    if (checkError) return {ok:false,error:'닉네임을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.'}
+    if (taken) return {ok:false,error:duplicate}
+  }
   const supabase = await createClient()
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -114,11 +128,17 @@ export async function signUp(formData: FormData) {
     options: {
       data: {
         display_name: displayName,
+        ...(checkNickname ? { rankingwiki_signup: 'v2' } : {}),
       },
     },
   })
 
   if (error) {
+    // Auth may wrap a nickname conflict after a concurrent signup as a database error.
+    if (checkNickname && (error.status === 500 || error.code === 'unexpected_failure')) {
+      const {data:taken} = await nicknameTaken()
+      if (taken) return {ok:false,error:duplicate}
+    }
     return { ok: false, error: authErrorMessage(error, '회원가입에 실패했습니다. 입력 내용을 확인한 뒤 다시 시도해 주세요.') }
   }
 
@@ -126,6 +146,7 @@ export async function signUp(formData: FormData) {
     await ensureBootstrapAdminRole()
   }
 
+  if(data.user?.identities?.length) await recordV2Signup(data.session?'immediate':'requested',data.user,formData.get('analyticsContext'))
   return { ok: true, message: '회원가입이 완료되었습니다. 이메일 인증이 필요한 경우 이메일을 확인해 주세요.' }
 }
 

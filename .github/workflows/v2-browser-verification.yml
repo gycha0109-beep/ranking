@@ -1,0 +1,50 @@
+name: V2 isolated browser verification
+on:
+  push:
+    branches: [develop/v2]
+  pull_request:
+    branches: [develop/v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rankingwiki-v2-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v3
+        with:
+          version: '2.82.0'
+      - name: Install locked app and browser dependencies
+        shell: bash
+        run: |
+          npm ci
+          npm install --prefix "$RUNNER_TEMP/rw-browser" --no-save --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/rw-browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "RW_PLAYWRIGHT_MODULE=$RUNNER_TEMP/rw-browser/node_modules/playwright" >> "$GITHUB_ENV"
+      - name: Create isolated loopback network
+        run: docker network create --driver bridge --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 rankingwiki-v2-loopback
+      - name: Targeted assisted review and report browser tests
+        shell: pwsh
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -SafetyUIOnly
+      - name: Full Docker production-build browser and SQL regression
+        shell: pwsh
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -WithSecurityAdvisors -WithDockerApp
+      - name: Independent native database recovery rehearsal
+        shell: pwsh
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithRecovery -WithSecurityAdvisors
+      - name: Docker HTTP read and concurrent publication load
+        shell: pwsh
+        run: ./scripts/verify-v2-full-schema.ps1 -WithTopics -WithUI -WithDockerApp -WithLoad -WithSecurityAdvisors
+      - name: Remove fixture network
+        if: always()
+        run: docker network rm rankingwiki-v2-loopback

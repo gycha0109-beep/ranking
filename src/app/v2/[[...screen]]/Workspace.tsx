@@ -1,0 +1,380 @@
+'use client'
+import Link from 'next/link'
+import { displayAuthorName } from '@/lib/v2/author-display'
+import Image from 'next/image'
+import SafeImage from '@/components/SafeImage'
+import { recordV2Analytics, V2LaunchAnalytics } from '@/components/telemetry/V2LaunchAnalytics'
+import {signOutV2} from './account-actions'
+import { SavedStarterArticles, StarterCatalog, StarterHome, StarterRelated, starterById, useStarterReferenceRelated, type StarterArticle, type StarterEntry } from './StarterContent'
+import {House,Grid2X2,Layers,Sparkles,Users,Bookmark,Bell,UserRound,Search,Plus,ChevronRight,Flame,ArrowRight,ListOrdered,TrendingUp,Trophy,Hash} from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+
+type Q={subject:string;intent:string;limits?:Record<string,{kind:string;value?:string}>}
+type Entry={item_id?:string|null;proposal_id?:string|null;label:string;note?:string}
+type AuthorIdentity={handle:string|null;display_name:string}
+type Post={display_name?:string;reason?:string;id:string;handle:string;slug:string;version_id:string;title:string;criteria_text:string;published_at?:string;preview?:string[];topic_id?:string;body?:string;entries?:Entry[];selected?:boolean}
+type Topic={id:string;question:Q;member_count:number;state:string;preview:{label:string;rank:number}[]}
+type TopicDetail={id:string;question:Q;memberCount:number;state:string;posts:Post[];relatedTopicIds:string[];ranking:null|{rankedAuthorCount:number;items:{id:string;rank:number|null;support:number;scoreExact:string|null;status:string}[]}}
+type Browse={topics:Topic[];posts:Post[]}
+type Draft={revision:number;title:string;criteria_text:string;body:string;requested_visibility:string;entries:Entry[];latest_decision?:string;visibility?:string;lifecycle:string;slug:string}
+type MyPost={id:string;title:string;revision:number;slug:string;decision:string|null;lifecycle:string;visibility:string;published_version_id:string|null}
+type Item={id:string;title:string;item_type:string}
+const blank:Browse={posts:[],topics:[]}
+const path=(s='')=>'/v2'+(s?'/'+s:'')
+const postPath=(p:Pick<Post,'handle'|'slug'>)=>path('post/'+encodeURIComponent(p.handle)+'/'+encodeURIComponent(p.slug))
+const topicTitle=(q:Q)=>q.subject+' · '+q.intent
+const stateLabel=(s:string)=>({live:'통합 랭킹',provisional:'잠정 주제',updating:'집계 갱신 중',pending:'검수 대기',approved:'공개 승인',private:'비공개',rejected:'반려',hidden:'숨김'}[s]??'초안')
+class ApiError extends Error { constructor(readonly status:number,readonly code:string){super(code)} }
+async function api<T>(url:string,method='GET',body?:unknown,headers:Record<string,string>={}):Promise<T>{
+  const r=await fetch('/api/v2/'+url,{method,credentials:'same-origin',cache:'no-store',headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})})
+  const j=await r.json()
+  if(!r.ok)throw new ApiError(r.status,j.error??'ERROR')
+  return j.data as T
+}
+function message(e:unknown){if(e instanceof ApiError){if(e.status===401)return '로그인이 필요합니다.';if(e.status===403)return '접근할 수 없거나 권한이 없습니다.';if(e.status===409)return '다른 수정과 충돌했습니다. 새로고침 후 다시 시도하세요.';if(e.status===422)return '입력 내용을 확인해 주세요.';if(e.status===404)return '내용을 찾을 수 없거나 기능이 비활성화되어 있습니다.'}return '처리하지 못했습니다. 잠시 후 다시 시도해 주세요.'}
+function useLoad<T>(url:string){
+  const [state,setState]=useState<{value:T|null;error:string;loading:boolean}>({value:null,error:'',loading:true})
+  useEffect(()=>{if(!url)return;let live=true;api<T>(url).then(value=>{if(live)setState({value,error:'',loading:false})}).catch(e=>{if(live)setState({value:null,error:message(e),loading:false})});return()=>{live=false}},[url])
+  return url?state:{value:null,error:'',loading:false}
+}
+function Empty({title,detail}:{title:string;detail?:string}){return <div className="empty"><h3>{title}</h3>{detail&&<p>{detail}</p>}</div>}
+function Notice({children}:{children:ReactNode}){return <div className="notice" role="status">{children}</div>}
+function Person({handle,displayName}:{handle?:string;displayName?:string}){
+ const name=displayAuthorName(handle,displayName)
+ const label=<><span className="avatar">{Array.from(name)[0]?.toUpperCase()}</span><span>{name}</span></>
+ return handle?<Link className="person" href={path('profile/'+encodeURIComponent(handle))}>{label}</Link>:<span className="person">{label}</span>
+}
+type VisualItem={label:string;rank?:number;image_url?:string|null;count?:number;id?:string}
+type TopicVisual={items:VisualItem[];choices:VisualItem[];first_choice_total:number}
+type Visuals={posts:Record<string,VisualItem[]>;topics:Record<string,TopicVisual>}
+function Cover({item,index=0,number=false}:{item:VisualItem;index?:number;number?:boolean}){
+ return <div className={'visualcover shade-'+(index%4)}>{item.image_url?<SafeImage src={item.image_url} alt="" loading="lazy" referrerPolicy="no-referrer" className="coverimage"/>:<div className="coverfallback" aria-hidden="true"><Hash size={42} strokeWidth={1.4}/></div>}{number&&<span className={'position pos-'+(item.rank??index+1)}>{item.rank??index+1}위</span>}<span className="coverlabel">{item.label}</span></div>
+}
+function TopicCard({t,visual}:{t:Topic;visual?:TopicVisual}){
+ const item:VisualItem|undefined=visual?.items[0]??t.preview[0]
+ return <Link className="topiccard" href={path('topic/'+t.id)}><div className="topic-art">{item?.image_url?<SafeImage src={item.image_url} alt="" loading="lazy" referrerPolicy="no-referrer" className="coverimage"/>:null}<span className="topic-subject">{t.question.subject}</span></div><div className="topic-body"><h3>{topicTitle(t.question)}</h3>{item&&<div className="topic-leader"><span>{item.rank??1}위</span> {item.label}</div>}<small><Users size={14}/> 참여 랭킹 {t.member_count}개 <span className="tag">{stateLabel(t.state)}</span></small></div></Link>
+}
+function PostCard({p,visual,compact=false}:{p:Post;visual?:VisualItem[];compact?:boolean}){
+ const items=visual?.length?visual:(p.preview??[]).slice(0,3).map((label,index)=>({label,rank:index+1}))
+ return <article className={'postcard '+(compact?'compact-post':'')}><div className="posttop"><Person handle={p.handle} displayName={p.display_name}/><span className="tag">{p.selected?'대표 랭킹':'개인 랭킹'}</span></div>{compact&&!!items.length&&<div className="postcovers" style={{gridTemplateColumns:"repeat("+Math.min(items.length,3)+",minmax(0,1fr))"}}>{items.map((s,i)=><Link key={i} href={postPath(p)}><Cover item={s} index={i} number/></Link>)}</div>}<Link className="post-title" href={postPath(p)}>{p.title}</Link>{!compact&&<p className="post-desc">{p.criteria_text}</p>}{!compact&&!!items.length&&<div className="postcovers" style={{gridTemplateColumns:"repeat("+Math.min(items.length,3)+",minmax(0,1fr))"}}>{items.map((s,i)=><Link key={i} href={postPath(p)}><Cover item={s} index={i} number/></Link>)}</div>}<div className="postfoot"><small>{p.reason==='followed_author'?'팔로우한 작성자 · ':p.reason==='shared_items'?'공통 항목 · ':''}{p.published_at?new Date(p.published_at).toLocaleDateString('ko-KR'):''}</small><Link className="textlink" href={p.topic_id?path('topic/'+p.topic_id):postPath(p)}>{p.topic_id?'주제로 이동':'랭킹 보기'} <ChevronRight size={14}/></Link></div></article>
+}
+function Feed({posts,visuals,compact=false}:{posts:Post[];visuals?:Record<string,VisualItem[]>;compact?:boolean}){return <div className={'feed '+(compact?'feed-grid':'')}>{posts.length?posts.map(p=><PostCard key={p.id} p={p} visual={visuals?.[p.version_id]} compact={compact}/>):<Empty title="아직 공개 랭킹이 없습니다" detail="새로운 랭킹을 작성해 보세요."/>}</div>}
+function Debate({topic,visual}:{topic?:Topic;visual?:TopicVisual}){
+ const choices=visual?.choices??[],total=visual?.first_choice_total??0
+ if(!topic||choices.length<2||total<3)return <section className="panel debate"><div className="section-label"><Flame size={22}/> 뜨거운 논쟁</div><div className="debate-empty"><ListOrdered size={36} strokeWidth={1.4}/><h3>당신의 1위는?</h3><p>다른 사람의 순위를 확인하고, 나만의 기준으로 랭킹을 만들어 보세요.</p><Link className="btn secondary" href={path('create')}>랭킹 만들기 <ArrowRight size={15}/></Link></div></section>
+ const percentages=choices.map(x=>(x.count??0)/total*100)
+ return <section className="panel debate"><div className="panelhead"><div className="section-label"><Flame size={21}/> 뜨거운 논쟁</div><Link className="textlink" href={path('topic/'+topic.id)}>전체 보기 <ChevronRight size={14}/></Link></div><h3>{topicTitle(topic.question)}</h3><p className="muted debate-sub">대표 랭킹의 1위 선택이 갈린 주제</p><div className="duel"><Cover item={choices[0]} index={1}/><span className="versus">VS</span><Cover item={choices[1]} index={2}/></div><p className="choice-title">1위 선택 비율</p><div className="choicebar"><span style={{width:percentages[0]+'%'}}>{Math.round(percentages[0])}%</span><span style={{width:percentages[1]+'%'}}>{Math.round(percentages[1])}%</span>{total>(choices[0].count??0)+(choices[1].count??0)&&<span className="otherchoice" title="기타 선택"/>}</div><div className="debate-foot"><Users size={16}/> 확인된 1위 선택 {total}개</div></section>
+}
+function BrowseView({data,discover,search,starterEnabled=false,starterDbEnabled=false,feedError='',feedLoading=false}:{data:Browse;discover:boolean;search:string;starterEnabled?:boolean;starterDbEnabled?:boolean;feedError?:string;feedLoading?:boolean}){
+ const t=data.topics.find(t=>t.state==='live')??data.topics[0]
+ const vs=data.posts.slice(0,24).map(x=>x.version_id).filter(Boolean).join(',')
+ const ts=data.topics.slice(0,6).map(x=>x.id).join(',')
+ const result=useLoad<Visuals>(vs||ts?'home-visuals?versions='+encodeURIComponent(vs)+'&topics='+encodeURIComponent(ts):'')
+ const visuals=result.value
+ const isHome=!discover&&!search
+ const debateTopic=data.topics.slice(0,6).find(x=>x.id!==t?.id&&(visuals?.topics[x.id]?.choices.length??0)>1)??data.topics.slice(0,6).find(x=>(visuals?.topics[x.id]?.choices.length??0)>1)
+ const homeCards=data.topics.filter(x=>x.id!==t?.id&&x.id!==debateTopic?.id).slice(0,3)
+ const featured:VisualItem[]=t?(visuals?.topics[t.id]?.items.length?visuals.topics[t.id].items:t.preview):[]
+ return <><div className={'welcome '+(isHome?'home-welcome':'')}><div><h1>{search?'“'+search+'” 검색 결과':discover?'세상의 모든 주제를 탐색':'세상의 취향을 발견하세요.'}</h1>{!isHome&&<p>다른 사람이 만든 랭킹과 다양한 주제를 찾아보세요.</p>}</div>{isHome&&<Link className="textlink" href={path('discover')}>주제 탐색 <ChevronRight size={16}/></Link>}</div>
+ {isHome&&(!starterEnabled||!!t)&&<div className="hero-grid">{t?<section className="hero featured-hero">{featured[0]?.image_url&&<SafeImage src={featured[0].image_url} alt="" referrerPolicy="no-referrer" className="hero-backdrop"/>}<div className="hero-content"><div className="hero-kicker"><Trophy size={18}/> 오늘의 랭킹 <span>{stateLabel(t.state)}</span></div><h2>{topicTitle(t.question)}</h2><p>서로 다른 취향이 모여 완성되는 순위</p><div className="hero-covers" style={{gridTemplateColumns:featured.length?"repeat("+Math.min(featured.length,3)+",minmax(0,1fr))":undefined}}>{featured.length?featured.map((item,i)=><Link key={i} href={path('topic/'+t.id)}><Cover item={item} index={i} number/></Link>):<div className="hero-no-rank">아직 통합 순위가 확정되지 않았습니다.</div>}</div><div className="hero-footer"><span><Users size={17}/> 참여 랭킹 {t.member_count}개</span><Link className="btn primary" href={t.state==='live'?path('create-topic/'+t.id):path('topic/'+t.id)}>{t.state==='live'?'내 순위 만들기':'주제에 참여하기'} <ArrowRight size={16}/></Link></div></div></section>:<section className="hero featured-hero"><div className="hero-content"><div className="hero-kicker"><Trophy size={18}/> 오늘의 랭킹</div><h2>세상의 모든 취향, 첫 번째 순위부터.</h2><p>당신만의 기준을 담아 첫 랭킹을 만들어 보세요.</p><Link className="btn primary" href={path('create')}>랭킹 만들기 <ArrowRight size={16}/></Link></div></section>}<Debate topic={debateTopic} visual={debateTopic?visuals?.topics[debateTopic.id]:undefined}/></div>}
+ {starterEnabled&&isHome&&<StarterHome/>}{starterEnabled&&!isHome&&<StarterCatalog key={search} initialQuery={search} fromDb={starterDbEnabled}/>}
+ {feedLoading?<Empty title="시민 랭킹을 불러오는 중"/>:feedError?<Notice>시민 랭킹을 불러오지 못했습니다. {starterEnabled?'편집 콘텐츠는 위에서 찾아볼 수 있습니다.':''}</Notice>:<>
+ <div className="sectionhead"><h2><TrendingUp size={23}/>{discover||search?'발견한 주제':'시민 참여 랭킹'}</h2>{isHome&&<Link className="textlink" href={path('discover')}>더 많은 랭킹 보기 <ChevronRight size={16}/></Link>}</div>
+ {data.topics.length?<div className="topicgrid">{(isHome&&homeCards.length?homeCards:isHome?data.topics.slice(0,3):data.topics).map(x=><TopicCard key={x.id} t={x} visual={visuals?.topics[x.id]}/>)}</div>:<Empty title="아직 주제가 없습니다" detail="게시글의 평가 기준이 확인되면 새 주제가 만들어집니다."/>}
+ <div className="sectionhead feed-heading"><h2><Users size={23}/> 다른 사람의 랭킹</h2><div className="tabs"><button className="active">최신</button><Link href={path('recommended')}>추천</Link><Link href={path('following')}>팔로잉</Link></div></div><Feed posts={data.posts} visuals={visuals?.posts} compact/></>}</>
+}
+
+function Share(){const [done,setDone]=useState(false);return <button className="btn" onClick={async()=>{try{await navigator.clipboard.writeText(location.href);setDone(true);recordV2Analytics({event:'link_copied'})}catch{setDone(false)}}}>{done?'링크 복사됨':'↗ 공유'}</button>}
+function TopicStarterSources({id}:{id:string}){
+ const {value}=useLoad<{id:string;title:string}[]>('topics/'+encodeURIComponent(id)+'/starter-sources')
+ if(!value?.length)return null
+ return <section className="panel" aria-label="이 주제로 이끈 참여 글" style={{marginTop:16}}>
+  <h2>이 주제로 이끈 참여 글</h2>
+  <p className="muted">같은 기준으로 연결을 승인받은 원본 콘텐츠입니다.</p>
+  <ul>{value.map(entry=><li key={entry.id}><Link className="textlink" href={path('starter/'+encodeURIComponent(entry.id.toLowerCase()))}>{entry.title}</Link></li>)}</ul>
+ </section>
+}
+function TopicView({id,topics,starterDbEnabled=false}:{id:string;topics:Topic[];starterDbEnabled?:boolean}){
+  const result=useLoad<TopicDetail>('topics/'+id)
+  const labels=useLoad<Record<string,string>>('topics/'+id+'/labels')
+  const [tab,setTab]=useState('집계 참여')
+  const [notice,setNotice]=useState('')
+  const [busy,setBusy]=useState(false)
+  const router=useRouter()
+  async function rerank(p:Post){setBusy(true);try{const full=await api<Post>('users/'+p.handle+'/posts/'+p.slug);await fork(full,router.push)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  if(result.loading)return <Empty title="주제를 불러오는 중입니다."/>
+  const t=result.value;if(!t)return <Notice>{result.error}</Notice>
+  const related=topics.filter(x=>t.relatedTopicIds.includes(x.id))
+  const ranked=t.ranking?.items.filter(item=>item.status==='ranked'&&item.rank!==null)??[]
+  async function withdraw(){setBusy(true);try{await api('topics/'+id+'/contribution','PUT',{post_id:null});location.reload()}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  return <><div className="crumb"><Link href={path()}>홈</Link> › 주제 스레드</div><section className="topicheader"><div className="topicbanner"><span className="tag">{stateLabel(t.state)}</span></div><div className="topicheaderbody"><div className="eyebrow">참여로 만들어지는 순위</div><h1>{topicTitle(t.question)}</h1><div className="stats"><span><b>{t.memberCount}</b>개 공개 글</span><span><b>{t.ranking?.rankedAuthorCount??0}</b>명 집계 참여</span></div><div className="headeractions"><button className="btn primary" disabled={busy||!t.posts.length} onClick={()=>{if(t.state==='live')router.push(path('create-topic/'+id));else void rerank(t.posts[0])}}>⑂ 내 기준으로 순위 만들기</button><Share/><button className="btn" disabled={busy} onClick={withdraw}>내 기여 철회</button></div>{notice&&<Notice>{notice}</Notice>}</div></section>{starterDbEnabled&&<TopicStarterSources id={id}/>}<div className="sectionhead"><div><h2>통합 순위</h2><p>평가 기준: {t.question.intent}</p></div></div><div className="panel"><div className="panelhead"><h3>현재 순위</h3><span className="tag green">{stateLabel(t.state)}</span></div>{t.state==='updating'?<Empty title="집계를 갱신하고 있습니다"/>:!ranked.length?<Empty title="아직 통합 순위가 없습니다" detail="비교 가능한 독립 작성자 3명 이상의 참여가 필요합니다."/>:ranked.map(r=><div className="rankrow" key={r.id}><span className="rankno">{r.rank??'–'}</span><span className="rankthumb">{r.rank??'?'}</span><div><Link className="rankname textlink" href={path("item/"+r.id)}>{labels.value?.[r.id]??'항목 정보 불러오는 중'}</Link><small>{r.support}개 랭킹에 등장</small></div><small>{r.rank===null?'비교 부족':r.scoreExact}</small></div>)}</div><div className="sectionhead"><h2>이 주제의 랭킹 스레드</h2></div><div className="tabs">{['집계 참여','관련 랭킹','집계 정보'].map(x=><button className={tab===x?'active':''} key={x} onClick={()=>setTab(x)}>{x}</button>)}</div>{tab==='집계 정보'?<div className="panel"><h3>집계 원칙</h3><p className="post-desc">같은 질문만 통합하고 작성자당 대표 랭킹 한 개를 반영합니다. 미기재 항목을 낮은 평가로 취급하지 않습니다. 현재는 검수된 평가 기준에 한해 집계합니다.</p><pre className="reviewjson">{JSON.stringify(t.question.limits,null,2)}</pre></div>:tab==='관련 랭킹'?related.length?<div className="topicgrid">{related.map(x=><TopicCard key={x.id} t={x}/>)}</div>:<Empty title="관련 주제가 아직 없습니다"/>:<><Feed posts={t.posts.filter(p=>p.selected)}/><div className="sectionhead"><h3>같은 질문의 개인 랭킹</h3></div><Feed posts={t.posts.filter(p=>!p.selected)}/></>}</>
+}
+async function fork(p:Post,push:(url:string)=>void){
+  const slug='rank-'+crypto.randomUUID()
+  const id=await api<string>('posts/'+p.id+'/fork','POST',{slug,version_id:p.version_id},{'Idempotency-Key':slug})
+  recordV2Analytics({event:'ranking_created'})
+  push(path('edit/'+id))
+}
+function StarterOriginLink({postId}:{postId:string}){
+ const {value}=useLoad<{id:string;title:string}>('starter/origin/'+encodeURIComponent(postId))
+ if(!value)return null
+ return <div className="panel"><small>출발한 콘텐츠</small> <Link className="textlink" href={'/v2/starter/'+encodeURIComponent(value.id.toLowerCase())}>{value.title}</Link></div>
+}
+function PostView({handle,slug,topics,starterDbEnabled=false}:{handle:string;slug:string;topics:Topic[];starterDbEnabled?:boolean}){
+  const r=useLoad<Post>('users/'+encodeURIComponent(handle)+'/posts/'+encodeURIComponent(slug))
+  const [notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
+  const router=useRouter()
+  if(r.loading)return <Empty title="랭킹을 불러오는 중입니다."/>
+  const p=r.value;if(!p)return <Notice>{r.error}</Notice>
+  // Public list membership is available for current browse results; detailed participation may require the topic page.
+  const share=async()=>{setBusy(true);try{await fork(p,router.push)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  async function select(id:string){if(!p)return;setBusy(true);try{await api('topics/'+id+'/contribution','PUT',{post_id:p.id});recordV2Analytics({event:'civic_participation'});router.push(path('topic/'+id))}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  return <><div className="crumb"><Link href={path()}>홈</Link> › 개인 랭킹</div><article className="topicheader detailbody"><div className="posttop"><Person handle={p.handle} displayName={p.display_name}/><span className="tag">개인 랭킹</span></div><h1>{p.title}</h1><p className="post-desc">{p.body}</p><p className="muted">평가 기준 · {p.criteria_text}</p>{p.entries?.map((e,i)=><div className="rankrow" key={i}><span className="rankno">{i+1}</span><span className="rankthumb">{i+1}</span><div><div className="rankname">{e.item_id?<Link className="textlink" href={path("item/"+e.item_id)}>{e.label}</Link>:e.label}</div><small>{e.note}</small></div></div>)}<div className="headeractions"><button disabled={busy} className="btn primary" onClick={share}>⑂ 내 순위로 다시 만들기</button><Share/></div>{notice&&<Notice>{notice} <Link className="textlink" href={path('mine')}>내 랭킹</Link></Notice>}</article>{starterDbEnabled&&<StarterOriginLink postId={p.id}/>}<FollowButton handle={p.handle}/><ReportButton kind="post" target={p.version_id}/><AuthorDeclaration post={p}/><PostCommunity version={p.version_id}/><RelatedPosts version={p.version_id}/><div className="sectionhead"><h2>연결된 주제</h2></div>{p.topic_id?<div className="panel"><Link className="textlink" href={path('topic/'+p.topic_id)}>{topics.find(x=>x.id===p.topic_id)?topicTitle(topics.find(x=>x.id===p.topic_id)!.question):'통합 주제 보기'} →</Link><div className="headeractions"><button disabled={busy} className="btn" onClick={()=>select(p.topic_id!)}>내 대표 랭킹으로 참여</button></div></div>:<Empty title="아직 연결된 주제가 없습니다" detail="평가 기준 확인 후 주제가 연결됩니다."/>}</>
+}
+function Profile({handle}:{handle:string}){
+ const r=useLoad<Post[]>('users/'+encodeURIComponent(handle)+'/posts')
+ const name=displayAuthorName(handle,r.value?.[0]?.display_name)
+ return <><div className="topicheader"><div className="profilebanner"/><div className="profileintro"><span className="avatar">{Array.from(name)[0]?.toUpperCase()}</span><h1>{name}</h1><FollowButton handle={handle}/><div className="stats"><span><b>{r.value?.length??0}</b>개 공개 랭킹 (현재 목록)</span></div></div></div><div className="sectionhead"><h2>공개 랭킹 모음</h2></div>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error}</Notice>:<Feed posts={r.value??[]}/>}</>
+}
+function AccountSignOut(){const [busy,setBusy]=useState(false),[error,setError]=useState(false);async function leave(){setBusy(true);setError(false);try{const result=await signOutV2();if(!result.ok){setError(true);setBusy(false);return}window.location.replace('/v2')}catch{setError(true);setBusy(false)}}return <div><button type="button" className="btn" disabled={busy} onClick={leave}>{busy?'로그아웃 중…':'로그아웃'}</button>{error&&<Notice>로그아웃하지 못했습니다. 다시 시도해 주세요.</Notice>}</div>}
+function Mine(){
+ const identity=useLoad<AuthorIdentity>('me/identity'), r=useLoad<MyPost[]>('posts')
+ return <><div className="welcome"><div><h1>내 랭킹 블로그</h1><p>초안과 공개 게시글을 관리합니다.</p></div><div className="headeractions"><Link className="btn primary" href={path('create')}>+ 작성</Link>{identity.value&&<AccountSignOut/>}</div></div>{identity.loading?<Empty title="불러오는 중"/>:identity.error?<Notice>{identity.error} <Link className="textlink" href="/login?next=%2Fv2%2Fmine">로그인</Link></Notice>:identity.value?<div className="panel"><Person handle={identity.value.handle??undefined} displayName={identity.value.display_name}/>{identity.value.handle&&<Link className="textlink" href={path('profile/'+identity.value.handle)}>공개 블로그 보기 →</Link>}</div>:null}<div className="sectionhead"><h2>내 게시글</h2><Link className="btn" href={path("taste")}>나의 취향</Link><Link className="btn" href={path("saved")}>☆ 저장한 랭킹</Link></div>{r.error?<Notice>{r.error}</Notice>:<div className="panel">{r.value?.length?r.value.map(p=><div key={p.id} className="draftrow"><div><h3>{p.title||'제목 없는 랭킹'}</h3><small>{stateLabel(p.lifecycle==='hidden'?'hidden':p.decision??'draft')}</small></div><Link className="btn" href={path('edit/'+p.id)}>수정</Link>{identity.value?.handle&&p.published_version_id&&<Link className="textlink" href={postPath({handle:identity.value.handle,slug:p.slug})}>보기</Link>}</div>):<Empty title="작성한 랭킹이 없습니다"/>}</div>}</>}
+
+function Editor({id,topicSource,starter,linkStarter=false}:{id?:string;topicSource?:string;starter?:StarterEntry;linkStarter?:boolean}){
+  const router=useRouter(), identity=useLoad<AuthorIdentity>('me/identity')
+  const [postId,setPostId]=useState(id??''),[revision,setRevision]=useState(0),[title,setTitle]=useState(starter?.title??''),[criteria,setCriteria]=useState(starter?.criteria??''),[body,setBody]=useState(''),[visibility,setVisibility]=useState('public'),[entries,setEntries]=useState<Entry[]>([]),[query,setQuery]=useState(''),[matches,setMatches]=useState<Item[]>([]),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[hidden,setHidden]=useState(false),[loading,setLoading]=useState(!!id||!!topicSource),[prefillFailed,setPrefillFailed]=useState(false)
+  const key=useRef(''),drag=useRef<number|null>(null),freshlyCreated=useRef(false)
+  useEffect(()=>{if(!id)return;let live=true;api<Draft>('posts/'+id+'/draft').then(d=>{if(live){setTitle(d.title);setCriteria(d.criteria_text);setBody(d.body);setVisibility(d.requested_visibility);setEntries(d.entries);setRevision(d.revision);setHidden(d.lifecycle==='hidden');setLoading(false)}}).catch(e=>{if(live){setNotice(message(e));setLoading(false)}});return()=>{live=false}},[id])
+  useEffect(()=>{if(!topicSource)return;let live=true;api<{title:string;criteria_text:string;entries:Entry[]}>('topics/'+topicSource+'/prefill').then(d=>{if(live){setTitle(d.title);setCriteria(d.criteria_text);setEntries(d.entries);setLoading(false)}}).catch(e=>{if(live){setNotice(message(e));setPrefillFailed(true);setLoading(false)}});return()=>{live=false}},[topicSource])
+  function move(from:number,to:number){setEntries(old=>{if(to<0||to>=old.length||from===to)return old;const next=[...old];const [item]=next.splice(from,1);next.splice(to,0,item);return next})}
+  async function find(){try{setMatches(await api<Item[]>('items/suggest?q='+encodeURIComponent(query.trim())))}catch(e){setNotice(message(e))}}
+  function add(e:Entry){setEntries(old=>old.length>=30||old.some(x=>e.item_id?x.item_id===e.item_id:x.proposal_id===e.proposal_id)?old:[...old,e]);setQuery('');setMatches([])}
+  async function propose(){if(!query.trim())return;setBusy(true);try{const p=await api<string>('items/proposals','POST',{label:query.trim(),type:'user-proposed',discriminator:''});add({proposal_id:p,label:query.trim(),note:''})}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  async function persist(publish:boolean){if(busy)return;if(publish&&(!title.trim()||!criteria.trim()||entries.length<2)){setNotice('제목, 평가 기준, 최소 2개 항목이 필요합니다.');return}setBusy(true);setNotice('');try{let p=postId;if(!p){if(!key.current)key.current='rank-'+crypto.randomUUID();p=await api<string>('posts','POST',{slug:key.current,...(linkStarter&&starter?{starter_id:starter.id}:{})},{'Idempotency-Key':key.current});setPostId(p);freshlyCreated.current=true}const rev=await api<number>('posts/'+p+'/draft','PUT',{title,criteria_text:criteria,body,locale:'ko-KR',visibility,entries},{'If-Match':String(revision)});setRevision(rev);if(freshlyCreated.current){freshlyCreated.current=false;recordV2Analytics({event:'ranking_created'})}if(publish){const r=await api<{decision:string}>('posts/'+p+'/publish','POST',undefined,{'If-Match':String(rev)});if(r.decision!=='private')recordV2Analytics({event:'ranking_publish_requested'});setNotice(r.decision==='private'?'비공개 버전을 저장했습니다.':'발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.')}else setNotice('초안을 저장했습니다.');if(!id)router.replace(path('edit/'+p))}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  async function hide(){if(!postId||!confirm('이 글을 공개 목록에서 숨기시겠습니까?'))return;setBusy(true);try{await api('posts/'+postId+'/hide','POST');setHidden(true);setNotice('게시글을 숨겼습니다.')}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  if(loading||identity.loading)return <Empty title="작성 정보를 불러오는 중"/>
+  if(identity.error||!identity.value)return <Notice>{identity.error||'로그인이 필요합니다.'} <Link className="textlink" href="/login?next=%2Fv2%2Fcreate">로그인</Link></Notice>
+  if(prefillFailed)return <Notice>{notice} <Link className="textlink" href={path("topic/"+topicSource)}>주제로 돌아가기</Link></Notice>
+  return <><div className="welcome"><div><div className="eyebrow">MY RANKING</div><h1>나만의 랭킹 만들기</h1><p>카테고리를 선택할 필요 없이 자유롭게 작성하세요.</p></div></div><form className="panel" onSubmit={e=>{e.preventDefault();void persist(true)}}>{topicSource&&<Notice>현재 통합 순위를 불러왔습니다. 공동 순위의 표시 순서는 수정할 수 있으며, 발행 전 자신의 평가 기준과 순서를 확인하세요.</Notice>}<fieldset disabled={busy||hidden} style={{border:0,padding:0,minWidth:0}}><label className="field">제목<input maxLength={200} value={title} onChange={e=>setTitle(e.target.value)} placeholder="예: 인생 최고의 RPG 게임 TOP 10"/></label><label className="field">평가 기준<input maxLength={2000} value={criteria} onChange={e=>setCriteria(e.target.value)} placeholder="어떤 기준으로 평가했나요?"/></label><label className="field">설명<textarea rows={3} maxLength={12000} value={body} onChange={e=>setBody(e.target.value)} placeholder="순위에 담긴 나의 생각"/></label><div className="panelhead"><h3>순위 항목 {entries.length}개</h3><small>드래그 또는 ↑↓</small></div>{entries.map((e,i)=><div key={e.item_id??e.proposal_id??i} draggable onDragStart={()=>{drag.current=i}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(drag.current!==null)move(drag.current,i);drag.current=null}} className="editorrow"><span>⠿</span><b>{i+1}</b><span className="entryname">{e.label}{e.proposal_id&&<small> · 신규 제안</small>}</span><button type="button" aria-label="위로" onClick={()=>move(i,i-1)}>↑</button><button type="button" aria-label="아래로" onClick={()=>move(i,i+1)}>↓</button><button type="button" aria-label="삭제" onClick={()=>setEntries(old=>old.filter((_,j)=>j!==i))}>×</button></div>)}{!entries.length&&<Empty title="최소 두 개의 항목을 추가하세요"/>}{starter&&<div className="panel" style={{marginBottom:12}}><p>후보를 선택해 검색하거나 직접 항목을 추가하세요. 순서는 직접 정합니다.</p><div className="suggestions">{starter.items.map(item=><button type="button" key={item.label} onClick={async()=>{setQuery(item.label);try{setMatches(await api<Item[]>('items/suggest?q='+encodeURIComponent(item.label)))}catch(e){setNotice(message(e))}}}>{item.label}</button>)}</div></div>}<div className="addrow"><input aria-label="항목 이름" maxLength={200} placeholder="항목 검색 또는 새 이름 입력" value={query} onChange={e=>setQuery(e.target.value)}/><button type="button" className="btn" onClick={find}>검색</button><button type="button" className="btn secondary" disabled={!query.trim()||entries.length>=30} onClick={propose}>+ 신규 제안</button></div><div className="suggestions">{matches.map(x=><button type="button" key={x.id} onClick={()=>add({item_id:x.id,label:x.title,note:''})}>{x.title} · {x.item_type}</button>)}</div><label className="field">공개 범위<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">공개 (검수 후)</option><option value="unlisted">링크 공개 (검수 후)</option><option value="private">비공개</option></select></label><p className="muted">새 글은 의미 분석과 평가 기준 확인을 거쳐 주제에 연결됩니다. 신규 항목은 식별이 완료되기 전에는 통합 집계에서 제외됩니다.</p><div className="headeractions"><button type="button" className="btn" onClick={()=>persist(false)}>초안 저장</button><button className="btn primary" type="submit">랭킹 발행하기</button></div></fieldset>{postId&&!hidden&&<button className="textlink" type="button" disabled={busy} onClick={hide}>게시글 숨기기</button>}{hidden&&<Notice>숨김 상태입니다.</Notice>}{notice&&<Notice>{notice}</Notice>}</form></>
+}
+function Review(){const r=useLoad<{version_id:string;title:string;handle:string}[]>('moderation/publications');const [notice,setNotice]=useState(''),[version,setVersion]=useState(''),[detail,setDetail]=useState<unknown>(null),[mode,setMode]=useState('publication'),[question,setQuestion]=useState(''),[busy,setBusy]=useState(false);async function load(v:string,m:string){setBusy(true);setVersion(v);setMode(m);setNotice('');try{const d=await api('moderation/'+(m==='publication'?'publications':'questions')+'/'+v);setDetail(d)}catch(e){setDetail(null);setNotice(message(e))}finally{setBusy(false)}}async function approve(yes:boolean){setBusy(true);try{await api('moderation/publications/'+version,'PUT',{approve:yes});setNotice(yes?'공개 승인했습니다. 평가 질문 검수로 이동할 수 있습니다.':'반려했습니다.');setDetail(null)}catch(e){setNotice(message(e))}finally{setBusy(false)}}async function verify(){setBusy(true);try{const t=await api<string>('moderation/questions/'+version,'PUT',{question:JSON.parse(question)});setNotice('평가 기준 확인 완료: '+t)}catch(e){setNotice(message(e))}finally{setBusy(false)}}return <><div className="welcome"><h1>게시글 및 평가 기준 검수</h1></div>{r.error?<Notice>{r.error}</Notice>:<div className="panel">{r.value?.map(v=><div className="draftrow" key={v.version_id}><span>{v.title} · @{v.handle}</span><button className="btn" disabled={busy} onClick={()=>load(v.version_id,'publication')}>검수</button></div>)??null}{!r.value?.length&&<Empty title="대기 글이 없습니다"/>}</div>}<div className="panel" style={{marginTop:15}}><label className="field">발행 버전 ID<input value={version} onChange={e=>setVersion(e.target.value)}/></label><button className="btn" disabled={busy||!version} onClick={()=>load(version,'question')}>평가 기준 검수 조회</button>{detail!==null&&<><pre className="reviewjson">{JSON.stringify(detail,null,2)}</pre>{mode==='publication'?<div className="headeractions"><button className="btn primary" disabled={busy} onClick={()=>approve(true)}>공개 승인</button><button className="btn" disabled={busy} onClick={()=>approve(false)}>반려</button></div>:<><label className="field">확인된 평가 질문 (JSON)<textarea rows={8} value={question} onChange={e=>setQuestion(e.target.value)}/></label><button className="btn primary" disabled={busy||!question} onClick={verify}>평가 기준 확인</button></>}</>}{notice&&<Notice>{notice}</Notice>}</div></>}
+function FollowButton({handle}:{handle:string}){
+  const r=useLoad<{following:boolean;self:boolean}>('follow/'+encodeURIComponent(handle))
+  const [override,setOverride]=useState<boolean|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState('')
+  const following=override??r.value?.following??false
+  if(r.value?.self)return null
+  async function toggle(){setBusy(true);setNotice('');try{setOverride(await api<boolean>('follow/'+encodeURIComponent(handle),'PUT',{enabled:!following}))}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  return <div className="headeractions"><button type="button" className={'btn '+(following?'secondary':'primary')} disabled={busy||r.loading} onClick={toggle}>{following?'팔로잉':'＋ 팔로우'}</button>{notice&&<span role="status" className="muted">{notice}</span>}</div>
+}
+type Comment={id:string;body:string;handle?:string;display_name?:string;state?:string;created_at:string}
+function PostCommunity({version}:{version:string}){
+  const [refresh,setRefresh]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[body,setBody]=useState('')
+  const request=useRef('')
+  const prefix='community/'+version+'/'
+  const counts=useLoad<{likes:number;comments:number}|null>(prefix+'counts?r='+refresh)
+  const mine=useLoad<{liked:boolean;saved:boolean}>(prefix+'state?r='+refresh)
+  const comments=useLoad<Comment[]>(prefix+'comments?r='+refresh)
+  const own=useLoad<Comment[]>(prefix+'my-comments?r='+refresh)
+  async function toggle(kind:'like'|'save'){setBusy(true);setNotice('');try{await api(prefix+kind,'PUT',{enabled:!(kind==='like'?mine.value?.liked:mine.value?.saved)});setRefresh(n=>n+1)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  async function submit(e:FormEvent){e.preventDefault();if(!body.trim())return;setBusy(true);setNotice('');try{if(!request.current)request.current=crypto.randomUUID();await api(prefix+'comments','POST',{body},{'Idempotency-Key':request.current});setBody('');request.current='';setNotice('댓글을 등록했습니다. 검수 후 공개됩니다.');setRefresh(n=>n+1)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  async function remove(id:string){setBusy(true);setNotice('');try{await api('comments/'+id+'/delete','POST');setRefresh(n=>n+1)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  if(counts.loading)return <div className="panel" style={{marginTop:16}}><small>참여 정보를 불러오는 중</small></div>
+  if(!counts.value)return null
+  return <section className="panel" style={{marginTop:16}}><div className="headeractions" style={{marginTop:0}}><button className={'btn '+(mine.value?.liked?'secondary':'')} type="button" disabled={busy||mine.loading} aria-pressed={!!mine.value?.liked} onClick={()=>toggle('like')}>♥ 추천 {counts.value.likes}</button><button className={'btn '+(mine.value?.saved?'secondary':'')} type="button" disabled={busy||mine.loading} aria-pressed={!!mine.value?.saved} onClick={()=>toggle('save')}>{mine.value?.saved?'★ 저장됨':'☆ 저장'}</button></div><p className="muted" style={{marginTop:8}}>게시글 추천과 통합 순위 점수는 별개입니다.</p><div className="rule"/><h2>댓글 {counts.value.comments}</h2>{comments.value?.map(c=><div className="commentrow" key={c.id}><Person handle={c.handle} displayName={c.display_name}/><p>{c.body}</p><small>{new Date(c.created_at).toLocaleDateString('ko-KR')}</small><ReportButton kind="comment" target={c.id}/></div>)}{!comments.value?.length&&<p className="muted" style={{padding:'12px 0'}}>공개된 댓글이 없습니다.</p>}{own.value?.length? <div className="commentown"><h3>내 댓글</h3>{own.value.map(c=><div key={c.id} className="draftrow"><span>{c.body}<br/><small>{stateLabel(c.state??'pending')}</small></span><button className="btn" disabled={busy} onClick={()=>remove(c.id)}>삭제</button></div>)}</div>:null}<form onSubmit={submit}><label className="field">댓글 작성<textarea rows={3} value={body} maxLength={2000} onChange={e=>{setBody(e.target.value);request.current=''}} placeholder="다른 관점을 남겨보세요."/></label><button className="btn primary" disabled={busy||!body.trim()}>댓글 등록</button></form>{notice&&<Notice>{notice}</Notice>}</section>
+}
+function StarterComments({id}:{id:string}){
+ const [refresh,setRefresh]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[body,setBody]=useState('')
+ const request=useRef('')
+ const prefix='starter/'+encodeURIComponent(id)+'/'
+ const published=useLoad<Comment[]>(prefix+'comments?r='+refresh)
+ const own=useLoad<Comment[]>(prefix+'my-comments?r='+refresh)
+ async function submit(e:FormEvent){
+  e.preventDefault()
+  if(!body.trim()||busy)return
+  setBusy(true);setNotice('')
+  try{
+   if(!request.current)request.current=crypto.randomUUID()
+   await api(prefix+'comments','POST',{body},{'Idempotency-Key':request.current})
+   request.current='';setBody('');setRefresh(n=>n+1);setNotice('댓글을 등록했습니다. 검수 후 공개됩니다.')
+  }catch(e){setNotice(e instanceof ApiError&&e.status===403?'댓글을 등록할 수 없습니다. 로그인 및 계정 상태를 확인해 주세요.':message(e))}
+  finally{setBusy(false)}
+ }
+ async function remove(cid:string){
+  if(busy)return
+  setBusy(true);setNotice('')
+  try{
+   const ok=await api<boolean>('comments/'+encodeURIComponent(cid)+'/delete','POST')
+   if(!ok)throw new Error('comment not deleted')
+   setRefresh(n=>n+1);setNotice('댓글을 삭제했습니다.')
+  }catch(e){setNotice(message(e))}
+  finally{setBusy(false)}
+ }
+ return <section className="panel" aria-label="콘텐츠 댓글" style={{marginTop:16}}>
+  <h2>댓글</h2>
+  {published.loading?<p role="status">공개 댓글을 불러오는 중입니다.</p>:published.error?<Notice>{published.error}</Notice>:published.value?.length?published.value.map(c=><div className="commentrow" key={c.id}><Person handle={c.handle} displayName={c.display_name}/><p>{c.body}</p><small>{new Date(c.created_at).toLocaleDateString('ko-KR')}</small><ReportButton kind="comment" target={c.id}/></div>):<p className="muted">공개된 댓글이 없습니다.</p>}
+  {published.value?.length===50&&<p className="muted">최근 공개된 댓글 50개를 표시합니다.</p>}
+  {!!own.value?.length&&<div className="commentown"><h3>내 댓글</h3>{own.value.map(c=><div className="draftrow" key={c.id}><span>{c.body}<br/><small>{stateLabel(c.state??'pending')}</small></span><button type="button" className="btn" disabled={busy} onClick={()=>remove(c.id)}>삭제</button></div>)}</div>}
+  {own.value?<form onSubmit={submit}>
+   <label className="field">댓글 작성<textarea rows={3} maxLength={2000} value={body} disabled={busy} onChange={e=>{setBody(e.target.value);request.current=''}} placeholder="다른 관점을 남겨보세요."/></label>
+   <button className="btn primary" disabled={busy||!body.trim()}>댓글 등록</button>
+  </form>:own.error==='로그인이 필요합니다.'?<Link className="textlink" href={'/login?next='+encodeURIComponent(path('starter/'+id.toLowerCase()))}>로그인하고 댓글 쓰기</Link>:null}
+  {notice&&<Notice>{notice}</Notice>}
+ </section>
+}
+function CommunityFeed({mode,starterDbEnabled}:{mode:string;starterDbEnabled:boolean}){
+  const r=useLoad<(Post&{reason?:string})[]>('feed/'+mode)
+  const title=mode==='following'?'팔로잉 피드':mode==='saved'?'저장한 랭킹':'추천 랭킹'
+  return <><div className="welcome"><div><h1>{title}</h1><p>{mode==='recommended'?'팔로우와 저장·추천한 랭킹의 공통 항목을 바탕으로 구성합니다.':'내가 선택한 관심 콘텐츠를 모았습니다.'}</p></div></div>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error} <Link className="textlink" href={'/login?next='+encodeURIComponent(path(mode))}>로그인</Link></Notice>:<><Feed posts={r.value??[]}/>{mode==='saved'&&starterDbEnabled&&<SavedStarterArticles/>}</>}</>
+}
+function Notifications(){
+  type N={id:string;kind:string;actor_handle:string|null;actor_display_name?:string;post_handle:string|null;slug:string|null;created_at:string;read_at:string|null}
+  const [refresh,setRefresh]=useState(0),[busy,setBusy]=useState(false),[notice,setNotice]=useState('')
+  const r=useLoad<N[]>('notifications?r='+refresh)
+  async function read(){setBusy(true);try{await api('notifications/read','POST');setRefresh(n=>n+1)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  return <><div className="welcome"><h1>알림</h1><button className="btn" disabled={busy||!r.value?.some(n=>!n.read_at)} onClick={read}>모두 읽음</button></div>{r.error?<Notice>{r.error}</Notice>:<div className="panel">{r.value?.length?r.value.map(n=><div className="draftrow" key={n.id}><div><span className="tag">{n.read_at?'읽음':'새 알림'}</span><p>{n.actor_handle?'@'+n.actor_handle:'사용자'} 님이 {n.kind==='follow'?'회원님을 팔로우했습니다.':'랭킹에 댓글을 남겼습니다.'}</p><small>{new Date(n.created_at).toLocaleString('ko-KR')}</small></div>{n.post_handle&&n.slug?<Link className="textlink" href={postPath({handle:n.post_handle,slug:n.slug})}>게시글 →</Link>:n.actor_handle?<Link className="textlink" href={path('profile/'+n.actor_handle)}>프로필 →</Link>:null}</div>):<Empty title={r.loading?'불러오는 중':'알림이 없습니다'}/>}</div>}{notice&&<Notice>{notice}</Notice>}</>
+}
+function StarterTopicReview(){
+ type Target={linked:string|null;candidates:{id:string;question:Q}[]}
+ type Source={id:string;title:string;criteria:string;scope:string}
+ const [id,setId]=useState(''),[source,setSource]=useState<Source|null>(null),[result,setResult]=useState<Target|null>(null)
+ const [topic,setTopic]=useState(''),[reason,setReason]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
+ const endpoint=(value:string)=>'moderation/starter-topics/'+encodeURIComponent(value)
+ async function lookup(e:FormEvent){
+  e.preventDefault()
+  const code=id.trim().toUpperCase()
+  if(!/^RW[0-9]{3}$/.test(code)||busy)return
+  setBusy(true);setNotice('');setSource(null);setResult(null);setTopic('');setReason('')
+  try{
+   const [article,result]=await Promise.all([api<Source>('starter/'+code),api<Target>(endpoint(code))])
+   setSource(article);setResult(result);setTopic(result.linked??'')
+  }catch(e){setNotice(message(e))}finally{setBusy(false)}
+ }
+ async function decide(decision:'link'|'unlink'){
+  const target=decision==='unlink'?result?.linked:topic
+  if(!source||!target||!reason.trim()||busy)return
+  setBusy(true);setNotice('')
+  try{
+   await api(endpoint(source.id),'PUT',{decision,topic_id:target,reason})
+   const next=await api<Target>(endpoint(source.id))
+   setResult(next);setTopic(next.linked??'');setReason('')
+   setNotice(decision==='link'?'시민 통합 주제 연결을 승인했습니다.':'시민 통합 주제 연결을 해제했습니다.')
+  }catch(e){setNotice(message(e))}finally{setBusy(false)}
+ }
+ const candidate=result?.candidates.find(c=>c.id===topic)
+ return <section className="panel" aria-label="시민 통합 주제 연결 검수" style={{marginTop:16}}><h2>시민 통합 주제 연결 검수</h2>
+  <p className="muted">평가 질문과 조건이 같은 경우에만 연결합니다. 연결은 투표나 집계에 영향을 주지 않습니다.</p>
+  <form onSubmit={lookup}><label className="field">참여 글 번호<input value={id} maxLength={5} placeholder="RW009" disabled={busy} onChange={e=>setId(e.target.value)}/></label>
+   <button type="submit" className="btn" disabled={busy||!/^rw[0-9]{3}$/i.test(id.trim())}>연결 후보 찾기</button>
+  </form>
+  {source&&result&&<div>
+   <p><Link className="textlink" href={path('starter/'+source.id.toLowerCase())}>{source.title}</Link></p>
+   <p>{source.criteria}</p><small>{source.scope}</small>
+   {result.linked?<p>승인된 연결: <Link className="textlink" href={path('topic/'+result.linked)}>통합 주제 보기</Link></p>:result.candidates.length?<label className="field">검수할 통합 주제<select disabled={busy} value={topic} onChange={e=>setTopic(e.target.value)}><option value="">통합 주제 선택</option>{result.candidates.map(c=><option value={c.id} key={c.id}>{topicTitle(c.question)}</option>)}</select></label>:<p>이 글을 원본으로 삼아 실제 참여를 선택한 통합 주제가 없습니다.</p>}
+   {candidate&&<p className="muted">비교 조건: {Object.entries(candidate.question.limits??{}).map(([k,v])=>v.kind==='value'?(new Map([['scope','범위'],['platform','플랫폼'],['market','시장'],['budget','예산'],['period','기간'],['edition','버전']]).get(k)??k)+' '+v.value:'').filter(Boolean).join(' · ')||'추가 범위 제한 없음'}</p>}
+   {(result.linked||result.candidates.length>0)&&<><label className="field">연결 검수 사유<input maxLength={1000} value={reason} disabled={busy} onChange={e=>setReason(e.target.value)}/></label>
+    {result.linked?<button type="button" className="btn" disabled={busy||!reason.trim()} onClick={()=>decide('unlink')}>연결 해제</button>:<button type="button" className="btn primary" disabled={busy||!topic||!reason.trim()} onClick={()=>decide('link')}>연결 승인</button>}</>}
+  </div>}
+  {notice&&<Notice>{notice}</Notice>}
+ </section>
+}
+function CommentReview(){
+  const [refresh,setRefresh]=useState(0),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
+  const r=useLoad<(Comment&{title:string})[]>('moderation/comments?r='+refresh)
+  const [reason,setReason]=useState('')
+  async function review(id:string,decision:string){if(!reason.trim()){setNotice('검수 사유를 입력하세요.');return}setBusy(true);try{await api('moderation/comments/'+id,'PUT',{decision,reason});setRefresh(n=>n+1);setReason('');setNotice('검수 결과를 저장했습니다.')}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  return <div className="panel"><h2>댓글 검수</h2>{r.error?<Notice>{r.error}</Notice>:<><label className="field">검수 사유<input value={reason} maxLength={1000} onChange={e=>setReason(e.target.value)}/></label>{r.value?.map(c=><div className="commentrow" key={c.id}><small>{c.title} · @{c.handle}</small><p>{c.body}</p><div className="headeractions"><button className="btn primary" disabled={busy} onClick={()=>review(c.id,'approved')}>댓글 승인</button><button className="btn" disabled={busy} onClick={()=>review(c.id,'rejected')}>댓글 반려</button></div></div>)}{!r.value?.length&&<Empty title="대기 댓글이 없습니다"/>}</>}{notice&&<Notice>{notice}</Notice>}</div>
+}
+
+function RelatedPosts({version}:{version:string}){
+ const r=useLoad<Post[]>('posts/'+version+'/related')
+ return <><div className="sectionhead"><div><h2>함께 읽을 랭킹</h2><p>공통 항목과 의미가 비슷한 후보입니다. 같은 집계 기준이라는 뜻은 아닙니다.</p></div></div>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error}</Notice>:<Feed posts={r.value??[]}/>}</>
+}
+function ItemView({id}:{id:string}){
+ const r=useLoad<{id:string;title:string;item_type:string;posts:(Post&{position:number})[];topics:{id:string;question:Q;rank:number;support:number}[]}>('items/'+id)
+ if(r.loading)return <Empty title="항목 정보를 불러오는 중"/>
+ const d=r.value;if(!d)return <Notice>{r.error||'항목을 찾을 수 없습니다.'}</Notice>
+ return <><div className="topicheader"><div className="topicbanner"><span className="tag">{d.item_type}</span></div><div className="topicheaderbody"><div className="eyebrow">RANKED ITEM</div><h1>{d.title}</h1><p className="muted">서로 다른 평가 질문에서 이 항목의 위치를 살펴보세요.</p></div></div><div className="sectionhead"><h2>통합 순위에서의 위치</h2></div><div className="panel">{d.topics.length?d.topics.map(t=><Link className="rankrow" key={t.id} href={path('topic/'+t.id)}><span className="rankno">{t.rank}</span><span className="rankthumb">▤</span><span>{topicTitle(t.question)}<br/><small>{t.support}개 랭킹에 등장</small></span><span>→</span></Link>):<Empty title="집계된 순위가 없습니다"/>}</div><div className="sectionhead"><h2>이 항목이 등장하는 랭킹</h2></div><div className="feed">{d.posts.length?d.posts.map(p=><div key={p.id}><span className="tag">{p.position}위로 선정</span><PostCard p={p}/></div>):<Empty title="공개 랭킹이 없습니다"/>}</div></>
+}
+function TasteView(){
+ const r=useLoad<{topic_count:number;subjects:{subject:string;count:number}[];items:{id:string;title:string;appearances:number;first_places:number}[]}>('me/taste')
+ const d=r.value
+ return <><div className="welcome"><div><div className="eyebrow">MY TASTE</div><h1>나의 취향 기록</h1><p>내가 통합 주제에 대표 랭킹으로 참여한 공개 글을 바탕으로 정리합니다.</p></div></div>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error}</Notice>:!d||!d.topic_count?<Empty title="아직 취향 기록이 없습니다" detail="평가 기준이 확인된 랭킹을 내 대표 랭킹으로 선택하면 표시됩니다."/>:<><div className="panel"><h2>참여한 평가 질문 {d.topic_count}개</h2>{d.subjects.map(s=><div className="draftrow" key={s.subject}><b>{s.subject}</b><span>{s.count}개 질문</span></div>)}</div><div className="sectionhead"><h2>자주 선정한 항목</h2></div><div className="panel">{d.items.map(i=><Link className="draftrow" key={i.id} href={path('item/'+i.id)}><b>{i.title}</b><small>{i.appearances}회 등장 · 1위 {i.first_places}회</small></Link>)}</div><p className="muted" style={{marginTop:12}}>나만 볼 수 있는 기록입니다. 서로 다른 평가 목적의 순위를 하나의 선호 점수로 합산하지 않습니다.</p></>}</>
+}
+
+function ReportButton({kind,target}:{kind:'post'|'comment';target:string}){
+ const [open,setOpen]=useState(false),[reason,setReason]=useState(''),[detail,setDetail]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
+ async function send(){if(!reason)return;setBusy(true);try{await api('reports','POST',{kind,target,reason,detail});setNotice('신고를 접수했습니다. 검수 결과에 따라 처리됩니다.');setOpen(false)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+ return <div style={{marginTop:8}}><button type="button" className="textlink" onClick={()=>setOpen(x=>!x)}>{kind==='post'?'게시글 신고':'댓글 신고'}</button>{open&&<div className="commentown"><label className="field">신고 사유<select aria-label="신고 사유" value={reason} onChange={e=>setReason(e.target.value)}><option value="">선택</option><option value="spam">광고·스팸</option><option value="abuse">괴롭힘·욕설</option><option value="misleading">허위·순위 조작</option><option value="rights">권리 침해</option><option value="other">기타</option></select></label><label className="field">상세 내용 (선택)<textarea rows={2} maxLength={1000} value={detail} onChange={e=>setDetail(e.target.value)}/></label><button className="btn" type="button" disabled={busy||!reason} onClick={send}>신고 접수</button></div>}{notice&&<Notice>{notice}</Notice>}</div>
+}
+function ReportReview(){
+ type R={id:string;kind:string;title:string;body:string|null;reason:string;detail:string;target_visible:boolean}
+ const [refresh,setRefresh]=useState(0),[reason,setReason]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
+ const r=useLoad<R[]>('moderation/reports?r='+refresh)
+ async function resolve(id:string,decision:string){if(!reason.trim()){setNotice('처리 근거를 입력하세요.');return}if(decision==='hidden'&&!confirm('해당 공개 콘텐츠를 숨기시겠습니까?'))return;setBusy(true);try{await api('moderation/reports/'+id,'PUT',{decision,reason});setRefresh(n=>n+1);setNotice('처리 결과를 저장했습니다.');setReason('')}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+ return <section className="panel" style={{marginTop:16}}><h2>신고 검수</h2>{r.error?<Notice>{r.error}</Notice>:<><label className="field">신고 처리 근거<input value={reason} maxLength={1000} onChange={e=>setReason(e.target.value)}/></label>{r.value?.map(x=><div className="commentrow" key={x.id}><span className="tag">{x.kind==='post'?'게시글':'댓글'} · {x.target_visible?'공개 중':'공개 중 아님'}</span><h3>{x.title}</h3>{x.body&&<p>{x.body}</p>}<p>신고 사유: {({spam:'광고·스팸',abuse:'괴롭힘·욕설',misleading:'허위·조작',rights:'권리 침해',other:'기타'} as Record<string,string>)[x.reason]}</p><p>{x.detail}</p><div className="headeractions"><button className="btn" disabled={busy} onClick={()=>resolve(x.id,'dismissed')}>기각</button><button className="btn" disabled={busy} onClick={()=>resolve(x.id,'confirmed')}>위반 확인 (숨김 없음)</button><button className="btn primary" disabled={busy||!x.target_visible} onClick={()=>resolve(x.id,'hidden')}>콘텐츠 숨김</button></div></div>)}{!r.value?.length&&<Empty title="대기 신고가 없습니다"/>}</>}{notice&&<Notice>{notice}</Notice>}</section>
+}
+function ProposalReviewRow({q,onDone}:{q:{id:string;label:string;item_type:string;discriminator:string;post_title:string};onDone:()=>void}){
+ const [query,setQuery]=useState(q.label),[items,setItems]=useState<Item[]>([]),[chosen,setChosen]=useState<Item|null>(null),[reason,setReason]=useState(''),[busy,setBusy]=useState(false),[notice,setNotice]=useState('')
+ async function search(){setBusy(true);setChosen(null);setNotice('');try{setItems(await api<Item[]>('items/suggest?q='+encodeURIComponent(query.trim())))}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+ async function decide(decision:'resolved'|'rejected'){
+  if(!reason.trim()||(decision==='resolved'&&!chosen))return
+  if(!confirm(decision==='resolved'?'동일한 항목임을 확인하셨습니까? 연결 후에는 변경할 수 없습니다.':'반려하면 해당 제안이 포함된 게시글은 공개되지 않습니다. 계속하시겠습니까?'))return
+  setBusy(true);setNotice('')
+  try{await api('moderation/item-proposals/'+q.id,'PUT',{decision,item_id:decision==='resolved'?chosen!.id:null,reason:reason.trim()});onDone()}catch(e){setNotice(message(e))}finally{setBusy(false)}
+ }
+ return <div className="commentrow"><h3>{q.label}</h3><p>{q.post_title} · {q.item_type}{q.discriminator?' · '+q.discriminator:''}</p><label className="field">기존 항목 검색<input value={query} maxLength={200} onChange={e=>{setQuery(e.target.value);setChosen(null);setItems([])}}/></label><button className="btn" disabled={busy||!query.trim()} onClick={search}>검색</button>{items.map(i=><button key={i.id} className={'btn '+(chosen?.id===i.id?'primary':'secondary')} disabled={busy} onClick={()=>setChosen(i)}>{i.title} ({i.item_type})</button>)}{chosen&&<Notice>연결 대상: {chosen.title} · {chosen.id}</Notice>}<label className="field">검수 근거<input value={reason} maxLength={1000} onChange={e=>setReason(e.target.value)}/></label><div className="headeractions"><button className="btn primary" disabled={busy||!chosen||!reason.trim()} onClick={()=>decide('resolved')}>동일 항목으로 연결</button><button className="btn" disabled={busy||!reason.trim()} onClick={()=>decide('rejected')}>반려</button></div>{notice&&<Notice>{notice}</Notice>}</div>
+}
+function ProposalReview(){
+ const [refresh,setRefresh]=useState(0)
+ const r=useLoad<{id:string;label:string;item_type:string;discriminator:string;post_title:string}[]>('moderation/item-proposals?r='+refresh)
+ return <section className="panel" style={{marginTop:16}}><h2>신규 항목 검수</h2><p className="muted">동일한 항목인지 직접 확인하여 연결합니다. 새 항목이 필요하면 기존 관리자 항목 관리에서 먼저 등록하세요. AI는 자동으로 연결하지 않습니다.</p>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error}</Notice>:r.value?.length?r.value.map(q=><ProposalReviewRow key={q.id} q={q} onDone={()=>setRefresh(n=>n+1)}/>):<Empty title="대기 중인 항목 제안이 없습니다"/>}</section>
+}
+
+function QuestionQueue(){
+ const r=useLoad<{version_id:string;title:string;has_suggestion:boolean}[]>('moderation/question-queue')
+ return <section className="panel" style={{marginTop:16}}><h2>평가 질문 검수 대기</h2><p className="muted">AI 분석은 검수 참고 자료이며 자동 승인하지 않습니다. 아래 버전 ID를 기존 평가 질문 검수에 입력하세요.</p>{r.error?<Notice>{r.error}</Notice>:r.value?.map(x=><div className="draftrow" key={x.version_id}><div><h3>{x.title}</h3><small>{x.has_suggestion?'AI 분석 있음':'수동 검수 필요'}</small><p style={{overflowWrap:'anywhere'}}>{x.version_id}</p></div></div>)}{!r.error&&!r.value?.length&&<Empty title="대기 질문이 없습니다"/>}</section>
+}
+
+function AuthorDeclaration({post}:{post:Post}){
+ const gate=useLoad<boolean>('declaration-available'), me=useLoad<string|null>('me/handle')
+ const [subject,setSubject]=useState(''),[intent,setIntent]=useState(''),[direction,setDirection]=useState(''),[limits,setLimits]=useState<Record<string,{kind:string;value?:string}>>({}),[confirmed,setConfirmed]=useState(false),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
+ const [evidence,setEvidence]=useState<Record<string,string>>({}),[aiNote,setAiNote]=useState('')
+ const keys=[['scope','대상 범위'],['platform','플랫폼'],['market','시장·지역'],['budget','예산·가격'],['period','기간'],['edition','판본·버전']]
+ if(!gate.value||me.value!==post.handle||post.topic_id)return null
+ async function suggest(){
+  setBusy(true);setAiNote('');setNotice('')
+  try{
+   const d=await api<{state:string;suggestion?:{question:{subject:string;intent:string;direction:string;method:string;candidates:string;limits:Record<string,{kind:string;value?:string}>};evidence:Record<string,string>}}>('posts/'+post.version_id+'/question-suggestion')
+   if(!d.suggestion){setAiNote(d.state==='pending'?'아직 분석 결과가 없습니다. 직접 입력하거나 나중에 다시 확인하세요.':'현재 분석 결과를 사용할 수 없습니다.');return}
+   const q=d.suggestion.question
+   if(q.method==='metric'||q.candidates==='closed'){setAiNote('AI가 객관 지표 또는 고정 후보 평가로 해석했습니다. 자동 연결 대상이 아닐 수 있으니 관리자 확인을 이용하세요.');return}
+   setSubject(q.subject);setIntent(q.intent);setDirection(['higher','lower'].includes(q.direction)?q.direction:'')
+   setLimits(Object.fromEntries(keys.map(([k])=>[k,q.limits[k]?.kind==='any'?{kind:'any'}:q.limits[k]?.kind==='value'?{kind:'value',value:q.limits[k].value}:{kind:''}])))
+   setEvidence(d.suggestion.evidence);setConfirmed(false);setAiNote('AI 초안입니다. 원문 근거를 확인하고 잘못된 내용이나 비어 있는 조건을 직접 수정하세요.')
+  }catch(e){setAiNote(message(e))}finally{setBusy(false)}
+ }
+ const ready=!!subject.trim()&&!!intent.trim()&&['higher','lower'].includes(direction)&&confirmed&&keys.every(([k])=>limits[k]?.kind==='any'||(limits[k]?.kind==='value'&&!!limits[k]?.value?.trim()))
+ async function submit(e:FormEvent){e.preventDefault();if(!ready)return;setBusy(true);try{const cleaned=Object.fromEntries(keys.map(([k])=>[k,limits[k].kind==='any'?{kind:'any'}:{kind:'value',value:limits[k].value!.trim()}]));const id=await api<string>('posts/'+post.version_id+'/declare-question','PUT',{question:{subject,intent,direction,method:'subjective',candidates:'open',limits:cleaned}});setNotice('평가 질문을 연결했습니다. 대표 랭킹으로 참여하려면 게시글에서 직접 선택하세요.');location.assign(path('topic/'+id))}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+ return <form className="panel" style={{marginTop:16}} onSubmit={submit}><h2>내 평가 질문 확인</h2><p className="muted">이 글이 자유 후보에 대한 주관적 평가인 경우에만 작성하세요. 모든 조건을 직접 확인하면 동일한 질문에 연결하거나 새 주제를 만듭니다.</p><button type="button" className="btn secondary" disabled={busy} onClick={suggest}>AI 분석 결과 불러오기</button>{aiNote&&<Notice>{aiNote}</Notice>}{Object.values(evidence).some(Boolean)&&<details style={{margin:"12px 0"}}><summary>AI가 찾은 원문 근거</summary>{Object.entries(evidence).filter(([,v])=>v).map(([k,v])=><p key={k}><small>{({subject:"비교 대상",intent:"평가 목적",direction:"순위 방향",method:"평가 방식",candidates:"후보 범위",...Object.fromEntries(keys)} as Record<string,string>)[k]??k}</small> · {v}</p>)}</details>}<label className="field">비교 대상<input maxLength={160} value={subject} onChange={e=>{setSubject(e.target.value);setConfirmed(false)}} placeholder="예: RPG 게임"/></label><label className="field">평가 목적<input maxLength={160} value={intent} onChange={e=>{setIntent(e.target.value);setConfirmed(false)}} placeholder="예: 종합 선호도"/></label><label className="field">상위 순위의 의미<select aria-label="상위 순위의 의미" value={direction} onChange={e=>{setDirection(e.target.value);setConfirmed(false)}}><option value="">선택 필요</option><option value="higher">평가값이 높을수록 상위</option><option value="lower">평가값이 낮을수록 상위</option></select></label>{keys.map(([k,label])=><div key={k}><label className="field">{label}<select aria-label={label} value={limits[k]?.kind??''} onChange={e=>{setLimits(old=>({...old,[k]:{kind:e.target.value}}));setConfirmed(false)}}><option value="">선택 필요</option><option value="any">제한 없음</option><option value="value">제한 있음</option></select></label>{limits[k]?.kind==='value'&&<label className="field">{label} 조건<input value={limits[k].value??''} maxLength={200} onChange={e=>{setLimits(old=>({...old,[k]:{kind:'value',value:e.target.value}}));setConfirmed(false)}}/></label>}</div>)}<label style={{display:'flex',alignItems:'start',gap:8,margin:'12px 0'}}><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>이 조건은 현재 공개 글 전체에 적용되며, 주관적 평가이고 후보를 자유롭게 추가할 수 있음을 확인합니다.</label><button className="btn primary" disabled={!ready||busy}>평가 질문 연결</button>{notice&&<Notice>{notice}</Notice>}</form>
+}
+function TasteComparison(){
+ const [refresh,setRefresh]=useState(0),[target,setTarget]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[result,setResult]=useState<{state:string;topics?:number;pairs?:number;agreement_percent?:number}|null>(null)
+ const consent=useLoad<boolean>('me/taste-consent?r='+refresh)
+ async function toggle(){setBusy(true);setNotice('');setResult(null);try{await api('me/taste-consent','PUT',{enabled:!consent.value});setRefresh(n=>n+1)}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+ async function compare(e:FormEvent){e.preventDefault();setBusy(true);setNotice('');setResult(null);try{setResult(await api('taste-compare/'+encodeURIComponent(target.trim().replace(/^@/,''))))}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+ return <section className="panel" style={{marginTop:18}}><h2>취향 궁합</h2><p className="muted">두 사람 모두 동의한 경우에만, 동일한 평가 질문에서 공통으로 순위를 매긴 항목의 순서 일치율을 비교합니다. 성격이나 관계 적합성을 판단하지 않습니다.</p>{consent.error?<Notice>{consent.error}</Notice>:<div className="headeractions"><button className="btn secondary" disabled={busy||consent.loading} onClick={toggle}>{consent.value?'취향 비교 동의 철회':'취향 비교에 동의'}</button><small>{consent.value?'동의 상태':'기본 비공개'}</small></div>}{consent.value&&<form onSubmit={compare} style={{marginTop:14}}><label className="field">비교할 작성자 이름<input maxLength={31} value={target} onChange={e=>{setTarget(e.target.value);setResult(null)}} placeholder="@작성자"/></label><button className="btn primary" disabled={busy||!target.trim()}>취향 비교</button></form>}{result&&<div style={{marginTop:14}}>{result.state==='comparable'?<><h2>{result.agreement_percent}% 순서 일치</h2><p>공통 질문 {result.topics}개 · 비교 가능한 항목 쌍 {result.pairs}개</p></>:result.state==='insufficient'?<p>비교 자료가 부족합니다. 공통 질문 2개 이상에서 각각 3개 이상의 공통 항목 쌍이 필요합니다.</p>:<p>비교할 수 없습니다. 두 작성자의 동의와 공개 랭킹이 필요합니다.</p>}</div>}{notice&&<Notice>{notice}</Notice>}</section>
+}
+
+export default function Workspace({view,a,b,initialQuery="",preview=false,starterEnabled=false,starterDbEnabled=false,starterEditorEntry,starterArticle,analyticsEnabled=false}:{view:string;a?:string;b?:string;initialQuery?:string;preview?:boolean;starterEnabled?:boolean;starterDbEnabled?:boolean;starterEditorEntry?:StarterEntry;starterArticle?:StarterArticle;analyticsEnabled?:boolean}){
+ const [query,setQuery]=useState(initialQuery),[search,setSearch]=useState(initialQuery)
+ const starterRelatedIds=useStarterReferenceRelated(starterEnabled&&starterDbEnabled&&view==='starter'?a:undefined)
+ const feed=useLoad<Browse>(starterEnabled&&view==='starter'&&a?'':'browse'+(search?'?q='+encodeURIComponent(search):''))
+ const data=feed.value??blank
+ const links=[{icon:House,label:'홈',v:'home'},{icon:Grid2X2,label:'주제 탐색',v:'discover'},{icon:Layers,label:'내 랭킹',v:'mine'},{icon:Sparkles,label:'추천',v:'recommended'},{icon:Users,label:'팔로잉',v:'following'},{icon:Bookmark,label:'저장',v:'saved'},{icon:Bell,label:'알림',v:'notifications'},{icon:ListOrdered,label:'취향 기록',v:'taste'}]
+ if(starterEnabled)links.splice(2,0,{icon:ListOrdered,label:'랭킹 콘텐츠',v:'starter'})
+ const authors=Array.from(data.posts.reduce((m,p)=>m.set(p.handle,(m.get(p.handle)??0)+1),new Map<string,number>())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5)
+ const router=useRouter()
+ return <div className="rwv2"><header className="top"><div className="topinner"><Link className="brand" href={path()}><Image src="/rankingwiki-v2-mark.svg" alt="" width={38} height={38} priority/><span>랭킹위키</span></Link><form className="search" onSubmit={e=>{e.preventDefault();if(view==='home'||view==='discover')setSearch(query.trim());else router.push(path('discover')+'?q='+encodeURIComponent(query.trim()))}}><Search size={22}/><input aria-label="랭킹 검색" placeholder="궁금한 랭킹을 검색해 보세요 (예: 최고의 게임, 가장 맛있는 음식)" value={query} onChange={e=>setQuery(e.target.value)}/></form><Link className="btn primary" href={path('create')}><Plus size={20}/> 랭킹 만들기</Link><Link className="header-icon" aria-label="알림" href={path('notifications')}><Bell size={23}/></Link><Link className="avatar header-avatar" aria-label="내 프로필" href={path('mine')}><UserRound size={22}/></Link></div></header>{preview&&<div className="preview-notice">개발 환경 · 운영 서비스와 분리되어 있습니다.</div>}<div className="layout"><aside className="left"><nav aria-label="주 메뉴">{links.map(({icon:Icon,label,v})=><Link key={v} className={'sideitem '+(view===v?'active':'')} href={v==='home'?path():path(v)}><Icon size={20} strokeWidth={1.8}/>{label}</Link>)}</nav><div className="rule"/><div className="side-title">함께 만드는 순위</div><div className="sidefoot">당신의 취향도 순위가 됩니다.<br/>© RankingWiki 2026</div></aside><main aria-label="랭킹위키 본문">{starterEnabled&&view==='starter'?<><StarterCatalog id={a} initialQuery={initialQuery} fromDb={starterDbEnabled} verifiedIds={starterRelatedIds} initialArticle={starterArticle}/>{starterDbEnabled&&a&&<StarterComments key={a} id={a}/>}</>:view==='home'||view==='discover'?<BrowseView data={data} discover={view==='discover'} search={search} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled} feedError={feed.error} feedLoading={feed.loading}/>:view==='topic'&&a?<TopicView id={a} topics={data.topics} starterDbEnabled={starterDbEnabled}/>:view==='post'&&a&&b?<PostView handle={a} slug={b} topics={data.topics} starterDbEnabled={starterDbEnabled}/>:view==='profile'&&a?<Profile handle={a}/>:view==='mine'?<Mine/>:view==='review'?<><Review/><ProposalReview/><QuestionQueue/><CommentReview/><ReportReview/>{starterDbEnabled&&<StarterTopicReview/>}</>:view==='notifications'?<Notifications/>:view==='taste'?<><TasteView/><TasteComparison/></>:view==='item'&&a?<ItemView id={a}/>:['following','saved','recommended'].includes(view)?<CommunityFeed mode={view} starterDbEnabled={starterDbEnabled}/>:<Editor id={view==='edit'?a:undefined} topicSource={view==='create-topic'?a:undefined} starter={starterEnabled&&view==='create-starter'?(starterDbEnabled?starterEditorEntry:starterById(a)):undefined} linkStarter={starterDbEnabled&&view==='create-starter'}/>}{analyticsEnabled&&<V2LaunchAnalytics />}</main><aside className="right">{starterEnabled&&view==='starter'&&a?<StarterRelated id={a} verifiedIds={starterRelatedIds}/>:<><div className="panel"><div className="panelhead"><h3><TrendingUp size={22}/> 인기 주제</h3></div>{data.topics.slice(0,5).map((t,i)=><Link className="trendrow" key={t.id} href={path('topic/'+t.id)}><span className={'trendnum trend-'+(i+1)}>{i+1}</span><b>{topicTitle(t.question)}</b><small title="참여 랭킹 수">{t.member_count.toLocaleString('ko-KR')}개</small></Link>)}{!data.topics.length&&<small>새로운 주제를 기다리고 있습니다.</small>}</div><div className="panel"><div className="panelhead"><h3><Users size={22}/> 최근 참여 작성자</h3></div>{authors.map(([handle,count],i)=><div className="creatorrow" key={handle}><span className="trendnum">{i+1}</span><div className="creatorinfo"><Person handle={handle} displayName={data.posts.find(p=>p.handle===handle)?.display_name}/><small>최근 목록에 {count}개</small></div><Link className="btn secondary" href={path('profile/'+handle)}>보기</Link></div>)}{!authors.length&&<small>첫 번째 작성자를 기다립니다.</small>}</div><div className="invitation"><span className="eyebrow">MY RANKING</span><h3>당신의 1위는 무엇인가요?</h3><p>정답은 없어도 취향은 있습니다.</p><Link href={path('create')} className="btn primary"><Plus size={16}/> 내 랭킹 만들기</Link></div></>}</aside></div><nav className="mobilebar" aria-label="모바일 메뉴">{links.filter(l=>['home','discover','mine','notifications'].includes(l.v)).map(({icon:Icon,label,v})=><Link key={v} className={view===v?'active':''} href={v==='home'?path():path(v)}><Icon size={20}/>{label}</Link>)}<Link href={path('create')}><Plus size={20}/> 작성</Link></nav></div>
+}
