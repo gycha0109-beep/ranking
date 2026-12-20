@@ -25,25 +25,34 @@ async function request(ctx,endpoint,method,body,headers={}){
  return (await r.json()).data
 }
 async function prepare(i){
- const handle='load-ui-'+i+'-'+randomUUID().slice(0,8),email=handle+'@fixture.invalid',password='Fixture-'+randomUUID()+'!'
+ const email='load-ui-'+i+'-'+randomUUID().slice(0,8)+'@fixture.invalid',password='Fixture-'+randomUUID()+'!'
  const u=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{display_name:'Load test'}})
  assert.ifError(u.error)
  const ctx=await browser.newContext(),p=await ctx.newPage()
  await p.goto(base+'/login?next=%2Fv2%2Fmine')
  await p.locator('#email').fill(email);await p.locator('#password').fill(password)
  await p.locator('#password').press('Enter');await p.waitForURL('**/v2/mine',{timeout:45000})
- await request(ctx,'me/handle','PUT',{handle})
+ assert.deepEqual(await request(ctx,'me/identity','GET'),{handle:null,display_name:'Load test'})
+ let handle
  for(let j=0;j<4;j++){
   const slug='load-publish-'+randomUUID()
   const id=await request(ctx,'posts','POST',{slug},{'Idempotency-Key':slug})
   const rev=await request(ctx,'posts/'+id+'/draft','PUT',{title:'Load publication '+slug,criteria_text:'Overall preference',body:'',locale:'ko-KR',visibility:'public',entries},{'If-Match':'0'})
-  assert.equal(rev,1);drafts.push({ctx,id,rev,slug,handle})
+  assert.equal(rev,1)
+  if(j===0){
+   const author=await request(ctx,'me/identity','GET')
+   assert.equal(author.display_name,'Load test')
+   assert.match(author.handle,/^rw-[a-f0-9]{27}$/)
+   handle=author.handle
+  }
+  drafts.push({ctx,id,rev,slug,handle})
  }
  await p.close()
 }
 try{
  for(let i=0;i<8;i++)await prepare(i)
  assert.equal(drafts.length,32)
+ assert.equal(new Set(drafts.map(d=>d.handle)).size,8)
  // Route handlers, rather than the middleware, must enforce these boundaries.
  const protectedPath=base+'/api/v2/posts/'+drafts[0].id+'/publish'
  const unauth=await fetch(protectedPath,{method:'POST',headers:{Origin:base,'If-Match':'1'}})
