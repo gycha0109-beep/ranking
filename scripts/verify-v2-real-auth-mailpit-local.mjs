@@ -29,8 +29,12 @@ assert.match(gate,/^t/m)
 const secret=readFileSync(join(process.env.TEMP,id,'local-fixture-secret.txt'),'utf8')
 assert.match(secret,/^[a-z0-9]{64}$/i)
 const base64=value=>Buffer.from(JSON.stringify(value)).toString('base64url')
-const payload=base64({alg:'HS256',typ:'JWT'})+'.'+base64({role:'anon',iss:'supabase',iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600})
-const anon=payload+'.'+createHmac('sha256',secret).update(payload).digest('base64url')
+const fixtureToken=role=>{
+  const payload=base64({alg:'HS256',typ:'JWT'})+'.'+base64({role,iss:'supabase',iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600})
+  return payload+'.'+createHmac('sha256',secret).update(payload).digest('base64url')
+}
+const anon=fixtureToken('anon')
+const service=fixtureToken('service_role')
 const proxy=createServer((req,res)=>{
   const path=req.url??''
   const auth=path.startsWith('/auth/v1/')?57426:null, pg=path.startsWith('/rest/v1/')?57428:null
@@ -46,7 +50,7 @@ const proxy=createServer((req,res)=>{
 })
 await new Promise((resolve,reject)=>{proxy.once('error',reject);proxy.listen(57421,'127.0.0.1',resolve)})
 const appEnv={...process.env,NEXT_PUBLIC_SUPABASE_URL:gateway,NEXT_PUBLIC_SUPABASE_ANON_KEY:anon,NEXT_PUBLIC_SITE_URL:base,
-  VERCEL_ENV:'preview',NEXT_TELEMETRY_DISABLED:'1',SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:'',
+  VERCEL_ENV:'preview',NEXT_TELEMETRY_DISABLED:'1',SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:service,
   ADMIN_BOOTSTRAP_EMAIL:'',RANKINGWIKI_V2_ENABLED:'1',RW_V2_SEARCH_INDEX_ENABLED:'0',RW_V2_STARTER_PREVIEW:'0',
   RW_V2_STARTER_DB_READS:'0',RW_V2_VISUAL_PREVIEW:'0'}
 const appBin=fileURLToPath(new URL('../node_modules/next/dist/bin/next',import.meta.url))
@@ -57,7 +61,7 @@ const {chromium}=require(join(process.env.TEMP,'rankingwiki-v2-browser-tools','n
 const chrome=join(process.env.LOCALAPPDATA,'ms-playwright','chromium-1243','chrome-win64','chrome.exe')
 const email='rw-auth-'+randomUUID().slice(0,12)+'@example.test'
 const pw='Ranking-FX-'+randomUUID()+'!'
-const display='격리 가입 검증'
+const display='격리 가입 검증 '+randomUUID().slice(0,8)
 let app,browser
 try {
   for(let i=0;i<48;i++){
@@ -90,6 +94,15 @@ try {
   await page.locator('#password').fill(pw)
   await page.locator('form:has(#email) button[type="submit"]').click()
   await page.getByRole('status').getByText(/회원가입/).waitFor({timeout:15000})
+  const duplicatePage=await context.newPage()
+  await duplicatePage.goto(entry)
+  await duplicatePage.getByRole('button',{name:'회원가입',exact:true}).click()
+  await duplicatePage.locator('#display-name').fill(' '+display.toUpperCase()+' ')
+  await duplicatePage.locator('#email').fill('duplicate-'+email)
+  await duplicatePage.locator('#password').fill(pw)
+  await duplicatePage.locator('form:has(#email) button[type="submit"]').click()
+  await duplicatePage.getByRole('alert').getByText(/이미 사용 중인 닉네임/).waitFor({timeout:15000})
+  await duplicatePage.close()
   const login=async()=>{
     await page.locator('#email').fill(email)
     await page.locator('#password').fill(pw)

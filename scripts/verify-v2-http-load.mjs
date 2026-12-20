@@ -26,7 +26,8 @@ async function request(ctx,endpoint,method,body,headers={}){
 }
 async function prepare(i){
  const email='load-ui-'+i+'-'+randomUUID().slice(0,8)+'@fixture.invalid',password='Fixture-'+randomUUID()+'!'
- const u=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{display_name:'Load test'}})
+ const displayName='Load test '+i
+ const u=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{display_name:displayName,rankingwiki_signup:'v2'}})
  assert.ifError(u.error)
  const ctx=await browser.newContext(),p=await ctx.newPage()
  await p.goto(base+'/login?next=%2Fv2%2Fmine')
@@ -41,7 +42,7 @@ async function prepare(i){
   assert.equal(rev,1)
   if(j===0){
    const author=await request(ctx,'me/identity','GET')
-   assert.equal(author.display_name,'Load test')
+   assert.equal(author.display_name,displayName)
    assert.match(author.handle,/^rw-[a-f0-9]{27}$/)
    handle=author.handle
   }

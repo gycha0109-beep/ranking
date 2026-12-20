@@ -33,7 +33,7 @@ SELECT 'V2 SECURITY CATALOG PASS' AS result;
 DO $$
 DECLARE
  anonymous_read text[]:=ARRAY['v2_browse','v2_community_counts','v2_declaration_available','v2_get_item','v2_get_public_post','v2_get_topic','v2_home_visuals','v2_list_author_posts','v2_list_comments','v2_related_posts','v2_starter_citizen_topic','v2_starter_get','v2_starter_list_comments','v2_starter_post_origin','v2_starter_reader_posts','v2_starter_recommendation_count','v2_starter_reference_related','v2_starter_search','v2_starter_topic_sources','v2_suggest_items','v2_topic_item_labels'];
- workers text[]:=ARRAY['v2_author_labels','v2_claim_semantic_job','v2_claim_topic_tick_v1','v2_commit_topic_snapshot','v2_complete_semantic_job','v2_fail_semantic_job','v2_find_semantic_candidates','v2_get_topic_work','v2_launch_analytics_forget_v1','v2_launch_analytics_record_v1','v2_launch_analytics_report_v1','v2_pending_topics','v2_question_sources','v2_reconcile_semantic_jobs','v2_release_question_claim','v2_search_embedding','v2_store_question_suggestion'];
+ workers text[]:=ARRAY['v2_author_labels','v2_signup_nickname_taken','v2_claim_semantic_job','v2_claim_topic_tick_v1','v2_commit_topic_snapshot','v2_complete_semantic_job','v2_fail_semantic_job','v2_find_semantic_candidates','v2_get_topic_work','v2_launch_analytics_forget_v1','v2_launch_analytics_record_v1','v2_launch_analytics_report_v1','v2_pending_topics','v2_question_sources','v2_reconcile_semantic_jobs','v2_release_question_claim','v2_search_embedding','v2_store_question_suggestion'];
 BEGIN
  ASSERT NOT EXISTS (
  SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace

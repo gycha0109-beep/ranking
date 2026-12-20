@@ -17,9 +17,10 @@ const admin=createClient(url,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persis
 const password='Fixture-'+randomUUID()+'!'
 const authorEmail='ui-writer-'+randomUUID().slice(0,8)+'@example.com'
 const twinEmail='ui-twin-'+randomUUID().slice(0,8)+'@example.com'
-const publicName='동일한 한글 이름'
+const publicName='랭킹 한글 작성자 '+randomUUID().slice(0,8)
+const twinName='랭킹 한글 회원 '+randomUUID().slice(0,8)
 const reviewerEmail='ui-reviewer-'+randomUUID().slice(0,8)+'@example.com'
-async function user(email){const {data,error}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{display_name:email===reviewerEmail?'UI fixture':publicName}});if(error||!data.user)throw Error('fixture account creation failed');return data.user.id}
+async function user(email){const {data,error}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{display_name:email===reviewerEmail?'UI fixture '+randomUUID().slice(0,8):email===twinEmail?twinName:publicName,rankingwiki_signup:'v2'}});if(error||!data.user)throw Error('fixture account creation failed');return data.user.id}
 await user(authorEmail)
 await user(twinEmail)
 const moderator=await user(reviewerEmail)
@@ -57,6 +58,28 @@ try{
  await check('mobile navigation and no horizontal overflow',async()=>{await p.setViewportSize({width:390,height:844});await p.goto(base+'/v2');await p.locator('.mobilebar').waitFor({state:'visible'});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2))})
  await check('public search',async()=>{await p.locator('.rwv2 input[aria-label="랭킹 검색"]').fill('RPG');await p.locator('.rwv2 input[aria-label="랭킹 검색"]').press('Enter');await p.getByRole('heading',{name:'“RPG” 검색 결과'}).waitFor()})
  }
+ await check('concurrent equivalent nicknames admit only one new account',async()=>{
+   const suffix=randomUUID().slice(0,8)
+   const names=['중복 QA '+suffix,' 중복 ｑａ '+suffix+' ']
+   const result=await Promise.all(names.map((display_name,i)=>admin.auth.admin.createUser({
+     email:'nick-race-'+suffix+'-'+i+'@ranking.invalid',password,email_confirm:true,
+     user_metadata:{display_name,rankingwiki_signup:'v2'},
+   })))
+   assert.equal(result.filter(x=>!x.error&&x.data.user).length,1)
+   const taken=await admin.rpc('v2_signup_nickname_taken',{p_name:names[1]})
+   assert.ifError(taken.error);assert.equal(taken.data,true)
+   const duplicateContext=await browser.newContext()
+   try{
+     const d=await duplicateContext.newPage()
+     await d.goto(base+'/login?next=%2Fv2%2Fmine')
+     await d.getByRole('button',{name:'회원가입',exact:true}).click()
+     await d.locator('#display-name').fill(names[1])
+     await d.locator('#email').fill('nick-duplicate-'+suffix+'@example.com')
+     await d.locator('#password').fill(password)
+     await d.locator('form button[type="submit"]').click()
+     await d.getByRole('alert').getByText(/이미 사용 중인 닉네임/).waitFor()
+   }finally{await duplicateContext.close()}
+ })
  const context=await browser.newContext({viewport:{width:1440,height:900}})
  const a=await context.newPage()
  await check('confirmed member writes without a second author name',async()=>{
@@ -83,12 +106,12 @@ try{
  let published
  await check('public article and personal blog',async()=>{const b=await json(p,'browse');published=b.posts.find(x=>x.id===postId);assert.ok(published);await p.goto(base+'/v2/post/'+published.handle+'/'+published.slug);await p.getByRole('heading',{name:'UI fixture RPG',exact:true}).waitFor();assert.ok((await p.locator('.rankrow').first().innerText()).includes('Game B'));await p.goto(base+'/v2/profile/'+writerHandle);await p.getByRole('link',{name:'UI fixture RPG',exact:true}).waitFor()})
  await check('fork creates independent draft',async()=>{await a.goto(base+'/v2/post/author-a/games');await a.getByRole('button',{name:/내 순위로 다시 만들기/}).click();await a.waitForURL('**/v2/edit/*');await a.getByLabel('제목',{exact:true}).waitFor();assert.equal(await a.getByLabel('제목',{exact:true}).inputValue(),'Favorite RPG games');assert.notEqual(a.url().split('/').at(-1),postId)})
- await check('duplicate Korean names keep independent URLs and can fork and comment',async()=>{
+ await check('distinct signup names keep independent URLs and can fork and comment',async()=>{
    const extra=await browser.newContext()
    try{
      const t=await extra.newPage()
      await login(t,twinEmail,'/v2/mine')
-     await t.getByText(publicName,{exact:true}).first().waitFor()
+     await t.getByText(twinName,{exact:true}).first().waitFor()
      assert.equal(await t.getByLabel('작성자 이름',{exact:true}).count(),0)
      assert.equal((await json(t,'me/identity')).handle,null)
      await t.goto(base+'/v2/post/author-a/games')
@@ -96,7 +119,7 @@ try{
      await t.getByRole('button',{name:'댓글 등록',exact:true}).click()
      await t.getByText('Two distinct author identities fixture',{exact:true}).waitFor()
      const twin=await json(t,'me/identity')
-     assert.equal(twin.display_name,publicName)
+     assert.equal(twin.display_name,twinName)
      assert.match(twin.handle,/^rw-[a-f0-9]{27}$/)
      assert.notEqual(writerHandle,twin.handle)
      await t.getByRole('button',{name:/내 순위로 다시 만들기/}).click()
@@ -109,9 +132,9 @@ try{
      await m.locator('.draftrow').filter({hasText:'Duplicate display name fixture publication'}).getByRole('button',{name:'검수',exact:true}).click()
      await m.getByRole('button',{name:'공개 승인',exact:true}).click()
      await m.getByText('공개 승인했습니다. 평가 질문 검수로 이동할 수 있습니다.',{exact:true}).waitFor()
-     for(const h of [writerHandle,twin.handle]){
+     for(const [h,label] of [[writerHandle,publicName],[twin.handle,twinName]]){
        await p.goto(base+'/v2/profile/'+h)
-       await p.getByRole('heading',{name:publicName,exact:true}).waitFor()
+       await p.getByRole('heading',{name:label,exact:true}).waitFor()
      }
      const legacy=await json(p,'users/author-a/posts/games')
      assert.equal(legacy.handle,'author-a')
