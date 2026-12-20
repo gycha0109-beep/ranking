@@ -76,7 +76,7 @@ try{
      await d.locator('#display-name').fill(names[1])
      await d.locator('#email').fill('nick-duplicate-'+suffix+'@example.com')
      await d.locator('#password').fill(password)
-     await d.locator('form button[type="submit"]').click()
+     await d.locator('form:has(#email) button[type="submit"]').click()
      await d.getByRole('alert').getByText(/이미 사용 중인 닉네임/).waitFor()
    }finally{await duplicateContext.close()}
  })
