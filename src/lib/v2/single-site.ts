@@ -10,7 +10,7 @@ export function isCurrentAsset(path: string) {
 
 export function isCurrentSitePath(path: string) {
   if (isCurrentAsset(path)) return true
-  if (['/', '/login', '/v2', '/robots.txt', '/sitemap.xml', '/favicon.ico',
+  if (['/', '/login', '/v2', '/robots.txt', '/sitemap.xml', '/ads.txt', '/advertising-privacy', '/favicon.ico',
        '/_next/image', '/api/private/v2-topic-tick'].includes(path)) return true
   return path.startsWith('/v2/') || path.startsWith('/api/v2/')
 }
