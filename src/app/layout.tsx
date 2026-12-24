@@ -7,6 +7,7 @@ import LikeDock from '@/components/engagement/LikeDock'
 import ProductTelemetry from '@/components/telemetry/ProductTelemetry'
 import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo'
 
+import { adsensePublisher } from '@/lib/v2/adsense-config'
 import { v2Only } from '@/lib/v2/single-site'
 
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
@@ -24,7 +25,10 @@ const searchEngineVerification: Metadata['verification'] =
       }
     : undefined
 
+const publisher = adsensePublisher()
+
 export const metadata: Metadata = {
+  ...(publisher ? { other: { 'google-adsense-account': publisher } } : {}),
   metadataBase: new URL(getSiteOrigin()),
   title: {
     default: `${SITE_NAME} - 신뢰받는 랭킹 아카이브`,
