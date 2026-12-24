@@ -6,7 +6,7 @@ const HEX=/^[a-f0-9]{64}$/
 const digest=(key:string,value:string)=>createHmac('sha256',key).update(value).digest('hex')
 
 export function v2AnalyticsConfig(env:NodeJS.ProcessEnv=process.env) {
-  if(env.RANKINGWIKI_V2_ENABLED!=='1'||env.RW_V2_ANALYTICS_ENABLED!=='1'||env.VERCEL_ENV!=='production'||env.RW_V2_VISUAL_PREVIEW==='1') return null
+  if(env.RANKINGWIKI_V2_ENABLED!=='1'||env.RW_V2_ANALYTICS_ENABLED!=='1'||(env.RW_DEPLOYMENT_ENV??env.VERCEL_ENV)!=='production'||env.RW_V2_VISUAL_PREVIEW==='1') return null
   const secret=env.RW_V2_ANALYTICS_SECRET
   if(!secret || !HEX.test(secret) || !env.RW_V2_ANALYTICS_ORIGIN) return null
   try {

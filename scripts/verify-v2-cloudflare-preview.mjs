@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { readFileSync } from 'node:fs'
+import { spawn } from 'node:child_process'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { fileURLToPath } from 'node:url'
+
+const fixturePort=56421, appPort=3187
+const origin='http://127.0.0.1:'+appPort
+const catalogDir=new URL('../src/app/v2/[[...screen]]/',import.meta.url)
+const load=n=>JSON.parse(readFileSync(new URL(n,catalogDir),'utf8'))
+const catalog=load('starter-content.json'), details=load('starter-article-details.json'), shared=load('starter-details.json')
+const rows=new Map(catalog.map(row=>[row.id,row]))
+const fixture=createServer(async(req,res)=>{
+  const path=new URL(req.url,'http://127.0.0.1').pathname
+  const reply=(v,status=200)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(v))}
+  if(path==='/rest/v1/rpc/v2_starter_get'){
+    let body='';for await(const chunk of req)body+=chunk
+    const row=rows.get(JSON.parse(body).p_id)
+    return reply(row?{...row,items:row.items.map(item=>({...item,...(details[row.id]?.[item.label]??shared[row.category]?.[item.label]??{description:item.note,meta:[]}),reference:null,media:null}))}:null)
+  }
+  if(path==='/rest/v1/rpc/v2_starter_search')return reply({total:catalog.length,items:[]})
+  if(path==='/rest/v1/rpc/v2_browse')return reply({posts:[],topics:[]})
+  if(path.startsWith('/rest/v1/'))return reply([])
+  return reply({error:'local fixture only'},404)
+})
+const env={...process.env,
+  NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:'+fixturePort,
+  NEXT_PUBLIC_SUPABASE_ANON_KEY:'local-fixture-anon-not-a-live-key',
+  SUPABASE_SERVICE_ROLE_KEY:'local-fixture-admin-not-a-live-key',
+  NEXT_PUBLIC_SITE_URL:origin,
+  RW_DEPLOYMENT_ENV:'preview',VERCEL_ENV:'preview',RW_V2_ONLY:'1',
+  RANKINGWIKI_V2_ENABLED:'1',RW_V2_STARTER_PREVIEW:'1',RW_V2_STARTER_DB_READS:'1',
+  RW_V2_VISUAL_PREVIEW:'0',RW_V2_SEARCH_INDEX_ENABLED:'0',
+  RW_V2_ANALYTICS_ENABLED:'0',RW_V2_TOPIC_SCHEDULE_ENABLED:'0',
+  RW_CF_KV_CACHE_ID:'',
+}
+const vite=fileURLToPath(new URL('../node_modules/vite/bin/vite.js',import.meta.url))
+const run=args=>spawn(process.execPath,[vite,...args],{env,stdio:'inherit'})
+const finished=child=>new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error('Vite exit '+code)))})
+const request=path=>fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(15000)})
+const ok=async path=>{const r=await request(path);assert.equal(r.status,200,path);console.log('PASS',path);return r}
+let preview
+try{
+  await new Promise((resolve,reject)=>{fixture.once('error',reject);fixture.listen(fixturePort,'127.0.0.1',resolve)})
+  assert.equal(catalog.length,600);assert.equal(catalog.reduce((sum,row)=>sum+row.items.length,0),3704)
+  await finished(run(['build']))
+  preview=run(['preview','--host','127.0.0.1','--port',String(appPort),'--strictPort'])
+  for(let i=0;i<80;i++){
+    try{if((await request('/robots.txt')).status===200)break}catch{}
+    if(preview.exitCode!==null)throw Error('Preview exited')
+    if(i===79)throw Error('Preview did not bind')
+    await sleep(250)
+  }
+  for(const p of ['/','/v2','/v2/starter','/login','/rankingwiki-v2-mark.svg'])await ok(p)
+  const robots=await ok('/robots.txt');assert.match(await robots.text(),/Disallow: \//)
+  const sitemap=await ok('/sitemap.xml');assert.doesNotMatch(await sitemap.text(),/<loc>/)
+  for(const id of ['rw001','rw249','rw600']){
+    const r=await ok('/v2/starter/'+id)
+    assert.match(r.headers.get('x-robots-tag')??'',/noindex/i)
+    const html=await r.text()
+    assert.ok(html.includes(rows.get(id.toUpperCase()).title.replaceAll('&','&amp;'))||html.includes(rows.get(id.toUpperCase()).title),id+' title')
+  }
+  assert.equal((await request('/v2/starter/rw999')).status,404)
+  assert.equal((await request('/rankings/old-test')).status,404)
+  await ok('/api/v2/browse')
+  const share=await request('/v2/starter-share/rw001')
+  assert.equal(share.status,200,'share image')
+  assert.match(share.headers.get('content-type')??'',/image\/png/)
+  const png=Buffer.from(await share.arrayBuffer());assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630)
+  console.log('CLOUDFLARE PREVIEW PASS: public routes, 3 DB-shaped article records, search API, preview non-indexing, legacy exclusion, 1200x630 share image.')
+}finally{
+  if(preview?.exitCode===null){const ended=new Promise(resolve=>preview.once('exit',resolve));preview.kill();await ended}
+  await new Promise(resolve=>fixture.close(resolve))
+}

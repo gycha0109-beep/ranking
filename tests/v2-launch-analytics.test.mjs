@@ -13,6 +13,8 @@ const id='77841903-7c22-415a-bae4-8dec9f2dff43'
 
 test('default, preview, invalid origins, and missing secrets all fail closed',()=>{
   assert.deepEqual(v2AnalyticsConfig(env),{origin:base,secret})
+  assert.deepEqual(v2AnalyticsConfig({...env,VERCEL_ENV:undefined,RW_DEPLOYMENT_ENV:'production'}),{origin:base,secret})
+  assert.equal(v2AnalyticsConfig({...env,RW_DEPLOYMENT_ENV:'preview'}),null)
   for(const changed of [{RANKINGWIKI_V2_ENABLED:'0'},{RW_V2_ANALYTICS_ENABLED:'0'},{VERCEL_ENV:'preview'},{RW_V2_VISUAL_PREVIEW:'1'},{RW_V2_ANALYTICS_SECRET:''},{RW_V2_ANALYTICS_ORIGIN:base+'/'},{RW_V2_ANALYTICS_ORIGIN:'http://ranking.example'}]) assert.equal(v2AnalyticsConfig({...env,...changed}),null)
 })
 test('an origin header cannot paper over a preview or third-party fetch',()=>{
