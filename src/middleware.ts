@@ -52,7 +52,7 @@ export async function middleware(request: NextRequest) {
         headers: {'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store'},
       })
     }
-    if (isCurrentAsset(path) || path === '/_next/image' || path === '/api/private/v2-topic-tick') return NextResponse.next()
+    if (isCurrentAsset(path) || path === '/_next/image' || path === '/ads.txt' || path === '/advertising-privacy' || path === '/api/private/v2-topic-tick') return NextResponse.next()
   }
   const suppressedTelemetry = suppressReadOnlyProductionE2ETelemetry(request)
   if (suppressedTelemetry) return suppressedTelemetry
