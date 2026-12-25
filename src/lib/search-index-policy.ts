@@ -1,7 +1,7 @@
 const STARTER_ID = /^rw[0-9]{3}$/i
 
 // Vercel Preview also uses NODE_ENV=production. Never infer publication from it.
-export function isProductionSearchDeployment(env = process.env) {
+export function isProductionSearchDeployment(env: Record<string,string|undefined> = process.env) {
   return (env.RW_DEPLOYMENT_ENV ?? env.VERCEL_ENV) === 'production' && env.RW_V2_VISUAL_PREVIEW !== '1' && !env.RW_FIXTURE_KONG
 }
 
