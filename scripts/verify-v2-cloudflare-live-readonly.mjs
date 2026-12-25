@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-const origin='https://rankingwiki.gycha0109.workers.dev'
+const origin='https://rankingwiki.pages.dev'
 const sitemap=await fetch(origin+'/sitemap.xml',{signal:AbortSignal.timeout(20000)})
 assert.equal(sitemap.status,200)
 const xml=await sitemap.text()

@@ -10,6 +10,7 @@ export default defineConfig({
   plugins: [
     vinext({ cache: { data: kvDataAdapter({ appPrefix: "rankingwiki", ttlSeconds: 3600 }) } }),
     cloudflare({
+      inspectorPort: false,
       viteEnvironment: {
         name: "rsc",
         childEnvironments: ["ssr"],

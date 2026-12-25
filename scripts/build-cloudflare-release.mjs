@@ -6,7 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 
 const site = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '')
 const db = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '')
-assert.equal(site.origin, 'https://rankingwiki.gycha0109.workers.dev')
+assert.equal(site.origin, 'https://rankingwiki.pages.dev')
 assert.equal(db.origin, 'https://yjdubukqkcvkymabskzd.supabase.co')
 assert.ok(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, 'public Supabase key required')
 assert.ok(['preview','production'].includes(process.env.RW_DEPLOYMENT_ENV), 'explicit release mode required')
@@ -28,14 +28,14 @@ const done = child => new Promise((resolve,reject)=>{
   child.once('error',reject); child.once('exit',(code,signal)=>code===0?resolve():reject(Error(`Child failed: ${code??signal}`)))
 })
 const run=(args,variables=env)=>spawn(process.execPath,args,{env:variables,stdio:'inherit',windowsHide:true})
-await done(run([vite,'build']))
+if (process.env.RW_PAGES_REUSE_BUILD !== '1') await done(run([vite,'build']))
 const port=57640, local=`http://127.0.0.1:${port}`
 const renderEnv={...env,SUPABASE_SERVICE_ROLE_KEY:env.NEXT_PUBLIC_SUPABASE_ANON_KEY}
 // Local renderer does not use these values to sign actual production traffic.
 // Keep real signing secrets exclusively in the deployed Worker.
 if(env.RW_V2_ANALYTICS_ENABLED==='1') renderEnv.RW_V2_ANALYTICS_SECRET=randomBytes(32).toString('hex')
 if(env.RW_V2_TOPIC_SCHEDULE_ENABLED==='1') renderEnv.RW_V2_TOPIC_SCHEDULE_SECRET=randomBytes(32).toString('hex')
-const renderer=run([vite,'preview','--host','127.0.0.1','--port',String(port),'--strictPort'],renderEnv)
+const renderer=run([fileURLToPath(new URL('./pages-render-local.mjs',import.meta.url)),'--serve'],renderEnv)
 try{
   for(let i=0;i<100;i++){
     if(renderer.exitCode!==null)throw Error('Loopback renderer exited')

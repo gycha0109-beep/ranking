@@ -13,7 +13,7 @@ export function topicTickConfig(e:Record<string,string|undefined>):TopicTickConf
     const u=new URL(raw)
     if(u.origin!==raw||u.protocol!=='https:'||u.port||!signature.test(key))return null
     const isVercel=u.hostname.endsWith('.vercel.app')&&u.hostname.split('.').length===3
-    const isCloudflare=e.RW_DEPLOYMENT_ENV==='production'&&u.hostname==='rankingwiki.gycha0109.workers.dev'&&e.NEXT_PUBLIC_SITE_URL===raw
+    const isCloudflare=e.RW_DEPLOYMENT_ENV==='production'&&['rankingwiki.gycha0109.workers.dev','rankingwiki.pages.dev'].includes(u.hostname)&&e.NEXT_PUBLIC_SITE_URL===raw
     if(!isVercel&&!isCloudflare)return null
     return {host:u.host,origin:u.origin,secret:key}
   } catch {return null}

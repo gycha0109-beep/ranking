@@ -72,7 +72,7 @@ export async function serveArticleSnapshot(request: Request, env: SnapshotEnv, r
     const raw=await r.text()
     if(raw.trim()==='null')return unavailable()
     if(await sha256Hex(raw)!==manifest.digest)return null // render current record, not stale bytes
-    const response=await env.ASSETS!.fetch(asset('.'+target.format))
+    const response=await env.ASSETS!.fetch(asset(target.format==='html'?'.snapshot':'.png'))
     if(!response.ok)return null
     const headers=new Headers({'Content-Type':target.format==='png'?'image/png':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-RW-Snapshot':'hit'})
     if(!expectedIndexable||target.format==='png')headers.set('X-Robots-Tag','noindex, nofollow')
