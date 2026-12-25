@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/RankingLink'
 import PurchaseAffiliate from '@/components/ads/PurchaseAffiliate'
 import type { PurchaseLink } from '@/lib/v2/purchase-affiliate'
 import AdSensePlacement from '@/components/ads/AdSensePlacement'

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/RankingLink'
 export const metadata: Metadata = { title: '광고 및 개인정보 안내', robots: { index: true, follow: true } }
 export default function AdvertisingPrivacy() {
   return <main lang="ko" style={{maxWidth:760, margin:'auto', padding:'32px 20px', lineHeight:1.8}}>

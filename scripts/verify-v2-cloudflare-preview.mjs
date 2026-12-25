@@ -20,7 +20,7 @@ const fixture=createServer(async(req,res)=>{
     const row=rows.get(JSON.parse(body).p_id)
     return reply(row?{...row,items:row.items.map(item=>({...item,...(details[row.id]?.[item.label]??shared[row.category]?.[item.label]??{description:item.note,meta:[]}),reference:null,media:null}))}:null)
   }
-  if(path==='/rest/v1/rpc/v2_starter_search')return reply({total:catalog.length,items:[]})
+  if(path==='/rest/v1/rpc/v2_starter_search')return reply({total:catalog.length,items:[rows.get('RW001')].filter(Boolean)})
   if(path==='/rest/v1/rpc/v2_browse')return reply({posts:[],topics:[]})
   if(path.startsWith('/rest/v1/'))return reply([])
   return reply({error:'local fixture only'},404)
@@ -120,6 +120,23 @@ try{
       assert.equal(home.headers()['x-rw-shell'],'hit')
       await browse
       await page.waitForFunction(()=>!!document.querySelector('form.search input')&&Object.keys(document.querySelector('form.search input')).some(k=>k.startsWith('__reactFiber')))
+      const catalogLink=page.locator('a[href="/v2/starter"]').first()
+      await catalogLink.waitFor({state:'visible'})
+      let rscRequests=0
+      page.on('request',r=>{if(r.headers()['rsc']==='1'||new URL(r.url()).searchParams.has('_rsc'))rscRequests++})
+      await catalogLink.hover();await sleep(500)
+      const before=rscRequests
+      const catalogDoc=page.waitForResponse(r=>new URL(r.url()).pathname==='/v2/starter'&&r.request().resourceType()==='document')
+      await catalogLink.click()
+      const list=await catalogDoc;assert.equal(list.headers()['x-rw-shell'],'hit')
+      const articleLink=page.locator('a[href="/v2/starter/rw001"]').first()
+      await articleLink.waitFor({state:'visible',timeout:15000})
+      await articleLink.hover();await sleep(500)
+      const articleDoc=page.waitForResponse(r=>new URL(r.url()).pathname==='/v2/starter/rw001'&&r.request().resourceType()==='document')
+      await articleLink.click()
+      const article=await articleDoc;assert.equal(article.headers()['x-rw-snapshot'],'hit')
+      assert.equal(rscRequests,before,'public document navigation must not invoke a Flight request')
+      console.log('PASS actual public catalog/article document navigation and no RSC prefetch')
       const login=await page.goto(origin+'/login')
       assert.equal(login.headers()['x-rw-shell'],'hit')
       await page.waitForFunction(()=>!!document.querySelector('#email')&&Object.keys(document.querySelector('#email')).some(k=>k.startsWith('__reactFiber')))

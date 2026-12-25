@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/RankingLink'
 import {ArrowUpRight} from 'lucide-react'
 import type {StarterEntry} from './StarterContent'
 import type {StarterAsset} from './StarterVisualBase'

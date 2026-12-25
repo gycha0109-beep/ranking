@@ -1,7 +1,7 @@
 'use client'
 import { recordV2Analytics, useV2EditorialView } from '@/components/telemetry/V2LaunchAnalytics'
 import { publicArticleId } from '@/lib/v2/launch-analytics-contract'
-import Link from 'next/link'
+import Link from '@/components/RankingLink'
 import { displayAuthorName } from '@/lib/v2/author-display'
 import {useEffect,useMemo,useState} from 'react'
 import {useStarterRead} from './starter-read'

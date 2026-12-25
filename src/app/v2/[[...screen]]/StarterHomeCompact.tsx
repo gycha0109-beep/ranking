@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/RankingLink'
 import {StarterCard} from './StarterCard'
 import {StarterVisualBase,type StarterAsset} from './StarterVisualBase'
 import home from './starter-home-compact.json'
