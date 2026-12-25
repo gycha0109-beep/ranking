@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
+import { createHash,randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, writeFile, stat } from 'node:fs/promises'
-import { resolve, join } from 'node:path'
+import { resolve, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { setTimeout as sleep } from 'node:timers/promises'
 
 const localOrigin=new URL(process.env.RW_SNAPSHOT_RENDER_ORIGIN??'')
 assert.ok(['127.0.0.1','localhost','[::1]'].includes(localOrigin.hostname),'renderer must be local')
@@ -22,34 +23,49 @@ const ids=requested.length?requested:catalog.map(x=>x.id.toLowerCase())
 assert.equal(new Set(ids).size,ids.length)
 assert.ok(ids.every(id=>catalog.some(x=>x.id.toLowerCase()===id)),'unknown article')
 const output=join(root,'__rw_snapshots')
-await mkdir(output,{recursive:true})
+const concurrency=Number(process.env.RW_SNAPSHOT_CONCURRENCY??'3')
+assert.ok(Number.isInteger(concurrency)&&concurrency>=1&&concurrency<=4,'RW_SNAPSHOT_CONCURRENCY must be 1–4')
+const stage=join(dirname(resolve(root)),'.snapshot-stage-'+randomUUID())
+await mkdir(stage)
+async function fetchTransient(url,init,timeout){
+  for(let attempt=0;attempt<3;attempt++){
+    const response=await fetch(url,{...init,signal:AbortSignal.timeout(timeout)})
+    if(attempt===2 || (response.status!==429 && !(response.status>=500&&response.status<=599)))return response
+    const hint=response.headers.get('retry-after')
+    const seconds=hint===null?NaN:Number(hint)
+    const hintedDelay=Number.isFinite(seconds)?seconds*1000:hint?Date.parse(hint)-Date.now():NaN
+    const delay=Math.min(5000,Math.max(250,Number.isFinite(hintedDelay)?hintedDelay:250*2**attempt))
+    if(response.body)await response.body.cancel()
+    await sleep(delay)
+  }
+}
 const digest=raw=>createHash('sha256').update(raw).digest('hex')
 const approved=async id=>{
   const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  const r=await fetch(new URL('/rest/v1/rpc/v2_starter_get',db),{
-    method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_id:id.toUpperCase()}),signal:AbortSignal.timeout(15000)
-  })
+  const r=await fetchTransient(new URL('/rest/v1/rpc/v2_starter_get',db),{
+    method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_id:id.toUpperCase()})
+  },15000)
   assert.equal(r.status,200,'public approval read '+id)
   const raw=await r.text(), data=JSON.parse(raw)
   return data===null?null:{raw,data}
 }
 const render=async(path,type)=>{
-  const response=await fetch(new URL(path,localOrigin),{headers:{Host:site.host,Accept:type},redirect:'manual',signal:AbortSignal.timeout(30000)})
+  const response=await fetchTransient(new URL(path,localOrigin),{headers:{Host:site.host,Accept:type},redirect:'manual'},30000)
   assert.equal(response.status,200,path)
   assert.ok(!response.headers.has('set-cookie'),'anonymous renderer unexpectedly set a cookie')
   return response
 }
 const store=async(name,data)=>{
-  const target=resolve(output,name)
+  const target=resolve(stage,name)
   const temporary=target+'.tmp'
   await writeFile(temporary,data)
   await rename(temporary,target)
 }
 let written=0, unavailable=0
 // Write metadata last: no partial image/HTML pair can become active.
-for(const id of ids){
+async function capture(id){
   const before=await approved(id)
-  if(!before){unavailable++;continue}
+  if(!before){unavailable++;return}
   assert.equal(before.data.id,id.toUpperCase())
   const page=await render('/v2/starter/'+id,'text/html')
   assert.match(page.headers.get('content-type')??'',/text\/html/)
@@ -69,4 +85,19 @@ for(const id of ids){
   written++
   if(written%25===0)console.log('Snapshots',written)
 }
-console.log(JSON.stringify({written,unavailable,total:ids.length,output}))
+let cursor=0, failure=null
+async function run(){
+  while(!failure&&cursor<ids.length){
+    const id=ids[cursor++]
+    try{await capture(id)}catch(error){failure??=error}
+  }
+}
+await Promise.all(Array.from({length:concurrency},run))
+if(failure)throw failure
+assert.equal(written+unavailable,ids.length)
+// Publish a complete batch atomically. A failed capture leaves the prior batch intact.
+const backup=join(dirname(resolve(root)),'.snapshot-backup-'+randomUUID())
+let hadPrevious=false
+try{await rename(output,backup);hadPrevious=true}catch(error){if(error.code!=='ENOENT')throw error}
+try{await rename(stage,output)}catch(error){if(hadPrevious)await rename(backup,output);throw error}
+console.log(JSON.stringify({written,unavailable,total:ids.length,concurrency,output}))
