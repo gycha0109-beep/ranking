@@ -4,9 +4,10 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { signIn, signUp } from '@/lib/actions/auth'
+import {submitCloudflareAuth} from '@/lib/v2/cloudflare-auth-client'
 import { AlertCircle, ArrowLeft, ArrowRight, Loader2, Lock, Mail, User } from 'lucide-react'
 
-export default function LoginForm() {
+export default function LoginForm({cloudflareAuth=false}:{cloudflareAuth?:boolean}) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const rawNextPath = searchParams.get('next')
@@ -38,16 +39,21 @@ export default function LoginForm() {
       if (nextPath === '/v2' || nextPath.startsWith('/v2/')) formData.set('analyticsContext','v2')
 
       if (isLogin) {
-        const result = await signIn(formData)
+        const result = await (cloudflareAuth?submitCloudflareAuth('signin',formData):signIn(formData))
         if (!result.ok) {
           setErrorMessage(result.error || '로그인에 실패했습니다.')
         } else {
-          router.push(nextPath)
-          router.refresh()
+          if(cloudflareAuth){
+            const target=new URL(nextPath,window.location.origin)
+            window.location.assign(target.origin===window.location.origin?target.href:window.location.origin+'/')
+          }else{
+            router.push(nextPath)
+            router.refresh()
+          }
         }
       } else {
         formData.append('displayName', displayName)
-        const result = await signUp(formData)
+        const result = await (cloudflareAuth?submitCloudflareAuth('signup',formData):signUp(formData))
         if (!result.ok) {
           setErrorMessage(result.error || '회원가입에 실패했습니다.')
         } else {

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
-const auth = read('src/lib/actions/auth.ts')
+const auth = read('src/lib/actions/auth.ts') + read('src/lib/v2/auth-messages.ts')
 const login = read('src/app/login/LoginForm.tsx')
 const ci = read('.github/workflows/ci.yml')
 const failures = []

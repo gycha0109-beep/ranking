@@ -10,7 +10,7 @@ function requireCondition(condition, message) {
 
 const login = read('src/app/login/LoginForm.tsx')
 const loginPage = read('src/app/login/page.tsx')
-const auth = read('src/lib/actions/auth.ts')
+const auth = read('src/lib/actions/auth.ts') + read('src/lib/v2/auth-messages.ts')
 const engagement = read('src/lib/actions/engagement.ts')
 const comments = read('src/lib/actions/comments.ts')
 const adminClient = read('src/lib/supabase/admin.ts')
