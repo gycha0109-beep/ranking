@@ -73,7 +73,8 @@ for (const forbidden of [
 
 requireCondition(publicClient.includes('NEXT_PUBLIC_SUPABASE_ANON_KEY'), 'public readers must remain bound to the anon Supabase authority')
 requireCondition(publicQueries.includes("import { createPublicClient } from '@/lib/supabase/public'"), 'public queries must reuse the anon public client')
-requireCondition(seo.includes("import { createPublicClient } from '@/lib/supabase/public'"), 'SEO and sitemap readers must reuse the anon public client')
+requireCondition(seo.includes("const { createPublicClient } = await import('@/lib/supabase/public')") &&
+  seo.includes('const supabase = createPublicClient()'), 'SEO and sitemap readers must lazily reuse the same anon public client')
 requireCondition(itemPage.includes('if (!item) notFound()'), 'draft-only Item detail must resolve through the existing 404 boundary when RLS hides it')
 
 for (const phrase of [
