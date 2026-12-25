@@ -114,7 +114,9 @@ forbid(publicQueries, /export async function getPublishedRankingsByCategory/, 'l
 forbid(publicQueries, /export async function getPublishedRankingsBySubcategory/, 'legacy subcategory query export')
 requireText(publicQueries, 'return a.id.localeCompare(b.id)', 'related recommendation UUID tie break')
 
-const home = read('src/app/page.tsx')
+const home = read('src/app/LegacyHome.tsx')
+const homeEntry = read('src/app/page.tsx')
+requireText(homeEntry, "await import('./LegacyHome')", 'legacy home remains wired through the public root')
 const homeQueries = read('src/lib/queries/home.ts')
 requireText(homeQueries, ".in('moderation_status', PUBLIC_MODERATION_STATUSES)", 'explicit home moderation boundary')
 requireText(homeQueries, ".in('image_moderation_status', PUBLIC_MODERATION_STATUSES)", 'explicit home image moderation boundary')
