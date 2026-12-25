@@ -1,5 +1,14 @@
 # 랭킹위키 V2 시민 통합 집계 배치
 
+## Cloudflare 운영 전환 후 유지 정책
+
+- 운영 자동 배포의 정본은 scripts/build-cloudflare-main.mjs이며, 시민 통합 순위 집계는 Cloudflare 운영 주소에서 항상 활성화한다. 기존 Vercel 관련 절차는 이전 작업 기록이다.
+- Supabase Cron의 기존 단일 작업 rankingwiki-v2-citizen-rebuild-v1을 ops/v2/switch-topic-tick-cloudflare.sql로 원자적으로 전환한다. Cloudflare Worker에 별도 Cron을 생성하지 않는다.
+- 기존 Vault 키 rankingwiki_v2_topic_tick_hmac_v1을 그대로 사용하며 동일 값을 Cloudflare Worker Secret RW_V2_TOPIC_SCHEDULE_SECRET에 보관한다. 별도 Vault 키를 생성하지 않는다. 시간 기반 HMAC 서명은 Cloudflare 운영 주소에 귀속하고, 재실행 방지·처리 한도·DB 권한을 유지한다. 실제 키는 빌드·저장소·로그에 입력하지 않는다.
+- 운영에서 서명된 정상 요청과 서명 없는 요청 차단, 기존 단일 스케줄의 Cloudflare 호출 성공을 확인한 후 Vercel 관련 작업을 정리한다. 기존 랭킹 DB나 자료는 삭제하지 않는다.
+- Vercel 삭제 이후 복구는 동일 Cloudflare 주소의 정상 버전을 재배포하는 방식으로 진행한다. 필요 시 이 단일 작업만 일시 중단하고 복구 후 재개하며, 삭제한 Vercel 주소로 되돌리지 않는다.
+- Cloudflare 일반 배포 시 점검: node --test tests/v2-topic-tick.test.mjs 및 node scripts/verify-v2-cloudflare-topic-tick.mjs.
+
 현재 운영 Supabase에는 기존 예약 작업이 있지만 V2 시민 집계 작업은 등록되지 않았다. Vercel에서는 기존 집계 제품을 대신할 설정이 없고, 고정 30초 실행 방식에는 상시 프로세스가 필요하다. 이 준비안은 새 상시 서버나 요금제 변경 없이 기존 Supabase Cron → 기존 Vercel 사이트의 제한된 POST → 기존 V2 집계 엔진을 연결한다. 승인 전에는 운영 작업을 만들거나 스위치를 켜지 않는다.
 
 - 기존 CLI와 호스팅 루틴은 동일한 집계 코어와 동일한 입력 해시/스냅샷 검사를 사용한다. 순위 계산, 참여 기준, 대표 3명 미만 숨김 규칙은 변경하지 않는다.
@@ -7,7 +16,7 @@
 - Supabase Vault의 키 자체는 전송하지 않는다. 보내는 것은 요청 시각과 해당 호스트에만 쓸 수 있는 짧은 서명이다. 입력은 고정하고 임의 ID, 회원 정보, 집계 결과 원문을 요청·응답·로그에 넣지 않는다.
 - 현재 운영에는 pg_cron·Vault·pgcrypto가 있으나 pg_net은 설치되지 않았다. 기존 8개 예약 작업의 일정·실행 겹침을 확인한 뒤 승인된 출시 범위에서만 pg_net 추가 여부를 결정한다. DB 예약 작업 없이 Vercel 엔드포인트만 활성화하지 않는다.
 
-## 승인 이후 순서
+## 과거 Vercel 승인 이후 순서 (이전 작업 기록, 재실행 금지)
 
 1. 보호된 격리 환경에서 마지막 출시 후보와 동일한 Supabase 스키마, 로컬 테스트 키로 검증. PostgreSQL 복구 때 기존 예약 작업을 실행하지 않는다.
 2. 현재 백업이 복구 가능한 상태인지 확인. 원본 V2 마이그레이션 목록·선택 분석·이 스케줄러는 각각 분리한다. `ops/v2/install-topic-tick-disabled.sql`은 기본 비활성 테이블과 서버 전용 RPC만 준비하며 사용 데이터는 읽거나 바꾸지 않는다.
