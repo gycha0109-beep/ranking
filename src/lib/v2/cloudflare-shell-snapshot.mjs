@@ -1,3 +1,4 @@
+import {isCommonLoginNext} from './static-document-navigation.mjs'
 export const shellRoutes = Object.freeze({'/':'home','/login':'login','/v2':'v2-home','/v2/starter':'catalog','/advertising-privacy':'privacy'})
 const flag = (env,key) => env[key] === '1'
 const string = (env,key) => typeof env[key] === 'string' ? env[key] : ''
@@ -10,7 +11,7 @@ export function shellConfig(env) {
     v2Only:flag(env,'RW_V2_ONLY'),v2:flag(env,'RANKINGWIKI_V2_ENABLED'),
     starter:flag(env,'RW_V2_STARTER_PREVIEW'),dbReads:flag(env,'RW_V2_STARTER_DB_READS'),
     visualPreview:flag(env,'RW_V2_VISUAL_PREVIEW'),readOnlyPreview:flag(env,'RW_CF_READ_ONLY_PREVIEW'),
-    indexing:flag(env,'RW_V2_SEARCH_INDEX_ENABLED'),fastAuth:flag(env,'RW_CF_FAST_AUTH'),
+    indexing:flag(env,'RW_V2_SEARCH_INDEX_ENABLED'),fastAuth:flag(env,'RW_CF_FAST_AUTH'),fastAuth:flag(env,'RW_CF_FAST_AUTH'),
     analytics:flag(env,'RW_V2_ANALYTICS_ENABLED')&&string(env,'RW_DEPLOYMENT_ENV')==='production'&&
       /^[0-9a-f]{64}$/.test(string(env,'RW_V2_ANALYTICS_SECRET'))&&analyticsOrigin.startsWith('https://')&&origin(analyticsOrigin)===analyticsOrigin,
     analyticsOrigin,
@@ -30,9 +31,10 @@ export function shellTarget(request,env){
   if(!['GET','HEAD'].includes(request.method)||['cookie','authorization','rsc','next-router-state-tree','next-router-prefetch','next-url'].some(name=>request.headers.has(name))||
       request.headers.get('accept')?.includes('text/x-component'))return null
   const url=new URL(request.url)
-  // Never replay a query-free Flight payload for a query-bearing URL:
-  // login next/error, home search, catalog search and RSC navigation stay live.
-  if(url.search||url.origin!==config.siteOrigin||!Object.hasOwn(shellRoutes,url.pathname))return null
+  // Only the native-auth login form reads safe next-only values at submit from the actual URL.
+  // All other query-bearing URLs keep the actual live Flight payload:
+  // errors, search, complex next destinations and RSC navigation stay live.
+  if((url.search&&!(config.fastAuth&&isCommonLoginNext(url)))||url.origin!==config.siteOrigin||!Object.hasOwn(shellRoutes,url.pathname))return null
   if(url.pathname==='/v2/starter'&&(!config.starter||!config.dbReads))return null
   return {path:url.pathname,id:shellRoutes[url.pathname],config}
 }

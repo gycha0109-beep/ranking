@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/RankingLink'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { signIn, signUp } from '@/lib/actions/auth'
 import {submitCloudflareAuth} from '@/lib/v2/cloudflare-auth-client'
@@ -11,9 +11,6 @@ export default function LoginForm({cloudflareAuth=false}:{cloudflareAuth?:boolea
   const router = useRouter()
   const searchParams = useSearchParams()
   const rawNextPath = searchParams.get('next')
-  const nextPath = rawNextPath?.startsWith('/') && !rawNextPath.startsWith('//')
-    ? rawNextPath
-    : '/'
   const errorParam = searchParams.get('error')
 
   const [isLogin, setIsLogin] = useState(true)
@@ -33,6 +30,8 @@ export default function LoginForm({cloudflareAuth=false}:{cloudflareAuth?:boolea
     setIsPending(true)
 
     try {
+      const submittedNextPath=cloudflareAuth?new URLSearchParams(window.location.search).get('next'):rawNextPath
+      const nextPath=submittedNextPath?.startsWith('/')&&!submittedNextPath.startsWith('//')?submittedNextPath:'/'
       const formData = new FormData()
       formData.append('email', email)
       formData.append('password', password)

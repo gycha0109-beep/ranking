@@ -16,6 +16,7 @@ await mkdir(assets,{recursive:true})
 await copyFile(new URL('../scripts/capture-cloudflare-article-snapshots.mjs',import.meta.url),script)
 await mkdir(join(project,'src','lib','v2'),{recursive:true})
 await copyFile(new URL('../src/lib/v2/cloudflare-shell-snapshot.mjs',import.meta.url),join(project,'src','lib','v2','cloudflare-shell-snapshot.mjs'))
+await copyFile(new URL('../src/lib/v2/static-document-navigation.mjs',import.meta.url),join(project,'src','lib','v2','static-document-navigation.mjs'))
 await writeFile(catalogPath,JSON.stringify(Array.from({length:600},(_,i)=>({id:'RW'+String(i+1).padStart(3,'0')}))))
 const attempts=new Map()
 let mode='success',active=0,peak=0

@@ -22,6 +22,13 @@ assert.equal(await serveShellSnapshot(req('/'),{...env,RW_CF_READ_ONLY_PREVIEW:'
 assert.equal(await serveShellSnapshot(req('/'),{...env,RW_V2_ONLY:'0'},buildId),null)
 assert.equal(await serveShellSnapshot(req('/'),{...env,RW_DEPLOYMENT_ENV:'production'},buildId),null)
 assert.equal(await serveShellSnapshot(req('/'),{...env,GOOGLE_SITE_VERIFICATION:'new'},buildId),null)
+const native={...env,RW_CF_FAST_AUTH:'1'}
+const nativeConfig=shellConfig(native)
+entries.set('/__rw_snapshots/shell-login.json',JSON.stringify({schema:1,kind:'shell',path:'/login',buildId,config:nativeConfig,noindex:true}))
+entries.set('/__rw_snapshots/shell-login.html','<html>Login fixture</html>')
+assert.equal((await serveShellSnapshot(req('/login?next=%2Fv2%2Fmine'),native,buildId)).headers.get('x-rw-shell'),'hit')
+assert.equal(shellTarget(req('/login?next=%2Fv2%2Fmine'),env),null)
+for(const path of ['/login?next=//evil.example','/login?next=https://evil.example','/login?next=%2F%5Cevil.example','/login?next=%2Fv2%2Fmine&next=%2F','/login?next=%2Fv2%2Fmine&error=not_authorized','/login?next=%2Fadmin','/login?next=%2Fv2%2F..%2Fadmin','/login?next=%2Fv2%2Fmine%3Fq%3Dx'])assert.equal(shellTarget(req(path),native),null,path)
 const prod={...config,deployment:'production'}
 assert.equal(shellNoindex('/',prod),false);assert.equal(shellNoindex('/login',prod),true)
 assert.equal(shellNoindex('/v2',prod),true);assert.equal(shellNoindex('/',{...prod,readOnlyPreview:true}),true)

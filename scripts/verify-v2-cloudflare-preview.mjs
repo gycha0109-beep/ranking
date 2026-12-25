@@ -34,7 +34,7 @@ const env={...process.env,
   RANKINGWIKI_V2_ENABLED:'1',RW_V2_STARTER_PREVIEW:'1',RW_V2_STARTER_DB_READS:'1',
   RW_V2_VISUAL_PREVIEW:'0',RW_V2_SEARCH_INDEX_ENABLED:'0',
   RW_V2_ANALYTICS_ENABLED:'0',RW_V2_TOPIC_SCHEDULE_ENABLED:'0',
-  RW_CF_KV_CACHE_ID:'',RW_CF_ARTICLE_SNAPSHOTS:'1',RW_CF_SHELL_SNAPSHOTS:'1',
+  RW_CF_KV_CACHE_ID:'',RW_CF_ARTICLE_SNAPSHOTS:'1',RW_CF_SHELL_SNAPSHOTS:'1',RW_CF_FAST_AUTH:'1',
   RW_ADSENSE_PUBLISHER_ID:'ca-pub-1234567890123456',RW_ADSENSE_ARTICLE_SLOT:'1234567890',
   RW_ADSENSE_REVIEWED_ARTICLE_IDS:'RW001,RW249,RW600',
   RW_ADSENSE_CONSENT_READY:'1',RW_ADSENSE_SERVING_ENABLED:'1',RW_COUPANG_AFFILIATE_ENABLED:'1',
@@ -100,9 +100,10 @@ try{
     const shell=await ok(path);assert.equal(shell.headers.get('x-rw-shell'),'hit',path);
     assert.match(await shell.text(),/<html[\s>]/i)
   }
-  for(const path of ['/?q=fixture','/login?next=%2Fv2%2Fmine','/login?error=not_authorized','/v2/starter?q=fixture']){
+  for(const path of ['/?q=fixture','/login?error=not_authorized','/v2/starter?q=fixture']){
     const live=await ok(path);assert.equal(live.headers.has('x-rw-shell'),false,path)
   }
+  const commonNext=await ok('/login?next=%2Fv2%2Fmine');assert.equal(commonNext.headers.get('x-rw-shell'),'hit');
   const invalidNext=await request('/login?next=https%3A%2F%2Fevil.example');assert.ok([307,308].includes(invalidNext.status));assert.equal(invalidNext.headers.has('x-rw-shell'),false)
   assert.equal((await request('/__rw_snapshots/shell-login.html')).status,404)
   const cookieShell=await fetch(origin+'/login',{headers:{Cookie:'fixture=1'}});assert.equal(cookieShell.status,200);assert.equal(cookieShell.headers.has('x-rw-shell'),false)
@@ -143,10 +144,19 @@ try{
       await page.getByRole('button',{name:'회원가입',exact:true}).click()
       await page.locator('#display-name').waitFor({state:'visible',timeout:15000})
       const next=await page.goto(origin+'/login?next=%2Fv2%2Fmine')
-      assert.equal(next.headers()['x-rw-shell'],undefined)
+      assert.equal(next.headers()['x-rw-shell'],'hit')
       await page.locator('#email').waitFor({state:'visible'})
       assert.equal(new URL(page.url()).searchParams.get('next'),'/v2/mine')
-      console.log('PASS shell browser hydration, live homepage API, signup form interaction and preserved login next URL')
+      await page.waitForFunction(()=>!!document.querySelector('#email')&&Object.keys(document.querySelector('#email')).some(k=>k.startsWith('__reactFiber')))
+      await sleep(300)
+      let submitted=null
+      await page.route('**/api/v2/auth/signin',route=>{submitted=route.request().postDataJSON();return route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'})})
+      await page.locator('#email').fill('local-ui-fixture@example.test')
+      await page.locator('#password').fill('local-fixture-password')
+      await page.locator('form:has(#email) button[type="submit"]').click()
+      await page.waitForURL(origin+'/v2/mine',{timeout:15000})
+      assert.equal(submitted.analyticsContext,'v2')
+      console.log('PASS shell browser hydration, live homepage API, signup form interaction and next-only login shell redirects after local simulated auth response')
     }finally{await browser.close()}
   }
   assert.equal((await request('/__rw_snapshots/rw001.html')).status,404);
