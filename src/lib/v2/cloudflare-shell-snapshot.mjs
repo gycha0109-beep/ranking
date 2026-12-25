@@ -10,7 +10,7 @@ export function shellConfig(env) {
     v2Only:flag(env,'RW_V2_ONLY'),v2:flag(env,'RANKINGWIKI_V2_ENABLED'),
     starter:flag(env,'RW_V2_STARTER_PREVIEW'),dbReads:flag(env,'RW_V2_STARTER_DB_READS'),
     visualPreview:flag(env,'RW_V2_VISUAL_PREVIEW'),readOnlyPreview:flag(env,'RW_CF_READ_ONLY_PREVIEW'),
-    indexing:flag(env,'RW_V2_SEARCH_INDEX_ENABLED'),
+    indexing:flag(env,'RW_V2_SEARCH_INDEX_ENABLED'),fastAuth:flag(env,'RW_CF_FAST_AUTH'),
     analytics:flag(env,'RW_V2_ANALYTICS_ENABLED')&&string(env,'RW_DEPLOYMENT_ENV')==='production'&&
       /^[0-9a-f]{64}$/.test(string(env,'RW_V2_ANALYTICS_SECRET'))&&analyticsOrigin.startsWith('https://')&&origin(analyticsOrigin)===analyticsOrigin,
     analyticsOrigin,

@@ -3,7 +3,7 @@ import {serveShellSnapshot} from "./lib/v2/cloudflare-shell-snapshot.mjs";
 
 import {serveCloudflarePublicApi,serveCloudflareSitemap,type CloudflarePublicApiEnv} from "./lib/v2/cloudflare-public-api";
 import {isCanonicalSearchHost} from "./lib/search-index-policy";
-type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & {RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
+type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & {RW_CF_FAST_AUTH?:string;RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
 const previewHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 // Remote validation may read real public data, but cannot mutate the live
@@ -49,6 +49,11 @@ export default {
     if(snapshot) return snapshot;
     const shell = await serveShellSnapshot(request, env, process.env.__VINEXT_BUILD_ID);
     if(shell) return shell;
+    if(path.startsWith('/api/v2/auth/')&&env.RW_CF_FAST_AUTH==='1'){
+      const {serveCloudflareAuth}=await import('./lib/v2/cloudflare-auth');
+      const auth=await serveCloudflareAuth(request,env,ctx as {waitUntil?(promise:Promise<unknown>):void});
+      if(auth)return auth;
+    }
     if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
       const {serveCloudflareMemberApi}=await import('./lib/v2/cloudflare-member-api');
       const member=await serveCloudflareMemberApi(request,env);

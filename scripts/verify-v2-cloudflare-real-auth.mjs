@@ -60,7 +60,7 @@ const proxy=createServer((req,res)=>{
 })
 await new Promise((resolve,reject)=>{proxy.once('error',reject);proxy.listen(57421,'127.0.0.1',resolve)})
 const appEnv={...process.env,NEXT_PUBLIC_SUPABASE_URL:gateway,NEXT_PUBLIC_SUPABASE_ANON_KEY:anon,NEXT_PUBLIC_SITE_URL:base,
-  VERCEL_ENV:'preview',RW_DEPLOYMENT_ENV:'preview',RW_CF_READ_ONLY_PREVIEW:'0',RW_V2_ONLY:'0',NEXT_TELEMETRY_DISABLED:'1',SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:service,
+  VERCEL_ENV:'preview',RW_DEPLOYMENT_ENV:'preview',RW_CF_READ_ONLY_PREVIEW:'0',RW_CF_FAST_AUTH:'1',RW_V2_ONLY:'0',NEXT_TELEMETRY_DISABLED:'1',SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:service,
   ADMIN_BOOTSTRAP_EMAIL:'',RANKINGWIKI_V2_ENABLED:'1',RW_V2_SEARCH_INDEX_ENABLED:'0',RW_V2_STARTER_PREVIEW:'1',
   RW_V2_STARTER_DB_READS:'1',RW_V2_VISUAL_PREVIEW:'0'}
 const appBin=fileURLToPath(new URL('../node_modules/vite/bin/vite.js',import.meta.url))
