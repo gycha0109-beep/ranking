@@ -1,14 +1,14 @@
 const STARTER_ID = /^rw[0-9]{3}$/i
 
 // Vercel Preview also uses NODE_ENV=production. Never infer publication from it.
-export function isProductionSearchDeployment(env = process.env) {
-  return env.VERCEL_ENV === 'production' && env.RW_V2_VISUAL_PREVIEW !== '1' && !env.RW_FIXTURE_KONG
+export function isProductionSearchDeployment(env: Record<string,string|undefined> = process.env) {
+  return (env.RW_DEPLOYMENT_ENV ?? env.VERCEL_ENV) === 'production' && env.RW_V2_VISUAL_PREVIEW !== '1' && !env.RW_FIXTURE_KONG
 }
 
-export function isCanonicalSearchHost(requestHost: string | null) {
-  if (!isProductionSearchDeployment() || !requestHost) return false
+export function isCanonicalSearchHost(requestHost: string | null, env: Record<string,string|undefined> = process.env) {
+  if (!isProductionSearchDeployment(env) || !requestHost) return false
   try {
-    const raw = process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL
+    const raw = env.NEXT_PUBLIC_SITE_URL || env.VERCEL_PROJECT_PRODUCTION_URL
     if (!raw) return false
     const canonical = new URL(/^https:\/\//i.test(raw) ? raw : 'https://' + raw)
     return canonical.protocol === 'https:' && canonical.host.toLowerCase() === requestHost.toLowerCase()
@@ -17,13 +17,13 @@ export function isCanonicalSearchHost(requestHost: string | null) {
   }
 }
 
-export function isV2StarterIndexingEnabled(requestHost: string | null) {
-  return process.env.RW_V2_SEARCH_INDEX_ENABLED === '1' &&
-    process.env.RANKINGWIKI_V2_ENABLED === '1' &&
-    process.env.RW_V2_STARTER_PREVIEW === '1' &&
-    process.env.RW_V2_STARTER_DB_READS === '1' &&
-    !!process.env.NEXT_PUBLIC_SITE_URL &&
-    isCanonicalSearchHost(requestHost)
+export function isV2StarterIndexingEnabled(requestHost: string | null, env: Record<string,string|undefined> = process.env) {
+  return env.RW_V2_SEARCH_INDEX_ENABLED === '1' &&
+    env.RANKINGWIKI_V2_ENABLED === '1' &&
+    env.RW_V2_STARTER_PREVIEW === '1' &&
+    env.RW_V2_STARTER_DB_READS === '1' &&
+    !!env.NEXT_PUBLIC_SITE_URL &&
+    isCanonicalSearchHost(requestHost,env)
 }
 
 export function v2StarterPath(id: string) {

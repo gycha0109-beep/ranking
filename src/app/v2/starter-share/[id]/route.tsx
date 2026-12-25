@@ -1,5 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
+import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { getPublishedStarterArticle } from '@/lib/v2/starter-article-seo'
 
@@ -16,7 +18,11 @@ export async function GET(_request: Request, {params}: {params:Promise<{id:strin
   if(!/^rw[0-9]{3}$/.test(id))return unavailable()
   const article=await getPublishedStarterArticle(id)
   if(!article)return unavailable()
-  font??=readFile(join(process.cwd(),'public/v2-search/RankingWikiHangul-Bold.ttf'))
+  // vinext inlines this literal relative file reference into the Worker bundle.
+  // Next.js deployments retain the traced public file path.
+  font??=process.env.RW_DEPLOYMENT_ENV !== undefined
+    ? Promise.resolve(fs.readFileSync(fileURLToPath(new URL('../../../../../public/v2-search/RankingWikiHangul-Bold.ttf', import.meta.url))))
+    : readFile(join(process.cwd(),'public/v2-search/RankingWikiHangul-Bold.ttf'))
   const kind = article.type === '참여' ? '시민 랭킹 참여' : article.type === '객관' ? '자료 기반 순위' : '편집 추천'
   return new ImageResponse(
     <div style={{display:'flex',width,height,flexDirection:'column',padding:'66px 82px',backgroundColor:'#0f172a',color:'#f8fafc',fontFamily:'RankingWiki Hangul'}}>

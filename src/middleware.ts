@@ -1,4 +1,3 @@
-import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isCanonicalSearchHost, isV2StarterIndexingEnabled } from '@/lib/search-index-policy'
 
@@ -52,6 +51,7 @@ export async function middleware(request: NextRequest) {
         headers: {'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store'},
       })
     }
+    if (path === '/ads.txt' || path === '/advertising-privacy') return applyRobotsHeader(NextResponse.next(), request)
     if (isCurrentAsset(path) || path === '/_next/image' || path === '/api/private/v2-topic-tick') return NextResponse.next()
   }
   const suppressedTelemetry = suppressReadOnlyProductionE2ETelemetry(request)
@@ -65,8 +65,15 @@ export async function middleware(request: NextRequest) {
     return response
   }
 
+  // Public anonymous navigations have no session to refresh. Never skip verification for admin or a request carrying a session.
+  if (request.method === 'GET' && !request.nextUrl.pathname.startsWith('/admin') &&
+      !request.headers.get('authorization') && !request.cookies.getAll().some(c => c.name.startsWith('sb-'))) {
+    return applyRobotsHeader(NextResponse.next({ request }), request)
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
+  const {createServerClient} = await import('@supabase/ssr')
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,

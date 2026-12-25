@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: Props) {
         </div>
       </div>
     }>
-      <LoginForm />
+      <LoginForm cloudflareAuth={process.env.RW_CF_FAST_AUTH==='1'}/>
     </Suspense>
   )
 }

@@ -42,3 +42,8 @@ next-env.d.ts
 
 # Local-only film poster preview files
 /.rw-local-poster-preview/
+/dist/
+.vinext/
+.cloudflare/
+
+.dev.vars*

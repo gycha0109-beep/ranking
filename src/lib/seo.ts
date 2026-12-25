@@ -1,6 +1,5 @@
 import { cache } from 'react'
 import { normalizeRouteSlug } from '@/lib/routing'
-import { createPublicClient } from '@/lib/supabase/public'
 
 export const SITE_NAME = '랭킹위키'
 export const SITE_DESCRIPTION = '다양한 주제의 순위와 선정 기준, 이유를 투명하게 공개하는 위키형 랭킹 아카이브'
@@ -48,6 +47,7 @@ function one(value: any) {
 
 export const getCategorySeoSnapshot = cache(async (slug: string) => {
   const normalizedSlug = normalizeRouteSlug(slug)
+  const { createPublicClient } = await import('@/lib/supabase/public')
   const supabase = createPublicClient()
   const { data } = await supabase
     .from('categories')
@@ -61,6 +61,7 @@ export const getCategorySeoSnapshot = cache(async (slug: string) => {
 export const getSubcategorySeoSnapshot = cache(async (categorySlug: string, subcategorySlug: string) => {
   const normalizedCategorySlug = normalizeRouteSlug(categorySlug)
   const normalizedSubcategorySlug = normalizeRouteSlug(subcategorySlug)
+  const { createPublicClient } = await import('@/lib/supabase/public')
   const supabase = createPublicClient()
   const { data } = await supabase
     .from('subcategories')
@@ -78,6 +79,7 @@ export const getSubcategorySeoSnapshot = cache(async (categorySlug: string, subc
 
 export const getRankingSeoSnapshot = cache(async (slug: string) => {
   const normalizedSlug = normalizeRouteSlug(slug)
+  const { createPublicClient } = await import('@/lib/supabase/public')
   const supabase = createPublicClient()
   const { data } = await supabase
     .from('rankings')
@@ -136,6 +138,7 @@ export const getRankingSeoSnapshot = cache(async (slug: string) => {
 
 export const getItemSeoSnapshot = cache(async (slug: string) => {
   const normalizedSlug = normalizeRouteSlug(slug)
+  const { createPublicClient } = await import('@/lib/supabase/public')
   const supabase = createPublicClient()
   const { data } = await supabase
     .from('items')
@@ -149,6 +152,7 @@ export const getItemSeoSnapshot = cache(async (slug: string) => {
 })
 
 export async function getPublicSitemapRows() {
+  const { createPublicClient } = await import('@/lib/supabase/public')
   const supabase = createPublicClient()
   const [categories, subcategories, rankings, items] = await Promise.all([
     supabase

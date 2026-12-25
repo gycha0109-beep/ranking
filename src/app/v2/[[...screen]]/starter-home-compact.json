@@ -1,0 +1,338 @@
+{
+  "total": 600,
+  "cards": [
+    {
+      "entry": {
+        "id": "RW001",
+        "category": "영화",
+        "type": "편집",
+        "title": "한국 영화 입문: 장르별로 먼저 만나볼 6편",
+        "criteria": "서로 다른 장르를 경험하기 위한 편집 추천 순서",
+        "scope": "한국 극장 개봉작 중 선정 6편",
+        "body": "한 장르에 치우치지 않고 한국 영화의 다양한 이야기 방식을 경험하는 순서입니다. 작품의 절대적 우열이나 관객 조사 결과가 아닙니다.",
+        "items": [
+          {
+            "label": "기생충",
+            "note": "계층 갈등을 블랙코미디와 스릴러로 풀어낸 작품"
+          },
+          {
+            "label": "극한직업",
+            "note": "코미디와 범죄 수사의 결합"
+          },
+          {
+            "label": "괴물",
+            "note": "괴수 장르와 가족 이야기"
+          },
+          {
+            "label": "암살",
+            "note": "일제강점기를 배경으로 한 액션"
+          },
+          {
+            "label": "택시운전사",
+            "note": "역사적 사건을 인물의 시선으로 다룬 영화"
+          },
+          {
+            "label": "명량",
+            "note": "해전을 중심으로 한 시대극"
+          }
+        ],
+        "sources": [],
+        "ai_assisted": true
+      },
+      "label": "기생충",
+      "asset": {
+        "src": "/v2-content/rw-v2-wake-9ad59fcb6afced71.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Parasite_(film)_director_and_cast_in_2019.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Kinocine PARKJEAHWAN4wiki",
+        "caption": "2019년 4월 『기생충』 제작보고회 참석 감독과 출연진 · 본편 스틸 아님 · 크기 조정",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "context": false
+    },
+    {
+      "entry": {
+        "id": "RW493",
+        "category": "과학",
+        "type": "객관",
+        "title": "태양계 8개 행성 평균 지름 순위",
+        "criteria": "JPL 평균 반지름의 두 배, 내림차순",
+        "scope": "태양계 여덟 행성, 위성·왜행성 제외",
+        "body": "부피가 같은 구의 지름으로 비교합니다. 적도 지름과는 다른 값입니다.",
+        "items": [
+          {
+            "label": "목성",
+            "note": "139822 km"
+          },
+          {
+            "label": "토성",
+            "note": "116464 km"
+          },
+          {
+            "label": "천왕성",
+            "note": "50724 km"
+          },
+          {
+            "label": "해왕성",
+            "note": "49244 km"
+          },
+          {
+            "label": "지구",
+            "note": "12742 km"
+          },
+          {
+            "label": "금성",
+            "note": "12103.6 km"
+          },
+          {
+            "label": "화성",
+            "note": "6779 km"
+          },
+          {
+            "label": "수성",
+            "note": "4878.8 km"
+          }
+        ],
+        "sources": [
+          "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+        ],
+        "ai_assisted": true
+      },
+      "label": "목성",
+      "asset": {
+        "src": "/v2-content/rw-nasa-planet-4.webp",
+        "source": "https://science.nasa.gov/photojournal/jupiter/",
+        "license": "NASA 자료 이용 지침",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "artist": "NASA/JPL/USGS",
+        "caption": "보이저 1호 관측에 기반한 목성 전구 영상 · 크기 조정 · 행성 간 비교 축척 아님",
+        "presentation": "contain"
+      },
+      "context": false
+    },
+    {
+      "entry": {
+        "id": "RW198",
+        "category": "음식",
+        "type": "참여",
+        "title": "딱 한 나라의 음식을 계속 먹는다면, 어떤 식탁이 좋나요?",
+        "criteria": "가상 상황의 장기 식사 선호",
+        "scope": "국가별 식문화",
+        "body": "한 나라를 한 가지 맛으로 이야기하기는 어렵습니다. 익숙한 대표 요리뿐 아니라 국물·밥·면·빵을 번갈아 먹을 수 있는지도 떠올려 골라보세요.",
+        "items": [
+          {
+            "label": "한국 음식",
+            "note": ""
+          },
+          {
+            "label": "일본 음식",
+            "note": ""
+          },
+          {
+            "label": "중국 음식",
+            "note": ""
+          },
+          {
+            "label": "태국 음식",
+            "note": ""
+          },
+          {
+            "label": "베트남 음식",
+            "note": ""
+          },
+          {
+            "label": "이탈리아 음식",
+            "note": ""
+          },
+          {
+            "label": "멕시코 음식",
+            "note": ""
+          },
+          {
+            "label": "인도 음식",
+            "note": ""
+          }
+        ],
+        "sources": [],
+        "ai_assisted": true
+      },
+      "label": "한국 음식",
+      "asset": {
+        "src": "/v2-content/rw-fourth-c95d4457e67fbad4.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "artist": "Sous Chef",
+        "caption": "한국 음식의 한 예인 비빔밥 · 크기 조정"
+      },
+      "context": false
+    },
+    {
+      "entry": {
+        "id": "RW103",
+        "category": "게임",
+        "type": "편집",
+        "title": "스토리 중심 RPG 입문 추천",
+        "criteria": "이야기 감상 방식의 다양성과 입문 경로를 고려한 편집 순서",
+        "scope": "PC·콘솔 RPG 중 선정 5편",
+        "body": "실제 플레이 후기나 종합 점수가 아닌, 서사와 진행 방식이 다른 작품을 만나보는 편집 추천입니다.",
+        "items": [
+          {
+            "label": "파이널 판타지 X",
+            "note": "선형적인 여정과 인물 중심 서사"
+          },
+          {
+            "label": "페르소나 5 로열",
+            "note": "학교생활과 던전 탐험의 결합"
+          },
+          {
+            "label": "위쳐 3: 와일드 헌트",
+            "note": "선택과 퀘스트 중심 이야기"
+          },
+          {
+            "label": "니어: 오토마타",
+            "note": "다양한 관점에서 이야기를 전개"
+          },
+          {
+            "label": "발더스 게이트 3",
+            "note": "대화와 선택 중심의 역할 수행"
+          }
+        ],
+        "sources": [
+          "https://store.steampowered.com/app/359870/FINAL_FANTASY_XX2_HD_Remaster/",
+          "https://atlus.com/atlus-titles/p5r/",
+          "https://www.thewitcher.com/us/en/witcher3",
+          "https://store.steampowered.com/app/524220/NieRAutomata/",
+          "https://baldursgate3.game/about"
+        ],
+        "ai_assisted": true
+      },
+      "label": "파이널 판타지 X",
+      "asset": {
+        "src": "/v2-content/rw-v2-wake-90d9ab228116fb3b.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Square-enix_dissidia_yoshinori-kitase.jpg",
+        "license": "CC BY 3.0",
+        "artist": "Jontintinjordan",
+        "caption": "《파이널 판타지 X》 프로듀서 기타세 요시노리의 2009년 E3 행사 사진. 게임 화면은 아님 · 크기 조정",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "context": false
+    },
+    {
+      "entry": {
+        "id": "RW553",
+        "category": "연애·인간관계",
+        "type": "참여",
+        "title": "연애에서 호감 다음으로 오래 남는 가치, 뭐가 가장 중요한가요?",
+        "criteria": "개인 가치 우선순위",
+        "scope": "성인 관계, 특정인 평가 제외",
+        "body": "좋아하는 마음이 있어도 약속을 나누거나 하루를 함께 쓰는 방식에서 사이가 달라집니다. 좋은 사람이라는 큰 말보다 실제로 지키고 싶은 한 장면을 떠올려 골라보세요.",
+        "items": [
+          {
+            "label": "신뢰",
+            "note": ""
+          },
+          {
+            "label": "존중",
+            "note": ""
+          },
+          {
+            "label": "대화",
+            "note": ""
+          },
+          {
+            "label": "책임감",
+            "note": ""
+          },
+          {
+            "label": "생활 방식",
+            "note": ""
+          },
+          {
+            "label": "정서적 친밀감",
+            "note": ""
+          },
+          {
+            "label": "독립성",
+            "note": ""
+          },
+          {
+            "label": "경제관",
+            "note": ""
+          }
+        ],
+        "sources": [],
+        "ai_assisted": true
+      },
+      "label": "신뢰",
+      "asset": {
+        "src": "/v2-content/rw-distance-553-promise-0.svg",
+        "source": "",
+        "license": "",
+        "licenseUrl": "",
+        "artist": "랭킹위키 편집부",
+        "caption": "신뢰의 뜻을 서로 주고받는 행동으로 표현한 원본 설명 그림 · 편집부 도식",
+        "illustration": true
+      },
+      "context": false
+    },
+    {
+      "entry": {
+        "id": "RW588",
+        "category": "취미·일상·유머",
+        "type": "참여",
+        "title": "하루 48시간이 된다면 추가로 하고 싶은 일",
+        "criteria": "가상 시간 활용 선호",
+        "scope": "일상의 활동",
+        "body": "원래 하던 일과 약속은 그대로인데 하루에 24시간이 더 생긴다고 가정해 보세요. 평소에는 가장 먼저 포기하던 일 하나를 돌려받는 질문입니다.",
+        "items": [
+          {
+            "label": "수면",
+            "note": ""
+          },
+          {
+            "label": "산책",
+            "note": ""
+          },
+          {
+            "label": "독서",
+            "note": ""
+          },
+          {
+            "label": "게임",
+            "note": ""
+          },
+          {
+            "label": "운동",
+            "note": ""
+          },
+          {
+            "label": "여행 준비",
+            "note": ""
+          },
+          {
+            "label": "친구와 대화",
+            "note": ""
+          },
+          {
+            "label": "아무것도 하지 않기",
+            "note": ""
+          }
+        ],
+        "sources": [],
+        "ai_assisted": true
+      },
+      "label": "수면",
+      "asset": {
+        "src": "/v2-content/rw-distance-588-sleep-0.svg",
+        "source": "",
+        "license": "",
+        "licenseUrl": "",
+        "artist": "랭킹위키 편집부",
+        "caption": "수면을 생활 속 장면으로 상상한 원본 설명 그림 · 편집부 도식",
+        "illustration": true
+      },
+      "context": false
+    }
+  ]
+}

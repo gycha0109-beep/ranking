@@ -10,7 +10,7 @@ function requireCondition(condition, message) {
 
 const login = read('src/app/login/LoginForm.tsx')
 const loginPage = read('src/app/login/page.tsx')
-const auth = read('src/lib/actions/auth.ts')
+const auth = read('src/lib/actions/auth.ts') + read('src/lib/v2/auth-messages.ts')
 const engagement = read('src/lib/actions/engagement.ts')
 const comments = read('src/lib/actions/comments.ts')
 const adminClient = read('src/lib/supabase/admin.ts')
@@ -44,7 +44,9 @@ for (const forbidden of [
 }
 
 requireCondition(login.includes('rw-page'), 'login must use the UI-1 public shell')
-requireCondition(login.includes("rawNextPath?.startsWith('/')") && login.includes("!rawNextPath.startsWith('//')"), 'login must preserve safe next-path validation')
+requireCondition(login.includes("const submittedNextPath=cloudflareAuth?new URLSearchParams(window.location.search).get('next'):rawNextPath") &&
+  login.includes("submittedNextPath?.startsWith('/')") && login.includes("!submittedNextPath.startsWith('//')"), 'login must preserve safe next-path validation in both hosts')
+requireCondition(loginPage.includes("!nextPath.startsWith('/') || nextPath.startsWith('//')") && loginPage.includes("redirect('/login')"), 'server login page must retain unsafe next-path rejection')
 requireCondition(login.includes('투표, 좋아요, 북마크, 댓글'), 'login must describe ordinary account participation')
 requireCondition(login.includes('type="button"'), 'login mode switch must not submit the form')
 requireCondition(!loginPage.includes("bg-[#0a0a0c]"), 'login suspense fallback must not restore the legacy dark canvas')

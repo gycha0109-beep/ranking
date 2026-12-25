@@ -6,13 +6,15 @@ export const WINDOW_SECONDS=300
 export const RPC_KINDS=new Set(['v2_pending_topics','v2_get_topic_work','v2_commit_topic_snapshot'])
 export type TopicTickConfig={host:string; origin:string; secret:string}
 export function topicTickConfig(e:Record<string,string|undefined>):TopicTickConfig|null {
-  if(e.VERCEL_ENV!=='production'||e.RANKINGWIKI_V2_ENABLED!=='1'||e.RW_V2_TOPIC_SCHEDULE_ENABLED!=='1'||e.RW_V2_VISUAL_PREVIEW==='1')return null
+  if((e.RW_DEPLOYMENT_ENV??e.VERCEL_ENV)!=='production'||e.RANKINGWIKI_V2_ENABLED!=='1'||e.RW_V2_TOPIC_SCHEDULE_ENABLED!=='1'||e.RW_V2_VISUAL_PREVIEW==='1')return null
   const raw=e.RW_V2_TOPIC_SCHEDULE_ORIGIN??''
   const key=e.RW_V2_TOPIC_SCHEDULE_SECRET??''
   try {
     const u=new URL(raw)
-    if(u.origin!==raw||u.protocol!=='https:'||u.port||!u.hostname.endsWith('.vercel.app')||
-       u.hostname.split('.').length!==3||!signature.test(key))return null
+    if(u.origin!==raw||u.protocol!=='https:'||u.port||!signature.test(key))return null
+    const isVercel=u.hostname.endsWith('.vercel.app')&&u.hostname.split('.').length===3
+    const isCloudflare=e.RW_DEPLOYMENT_ENV==='production'&&u.hostname==='rankingwiki.gycha0109.workers.dev'&&e.NEXT_PUBLIC_SITE_URL===raw
+    if(!isVercel&&!isCloudflare)return null
     return {host:u.host,origin:u.origin,secret:key}
   } catch {return null}
 }

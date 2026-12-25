@@ -13,6 +13,8 @@ const id='77841903-7c22-415a-bae4-8dec9f2dff43'
 
 test('default, preview, invalid origins, and missing secrets all fail closed',()=>{
   assert.deepEqual(v2AnalyticsConfig(env),{origin:base,secret})
+  assert.deepEqual(v2AnalyticsConfig({...env,VERCEL_ENV:undefined,RW_DEPLOYMENT_ENV:'production'}),{origin:base,secret})
+  assert.equal(v2AnalyticsConfig({...env,RW_DEPLOYMENT_ENV:'preview'}),null)
   for(const changed of [{RANKINGWIKI_V2_ENABLED:'0'},{RW_V2_ANALYTICS_ENABLED:'0'},{VERCEL_ENV:'preview'},{RW_V2_VISUAL_PREVIEW:'1'},{RW_V2_ANALYTICS_SECRET:''},{RW_V2_ANALYTICS_ORIGIN:base+'/'},{RW_V2_ANALYTICS_ORIGIN:'http://ranking.example'}]) assert.equal(v2AnalyticsConfig({...env,...changed}),null)
 })
 test('an origin header cannot paper over a preview or third-party fetch',()=>{
@@ -66,9 +68,9 @@ test('delayed signup proof is browser-bound and auth-user-bound',()=>{
   assert.equal(matchesSignupProof(proof,secret,visitor,'a-different-user'),false)
 })
 test('the handler checks consent before database record and does not contain a Google or ads beacon',()=>{
-  const route=readFileSync('src/app/api/v2/analytics/route.ts','utf8')
+  const route=readFileSync('src/lib/v2/launch-analytics-dispatch.ts','utf8')
   const ui=readFileSync('src/components/telemetry/V2LaunchAnalytics.tsx','utf8')
-  assert.ok(route.indexOf("request.cookies.get(V2_CHOICE_COOKIE)?.value!=='granted'") < route.indexOf(".rpc('v2_launch_analytics_record_v1'"))
+  assert.ok(route.indexOf("deps.cookie(V2_CHOICE_COOKIE)!=='granted'") < route.indexOf(".rpc('v2_launch_analytics_record_v1'"))
   assert.ok(route.indexOf("x-rankingwiki-production-e2e") < route.indexOf('readSmallJson(request)'))
   assert.match(route,/reader\.cancel\(\)/)
   assert.match(route,/v2_launch_analytics_forget_v1/)

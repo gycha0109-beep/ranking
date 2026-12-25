@@ -45,3 +45,12 @@ test('shared worker preserves CAS, stale and failure behavior and passes aggrega
   assert.equal(commits[0].p_input_hash,inputHash)
   assert.equal(commits[0].p_result.eligibleAuthorCount,3)
 })
+
+test('Cloudflare production scheduler is bound to the exact canonical Worker origin',()=>{
+ const origin='https://rankingwiki.gycha0109.workers.dev';
+ const cf={...env,VERCEL_ENV:'preview',RW_DEPLOYMENT_ENV:'production',NEXT_PUBLIC_SITE_URL:origin,RW_V2_TOPIC_SCHEDULE_ORIGIN:origin};
+ const configured=topicTickConfig(cf);assert.ok(configured);
+ assert.equal(topicTickConfig({...cf,RW_DEPLOYMENT_ENV:'preview'}),null);
+ assert.equal(topicTickConfig({...cf,NEXT_PUBLIC_SITE_URL:'https://wrong.example'}),null);
+ assert.equal(topicTickConfig({...cf,RW_V2_TOPIC_SCHEDULE_ORIGIN:'https://myeongha.gycha0109.workers.dev'}),null);
+});

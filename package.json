@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-v2-home-compact.mjs --check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -96,15 +97,25 @@
     "verify:acq-2": "node scripts/verify-acq-2-indexnow-readiness.mjs",
     "verify:acq-3": "node scripts/verify-acq-3-search-engine-readback.mjs",
     "verify:measure-1": "node scripts/verify-measure-1-contracts.mjs",
-    "verify:measure-2": "node scripts/verify-measure-2-contracts.mjs"
+    "verify:measure-2": "node scripts/verify-measure-2-contracts.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "prebuild:vinext": "node scripts/generate-v2-home-compact.mjs --check",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
+    "@supabase/postgrest-js": "2.106.0",
     "@supabase/ssr": "^0.10.3",
+    "cookie": "1.1.1",
     "@supabase/supabase-js": "^2.106.0",
+    "@vinext/cloudflare": "1.5.1",
     "lucide-react": "^1.16.0",
     "next": "16.3.1",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1",
+    "vinext": "1.4.9"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -114,6 +125,12 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
     "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "cf": "1.4.0"
+  },
+  "type": "module"
 }

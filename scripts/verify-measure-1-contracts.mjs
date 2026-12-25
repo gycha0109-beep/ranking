@@ -87,7 +87,8 @@ requireText(client, 'resultLinks().length', 'search result count')
 requireText(client, 'selectedPosition: position', 'search result position')
 requireText(client, 'keepalive: true', 'navigation-safe event delivery')
 
-const layout = read('src/app/layout.tsx')
+const layout = read('src/app/LegacyLayout.tsx')
+requireText(read('src/app/layout.tsx'), "await import('./LegacyLayout')", 'global legacy telemetry layout remains wired through the root')
 requireText(layout, "@/components/telemetry/ProductTelemetry", 'global telemetry mount')
 requireText(layout, '<ProductTelemetry />', 'global telemetry component')
 
