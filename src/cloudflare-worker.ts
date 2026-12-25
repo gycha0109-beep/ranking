@@ -1,6 +1,6 @@
-import handler from "vinext/server/fetch-handler";
+import {serveArticleSnapshot, type SnapshotEnv} from "./lib/v2/cloudflare-article-snapshot";
 
-type PreviewEnv = { RW_CF_READ_ONLY_PREVIEW?: string };
+type PreviewEnv = SnapshotEnv;
 const previewHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 // Remote validation may read real public data, but cannot mutate the live
@@ -22,6 +22,9 @@ export default {
     if (env.RW_CF_READ_ONLY_PREVIEW === '1' && !isReadOnlyPreviewRequest(request)) {
       return new Response(null, { status: 404, headers: previewHeaders });
     }
+    const snapshot = await serveArticleSnapshot(request, env);
+    if(snapshot) return snapshot;
+    const {default:handler} = await import("vinext/server/fetch-handler");
     const response = await handler.fetch(request, env, ctx);
     if (env.RW_CF_READ_ONLY_PREVIEW !== '1') return response;
     const headers = new Headers(response.headers);

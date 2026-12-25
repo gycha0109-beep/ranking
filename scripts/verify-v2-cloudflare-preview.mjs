@@ -33,7 +33,7 @@ const env={...process.env,
   RANKINGWIKI_V2_ENABLED:'1',RW_V2_STARTER_PREVIEW:'1',RW_V2_STARTER_DB_READS:'1',
   RW_V2_VISUAL_PREVIEW:'0',RW_V2_SEARCH_INDEX_ENABLED:'0',
   RW_V2_ANALYTICS_ENABLED:'0',RW_V2_TOPIC_SCHEDULE_ENABLED:'0',
-  RW_CF_KV_CACHE_ID:'',
+  RW_CF_KV_CACHE_ID:'',RW_CF_ARTICLE_SNAPSHOTS:'1',
   RW_ADSENSE_PUBLISHER_ID:'ca-pub-1234567890123456',RW_ADSENSE_ARTICLE_SLOT:'1234567890',
   RW_ADSENSE_REVIEWED_ARTICLE_IDS:'RW001,RW249,RW600',
   RW_ADSENSE_CONSENT_READY:'1',RW_ADSENSE_SERVING_ENABLED:'1',RW_COUPANG_AFFILIATE_ENABLED:'1',
@@ -77,6 +77,19 @@ try{
   assert.equal(share.status,200,'share image')
   assert.match(share.headers.get('content-type')??'',/image\/png/)
   const png=Buffer.from(await share.arrayBuffer());assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630)
+  const capture=fileURLToPath(new URL('./capture-cloudflare-article-snapshots.mjs',import.meta.url))
+  await finished(spawn(process.execPath,[capture,'rw001','rw249','rw600'],{env:{...env,RW_SNAPSHOT_RENDER_ORIGIN:origin},stdio:'inherit'}))
+  const ended=new Promise(resolve=>preview.once('exit',resolve));preview.kill();await ended;
+  preview=run(['preview','--host','127.0.0.1','--port',String(appPort),'--strictPort']);
+  for(let i=0;i<80;i++){try{if((await request('/robots.txt')).status===200)break}catch{};if(i===79)throw Error('Snapshot preview not ready');await sleep(250)}
+  for(const id of ['rw001','rw249','rw600']){
+    const cached=await ok('/v2/starter/'+id);assert.equal(cached.headers.get('x-rw-snapshot'),'hit');
+    assert.ok((await cached.text()).includes(rows.get(id.toUpperCase()).title));
+    const card=await ok('/v2/starter-share/'+id);assert.equal(card.headers.get('x-rw-snapshot'),'hit');
+    const bytes=Buffer.from(await card.arrayBuffer());assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);
+  }
+  assert.equal((await request('/__rw_snapshots/rw001.html')).status,404);
+  const withdrawn=rows.get('RW001');rows.delete('RW001');assert.equal((await request('/v2/starter/rw001')).status,404);assert.equal((await request('/v2/starter-share/rw001')).status,404);rows.set('RW001',withdrawn);
   console.log('CLOUDFLARE PREVIEW PASS: public routes, 3 DB-shaped article records, search API, preview non-indexing, legacy exclusion, 1200x630 share image.')
 }finally{
   if(preview?.exitCode===null){const ended=new Promise(resolve=>preview.once('exit',resolve));preview.kill();await ended}

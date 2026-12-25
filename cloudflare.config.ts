@@ -27,6 +27,7 @@ export default defineConfig({
       SUPABASE_SERVICE_ROLE_KEY: bindings.secret(),
       RW_DEPLOYMENT_ENV: text("RW_DEPLOYMENT_ENV", "preview"),
       RW_CF_READ_ONLY_PREVIEW: text("RW_CF_READ_ONLY_PREVIEW", "0"),
+      RW_CF_ARTICLE_SNAPSHOTS: text("RW_CF_ARTICLE_SNAPSHOTS", "0"),
       RW_V2_ONLY: text("RW_V2_ONLY", "1"),
       RANKINGWIKI_V2_ENABLED: text("RANKINGWIKI_V2_ENABLED", "0"),
       RW_V2_STARTER_PREVIEW: text("RW_V2_STARTER_PREVIEW", "0"),
