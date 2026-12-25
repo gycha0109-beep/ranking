@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createPublicRpcClient } from '@/lib/supabase/public-rpc'
 
 import { decorateAuthorLabels } from '@/lib/v2/author-labels'
+import {HttpError, invalid, text, uuid, integer, mapDatabaseError, parseFastPublicRead, requireStarterCatalog as requireStarterCatalogForEnv} from '@/lib/v2/public-api-contract'
 
 const autoAuthor = new Set(['v2_create_post','v2_starter_create_post','v2_fork_post','v2_propose_item','v2_create_comment','v2_starter_actor_comments'])
 const authorReads = new Set(['v2_browse','v2_get_topic','v2_get_item','v2_get_public_post','v2_list_author_posts','v2_list_comments','v2_starter_list_comments','v2_starter_reader_posts','v2_related_posts','v2_community_feed','v2_notifications','v2_comment_review_queue','v2_publication_queue'])
@@ -12,11 +13,6 @@ export const dynamic = 'force-dynamic'
 type Context = { params: Promise<{ path: string[] }> }
 type Args = Record<string, unknown>
 type Operation = { name: string; args: Args; publicRead?: boolean; created?: boolean }
-class HttpError extends Error {
-  constructor(readonly status: number, readonly code: string) { super(code) }
-}
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const HANDLE = /^[a-z0-9][a-z0-9_-]{2,29}$/
 const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/
 const MAX_BODY_BYTES = 128 * 1024
@@ -24,18 +20,8 @@ const MAX_BODY_BYTES = 128 * 1024
 function reply(value: unknown, status = 200) {
   return NextResponse.json(value, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } })
 }
-function invalid(): never { throw new HttpError(422, 'INVALID_INPUT') }
-function text(value: unknown, max: number, pattern?: RegExp) {
-  if (typeof value !== 'string' || value.length > max || (pattern && !pattern.test(value))) invalid()
-  return value
-}
-function uuid(value: unknown) { return text(value, 36, UUID) }
 function checkVisibility(value: unknown) {
   if (value !== 'public' && value !== 'unlisted' && value !== 'private') invalid()
-  return value
-}
-function integer(value: unknown, min: number, max: number) {
-  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) invalid()
   return value
 }
 function record(value: unknown): Args {
@@ -96,8 +82,7 @@ function pageArgs(request: Request): Args {
 }
 
 function requireStarterCatalog() {
-  if (process.env.RW_V2_STARTER_PREVIEW !== '1' || process.env.RW_V2_STARTER_DB_READS !== '1')
-    throw new HttpError(404, 'NOT_FOUND')
+  requireStarterCatalogForEnv(process.env)
 }
 function starterBookmark(mode:'state'|'set'|'list',id:string|null=null,enabled:boolean|null=null,offset:number|null=null,limit:number|null=null):Operation {
   return { name:'v2_starter_bookmarks',args:{p_mode:mode,p_id:id,p_enabled:enabled,p_offset:offset,p_limit:limit} }
@@ -137,43 +122,19 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     return starterBookmark('set',id,body.enabled)
   }
   if (method === 'GET') {
+    const shared = parseFastPublicRead(request,path,process.env)
+    if(shared)return shared
     if (path[0] === 'starter') {
       requireStarterCatalog()
       if (path.length===2 && path[1]==='bookmarks') {
         const query=new URL(request.url).searchParams
         return starterBookmark('list',null,null,integer(Number(query.get('offset')??0),0,10000),integer(Number(query.get('limit')??24),1,30))
       }
-      if (path.length===3 && path[2]==='reference-related') return {name:'v2_starter_reference_related',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
-      if (path.length===3 && path[2]==='recommendation') return {name:'v2_starter_recommendation_count',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
       if (path.length===3 && path[2]==='recommendation-state') return {name:'v2_starter_recommendation',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i),p_enabled:null}}
-      if (path.length===3 && path[2]==='comments') return {name:'v2_starter_list_comments',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
       if (path.length===3 && path[2]==='my-comments') return {name:'v2_starter_actor_comments',args:{p_mode:'mine',p_id:text(path[1],5,/^rw[0-9]{3}$/i),p_body:null,p_request_key:null}}
-      if (path.length===3 && path[2]==='citizen-topic') return {name:'v2_starter_citizen_topic',args:{p_id:text(path[1],5,/^rw[0-9]{3}$/i)},publicRead:true}
       if (path.length===3 && path[2]==='bookmark') return starterBookmark('state',text(path[1],5,/^rw[0-9]{3}$/i))
       if (path.length === 3 && path[1] === 'origin') return { name:'v2_starter_post_origin', args:{ p_post:uuid(path[2]) }, publicRead:true }
-      if (path.length === 3 && path[2] === 'posts') return { name:'v2_starter_reader_posts', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }
-      if (path.length === 2) return { name:'v2_starter_get', args:{ p_id:text(path[1],5,/^rw[0-9]{3}$/i) }, publicRead:true }
-      if (path.length !== 1) throw new HttpError(404, 'NOT_FOUND')
-      const query=new URL(request.url).searchParams
-      return { name:'v2_starter_search', args:{
-        p_query:text(query.get('q')??'',200),
-        p_category:text(query.get('category')??'',80),
-        p_kind:text(query.get('kind')??'',2,/^(?:편집|객관|참여)?$/),
-        p_offset:integer(Number(query.get('offset')??0),0,10000),
-        p_limit:integer(Number(query.get('limit')??24),1,30),
-      }, publicRead:true }
-    }
-    if (path.length===1 && path[0]==='home-visuals') {
-      const query=new URL(request.url).searchParams
-      const ids=(key:string,max:number)=>{
-        const raw=query.get(key)??''
-        if(!raw)return []
-        if(raw.length>37*max)invalid()
-        const list=raw.split(',')
-        if(list.length>max)invalid()
-        return [...new Set(list.map(uuid))]
-      }
-      return {name:'v2_home_visuals',args:{p_versions:ids('versions',24),p_topics:ids('topics',6)},publicRead:true}
+      throw new HttpError(404, 'NOT_FOUND')
     }
     if (path[0]==='posts' && path.length===3 && path[2]==='question-suggestion') return {name:'v2_my_question_suggestion',args:{p_version:uuid(path[1])}}
     if (path[0]==='moderation' && path[1]==='question-queue' && path.length===2) return {name:'v2_question_review_queue',args:{}}
@@ -197,7 +158,6 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
     if (path[0] === 'feed' && path.length === 2) return {name:'v2_community_feed',args:{p_mode:text(path[1],20,/^(following|saved|recommended)$/)}}
     if (path[0] === 'notifications' && path.length === 1) return {name:'v2_notifications',args:{}}
     if (path[0] === 'moderation' && path[1] === 'comments' && path.length === 2) return {name:'v2_comment_queue',args:{}}
-    if (path.length === 1 && path[0] === 'browse') return { name: 'v2_browse', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 24 }, publicRead: true }
     if (path.length === 2 && path[0] === 'items' && path[1] === 'suggest') return { name: 'v2_suggest_items', args: { p_query: text(new URL(request.url).searchParams.get('q') ?? '', 200), p_limit: 10 }, publicRead: true }
     if (path.length === 2 && path[0] === 'me' && path[1] === 'handle') return { name: 'v2_my_handle', args: {} }
     if (path.length === 2 && path[0] === 'me' && path[1] === 'identity') return { name: 'v2_my_author_identity', args: {} }
@@ -312,13 +272,6 @@ async function operation(request: Request, path: string[]): Promise<Operation> {
   throw new HttpError(404, 'NOT_FOUND')
 }
 
-function mapDatabaseError(code: string) {
-  if (code === '42501' || code === 'P0003') return new HttpError(403, 'FORBIDDEN')
-  if (code === 'P0002') return new HttpError(404, 'NOT_FOUND')
-  if (code === '23505' || code === '40001') return new HttpError(409, 'CONFLICT')
-  if (['22023', '22P02', '23514', '23502', '23503', '22001'].includes(code)) return new HttpError(422, 'INVALID_INPUT')
-  return new HttpError(500, 'STORAGE_ERROR')
-}
 async function handle(request: Request, context: Context) {
   if (process.env.RANKINGWIKI_V2_ENABLED !== '1') return reply({ error: 'NOT_FOUND' }, 404)
   try {
