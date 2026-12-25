@@ -44,7 +44,9 @@ for (const forbidden of [
 }
 
 requireCondition(login.includes('rw-page'), 'login must use the UI-1 public shell')
-requireCondition(login.includes("rawNextPath?.startsWith('/')") && login.includes("!rawNextPath.startsWith('//')"), 'login must preserve safe next-path validation')
+requireCondition(login.includes("const submittedNextPath=cloudflareAuth?new URLSearchParams(window.location.search).get('next'):rawNextPath") &&
+  login.includes("submittedNextPath?.startsWith('/')") && login.includes("!submittedNextPath.startsWith('//')"), 'login must preserve safe next-path validation in both hosts')
+requireCondition(loginPage.includes("!nextPath.startsWith('/') || nextPath.startsWith('//')") && loginPage.includes("redirect('/login')"), 'server login page must retain unsafe next-path rejection')
 requireCondition(login.includes('투표, 좋아요, 북마크, 댓글'), 'login must describe ordinary account participation')
 requireCondition(login.includes('type="button"'), 'login mode switch must not submit the form')
 requireCondition(!loginPage.includes("bg-[#0a0a0c]"), 'login suspense fallback must not restore the legacy dark canvas')
