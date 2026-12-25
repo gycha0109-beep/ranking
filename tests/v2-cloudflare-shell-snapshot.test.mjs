@@ -29,6 +29,18 @@ entries.set('/__rw_snapshots/shell-login.html','<html>Login fixture</html>')
 assert.equal((await serveShellSnapshot(req('/login?next=%2Fv2%2Fmine'),native,buildId)).headers.get('x-rw-shell'),'hit')
 assert.equal(shellTarget(req('/login?next=%2Fv2%2Fmine'),env),null)
 for(const path of ['/login?next=//evil.example','/login?next=https://evil.example','/login?next=%2F%5Cevil.example','/login?next=%2Fv2%2Fmine&next=%2F','/login?next=%2Fv2%2Fmine&error=not_authorized','/login?next=%2Fadmin','/login?next=%2Fv2%2F..%2Fadmin','/login?next=%2Fv2%2Fmine%3Fq%3Dx'])assert.equal(shellTarget(req(path),native),null,path)
+const member={...native,RW_CF_MEMBER_SHELL_SNAPSHOTS:'1'}
+const memberConfig=shellConfig(member)
+entries.set('/__rw_snapshots/shell-mine.json',JSON.stringify({schema:1,kind:'shell',path:'/v2/mine',buildId,config:memberConfig,noindex:true}))
+entries.set('/__rw_snapshots/shell-mine.html','<html>Generic Mine</html>')
+const authCookie='sb-db-auth-token.0=fixture; sb-db-auth-token.1=fixture; rw_v2_analytics_choice_v1=granted'
+assert.equal((await serveShellSnapshot(req('/v2/mine',{headers:{Cookie:authCookie}}),member,buildId)).headers.get('x-rw-shell'),'hit')
+assert.equal((await serveShellSnapshot(req('/v2/mine'),member,buildId)).headers.get('x-rw-shell'),'hit')
+assert.equal(shellTarget(req('/v2/mine',{headers:{Cookie:'sb-other-auth-token=foo'}}),member),null)
+assert.equal(shellTarget(req('/v2/mine',{headers:{Cookie:authCookie+'; __prerender_bypass=foo'}}),member),null)
+assert.equal(shellTarget(req('/v2/mine',{headers:{Cookie:authCookie}}),native),null)
+assert.equal(shellTarget(req('/v2/mine',{headers:{Cookie:authCookie}}),{...member,RW_CF_READ_ONLY_PREVIEW:'1'}),null)
+for(const path of ['/admin','/me','/v2/review','/v2/edit/a','/v2/profile/a','/v2/post/a/b','/v2/create-starter/rw001','/v2/mine?q=anything'])assert.equal(shellTarget(req(path,{headers:{Cookie:authCookie}}),member),null,path)
 const prod={...config,deployment:'production'}
 assert.equal(shellNoindex('/',prod),false);assert.equal(shellNoindex('/login',prod),true)
 assert.equal(shellNoindex('/v2',prod),true);assert.equal(shellNoindex('/',{...prod,readOnlyPreview:true}),true)

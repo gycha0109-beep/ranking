@@ -4,7 +4,7 @@ import { mkdir, readFile, rename, writeFile, stat } from 'node:fs/promises'
 import { resolve, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
-import {shellRoutes,shellConfig,shellNoindex} from '../src/lib/v2/cloudflare-shell-snapshot.mjs'
+import {captureShellRoutes,shellConfig,shellNoindex} from '../src/lib/v2/cloudflare-shell-snapshot.mjs'
 
 const localOrigin=new URL(process.env.RW_SNAPSHOT_RENDER_ORIGIN??'')
 assert.ok(['127.0.0.1','localhost','[::1]'].includes(localOrigin.hostname),'renderer must be local')
@@ -102,7 +102,7 @@ if(process.env.RW_CF_SHELL_SNAPSHOTS==='1'){
   assert.ok(config.v2Only&&config.v2&&!config.visualPreview,'shells require actual V2 configuration')
   const buildId=(await readFile(new URL('../dist/server/BUILD_ID',import.meta.url),'utf8')).trim()
   assert.ok(buildId,'missing exact build ID')
-  for(const [path,id] of Object.entries(shellRoutes)){
+  for(const [path,id] of Object.entries(captureShellRoutes(config))){
     if(path==='/v2/starter'&&(!config.starter||!config.dbReads))continue
     const page=await render(path,'text/html')
     assert.match(page.headers.get('content-type')??'',/text\/html/)

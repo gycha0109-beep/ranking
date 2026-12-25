@@ -11,7 +11,7 @@ type Props = ComponentProps<typeof Link>
 export default function RankingLink(props:Props){
   if(process.env.NEXT_PUBLIC_RW_CF_STATIC_NAV!=='1')return <Link {...props}/>
   const {href,as,replace,scroll,shallow,passHref,locale,legacyBehavior,prefetch,onNavigate,...anchor}=props
-  if(typeof href==='string'&&isStaticDocumentHref(href)&&!as&&!replace&&scroll!==false&&!shallow&&!legacyBehavior&&!onNavigate)
+  if(typeof href==='string'&&isStaticDocumentHref(href,process.env.NEXT_PUBLIC_RW_CF_MEMBER_SHELL_NAV==="1")&&!as&&!replace&&scroll!==false&&!shallow&&!legacyBehavior&&!onNavigate)
     return <a {...anchor} href={href}/>
   return <Link {...props} prefetch={false}/>
 }
