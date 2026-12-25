@@ -60,7 +60,7 @@ const proxy=createServer((req,res)=>{
 })
 await new Promise((resolve,reject)=>{proxy.once('error',reject);proxy.listen(57421,'127.0.0.1',resolve)})
 const appEnv={...process.env,NEXT_PUBLIC_SUPABASE_URL:gateway,NEXT_PUBLIC_SUPABASE_ANON_KEY:anon,NEXT_PUBLIC_SITE_URL:base,
-  VERCEL_ENV:'preview',RW_DEPLOYMENT_ENV:'preview',RW_CF_READ_ONLY_PREVIEW:'0',RW_CF_FAST_AUTH:'1',RW_V2_ONLY:'0',NEXT_TELEMETRY_DISABLED:'1',SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:service,
+  VERCEL_ENV:'preview',RW_DEPLOYMENT_ENV:'preview',RW_CF_READ_ONLY_PREVIEW:'0',RW_CF_FAST_AUTH:'1',RW_V2_ONLY:'1',NEXT_TELEMETRY_DISABLED:'1',SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:service,
   ADMIN_BOOTSTRAP_EMAIL:'',RANKINGWIKI_V2_ENABLED:'1',RW_V2_SEARCH_INDEX_ENABLED:'0',RW_V2_STARTER_PREVIEW:'1',
   RW_V2_STARTER_DB_READS:'1',RW_V2_VISUAL_PREVIEW:'0'}
 const appBin=fileURLToPath(new URL('../node_modules/vite/bin/vite.js',import.meta.url))
@@ -148,7 +148,7 @@ try {
   await page.waitForURL(base+path,{timeout:18000}).catch(async error=>{console.log("LOGIN DEBUG",page.url(),(await page.locator("body").innerText()).slice(-1800), await context.cookies().then(c=>c.map(x=>({name:x.name,domain:x.domain,path:x.path,secure:x.secure}))));throw error})
   assert.equal(await status(),200)
   await page.getByRole('button',{name:'로그아웃',exact:true}).click()
-  await page.waitForURL(base+'/v2',{timeout:18000})
+  await page.waitForURL(base+'/',{timeout:18000})
   assert.equal(await status(),401)
   await page.goto(entry)
   await login()
