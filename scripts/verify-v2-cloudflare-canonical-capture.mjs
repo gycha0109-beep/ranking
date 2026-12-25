@@ -52,7 +52,7 @@ try{
  for(const id of ['rw001','rw249']){
    const meta=JSON.parse(readFileSync(new URL(id+'.json',assetDir),'utf8'))
    assert.equal(meta.indexable,true);assert.equal(meta.siteOrigin,canonical)
-   const html=readFileSync(new URL(id+'.html',assetDir),'utf8')
+   const html=readFileSync(new URL(id+'.snapshot',assetDir),'utf8')
    assert.ok(html.includes(canonical+'/v2/starter/'+id))
    assert.doesNotMatch(html,/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i)
  }

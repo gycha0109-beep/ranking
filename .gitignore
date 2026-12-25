@@ -47,3 +47,11 @@ next-env.d.ts
 .cloudflare/
 
 .dev.vars*
+
+# Local Pages direct-upload artifacts; credentials are never committed.
+/.local-home/
+/.local-python/
+/node_modules-failed/
+/pages-asset-manifest-*.json
+/pages-worker.bundle.gz
+/scripts/__pycache__/

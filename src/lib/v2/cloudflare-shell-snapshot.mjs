@@ -64,7 +64,7 @@ export async function serveShellSnapshot(request,env,buildId){
     const manifest=await meta.json()
     if(manifest.schema!==1||manifest.kind!=='shell'||manifest.path!==target.path||manifest.buildId!==buildId||
        JSON.stringify(manifest.config)!==JSON.stringify(target.config)||manifest.noindex!==shellNoindex(target.path,target.config))return null
-    const html=await env.ASSETS.fetch(asset('.html'))
+    const html=await env.ASSETS.fetch(asset('.snapshot'))
     if(!html.ok)return null
     const headers=new Headers({'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-RW-Shell':'hit'})
     if(manifest.noindex)headers.set('X-Robots-Tag','noindex, nofollow')

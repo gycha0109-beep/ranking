@@ -59,7 +59,7 @@ test('Cloudflare main release keeps the canonical signed scheduler enabled',()=>
  const release=readFileSync(new URL('../scripts/build-cloudflare-main.mjs',import.meta.url),'utf8')
  const flag=name=>new RegExp(name+":'([^']*)'").exec(release)?.[1]
  const origin=flag('NEXT_PUBLIC_SITE_URL')
- assert.equal(origin,'https://rankingwiki.gycha0109.workers.dev')
+ assert.equal(origin,'https://rankingwiki.pages.dev')
  assert.equal(flag('RW_V2_TOPIC_SCHEDULE_ORIGIN'),origin)
  assert.equal(flag('RW_V2_TOPIC_SCHEDULE_ENABLED'),'1')
  assert.equal(flag('RW_DEPLOYMENT_ENV'),'production')

@@ -105,7 +105,7 @@ async function capture(id){
   assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630)
   const after=await approved(id)
   assert.ok(after&&digest(after.raw)===digest(before.raw),'publication changed during snapshot '+id)
-  await store(id+'.html',html)
+  await store(id+'.snapshot',html)
   await store(id+'.png',png)
   await store(id+'.json',JSON.stringify({schema:1,id,databaseOrigin:db.origin,siteOrigin:site.origin,digest:digest(before.raw),indexable,deployment:process.env.RW_DEPLOYMENT_ENV}))
   written++
@@ -136,7 +136,7 @@ if(process.env.RW_CF_SHELL_SNAPSHOTS==='1'){
     assert.match(html,/<script[^>]*\bsrc=/i,'missing client hydration '+path)
     const noindex=shellNoindex(path,config)
     assert.equal(/noindex/i.test(page.headers.get('x-robots-tag')??''),noindex,'shell robots mismatch '+path)
-    await store('shell-'+id+'.html',html)
+    await store('shell-'+id+'.snapshot',html)
     await store('shell-'+id+'.json',JSON.stringify({schema:1,kind:'shell',path,buildId,config,noindex}))
     shells++
   }

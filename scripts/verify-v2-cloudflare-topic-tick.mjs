@@ -3,7 +3,7 @@ import { registerHooks } from 'node:module'
 const hooks=registerHooks({resolve(specifier,ctx,next){if(specifier.startsWith('.')&&!/\.[cm]?[jt]sx?$/.test(specifier))return next(specifier+'.ts',ctx);return next(specifier,ctx)}})
 const {serveCloudflareTopicTick}=await import('../src/lib/v2/cloudflare-topic-tick.ts')
 const {topicTickConfig,topicTickSignature}=await import('../src/lib/v2/topic-tick-contract.ts')
-const origin='https://rankingwiki.gycha0109.workers.dev',env={RW_DEPLOYMENT_ENV:'production',RANKINGWIKI_V2_ENABLED:'1',RW_CF_READ_ONLY_PREVIEW:'0',RW_V2_TOPIC_SCHEDULE_ENABLED:'1',RW_V2_TOPIC_SCHEDULE_ORIGIN:origin,NEXT_PUBLIC_SITE_URL:origin,RW_V2_TOPIC_SCHEDULE_SECRET:'ac'.repeat(32),NEXT_PUBLIC_SUPABASE_URL:'https://database.example',SUPABASE_SERVICE_ROLE_KEY:'local-test-only'}
+const origin='https://rankingwiki.pages.dev',env={RW_DEPLOYMENT_ENV:'production',RANKINGWIKI_V2_ENABLED:'1',RW_CF_READ_ONLY_PREVIEW:'0',RW_V2_TOPIC_SCHEDULE_ENABLED:'1',RW_V2_TOPIC_SCHEDULE_ORIGIN:origin,NEXT_PUBLIC_SITE_URL:origin,RW_V2_TOPIC_SCHEDULE_SECRET:'ac'.repeat(32),NEXT_PUBLIC_SUPABASE_URL:'https://database.example',SUPABASE_SERVICE_ROLE_KEY:'local-test-only'}
 const cfg=topicTickConfig(env), stamp=String(Math.floor(Date.now()/1000))
 const req=()=>new Request(origin+'/api/private/v2-topic-tick',{method:'POST',headers:{host:new URL(origin).host,'x-rankingwiki-tick-at':stamp,'x-rankingwiki-tick-signature':topicTickSignature(cfg,stamp)}})
 const calls=[]
