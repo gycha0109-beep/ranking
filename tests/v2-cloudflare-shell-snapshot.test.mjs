@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict'
+import {shellConfig,shellNoindex,shellTarget,serveShellSnapshot} from '../src/lib/v2/cloudflare-shell-snapshot.mjs'
+const site='https://rankingwiki.example.test',db='https://db.example.test',buildId='fixture-build-id'
+const env={RW_CF_SHELL_SNAPSHOTS:'1',RW_V2_ONLY:'1',RANKINGWIKI_V2_ENABLED:'1',RW_V2_STARTER_PREVIEW:'1',RW_V2_STARTER_DB_READS:'1',RW_DEPLOYMENT_ENV:'preview',NEXT_PUBLIC_SITE_URL:site,NEXT_PUBLIC_SUPABASE_URL:db}
+const config=shellConfig(env)
+const entries=new Map([['/__rw_snapshots/shell-home.json',JSON.stringify({schema:1,kind:'shell',path:'/',buildId,config,noindex:true})],['/__rw_snapshots/shell-home.html','<html>fixture</html>']])
+env.ASSETS={fetch:async req=>{const data=entries.get(new URL(req.url).pathname);return new Response(data,{status:data===undefined?404:200})}}
+const req=(path,init={})=>new Request(site+path,init)
+const got=await serveShellSnapshot(req('/'),env,buildId)
+assert.equal(got.headers.get('x-rw-shell'),'hit')
+assert.equal(got.headers.get('x-robots-tag'),'noindex, nofollow')
+assert.match(got.headers.get('cache-control'),/no-store/)
+assert.equal(await got.text(),'<html>fixture</html>')
+assert.equal(await (await serveShellSnapshot(req('/',{method:'HEAD'}),env,buildId)).text(),'')
+for(const path of ['/?q=foo','/login?next=/v2/mine','/login?error=not_authorized','/v2/mine','/v2/starter/rw001','/api/v2/posts','/__rw_snapshots/shell-home.html'])assert.equal(shellTarget(req(path),env),null,path)
+for(const header of ['cookie','authorization','rsc','next-router-state-tree','next-router-prefetch','next-url'])assert.equal(shellTarget(req('/',{headers:{[header]:'fixture'}}),env),null,header)
+assert.equal(shellTarget(req('/',{headers:{Accept:'text/x-component'}}),env),null)
+assert.equal(shellTarget(req('/',{method:'POST'}),env),null)
+assert.equal(shellTarget(new Request('https://wrong.example.test/'),env),null)
+assert.equal(await serveShellSnapshot(req('/'),env,'different-build'),null)
+assert.equal(await serveShellSnapshot(req('/'),{...env,RW_CF_READ_ONLY_PREVIEW:'1'},buildId),null)
+assert.equal(await serveShellSnapshot(req('/'),{...env,RW_V2_ONLY:'0'},buildId),null)
+assert.equal(await serveShellSnapshot(req('/'),{...env,RW_DEPLOYMENT_ENV:'production'},buildId),null)
+assert.equal(await serveShellSnapshot(req('/'),{...env,GOOGLE_SITE_VERIFICATION:'new'},buildId),null)
+const prod={...config,deployment:'production'}
+assert.equal(shellNoindex('/',prod),false);assert.equal(shellNoindex('/login',prod),true)
+assert.equal(shellNoindex('/v2',prod),true);assert.equal(shellNoindex('/',{...prod,readOnlyPreview:true}),true)
+console.log('PASS exact-build, environment, anonymous shell hit, noindex, HEAD, query/next, RSC, cookie, private and wrong origin guards')

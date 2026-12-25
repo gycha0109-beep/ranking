@@ -1,4 +1,5 @@
 import {serveArticleSnapshot, type SnapshotEnv} from "./lib/v2/cloudflare-article-snapshot";
+import {serveShellSnapshot} from "./lib/v2/cloudflare-shell-snapshot.mjs";
 
 type PreviewEnv = SnapshotEnv;
 const previewHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
@@ -24,6 +25,8 @@ export default {
     }
     const snapshot = await serveArticleSnapshot(request, env);
     if(snapshot) return snapshot;
+    const shell = await serveShellSnapshot(request, env, process.env.__VINEXT_BUILD_ID);
+    if(shell) return shell;
     const {default:handler} = await import("vinext/server/fetch-handler");
     const response = await handler.fetch(request, env, ctx);
     if (env.RW_CF_READ_ONLY_PREVIEW !== '1') return response;

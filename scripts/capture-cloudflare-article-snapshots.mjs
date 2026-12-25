@@ -4,6 +4,7 @@ import { mkdir, readFile, rename, writeFile, stat } from 'node:fs/promises'
 import { resolve, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
+import {shellRoutes,shellConfig,shellNoindex} from '../src/lib/v2/cloudflare-shell-snapshot.mjs'
 
 const localOrigin=new URL(process.env.RW_SNAPSHOT_RENDER_ORIGIN??'')
 assert.ok(['127.0.0.1','localhost','[::1]'].includes(localOrigin.hostname),'renderer must be local')
@@ -95,9 +96,29 @@ async function run(){
 await Promise.all(Array.from({length:concurrency},run))
 if(failure)throw failure
 assert.equal(written+unavailable,ids.length)
+let shells=0
+if(process.env.RW_CF_SHELL_SNAPSHOTS==='1'){
+  const config=shellConfig(process.env)
+  assert.ok(config.v2Only&&config.v2&&!config.visualPreview,'shells require actual V2 configuration')
+  const buildId=(await readFile(new URL('../dist/server/BUILD_ID',import.meta.url),'utf8')).trim()
+  assert.ok(buildId,'missing exact build ID')
+  for(const [path,id] of Object.entries(shellRoutes)){
+    if(path==='/v2/starter'&&(!config.starter||!config.dbReads))continue
+    const page=await render(path,'text/html')
+    assert.match(page.headers.get('content-type')??'',/text\/html/)
+    const html=await page.text()
+    assert.match(html,/<html[\s>]/i)
+    assert.match(html,/<script[^>]*\bsrc=/i,'missing client hydration '+path)
+    const noindex=shellNoindex(path,config)
+    assert.equal(/noindex/i.test(page.headers.get('x-robots-tag')??''),noindex,'shell robots mismatch '+path)
+    await store('shell-'+id+'.html',html)
+    await store('shell-'+id+'.json',JSON.stringify({schema:1,kind:'shell',path,buildId,config,noindex}))
+    shells++
+  }
+}
 // Publish a complete batch atomically. A failed capture leaves the prior batch intact.
 const backup=join(dirname(resolve(root)),'.snapshot-backup-'+randomUUID())
 let hadPrevious=false
 try{await rename(output,backup);hadPrevious=true}catch(error){if(error.code!=='ENOENT')throw error}
 try{await rename(stage,output)}catch(error){if(hadPrevious)await rename(backup,output);throw error}
-console.log(JSON.stringify({written,unavailable,total:ids.length,concurrency,output}))
+console.log(JSON.stringify({written,unavailable,total:ids.length,concurrency,shells,output}))

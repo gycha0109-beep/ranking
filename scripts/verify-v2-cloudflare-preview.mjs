@@ -33,7 +33,7 @@ const env={...process.env,
   RANKINGWIKI_V2_ENABLED:'1',RW_V2_STARTER_PREVIEW:'1',RW_V2_STARTER_DB_READS:'1',
   RW_V2_VISUAL_PREVIEW:'0',RW_V2_SEARCH_INDEX_ENABLED:'0',
   RW_V2_ANALYTICS_ENABLED:'0',RW_V2_TOPIC_SCHEDULE_ENABLED:'0',
-  RW_CF_KV_CACHE_ID:'',RW_CF_ARTICLE_SNAPSHOTS:'1',
+  RW_CF_KV_CACHE_ID:'',RW_CF_ARTICLE_SNAPSHOTS:'1',RW_CF_SHELL_SNAPSHOTS:'1',
   RW_ADSENSE_PUBLISHER_ID:'ca-pub-1234567890123456',RW_ADSENSE_ARTICLE_SLOT:'1234567890',
   RW_ADSENSE_REVIEWED_ARTICLE_IDS:'RW001,RW249,RW600',
   RW_ADSENSE_CONSENT_READY:'1',RW_ADSENSE_SERVING_ENABLED:'1',RW_COUPANG_AFFILIATE_ENABLED:'1',
@@ -95,6 +95,17 @@ try{
     const card=await ok('/v2/starter-share/'+id);assert.equal(card.headers.get('x-rw-snapshot'),'hit');
     const bytes=Buffer.from(await card.arrayBuffer());assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);
   }
+  for(const path of ['/','/login','/v2','/v2/starter','/advertising-privacy']){
+    const shell=await ok(path);assert.equal(shell.headers.get('x-rw-shell'),'hit',path);
+    assert.match(await shell.text(),/<html[\s>]/i)
+  }
+  for(const path of ['/?q=fixture','/login?next=%2Fv2%2Fmine','/login?error=not_authorized','/v2/starter?q=fixture']){
+    const live=await ok(path);assert.equal(live.headers.has('x-rw-shell'),false,path)
+  }
+  const invalidNext=await request('/login?next=https%3A%2F%2Fevil.example');assert.ok([307,308].includes(invalidNext.status));assert.equal(invalidNext.headers.has('x-rw-shell'),false)
+  assert.equal((await request('/__rw_snapshots/shell-login.html')).status,404)
+  const cookieShell=await fetch(origin+'/login',{headers:{Cookie:'fixture=1'}});assert.equal(cookieShell.status,200);assert.equal(cookieShell.headers.has('x-rw-shell'),false)
+  const rscShell=await fetch(origin+'/login',{headers:{RSC:'1',Accept:'text/x-component'}});assert.equal(rscShell.headers.has('x-rw-shell'),false)
   assert.equal((await request('/__rw_snapshots/rw001.html')).status,404);
   const cookie=await fetch(origin+'/v2/starter/rw001',{headers:{Cookie:'fixture=1'}});assert.equal(cookie.status,200);assert.equal(cookie.headers.has('x-rw-snapshot'),false);
   const edited=rows.get('RW001');rows.set('RW001',{...edited,title:edited.title+' revised fixture'});const fresh=await ok('/v2/starter/rw001');assert.equal(fresh.headers.has('x-rw-snapshot'),false);assert.ok((await fresh.text()).includes('revised fixture'));rows.set('RW001',edited);
