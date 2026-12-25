@@ -2,6 +2,7 @@ import {serveArticleSnapshot, type SnapshotEnv} from "./lib/v2/cloudflare-articl
 import {serveShellSnapshot} from "./lib/v2/cloudflare-shell-snapshot.mjs";
 
 import {serveCloudflarePublicApi,serveCloudflareSitemap,type CloudflarePublicApiEnv} from "./lib/v2/cloudflare-public-api";
+import {isCanonicalSearchHost} from "./lib/search-index-policy";
 type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & {RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
 const previewHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
@@ -35,6 +36,11 @@ export default {
         NEXT_PUBLIC_SUPABASE_URL:env.NEXT_PUBLIC_SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY:env.SUPABASE_SERVICE_ROLE_KEY,
       });
     }
+    if(path==='/robots.txt'&&['GET','HEAD'].includes(request.method)){
+      const allow=env.RW_CF_READ_ONLY_PREVIEW!=='1'&&isCanonicalSearchHost(new URL(request.url).host,env);
+      const body=allow?`User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /me\nDisallow: /login\nSitemap: ${env.NEXT_PUBLIC_SITE_URL}/sitemap.xml\nHost: ${env.NEXT_PUBLIC_SITE_URL}\n`:'User-Agent: *\nDisallow: /\n';
+      return new Response(request.method==='HEAD'?null:body,{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+    }
     const fastApi=await serveCloudflarePublicApi(request,env);
     if(fastApi)return fastApi;
     const sitemap=await serveCloudflareSitemap(request,env);
@@ -43,6 +49,11 @@ export default {
     if(snapshot) return snapshot;
     const shell = await serveShellSnapshot(request, env, process.env.__VINEXT_BUILD_ID);
     if(shell) return shell;
+    if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
+      const {serveCloudflareMemberApi}=await import('./lib/v2/cloudflare-member-api');
+      const member=await serveCloudflareMemberApi(request,env);
+      if(member)return member;
+    }
     const {default:handler} = await import("vinext/server/fetch-handler");
     const response = await handler.fetch(request, env, ctx);
     if (env.RW_CF_READ_ONLY_PREVIEW !== '1') return response;
