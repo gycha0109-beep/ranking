@@ -4,7 +4,7 @@ import {serveShellSnapshot} from "./lib/v2/cloudflare-shell-snapshot.mjs";
 import {serveCloudflarePublicApi,serveCloudflareSitemap,type CloudflarePublicApiEnv} from "./lib/v2/cloudflare-public-api";
 import {isCanonicalSearchHost} from "./lib/search-index-policy";
 import type {AnalyticsEnv} from "./lib/v2/launch-analytics-dispatch";
-type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & AnalyticsEnv & {RW_CF_FAST_AUTH?:string;RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
+type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & AnalyticsEnv & {RW_CF_FAST_AUTH?:string;RW_CF_CUTOVER_SMOKE?:string;RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
 const previewHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 // Remote validation may read real public data, but cannot mutate the live
@@ -38,7 +38,7 @@ export default {
       });
     }
     if(path==='/robots.txt'&&['GET','HEAD'].includes(request.method)){
-      const allow=env.RW_CF_READ_ONLY_PREVIEW!=='1'&&isCanonicalSearchHost(new URL(request.url).host,{RW_DEPLOYMENT_ENV:env.RW_DEPLOYMENT_ENV,RW_V2_VISUAL_PREVIEW:env.RW_V2_VISUAL_PREVIEW,NEXT_PUBLIC_SITE_URL:env.NEXT_PUBLIC_SITE_URL,RW_FIXTURE_KONG:env.RW_FIXTURE_KONG});
+      const allow=env.RW_CF_READ_ONLY_PREVIEW!=='1'&&env.RW_CF_CUTOVER_SMOKE!=='1'&&isCanonicalSearchHost(new URL(request.url).host,{RW_DEPLOYMENT_ENV:env.RW_DEPLOYMENT_ENV,RW_V2_VISUAL_PREVIEW:env.RW_V2_VISUAL_PREVIEW,NEXT_PUBLIC_SITE_URL:env.NEXT_PUBLIC_SITE_URL,RW_FIXTURE_KONG:env.RW_FIXTURE_KONG});
       const body=allow?`User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /me\nDisallow: /login\nSitemap: ${env.NEXT_PUBLIC_SITE_URL}/sitemap.xml\nHost: ${env.NEXT_PUBLIC_SITE_URL}\n`:'User-Agent: *\nDisallow: /\n';
       return new Response(request.method==='HEAD'?null:body,{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
     }
@@ -67,7 +67,7 @@ export default {
     }
     const {default:handler} = await import("vinext/server/fetch-handler");
     const response = await handler.fetch(request, env, ctx);
-    if (env.RW_CF_READ_ONLY_PREVIEW !== '1') return response;
+    if (env.RW_CF_READ_ONLY_PREVIEW !== '1' && env.RW_CF_CUTOVER_SMOKE !== '1') return response;
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(previewHeaders)) headers.set(name, value);
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
