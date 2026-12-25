@@ -3,7 +3,8 @@ import {serveShellSnapshot} from "./lib/v2/cloudflare-shell-snapshot.mjs";
 
 import {serveCloudflarePublicApi,serveCloudflareSitemap,type CloudflarePublicApiEnv} from "./lib/v2/cloudflare-public-api";
 import {isCanonicalSearchHost} from "./lib/search-index-policy";
-type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & {RW_CF_FAST_AUTH?:string;RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
+import type {AnalyticsEnv} from "./lib/v2/launch-analytics-dispatch";
+type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & AnalyticsEnv & {RW_CF_FAST_AUTH?:string;RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
 const previewHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 // Remote validation may read real public data, but cannot mutate the live
@@ -56,7 +57,7 @@ export default {
     }
     if(path==='/api/v2/analytics'&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
       const {serveCloudflareAnalytics}=await import('./lib/v2/cloudflare-analytics');
-      const analytics=await serveCloudflareAnalytics(request,{...Object.fromEntries(Object.entries(env).filter(([,value])=>typeof value==="string")),NODE_ENV:"production"} as NodeJS.ProcessEnv);
+      const analytics=await serveCloudflareAnalytics(request,env);
       if(analytics)return analytics;
     }
     if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
