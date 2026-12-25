@@ -1,8 +1,5 @@
 import { NextResponse } from 'next/server'
-import { rankV2Feed } from '@/lib/v2/rf1-feed'
-import { semanticSupplement } from '@/lib/v2/semantic-search'
-import { createClient } from '@/lib/supabase/server'
-import { createPublicClient } from '@/lib/supabase/public'
+import { createPublicRpcClient } from '@/lib/supabase/public-rpc'
 
 import { decorateAuthorLabels } from '@/lib/v2/author-labels'
 
@@ -327,9 +324,10 @@ async function handle(request: Request, context: Context) {
   try {
     const { path } = await context.params
     const op = await operation(request, path)
-    const db = op.publicRead ? createPublicClient() : await createClient()
-    if (!op.publicRead) {
-      const { data, error } = await db.auth.getUser()
+    const privateDb = op.publicRead ? null : await (await import('@/lib/supabase/server')).createClient()
+    const db = privateDb ?? createPublicRpcClient()
+    if (privateDb) {
+      const { data, error } = await privateDb.auth.getUser()
       if (error || !data.user || data.user.is_anonymous) throw new HttpError(401, 'AUTH_REQUIRED')
     }
     if(!op.publicRead && request.method==='POST' && autoAuthor.has(op.name)){
@@ -339,12 +337,16 @@ async function handle(request: Request, context: Context) {
     if(op.name==='v2_community_feed' && op.args.p_mode==='recommended' && process.env.RANKINGWIKI_V2_RF1_ENABLED==='1'){
       const inputs=await db.rpc('v2_rf1_inputs')
       if(inputs.error)throw mapDatabaseError(inputs.error.code)
+      const {rankV2Feed}=await import('@/lib/v2/rf1-feed')
       return reply({data:await decorateAuthorLabels(rankV2Feed(inputs.data).posts)})
     }
     const { data, error } = await db.rpc(op.name, op.args)
     if (error) throw mapDatabaseError(error.code)
     if (data === null && ['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get','v2_starter_reference_related','v2_starter_recommendation_count','v2_starter_list_comments','v2_starter_citizen_topic'].includes(op.name)) throw new HttpError(404, 'NOT_FOUND')
-    if(op.name==='v2_browse' && data && typeof op.args.p_query==='string')return reply({data:await decorateAuthorLabels(await semanticSupplement(op.args.p_query,data))})
+    if(op.name==='v2_browse' && data && typeof op.args.p_query==='string' && process.env.RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED==='1'){
+      const {semanticSupplement}=await import('@/lib/v2/semantic-search')
+      return reply({data:await decorateAuthorLabels(await semanticSupplement(op.args.p_query,data))})
+    }
     return reply({ data:request.method==='GET'&&authorReads.has(op.name)?await decorateAuthorLabels(data):data }, op.created ? 201 : 200)
   } catch (error) {
     return error instanceof HttpError ? reply({ error: error.code }, error.status) : reply({ error: 'INTERNAL_ERROR' }, 500)

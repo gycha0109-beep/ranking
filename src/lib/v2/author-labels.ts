@@ -1,4 +1,3 @@
-import { createAdminClient } from '@/lib/supabase/admin'
 import { displayAuthorName, publicHandle, safeLabel } from './author-display'
 
 export async function decorateAuthorLabels(data:unknown):Promise<unknown>{
@@ -15,6 +14,7 @@ export async function decorateAuthorLabels(data:unknown):Promise<unknown>{
  if(!handles.size)return data
  let labels:Record<string,unknown>={}
  try{
+  const {createAdminClient}=await import('@/lib/supabase/admin')
   const admin=createAdminClient()
   const {data:result,error}=await admin.rpc('v2_author_labels',{p_handles:[...handles].slice(0,200)}).abortSignal(AbortSignal.timeout(1800))
   if(!error&&result&&typeof result==='object'&&!Array.isArray(result)) labels=result

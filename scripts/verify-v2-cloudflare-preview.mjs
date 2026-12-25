@@ -56,6 +56,13 @@ try{
     await sleep(250)
   }
   for(const p of ['/','/v2','/v2/starter','/login','/rankingwiki-v2-mark.svg'])await ok(p)
+  const homeHtml=await (await ok('/')).text()
+  assert.equal((homeHtml.match(/class="rw-discovery-card"/g)??[]).length,6,'all six home cards rendered')
+  assert.ok(homeHtml.includes(rows.get('RW001').title))
+  await ok('/v2/mine')
+  const unauthorized=await request('/api/v2/posts')
+  assert.equal(unauthorized.status,401)
+  assert.equal((await unauthorized.json()).error,'AUTH_REQUIRED')
   const robots=await ok('/robots.txt');assert.match(await robots.text(),/Disallow: \//)
   const sitemap=await ok('/sitemap.xml');assert.doesNotMatch(await sitemap.text(),/<loc>/)
   for(const id of ['rw001','rw249','rw600']){
@@ -92,6 +99,18 @@ try{
   const cookie=await fetch(origin+'/v2/starter/rw001',{headers:{Cookie:'fixture=1'}});assert.equal(cookie.status,200);assert.equal(cookie.headers.has('x-rw-snapshot'),false);
   const edited=rows.get('RW001');rows.set('RW001',{...edited,title:edited.title+' revised fixture'});const fresh=await ok('/v2/starter/rw001');assert.equal(fresh.headers.has('x-rw-snapshot'),false);assert.ok((await fresh.text()).includes('revised fixture'));rows.set('RW001',edited);
   const withdrawn=rows.get('RW001');rows.delete('RW001');assert.equal((await request('/v2/starter/rw001')).status,404);assert.equal((await request('/v2/starter-share/rw001')).status,404);rows.set('RW001',withdrawn);
+  if(process.env.RW_TEST_BENCHMARK==='1'){
+    for(const path of ['/','/login','/v2/mine','/api/v2/browse?q=fixture']){
+      const times=[]
+      for(let i=0;i<12;i++){
+        const start=performance.now(),response=await request(path)
+        assert.equal(response.status,200)
+        await response.arrayBuffer(); times.push(performance.now()-start)
+      }
+      times.sort((a,b)=>a-b)
+      console.log('LOCAL WALL TIME',path,'median',times[6].toFixed(2),'ms (not billable CPU)')
+    }
+  }
   console.log('CLOUDFLARE PREVIEW PASS: public routes, 3 DB-shaped article records, search API, preview non-indexing, legacy exclusion, 1200x630 share image.')
 }finally{
   if(preview?.exitCode===null){const ended=new Promise(resolve=>preview.once('exit',resolve));preview.kill();await ended}
