@@ -56,6 +56,13 @@ try{
     await sleep(250)
   }
   for(const p of ['/','/v2','/v2/starter','/login','/rankingwiki-v2-mark.svg'])await ok(p)
+  const homeHtml=await (await ok('/')).text()
+  assert.equal((homeHtml.match(/class="rw-discovery-card"/g)??[]).length,6,'all six home cards rendered')
+  assert.ok(homeHtml.includes(rows.get('RW001').title))
+  await ok('/v2/mine')
+  const unauthorized=await request('/api/v2/posts')
+  assert.equal(unauthorized.status,401)
+  assert.equal((await unauthorized.json()).error,'AUTH_REQUIRED')
   const robots=await ok('/robots.txt');assert.match(await robots.text(),/Disallow: \//)
   const sitemap=await ok('/sitemap.xml');assert.doesNotMatch(await sitemap.text(),/<loc>/)
   for(const id of ['rw001','rw249','rw600']){
@@ -77,6 +84,18 @@ try{
   assert.equal(share.status,200,'share image')
   assert.match(share.headers.get('content-type')??'',/image\/png/)
   const png=Buffer.from(await share.arrayBuffer());assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630)
+  if(process.env.RW_TEST_BENCHMARK==='1'){
+    for(const path of ['/','/login','/v2/mine','/api/v2/browse?q=fixture']){
+      const times=[]
+      for(let i=0;i<12;i++){
+        const start=performance.now(),response=await request(path)
+        assert.equal(response.status,200)
+        await response.arrayBuffer(); times.push(performance.now()-start)
+      }
+      times.sort((a,b)=>a-b)
+      console.log('LOCAL WALL TIME',path,'median',times[6].toFixed(2),'ms (not billable CPU)')
+    }
+  }
   console.log('CLOUDFLARE PREVIEW PASS: public routes, 3 DB-shaped article records, search API, preview non-indexing, legacy exclusion, 1200x630 share image.')
 }finally{
   if(preview?.exitCode===null){const ended=new Promise(resolve=>preview.once('exit',resolve));preview.kill();await ended}

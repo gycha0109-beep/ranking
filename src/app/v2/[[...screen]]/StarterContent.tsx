@@ -4,19 +4,16 @@ import { publicArticleId } from '@/lib/v2/launch-analytics-contract'
 import Link from 'next/link'
 import { displayAuthorName } from '@/lib/v2/author-display'
 import {useEffect,useMemo,useState} from 'react'
+import {useStarterRead} from './starter-read'
+import {StarterCard} from './StarterCard'
 import {ArrowUpRight,ArrowLeft,ChevronLeft,ChevronRight,ClipboardList,Crown,Share2,Search,Users,Bookmark,Heart} from 'lucide-react'
 import catalog from './starter-content.json'
-import details from './starter-details.json'
-import articleDetails from './starter-article-details.json'
-import workReferences from './starter-work-references.json'
 import {StarterVisual,MediaCredit,starterPhotoFor, starterIllustrationFor,visualFor,type StarterAsset} from './StarterVisual'
 export type StarterEntry=(typeof catalog)[number]
 export const starterEntries:StarterEntry[]=catalog
+const starterCategories=[...new Set(starterEntries.map(x=>x.category))]
 export const starterById=(id?:string)=>starterEntries.find(x=>x.id.toLowerCase()===id?.toLowerCase())
-type StarterDetails=Record<string,Record<string,{meta:string[];description:string}>>
-const enriched=details as StarterDetails
-const topicDetails=articleDetails as StarterDetails
-const officialReferences=workReferences as Record<string,{publisher:string;url:string}>
+export type PreviewDetailData = { details: Record<string,{meta:string[];description:string}>; references: Record<string,{publisher:string;url:string}> }
 const label=(t:string)=>t==='참여'?'시민 참여 주제':t==='객관'?'객관 데이터':'편집 추천'
 const href=(x:Pick<StarterEntry,'id'>)=>'/v2/starter/'+x.id.toLowerCase()
 const createHref=(x:Pick<StarterEntry,'id'>)=>'/v2/create-starter/'+x.id.toLowerCase()
@@ -38,7 +35,7 @@ type CatalogPage={items:CardEntry[];total:number}
 
 function Card({entry:x}:{entry:CardEntry}){
  const imageLabel=x.items.find(i=>visualFor(x.category,i.label,x.id))?.label??(x.category==='영화'?x.items.find(i=>['기생충','극한직업','괴물','암살','택시운전사','명량'].includes(i.label))?.label:undefined)
- return <Link className="rw-discovery-card" href={href(x)}><div className="rw-discovery-image"><StarterVisual category={x.category} topicId={x.id} label={imageLabel} cover={!imageLabel} assetOverride={x.cover}/><div className="rw-card-badge"><Badge entry={x}/></div><span className="rw-card-category">{x.category}</span></div><div className="rw-discovery-body"><h3>{x.title}</h3><p>{x.body}</p><div className="rw-card-preview">{x.items.slice(0,3).map((i,n)=><div key={i.label}><b>{x.type==='참여'?'·':x.type==='객관'?x.items.findIndex(v=>v.note===i.note)+1:n+1}</b><span>{i.label}</span></div>)}</div><footer><span>{x.option_count??x.items.length}개 항목</span><b>{x.type==='참여'?'참여하기':'랭킹 보기'} <ArrowUpRight size={13}/></b></footer></div></Link>
+ return <StarterCard entry={x} visual={<StarterVisual category={x.category} topicId={x.id} label={imageLabel} cover={!imageLabel} assetOverride={x.cover}/>}/>
 }
 export function StarterRelated({id,verifiedIds}:{id?:string;verifiedIds?:string[]}){
  const x=starterById(id);if(!x)return null
@@ -51,14 +48,14 @@ function editorialPositions(items:ReadonlyArray<{note:string}>,tieByNote:boolean
  }
  return values
 }
-function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|StarterArticle;fromDb?:boolean;verifiedIds?:string[]}){
+function Detail({entry:x,fromDb=false,verifiedIds,previewDetail}:{entry:StarterEntry|StarterArticle;fromDb?:boolean;verifiedIds?:string[];previewDetail?:PreviewDetailData}){
  useV2EditorialView(fromDb?x.id:undefined)
  const dbItem=(i:StarterEntry['items'][number])=>fromDb?(i as ApiDetailItem):null
  const ordered=x.type!=='참여'
  const ranks=editorialPositions(x.items,x.type==='객관')
- const references=x.items.flatMap(i=>{const ref=fromDb?dbItem(i)?.reference:officialReferences[x.category+':'+i.label];return ref?[{...ref,name:i.label}]:[]})
+ const references=x.items.flatMap(i=>{const ref=fromDb?dbItem(i)?.reference:previewDetail?.references[i.label];return ref?[{...ref,name:i.label}]:[]})
  const sources=x.sources.filter(url=>!references.some(ref=>ref.url===url))
- const coverLabel=(x.items.find(i=>starterPhotoFor(x.category,i.label,x.id))??x.items.find(i=>starterIllustrationFor(x.category,i.label,x.id)))?.label
+ const coverLabel=fromDb?undefined:(x.items.find(i=>starterPhotoFor(x.category,i.label,x.id))??x.items.find(i=>starterIllustrationFor(x.category,i.label,x.id)))?.label
  const dbCover=fromDb
   ?x.items.map(dbItem).find(i=>i?.media&&!i.media.illustration)??x.items.map(dbItem).find(i=>i?.media)
   :null
@@ -72,7 +69,7 @@ function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|StarterAr
  <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
  <div className="rw-editorial-list">{x.items.map((item,i)=>{
  const rank=ranks[i]
- const info=fromDb?dbItem(item):topicDetails[x.id]?.[item.label]??enriched[x.category]?.[item.label];const asset=fromDb?dbItem(item)?.media:visualFor(x.category,item.label,x.id)
+ const info=fromDb?dbItem(item):previewDetail?.details[item.label];const asset=fromDb?dbItem(item)?.media:visualFor(x.category,item.label,x.id)
  return <section className={'rw-rank-card '+(!ordered?'unranked':'')+(x.type==='객관'?' fact':'')} key={item.label}>
  {ordered?<div className={'rw-rank-number '+(rank<=3?'top-rank':'')}>{rank===1&&<Crown size={18}/>}<b>{rank}</b></div>:<div className="rw-rank-number unranked"><span>·</span></div>}
  <div className="rw-item-media"><StarterVisual category={x.category} topicId={x.id} label={item.label} assetOverride={fromDb?asset??null:undefined}/>{asset&&<MediaCredit asset={asset}/>}</div><div className="rw-item-copy"><div className="rw-item-title"><h3>{item.label}</h3>{x.type==='객관'&&<strong className="rw-fact-value">{item.note}</strong>}</div>
@@ -88,7 +85,6 @@ function Detail({entry:x,fromDb=false,verifiedIds}:{entry:StarterEntry|StarterAr
  <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{contextualRelated(x,verifiedIds).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
 }
 const PAGE=24
-type ReadState<T>={url:string;value:T|null;failed:boolean}
 
 function StarterRecommend({id}:{id:string}){
  const url='/api/v2/starter/'+encodeURIComponent(id)+'/recommendation'
@@ -191,30 +187,6 @@ export function SavedStarterArticles(){
  </section>
 }
 
-function useStarterRead<T>(url:string,delayMs=0) {
- const [state,setState]=useState<ReadState<T>|null>(null)
- useEffect(()=>{
-  if(!url)return
-  const controller=new AbortController()
-  const timer=window.setTimeout(()=>{
-   void fetch(url,{signal:controller.signal,cache:'no-store'}).then(async response=>{
-    if(!response.ok)throw new Error('starter read failed')
-    const result=await response.json() as {data:T}
-    if(!result.data)throw new Error('starter data missing')
-    if(!controller.signal.aborted)setState({url,value:result.data,failed:false})
-   }).catch(()=>{if(!controller.signal.aborted)setState({url,value:null,failed:true})})
-  },delayMs)
-  return ()=>{window.clearTimeout(timer);controller.abort()}
- },[url,delayMs])
- return state?.url===url?state:null
-}
-
-type StarterReferenceRelated={items:{id:string;matching_references:number}[]}
-export function useStarterReferenceRelated(id?:string):string[]{
- const result=useStarterRead<StarterReferenceRelated>(id?'/api/v2/starter/'+encodeURIComponent(id)+'/reference-related':'')
- return Array.isArray(result?.value?.items)?result.value.items.flatMap(item=>
-  typeof item?.id==='string'&&Number.isSafeInteger(item.matching_references)&&item.matching_references>0?[item.id]:[]):[]
-}
 function contextualRelated(entry:StarterEntry|StarterArticle,verifiedIds:string[]=[]){
  const verified=verifiedIds.map(starterById).filter((candidate):candidate is StarterEntry=>!!candidate&&candidate.id!==entry.id)
  return [...new Map([...verified,...related(entry)].map(card=>[card.id,card])).values()]
@@ -242,10 +214,10 @@ function StarterReaderPosts({id}:{id:string}){
  </section>
 }
 
-export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds,initialArticle}:{id?:string;initialQuery?:string;fromDb?:boolean;verifiedIds?:string[];initialArticle?:StarterArticle}){
+export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds,initialArticle,previewDetail}:{id?:string;initialQuery?:string;fromDb?:boolean;verifiedIds?:string[];initialArticle?:StarterArticle;previewDetail?:PreviewDetailData}){
  const [category,setCategory]=useState(''),[query,setQuery]=useState(initialQuery),[kind,setKind]=useState(''),[page,setPage]=useState(1)
- const entry=starterById(id);const categories=[...new Set(starterEntries.map(x=>x.category))]
- const filtered=useMemo(()=>starterEntries.filter(x=>(!category||x.category===category)&&(!kind||x.type===kind)&&(!query||[x.title,x.category,x.criteria,...x.items.map(i=>i.label)].join(' ').toLowerCase().includes(query.toLowerCase()))),[category,kind,query])
+ const entry=fromDb?undefined:starterById(id);const categories=starterCategories
+ const filtered=useMemo(()=>fromDb||id?[]:starterEntries.filter(x=>(!category||x.category===category)&&(!kind||x.type===kind)&&(!query||[x.title,x.category,x.criteria,...x.items.map(i=>i.label)].join(' ').toLowerCase().includes(query.toLowerCase()))),[category,kind,query,fromDb,id])
  const params=new URLSearchParams({q:query,category,kind,offset:String((page-1)*PAGE),limit:String(PAGE)})
  const dbPage=useStarterRead<CatalogPage>(fromDb&&!id?'/api/v2/starter?'+params:'',160)
  const dbDetail=useStarterRead<StarterArticle>(fromDb&&id&&!initialArticle?'/api/v2/starter/'+encodeURIComponent(id):'')
@@ -256,7 +228,7 @@ export function StarterCatalog({id,initialQuery='',fromDb=false,verifiedIds,init
   return <Detail entry={dbDetail.value} fromDb verifiedIds={verifiedIds}/>
  }
  if(id&&!entry)return <div className="panel">콘텐츠를 찾을 수 없습니다. <Link href="/v2/starter">목록으로</Link></div>
- if(entry)return <Detail entry={entry}/>
+ if(entry)return <Detail entry={entry} previewDetail={previewDetail}/>
  const total=fromDb?dbPage?.value?.total??0:filtered.length
  const pages=Math.max(1,Math.ceil(total/PAGE)),current=fromDb?page:Math.min(page,pages)
  const cards=fromDb?dbPage?.value?.items??[]:filtered.slice((current-1)*PAGE,current*PAGE)
