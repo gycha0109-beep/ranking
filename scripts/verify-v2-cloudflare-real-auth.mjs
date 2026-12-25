@@ -97,6 +97,7 @@ try {
   const protectedPath=base+'/api/v2/posts'
   const status=async()=> (await page.request.get(protectedPath)).status()
   await page.goto(entry)
+  await page.waitForFunction(()=>!!document.querySelector('#email')&&Object.keys(document.querySelector('#email')).some(k=>k.startsWith('__reactFiber'))); await setTimeout(350)
   assert.equal(await status(),401)
   await page.getByRole('button',{name:'회원가입',exact:true}).click()
   await page.locator('#display-name').fill(display)
@@ -105,7 +106,7 @@ try {
   await page.locator('form:has(#email) button[type="submit"]').click()
   await page.getByRole('status').getByText(/회원가입/).waitFor({timeout:15000})
   const duplicatePage=await context.newPage()
-  await duplicatePage.goto(entry)
+  await duplicatePage.goto(entry); await duplicatePage.waitForFunction(()=>!!document.querySelector("#email")&&Object.keys(document.querySelector("#email")).some(k=>k.startsWith("__reactFiber"))); await setTimeout(350)
   await duplicatePage.getByRole('button',{name:'회원가입',exact:true}).click()
   await duplicatePage.locator('#display-name').fill(' '+display.toUpperCase()+' ')
   await duplicatePage.locator('#email').fill('duplicate-'+email)
