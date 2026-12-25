@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { randomBytes } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -32,8 +33,8 @@ const port=57640, local=`http://127.0.0.1:${port}`
 const renderEnv={...env,SUPABASE_SERVICE_ROLE_KEY:env.NEXT_PUBLIC_SUPABASE_ANON_KEY}
 // Local renderer does not use these values to sign actual production traffic.
 // Keep real signing secrets exclusively in the deployed Worker.
-if(env.RW_V2_ANALYTICS_ENABLED==='1') renderEnv.RW_V2_ANALYTICS_SECRET='0'.repeat(64)
-if(env.RW_V2_TOPIC_SCHEDULE_ENABLED==='1') renderEnv.RW_V2_TOPIC_SCHEDULE_SECRET='0'.repeat(64)
+if(env.RW_V2_ANALYTICS_ENABLED==='1') renderEnv.RW_V2_ANALYTICS_SECRET=randomBytes(32).toString('hex')
+if(env.RW_V2_TOPIC_SCHEDULE_ENABLED==='1') renderEnv.RW_V2_TOPIC_SCHEDULE_SECRET=randomBytes(32).toString('hex')
 const renderer=run([vite,'preview','--host','127.0.0.1','--port',String(port),'--strictPort'],renderEnv)
 try{
   for(let i=0;i<100;i++){
