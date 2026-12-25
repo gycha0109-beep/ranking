@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash,randomUUID } from 'node:crypto'
+import { request as httpRequest } from 'node:http'
+import { request as httpsRequest } from 'node:https'
 import { mkdir, readFile, rename, writeFile, stat } from 'node:fs/promises'
 import { resolve, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -7,7 +9,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import {captureShellRoutes,shellConfig,shellNoindex} from '../src/lib/v2/cloudflare-shell-snapshot.mjs'
 
 const localOrigin=new URL(process.env.RW_SNAPSHOT_RENDER_ORIGIN??'')
-assert.ok(['127.0.0.1','localhost','[::1]'].includes(localOrigin.hostname),'renderer must be local')
+assert.ok(['127.0.0.1','localhost','[::1]'].includes(localOrigin.hostname)&&['http:','https:'].includes(localOrigin.protocol)&&!localOrigin.username&&!localOrigin.password,'renderer must be local HTTP(S)')
 const db=new URL(process.env.NEXT_PUBLIC_SUPABASE_URL??'')
 assert.ok(db.protocol==='https:' || ['127.0.0.1','localhost','[::1]'].includes(db.hostname),'database must use HTTPS or be local')
 assert.ok(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,'public anon key required')
@@ -28,9 +30,9 @@ const concurrency=Number(process.env.RW_SNAPSHOT_CONCURRENCY??'3')
 assert.ok(Number.isInteger(concurrency)&&concurrency>=1&&concurrency<=4,'RW_SNAPSHOT_CONCURRENCY must be 1–4')
 const stage=join(dirname(resolve(root)),'.snapshot-stage-'+randomUUID())
 await mkdir(stage)
-async function fetchTransient(url,init,timeout){
+async function fetchTransient(url,init,timeout,send=fetch){
   for(let attempt=0;attempt<3;attempt++){
-    const response=await fetch(url,{...init,signal:AbortSignal.timeout(timeout)})
+    const response=await send(url,{...init,signal:AbortSignal.timeout(timeout)})
     if(attempt===2 || (response.status!==429 && !(response.status>=500&&response.status<=599)))return response
     const hint=response.headers.get('retry-after')
     const seconds=hint===null?NaN:Number(hint)
@@ -50,8 +52,31 @@ const approved=async id=>{
   const raw=await r.text(), data=JSON.parse(raw)
   return data===null?null:{raw,data}
 }
+// Undici fetch may normalize Host to the loopback endpoint. Use the explicit
+// HTTP header for the local renderer while keeping the TCP connection local.
+// Vite preview allows only the configured canonical hostname (plus loopback).
+function requestRenderer(url,init){
+  assert.equal(url.origin,localOrigin.origin,'renderer cannot leave loopback')
+  return new Promise((resolve,reject)=>{
+    const send=url.protocol==='https:'?httpsRequest:httpRequest
+    const req=send(url,{method:'GET',headers:init.headers,signal:init.signal},res=>{
+      const chunks=[]
+      res.on('data',chunk=>chunks.push(chunk))
+      res.once('error',reject)
+      res.once('end',()=>{
+        const headers=new Headers()
+        for(let i=0;i<res.rawHeaders.length;i+=2)headers.append(res.rawHeaders[i],res.rawHeaders[i+1])
+        const status=res.statusCode
+        const body=[204,205,304].includes(status)?null:Buffer.concat(chunks)
+        resolve(new Response(body,{status,headers}))
+      })
+    })
+    req.once('error',reject)
+    req.end()
+  })
+}
 const render=async(path,type)=>{
-  const response=await fetchTransient(new URL(path,localOrigin),{headers:{Host:site.host,Accept:type},redirect:'manual'},30000)
+  const response=await fetchTransient(new URL(path,localOrigin),{headers:{Host:site.host,Accept:type},redirect:'manual'},30000,requestRenderer)
   assert.equal(response.status,200,path)
   assert.ok(!response.headers.has('set-cookie'),'anonymous renderer unexpectedly set a cookie')
   return response
