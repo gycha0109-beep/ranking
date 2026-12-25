@@ -107,6 +107,7 @@
   "dependencies": {
     "@supabase/postgrest-js": "2.106.0",
     "@supabase/ssr": "^0.10.3",
+    "cookie": "1.1.1",
     "@supabase/supabase-js": "^2.106.0",
     "@vinext/cloudflare": "1.5.1",
     "lucide-react": "^1.16.0",
