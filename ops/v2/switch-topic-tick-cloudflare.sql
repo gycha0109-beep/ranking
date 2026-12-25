@@ -5,6 +5,7 @@
 -- named rankingwiki_v2_topic_tick_cf_hmac_v1 and as RW_V2_TOPIC_SCHEDULE_SECRET in
 -- the rankingwiki Cloudflare runtime secret only. No credential literal belongs in SQL, shells, or logs.
 -- This records only a signed timestamp in the pg_net queue, never the Vault key.
+BEGIN;
 DO $guard$ BEGIN
  IF NOT EXISTS(select 1 from cron.job where jobname='rankingwiki-v2-citizen-rebuild-v1' and active and command like '%https://ranking-rho-three.vercel.app%') THEN RAISE EXCEPTION 'existing Vercel schedule not found'; END IF;
  IF (select count(*) from vault.decrypted_secrets where name='rankingwiki_v2_topic_tick_cf_hmac_v1' and decrypted_secret ~ '^[a-f0-9]{64}$') <> 1 THEN RAISE EXCEPTION 'new scheduler key not ready'; END IF;
@@ -32,3 +33,4 @@ select cron.alter_job((select jobid from cron.job where jobname='rankingwiki-v2-
   from current_tick cross join source_key
   where (select count(*) from source_key)=1;
 $job$);
+COMMIT;
