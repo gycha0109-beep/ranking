@@ -22,6 +22,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: node --test tests/v2-topic-tick.test.mjs
       - run: npm run verify:audit-r1
       - run: npm run verify:audit-r2
       - run: npm run verify:audit-r3
