@@ -114,7 +114,7 @@ try {
   await duplicatePage.getByRole('alert').getByText(/이미 사용 중인 닉네임/).waitFor({timeout:15000})
   await duplicatePage.close()
   const login=async()=>{
-    
+
     await page.waitForFunction(()=>!!document.querySelector("#email")&&Object.keys(document.querySelector("#email")).some(k=>k.startsWith("__reactFiber")));
     await setTimeout(350);
     await page.locator('#email').fill(email)
