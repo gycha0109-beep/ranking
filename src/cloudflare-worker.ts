@@ -1,7 +1,8 @@
 import {serveArticleSnapshot, type SnapshotEnv} from "./lib/v2/cloudflare-article-snapshot";
 import {serveShellSnapshot} from "./lib/v2/cloudflare-shell-snapshot.mjs";
 
-type PreviewEnv = SnapshotEnv;
+import {serveCloudflarePublicApi,serveCloudflareSitemap,type CloudflarePublicApiEnv} from "./lib/v2/cloudflare-public-api";
+type PreviewEnv = SnapshotEnv & CloudflarePublicApiEnv & {RW_V2_TOPIC_SCHEDULE_ENABLED?:string;RW_V2_TOPIC_SCHEDULE_ORIGIN?:string;RW_V2_TOPIC_SCHEDULE_SECRET?:string};
 const previewHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 // Remote validation may read real public data, but cannot mutate the live
@@ -23,6 +24,21 @@ export default {
     if (env.RW_CF_READ_ONLY_PREVIEW === '1' && !isReadOnlyPreviewRequest(request)) {
       return new Response(null, { status: 404, headers: previewHeaders });
     }
+    const path=new URL(request.url).pathname;
+    if(path==='/api/private/v2-topic-tick'&&request.method==='POST'){
+      const {serveCloudflareTopicTick}=await import('./lib/v2/cloudflare-topic-tick');
+      return serveCloudflareTopicTick(request,{
+        RW_DEPLOYMENT_ENV:env.RW_DEPLOYMENT_ENV,RANKINGWIKI_V2_ENABLED:env.RANKINGWIKI_V2_ENABLED,
+        RW_V2_TOPIC_SCHEDULE_ENABLED:env.RW_V2_TOPIC_SCHEDULE_ENABLED,RW_V2_TOPIC_SCHEDULE_ORIGIN:env.RW_V2_TOPIC_SCHEDULE_ORIGIN,
+        RW_V2_TOPIC_SCHEDULE_SECRET:env.RW_V2_TOPIC_SCHEDULE_SECRET,RW_V2_VISUAL_PREVIEW:env.RW_V2_VISUAL_PREVIEW,
+        RW_CF_READ_ONLY_PREVIEW:env.RW_CF_READ_ONLY_PREVIEW,NEXT_PUBLIC_SITE_URL:env.NEXT_PUBLIC_SITE_URL,
+        NEXT_PUBLIC_SUPABASE_URL:env.NEXT_PUBLIC_SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY:env.SUPABASE_SERVICE_ROLE_KEY,
+      });
+    }
+    const fastApi=await serveCloudflarePublicApi(request,env);
+    if(fastApi)return fastApi;
+    const sitemap=await serveCloudflareSitemap(request,env);
+    if(sitemap)return sitemap;
     const snapshot = await serveArticleSnapshot(request, env);
     if(snapshot) return snapshot;
     const shell = await serveShellSnapshot(request, env, process.env.__VINEXT_BUILD_ID);
