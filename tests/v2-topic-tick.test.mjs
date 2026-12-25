@@ -54,3 +54,35 @@ test('Cloudflare production scheduler is bound to the exact canonical Worker ori
  assert.equal(topicTickConfig({...cf,NEXT_PUBLIC_SITE_URL:'https://wrong.example'}),null);
  assert.equal(topicTickConfig({...cf,RW_V2_TOPIC_SCHEDULE_ORIGIN:'https://myeongha.gycha0109.workers.dev'}),null);
 });
+
+test('Cloudflare main release keeps the canonical signed scheduler enabled',()=>{
+ const release=readFileSync(new URL('../scripts/build-cloudflare-main.mjs',import.meta.url),'utf8')
+ const flag=name=>new RegExp(name+":'([^']*)'").exec(release)?.[1]
+ const origin=flag('NEXT_PUBLIC_SITE_URL')
+ assert.equal(origin,'https://rankingwiki.gycha0109.workers.dev')
+ assert.equal(flag('RW_V2_TOPIC_SCHEDULE_ORIGIN'),origin)
+ assert.equal(flag('RW_V2_TOPIC_SCHEDULE_ENABLED'),'1')
+ assert.equal(flag('RW_DEPLOYMENT_ENV'),'production')
+ assert.equal(flag('RW_CF_READ_ONLY_PREVIEW'),'0')
+ assert.equal(flag('RANKINGWIKI_V2_ENABLED'),'1')
+ assert.equal(flag('RW_V2_TOPIC_SCHEDULE_SECRET'),undefined,'signing key must stay out of source')
+ assert.match(release,/delete env\.RW_V2_TOPIC_SCHEDULE_SECRET/)
+ const configured=topicTickConfig({NEXT_PUBLIC_SITE_URL:origin,RW_DEPLOYMENT_ENV:flag('RW_DEPLOYMENT_ENV'),
+    RANKINGWIKI_V2_ENABLED:flag('RANKINGWIKI_V2_ENABLED'),RW_V2_TOPIC_SCHEDULE_ENABLED:flag('RW_V2_TOPIC_SCHEDULE_ENABLED'),
+    RW_V2_TOPIC_SCHEDULE_ORIGIN:flag('RW_V2_TOPIC_SCHEDULE_ORIGIN'),RW_V2_TOPIC_SCHEDULE_SECRET:'ac'.repeat(32)})
+ assert.ok(configured)
+ assert.equal(configured.host,new URL(origin).host)
+})
+
+test('scheduler cutover alters only the existing job and reuses its Vault key',()=>{
+ const sql=readFileSync(new URL('../ops/v2/switch-topic-tick-cloudflare.sql',import.meta.url),'utf8')
+ assert.match(sql,/BEGIN;[\s\S]*COMMIT;/)
+ assert.match(sql,/select count\(\*\) from cron\.job where jobname='rankingwiki-v2-citizen-rebuild-v1' and active[\s\S]*<> 1/)
+ assert.match(sql,/cron\.alter_job\(/)
+ assert.doesNotMatch(sql,/cron\.schedule\(/)
+ assert.equal((sql.match(/name='rankingwiki_v2_topic_tick_hmac_v1'/g)??[]).length,2)
+ assert.doesNotMatch(sql,/rankingwiki_v2_topic_tick_cf_hmac_v1/)
+ assert.match(sql,/url:='https:\/\/rankingwiki\.gycha0109\.workers\.dev\/api\/private\/v2-topic-tick'/)
+ assert.match(sql,/'rankingwiki:v2:topic-tick:v1'\|\|chr\(10\)\|\|'https:\/\/rankingwiki\.gycha0109\.workers\.dev'\|\|chr\(10\)\|\|current_tick\.seconds/)
+ assert.match(sql,/body:='\{\}'::jsonb/)
+})
