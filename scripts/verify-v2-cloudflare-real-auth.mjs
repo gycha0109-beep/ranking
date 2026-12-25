@@ -93,6 +93,7 @@ try {
     return [base,gateway,mail].includes(u.origin)?route.continue():route.abort()
   })
   const page=await context.newPage()
+  const nativeAuthPaths=new Set(); page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname.startsWith('/api/v2/auth/'))nativeAuthPaths.add(new URL(r.url()).pathname)})
   const path='/v2/mine', entry=base+'/login?next='+encodeURIComponent(path)
   const protectedPath=base+'/api/v2/posts'
   const status=async()=> (await page.request.get(protectedPath)).status()
@@ -192,6 +193,7 @@ try {
   assert.ok(JSON.stringify(await api(publicPage,'starter/rw001/comments')).includes(slug))
   console.log('PASS moderator publication/comment review and public visibility')
 
+  for(const path of ['signin','signup','signout'])assert.ok(nativeAuthPaths.has('/api/v2/auth/'+path),'native auth endpoint used: '+path);
   console.log('PASS: real browser signup → blocked before confirmation → local SMTP confirmation link → password login → protected API 200 → logout APIs 401 → second login 200')
 } finally {
   if(browser)await browser.close()
