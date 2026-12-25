@@ -1,0 +1,42 @@
+name: RankingWiki Pages production deployment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rankingwiki-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Enable only after the account's Pages-only deployment credential is installed.
+    if: ${{ vars.RW_PAGES_AUTO_DEPLOY == '1' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python -m pip install blake3==1.0.12 requests==2.32.5
+      - name: Capture and build the exact release
+        env:
+          RW_SNAPSHOT_CONCURRENCY: '4'
+        run: node scripts/build-cloudflare-main.mjs
+      - name: Deploy only the RankingWiki Pages project
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+        run: python scripts/pages-direct-deploy.py main
+      - name: Verify deployed pages
+        run: node scripts/verify-v2-cloudflare-live-readonly.mjs
