@@ -52,6 +52,7 @@ export async function middleware(request: NextRequest) {
         headers: {'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store'},
       })
     }
+    if (path === '/ads.txt' || path === '/advertising-privacy') return applyRobotsHeader(NextResponse.next(), request)
     if (isCurrentAsset(path) || path === '/_next/image' || path === '/api/private/v2-topic-tick') return NextResponse.next()
   }
   const suppressedTelemetry = suppressReadOnlyProductionE2ETelemetry(request)

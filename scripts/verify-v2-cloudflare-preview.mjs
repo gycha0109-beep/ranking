@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 
-const fixturePort=56421, appPort=3187
+const fixturePort=Number(process.env.RW_TEST_FIXTURE_PORT??56421), appPort=Number(process.env.RW_TEST_APP_PORT??3187)
 const origin='http://127.0.0.1:'+appPort
 const catalogDir=new URL('../src/app/v2/[[...screen]]/',import.meta.url)
 const load=n=>JSON.parse(readFileSync(new URL(n,catalogDir),'utf8'))
@@ -34,6 +34,9 @@ const env={...process.env,
   RW_V2_VISUAL_PREVIEW:'0',RW_V2_SEARCH_INDEX_ENABLED:'0',
   RW_V2_ANALYTICS_ENABLED:'0',RW_V2_TOPIC_SCHEDULE_ENABLED:'0',
   RW_CF_KV_CACHE_ID:'',
+  RW_ADSENSE_PUBLISHER_ID:'ca-pub-1234567890123456',RW_ADSENSE_ARTICLE_SLOT:'1234567890',
+  RW_ADSENSE_REVIEWED_ARTICLE_IDS:'RW001,RW249,RW600',
+  RW_ADSENSE_CONSENT_READY:'1',RW_ADSENSE_SERVING_ENABLED:'1',RW_COUPANG_AFFILIATE_ENABLED:'1',
 }
 const vite=fileURLToPath(new URL('../node_modules/vite/bin/vite.js',import.meta.url))
 const run=args=>spawn(process.execPath,[vite,...args],{env,stdio:'inherit'})
@@ -59,8 +62,14 @@ try{
     const r=await ok('/v2/starter/'+id)
     assert.match(r.headers.get('x-robots-tag')??'',/noindex/i)
     const html=await r.text()
+    assert.doesNotMatch(html, /<iframe[^>]+(?:googlesyndication|doubleclick)|<script[^>]+(?:adsbygoogle|googlesyndication)|<ins[^>]+adsbygoogle/i)
+    assert.doesNotMatch(html, /<a[^>]+href="https:\/\/link\.coupang\.com\//i)
     assert.ok(html.includes(rows.get(id.toUpperCase()).title.replaceAll('&','&amp;'))||html.includes(rows.get(id.toUpperCase()).title),id+' title')
   }
+  assert.equal((await request('/ads.txt')).status,404)
+  const privacy=await ok('/advertising-privacy')
+  assert.match(privacy.headers.get('x-robots-tag')??'',/noindex/i)
+  assert.doesNotMatch(await privacy.text(),/<meta[^>]+google-adsense-account/i)
   assert.equal((await request('/v2/starter/rw999')).status,404)
   assert.equal((await request('/rankings/old-test')).status,404)
   await ok('/api/v2/browse')
