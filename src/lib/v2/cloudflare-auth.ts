@@ -87,7 +87,7 @@ export async function serveCloudflareAuth(request:Request,env:AuthEnv,ctx:Contex
     if(!nameKey||Array.from(displayName).length>40||/[<>@\p{Cc}]/u.test(displayName+nameKey))return failed('공개 이름은 이메일 주소나 제어 문자를 제외한 40자 이내로 입력해 주세요.')
     const nicknameTaken=async()=>{const taken=await adminRpc(env,'v2_signup_nickname_taken',{p_name:displayName});if(typeof taken!=='boolean')throw Error('Invalid nickname check');return taken}
     try{if(await nicknameTaken()===true)return failed(duplicate)}catch{return failed('닉네임을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.')}
-    const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:displayName,rankingwiki_signup:'v2'}}})
+    const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:url.origin,data:{display_name:displayName,rankingwiki_signup:'v2'}}})
     if(error){
       if(error.status===500||error.code==='unexpected_failure')try{if(await nicknameTaken()===true)return applyCookies(failed(duplicate))}catch{/* original Auth error below */}
       return applyCookies(failed(authErrorMessage(error,'회원가입에 실패했습니다. 입력 정보를 확인한 후 다시 시도해 주세요.')))
