@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
+import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -47,7 +48,7 @@ let preview
 try{
   await new Promise((resolve,reject)=>{fixture.once('error',reject);fixture.listen(fixturePort,'127.0.0.1',resolve)})
   assert.equal(catalog.length,600);assert.equal(catalog.reduce((sum,row)=>sum+row.items.length,0),3704)
-  await finished(run(['build']))
+  if(!process.argv.includes('--reuse-build'))await finished(run(['build']))
   preview=run(['preview','--host','127.0.0.1','--port',String(appPort),'--strictPort'])
   for(let i=0;i<80;i++){
     try{if((await request('/robots.txt')).status===200)break}catch{}
@@ -106,6 +107,31 @@ try{
   assert.equal((await request('/__rw_snapshots/shell-login.html')).status,404)
   const cookieShell=await fetch(origin+'/login',{headers:{Cookie:'fixture=1'}});assert.equal(cookieShell.status,200);assert.equal(cookieShell.headers.has('x-rw-shell'),false)
   const rscShell=await fetch(origin+'/login',{headers:{RSC:'1',Accept:'text/x-component'}});assert.equal(rscShell.headers.has('x-rw-shell'),false)
+  if(process.env.RW_TEST_PLAYWRIGHT_MODULE){
+    const require=createRequire(import.meta.url)
+    const {chromium}=require(process.env.RW_TEST_PLAYWRIGHT_MODULE)
+    const browser=await chromium.launch({headless:true,...(process.env.RW_TEST_CHROME_EXECUTABLE?{executablePath:process.env.RW_TEST_CHROME_EXECUTABLE}:{})})
+    try {
+      const context=await browser.newContext()
+      await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort())
+      const page=await context.newPage()
+      const browse=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/v2/browse'&&r.status()===200)
+      const home=await page.goto(origin+'/')
+      assert.equal(home.headers()['x-rw-shell'],'hit')
+      await browse
+      await page.waitForFunction(()=>!!document.querySelector('form.search input')&&Object.keys(document.querySelector('form.search input')).some(k=>k.startsWith('__reactFiber')))
+      const login=await page.goto(origin+'/login')
+      assert.equal(login.headers()['x-rw-shell'],'hit')
+      await page.waitForFunction(()=>!!document.querySelector('#email')&&Object.keys(document.querySelector('#email')).some(k=>k.startsWith('__reactFiber')))
+      await page.getByRole('button',{name:'회원가입',exact:true}).click()
+      await page.locator('#display-name').waitFor({state:'visible',timeout:15000})
+      const next=await page.goto(origin+'/login?next=%2Fv2%2Fmine')
+      assert.equal(next.headers()['x-rw-shell'],undefined)
+      await page.locator('#email').waitFor({state:'visible'})
+      assert.equal(new URL(page.url()).searchParams.get('next'),'/v2/mine')
+      console.log('PASS shell browser hydration, live homepage API, signup form interaction and preserved login next URL')
+    }finally{await browser.close()}
+  }
   assert.equal((await request('/__rw_snapshots/rw001.html')).status,404);
   const cookie=await fetch(origin+'/v2/starter/rw001',{headers:{Cookie:'fixture=1'}});assert.equal(cookie.status,200);assert.equal(cookie.headers.has('x-rw-snapshot'),false);
   const edited=rows.get('RW001');rows.set('RW001',{...edited,title:edited.title+' revised fixture'});const fresh=await ok('/v2/starter/rw001');assert.equal(fresh.headers.has('x-rw-snapshot'),false);assert.ok((await fresh.text()).includes('revised fixture'));rows.set('RW001',edited);
