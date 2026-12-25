@@ -89,6 +89,8 @@ try{
     const bytes=Buffer.from(await card.arrayBuffer());assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);
   }
   assert.equal((await request('/__rw_snapshots/rw001.html')).status,404);
+  const cookie=await fetch(origin+'/v2/starter/rw001',{headers:{Cookie:'fixture=1'}});assert.equal(cookie.status,200);assert.equal(cookie.headers.has('x-rw-snapshot'),false);
+  const edited=rows.get('RW001');rows.set('RW001',{...edited,title:edited.title+' revised fixture'});const fresh=await ok('/v2/starter/rw001');assert.equal(fresh.headers.has('x-rw-snapshot'),false);assert.ok((await fresh.text()).includes('revised fixture'));rows.set('RW001',edited);
   const withdrawn=rows.get('RW001');rows.delete('RW001');assert.equal((await request('/v2/starter/rw001')).status,404);assert.equal((await request('/v2/starter-share/rw001')).status,404);rows.set('RW001',withdrawn);
   console.log('CLOUDFLARE PREVIEW PASS: public routes, 3 DB-shaped article records, search API, preview non-indexing, legacy exclusion, 1200x630 share image.')
 }finally{
