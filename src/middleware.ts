@@ -66,6 +66,12 @@ export async function middleware(request: NextRequest) {
     return response
   }
 
+  // Public anonymous navigations have no session to refresh. Never skip verification for admin or a request carrying a session.
+  if (request.method === 'GET' && !request.nextUrl.pathname.startsWith('/admin') &&
+      !request.headers.get('authorization') && !request.cookies.getAll().some(c => c.name.startsWith('sb-'))) {
+    return applyRobotsHeader(NextResponse.next({ request }), request)
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

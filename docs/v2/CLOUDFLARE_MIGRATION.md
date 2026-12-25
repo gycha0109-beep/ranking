@@ -20,3 +20,11 @@ Baseline: main at 81a1ab44edebb06ea2a0e49c972bd38b92811fed. The migration keeps 
 5. After the authenticated, isolated release test, coordinate the final HTTPS canonical origin, auth callback allowlist, search engine registration, and scheduler. Set RW_DEPLOYMENT_ENV=production only in the approved production deployment; keep the existing Vercel deployment until the Cloudflare cutover is verified.
 
 The default Cloudflare configuration leaves V2 publication, indexing, analytics, and scheduling disabled. The fixture must remain local. No live deployment, production DB changes or paid resources have been created by this branch.
+
+## 2026-12-25 release verification checkpoint
+
+- Existing production Vercel remains available at `https://ranking-rho-three.vercel.app`; Supabase production contains 600 documents and 3,704 candidate entries. Do not remove or overwrite its project or accounts.
+- Production Supabase nickname guard exists. Analytics schema does not yet exist; the optional additive analytics migration and isolated SQL test passed in the loopback-only staging database (deduplication, grants, withdrawal, aggregation, retention). No production analytics records or changes have been made.
+- Cloudflare authenticated account verified; intended Worker is `rankingwiki` only. Ads and affiliate links remain off pending actual account approval and real partner links.
+- Local real Auth/mail fixture was missing the latest nickname migration. It was applied only to the loopback disposable database, and signup, duplicate nickname rejection, unconfirmed refusal, local email verification, real login/logout, public search, protected bookmark/recommendation, ranking create/reorder/publication request and reviewer approval for publication/comment all passed in a real browser and disposable database.
+- Remote read-only preview must block mutations/auth and private routes, disable indexing, use the existing public content, and pass runtime resource checks before opening the live service.

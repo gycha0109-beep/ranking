@@ -5,7 +5,7 @@ const text = (name: string, fallback = "") => bindings.text(process.env[name] ??
 export default defineConfig({
   worker: defineWorker({
     name: "rankingwiki",
-    entrypoint: "vinext/server/fetch-handler",
+    entrypoint: "src/cloudflare-worker.ts",
     compatibilityDate: "2026-12-24",
     observability: {
       enabled: true,
@@ -26,6 +26,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: text("NEXT_PUBLIC_SITE_URL"),
       SUPABASE_SERVICE_ROLE_KEY: bindings.secret(),
       RW_DEPLOYMENT_ENV: text("RW_DEPLOYMENT_ENV", "preview"),
+      RW_CF_READ_ONLY_PREVIEW: text("RW_CF_READ_ONLY_PREVIEW", "0"),
       RW_V2_ONLY: text("RW_V2_ONLY", "1"),
       RANKINGWIKI_V2_ENABLED: text("RANKINGWIKI_V2_ENABLED", "0"),
       RW_V2_STARTER_PREVIEW: text("RW_V2_STARTER_PREVIEW", "0"),
@@ -35,7 +36,9 @@ export default defineConfig({
       RW_V2_ANALYTICS_ENABLED: text("RW_V2_ANALYTICS_ENABLED", "0"),
       RW_V2_ANALYTICS_ORIGIN: text("RW_V2_ANALYTICS_ORIGIN"),
       ...(process.env.RW_V2_ANALYTICS_ENABLED === "1" ? { RW_V2_ANALYTICS_SECRET: bindings.secret() } : {}),
-      RW_V2_TOPIC_SCHEDULE_ENABLED: bindings.text("0"),
+      RW_V2_TOPIC_SCHEDULE_ENABLED: text("RW_V2_TOPIC_SCHEDULE_ENABLED", "0"),
+      RW_V2_TOPIC_SCHEDULE_ORIGIN: text("RW_V2_TOPIC_SCHEDULE_ORIGIN"),
+      ...(process.env.RW_V2_TOPIC_SCHEDULE_ENABLED === "1" ? { RW_V2_TOPIC_SCHEDULE_SECRET: bindings.secret() } : {}),
       RANKINGWIKI_V2_RF1_ENABLED: text("RANKINGWIKI_V2_RF1_ENABLED", "0"),
       RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED: bindings.text("0"),
       RW_ADSENSE_PUBLISHER_ID: text("RW_ADSENSE_PUBLISHER_ID"),
