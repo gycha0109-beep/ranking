@@ -51,7 +51,7 @@ export default {
     if(shell) return shell;
     if(path.startsWith('/api/v2/auth/')&&env.RW_CF_FAST_AUTH==='1'){
       const {serveCloudflareAuth}=await import('./lib/v2/cloudflare-auth');
-      const auth=await serveCloudflareAuth(request,env,ctx as {waitUntil?(promise:Promise<unknown>):void});
+      const auth=await serveCloudflareAuth(request,Object.fromEntries(Object.entries(env).filter(([,value])=>typeof value==="string")) as Record<string,string>,ctx as {waitUntil(promise:Promise<unknown>):void});
       if(auth)return auth;
     }
     if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
