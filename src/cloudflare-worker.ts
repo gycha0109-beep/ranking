@@ -37,7 +37,7 @@ export default {
       });
     }
     if(path==='/robots.txt'&&['GET','HEAD'].includes(request.method)){
-      const allow=env.RW_CF_READ_ONLY_PREVIEW!=='1'&&isCanonicalSearchHost(new URL(request.url).host,env);
+      const allow=env.RW_CF_READ_ONLY_PREVIEW!=='1'&&isCanonicalSearchHost(new URL(request.url).host,{RW_DEPLOYMENT_ENV:env.RW_DEPLOYMENT_ENV,RW_V2_VISUAL_PREVIEW:env.RW_V2_VISUAL_PREVIEW,NEXT_PUBLIC_SITE_URL:env.NEXT_PUBLIC_SITE_URL,RW_FIXTURE_KONG:env.RW_FIXTURE_KONG});
       const body=allow?`User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /me\nDisallow: /login\nSitemap: ${env.NEXT_PUBLIC_SITE_URL}/sitemap.xml\nHost: ${env.NEXT_PUBLIC_SITE_URL}\n`:'User-Agent: *\nDisallow: /\n';
       return new Response(request.method==='HEAD'?null:body,{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
     }
@@ -51,7 +51,7 @@ export default {
     if(shell) return shell;
     if(path.startsWith('/api/v2/auth/')&&env.RW_CF_FAST_AUTH==='1'){
       const {serveCloudflareAuth}=await import('./lib/v2/cloudflare-auth');
-      const auth=await serveCloudflareAuth(request,Object.fromEntries(Object.entries(env).filter(([,value])=>typeof value==="string")) as Record<string,string>,ctx as {waitUntil(promise:Promise<unknown>):void});
+      const auth=await serveCloudflareAuth(request,{...Object.fromEntries(Object.entries(env).filter(([,value])=>typeof value==="string")),NODE_ENV:"production"} as NodeJS.ProcessEnv,ctx as {waitUntil(promise:Promise<unknown>):void});
       if(auth)return auth;
     }
     if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
