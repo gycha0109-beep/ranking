@@ -54,6 +54,11 @@ export default {
       const auth=await serveCloudflareAuth(request,{...Object.fromEntries(Object.entries(env).filter(([,value])=>typeof value==="string")),NODE_ENV:"production"} as NodeJS.ProcessEnv,ctx as {waitUntil(promise:Promise<unknown>):void});
       if(auth)return auth;
     }
+    if(path==='/api/v2/analytics'&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
+      const {serveCloudflareAnalytics}=await import('./lib/v2/cloudflare-analytics');
+      const analytics=await serveCloudflareAnalytics(request,{...Object.fromEntries(Object.entries(env).filter(([,value])=>typeof value==="string")),NODE_ENV:"production"} as NodeJS.ProcessEnv);
+      if(analytics)return analytics;
+    }
     if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
       const {serveCloudflareMemberApi}=await import('./lib/v2/cloudflare-member-api');
       const member=await serveCloudflareMemberApi(request,env);
