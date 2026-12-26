@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {ensureHomepageShareMetadata} from '../src/lib/v2/cloudflare-home-share.mjs'
 import {shellConfig,shellNoindex,shellTarget,serveShellSnapshot} from '../src/lib/v2/cloudflare-shell-snapshot.mjs'
 const site='https://rankingwiki.example.test',db='https://db.example.test',buildId='fixture-build-id'
 const env={RW_CF_SHELL_SNAPSHOTS:'1',RW_V2_ONLY:'1',RANKINGWIKI_V2_ENABLED:'1',RW_V2_STARTER_PREVIEW:'1',RW_V2_STARTER_DB_READS:'1',RW_DEPLOYMENT_ENV:'preview',NEXT_PUBLIC_SITE_URL:site,NEXT_PUBLIC_SUPABASE_URL:db}
@@ -6,6 +7,10 @@ const config=shellConfig(env)
 const entries=new Map([['/__rw_snapshots/shell-home.json',JSON.stringify({schema:1,kind:'shell',path:'/',buildId,config,noindex:true})],['/__rw_snapshots/shell-home.snapshot','<html>fixture</html>']])
 env.ASSETS={fetch:async req=>{const data=entries.get(new URL(req.url).pathname);return new Response(data,{status:data===undefined?404:200})}}
 const req=(path,init={})=>new Request(site+path,init)
+assert.equal(shellTarget(req('/?utm_source=threads&fbclid=test'),env)?.id,'home')
+assert.equal(shellTarget(req('/v2?utm_medium=social&v=20261226'),env)?.id,'v2-home')
+assert.equal(shellTarget(req('/?utm_source=threads&q=foo'),env),null)
+assert.equal(shellTarget(req('/login?utm_source=threads'),env),null)
 const got=await serveShellSnapshot(req('/'),env,buildId)
 assert.equal(got.headers.get('x-rw-shell'),'hit')
 assert.equal(got.headers.get('x-robots-tag'),'noindex, nofollow')
@@ -45,3 +50,19 @@ const prod={...config,deployment:'production'}
 assert.equal(shellNoindex('/',prod),false);assert.equal(shellNoindex('/login',prod),true)
 assert.equal(shellNoindex('/v2',prod),true);assert.equal(shellNoindex('/',{...prod,readOnlyPreview:true}),true)
 console.log('PASS exact-build, environment, anonymous shell hit, noindex, HEAD, query/next, RSC, cookie, private and wrong origin guards')
+
+let inserted='',selectors=[]
+const original=globalThis.HTMLRewriter
+try {
+  globalThis.HTMLRewriter=class {on(selector,handler){selectors.push(selector);if(selector==='head')handler.element({prepend(markup){inserted=markup}});return this}transform(response){return response}}
+  const response=new Response('<html><head></head><body>fixture</body></html>',{headers:{'Content-Type':'text/html'}}),shareEnv={RW_DEPLOYMENT_ENV:'production',NEXT_PUBLIC_SITE_URL:site}
+  ensureHomepageShareMetadata(req('/?utm_source=threads'),shareEnv,response)
+  assert.match(inserted,/property="og:image" content="https:\/\/rankingwiki\.example\.test\/rankingwiki-og\.jpg"/)
+  assert.match(inserted,/property="og:image:width" content="1200"/)
+  assert.match(inserted,/property="og:image:height" content="630"/)
+  assert.equal(selectors.length,3)
+  selectors=[]
+  ensureHomepageShareMetadata(req('/v2/starter/rw001'),shareEnv,response)
+  ensureHomepageShareMetadata(req('/',{headers:{rsc:'1'}}),shareEnv,response)
+  assert.deepEqual(selectors,[])
+} finally {if(original)globalThis.HTMLRewriter=original;else delete globalThis.HTMLRewriter}

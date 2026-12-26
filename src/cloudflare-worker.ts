@@ -1,5 +1,6 @@
 import {serveArticleSnapshot, type SnapshotEnv} from "./lib/v2/cloudflare-article-snapshot";
 import {serveShellSnapshot} from "./lib/v2/cloudflare-shell-snapshot.mjs";
+import {ensureHomepageShareMetadata} from "./lib/v2/cloudflare-home-share.mjs";
 
 import {serveCloudflarePublicApi,serveCloudflareSitemap,type CloudflarePublicApiEnv} from "./lib/v2/cloudflare-public-api";
 import {isCanonicalSearchHost} from "./lib/search-index-policy";
@@ -49,7 +50,7 @@ export default {
     const snapshot = await serveArticleSnapshot(request, env);
     if(snapshot) return snapshot;
     const shell = await serveShellSnapshot(request, env, process.env.__VINEXT_BUILD_ID);
-    if(shell) return shell;
+    if(shell) return ensureHomepageShareMetadata(request,env,shell);
     if(path.startsWith('/api/v2/auth/')&&env.RW_CF_FAST_AUTH==='1'){
       const {serveCloudflareAuth}=await import('./lib/v2/cloudflare-auth');
       const auth=await serveCloudflareAuth(request,{...Object.fromEntries(Object.entries(env).filter(([,value])=>typeof value==="string")),NODE_ENV:"production"} as NodeJS.ProcessEnv,ctx as {waitUntil(promise:Promise<unknown>):void});
@@ -66,7 +67,7 @@ export default {
       if(member)return member;
     }
     const {default:handler} = await import("vinext/server/fetch-handler");
-    const response = await handler.fetch(request, env, ctx);
+    const response = ensureHomepageShareMetadata(request,env,await handler.fetch(request, env, ctx));
     if (env.RW_CF_READ_ONLY_PREVIEW !== '1' && env.RW_CF_CUTOVER_SMOKE !== '1') return response;
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(previewHeaders)) headers.set(name, value);

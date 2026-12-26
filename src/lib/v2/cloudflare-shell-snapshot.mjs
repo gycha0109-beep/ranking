@@ -37,6 +37,9 @@ function knownSessionCookies(raw,dbUrl){
     return name===authName||name===authName+'-code-verifier'||(name.startsWith(authName+'.')&&/^\d+$/.test(name.slice(authName.length+1)))||consent.has(name)
   })
 }
+export function isHomepageTrackingQuery(url){
+  return ['/','/v2'].includes(url.pathname)&&url.search.length<=2048&&[...url.searchParams.keys()].every(key=>/^(?:utm_[a-z0-9_]+|fbclid|gclid|dclid|msclkid|igshid|ref|source|share|v)$/i.test(key))
+}
 export function shellTarget(request,env){
   if(!flag(env,'RW_CF_SHELL_SNAPSHOTS')||!env.ASSETS)return null
   const config=shellConfig(env)
@@ -49,7 +52,7 @@ export function shellTarget(request,env){
   // All other query-bearing URLs keep the actual live Flight payload:
   // errors, search, complex next destinations and RSC navigation stay live.
   const routes=captureShellRoutes(config)
-  if((url.search&&!(config.fastAuth&&isCommonLoginNext(url)))||url.origin!==config.siteOrigin||!Object.hasOwn(routes,url.pathname))return null
+  if((url.search&&!isHomepageTrackingQuery(url)&&!(config.fastAuth&&isCommonLoginNext(url)))||url.origin!==config.siteOrigin||!Object.hasOwn(routes,url.pathname))return null
   if(request.headers.has('cookie')&&(!memberShellsEnabled(config)||url.pathname==='/login'||!knownSessionCookies(request.headers.get('cookie'),env.NEXT_PUBLIC_SUPABASE_URL)))return null
   if(url.pathname==='/v2/starter'&&(!config.starter||!config.dbReads))return null
   return {path:url.pathname,id:routes[url.pathname],config}
