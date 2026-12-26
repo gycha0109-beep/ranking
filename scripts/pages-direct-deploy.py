@@ -1,7 +1,10 @@
-import os,sys,json,pathlib,gzip,subprocess,requests
+import os,sys,json,pathlib,gzip,subprocess,requests,shutil
 project='rankingwiki';base='https://api.cloudflare.com/client/v4'; account=os.environ['CLOUDFLARE_ACCOUNT_ID']; token=os.environ['CLOUDFLARE_PAGES_API_TOKEN']; branch=sys.argv[1] if len(sys.argv)>1 else 'main'
 assert branch=='main','production deployment requires the reviewed main branch'
 root=pathlib.Path('.cloudflare/output/v1/workers/default'); assets=root/'assets'; snapshots=assets/'__rw_snapshots'
+(assets/'v2').mkdir(exist_ok=True)
+shutil.copyfile('src/app/v2/icon.svg', assets/'v2/icon.svg')
+shutil.copyfile('src/app/favicon.ico', assets/'favicon.ico')
 assert len(list(snapshots.glob('rw*.snapshot')))==600 and len(list(snapshots.glob('rw*.png')))==600
 headers={'Authorization':'Bearer '+token}; project_api=f'{base}/accounts/{account}/pages/projects/{project}'
 response=requests.get(project_api+'/upload-token',headers=headers,timeout=30);response.raise_for_status();jwt=response.json()['result']['jwt']
