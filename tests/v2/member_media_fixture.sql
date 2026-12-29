@@ -8,7 +8,7 @@ CREATE TABLE public.items(id uuid PRIMARY KEY,status text,moderation_status text
 CREATE TABLE public.user_sanctions(id uuid PRIMARY KEY,target_user_id uuid,sanction_type text,starts_at timestamptz,ends_at timestamptz);
 CREATE TABLE public.user_sanction_states(sanction_id uuid,state text);
 CREATE TABLE storage.buckets(id text PRIMARY KEY,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
-CREATE TABLE storage.objects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),bucket_id text,name text);
+CREATE TABLE storage.objects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),bucket_id text,name text,metadata jsonb);
 ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 GRANT USAGE ON SCHEMA storage,auth TO anon,authenticated,service_role;
 GRANT ALL ON storage.objects TO anon,authenticated;

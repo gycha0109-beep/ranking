@@ -86,6 +86,18 @@ SELECT public.v2_hide_post(:'post_id');
 RESET ROLE;
 SELECT set_config('request.jwt.claim.sub','',false);
 SET ROLE anon;
+DO $$BEGIN
+ IF NOT public.v2_media_visible('00000000-0000-4000-8000-000000000020') THEN RAISE EXCEPTION 'approved unlisted direct image missing'; END IF;
+ IF public.v2_get_public_post('media-writer','test-unlisted')->>'cover_image_id'<>'00000000-0000-4000-8000-000000000020' THEN RAISE EXCEPTION 'unlisted direct cover missing'; END IF;
+ IF public.v2_member_public_covers(ARRAY[current_setting('fixture.unlisted')::uuid])<>'{}'::jsonb THEN RAISE EXCEPTION 'unlisted cover projected'; END IF;
+END$$;
+RESET ROLE;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+SELECT public.v2_hide_post(:'unlisted_post');
+RESET ROLE;
+SELECT set_config('request.jwt.claim.sub','',false);
+SET ROLE anon;
 DO $$BEGIN IF public.v2_media_visible('00000000-0000-4000-8000-000000000020') THEN RAISE EXCEPTION 'hidden media exposed'; END IF; IF public.v2_member_public_covers(ARRAY[current_setting('fixture.version')::uuid,current_setting('fixture.unlisted')::uuid])<>'{}'::jsonb THEN RAISE EXCEPTION 'hidden/unlisted cover projected'; END IF; END$$;
 RESET ROLE;
 SET ROLE service_role;
@@ -94,7 +106,51 @@ DO $$BEGIN
  IF NOT public.v2_media_remove_begin('00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000022') OR NOT public.v2_media_remove_finish('00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000022') THEN RAISE EXCEPTION 'unused media removal failed'; END IF;
 END$$;
 RESET ROLE;
+-- Expiration never claims an attached draft or immutable version, even when old.
+UPDATE private.v2_member_media SET lease_at=now()-interval '30 days';
+INSERT INTO private.v2_member_media(id,owner_id,digest,size_bytes,width,height,state,lease_at) VALUES
+ ('00000000-0000-4000-8000-000000000030','00000000-0000-4000-8000-000000000003',repeat('a',64),100,10,10,'ready',now()-interval '8 days'),
+ ('00000000-0000-4000-8000-000000000031','00000000-0000-4000-8000-000000000003',repeat('b',64),100,10,10,'reserved',now()-interval '25 hours'),
+ ('00000000-0000-4000-8000-000000000032','00000000-0000-4000-8000-000000000003',repeat('c',64),100,10,10,'ready',now()-interval '1 day');
+SET ROLE service_role;
+DO $$DECLARE c jsonb;
+BEGIN
+ IF public.v2_media_cleanup_preview()->>'unattached_count'<>'2' THEN RAISE EXCEPTION 'cleanup preview included attached or recent media'; END IF;
+ c:=public.v2_media_cleanup_claim(10);
+ IF jsonb_array_length(c->'media')<>2 OR NOT c->'media' ? '00000000-0000-4000-8000-000000000030' OR NOT c->'media' ? '00000000-0000-4000-8000-000000000031' THEN RAISE EXCEPTION 'cleanup claim wrong'; END IF;
+ IF jsonb_array_length(public.v2_media_cleanup_claim(10)->'media')<>0 THEN RAISE EXCEPTION 'cleanup lease duplicate'; END IF;
+ IF NOT public.v2_media_cleanup_finish('00000000-0000-4000-8000-000000000030',false) OR NOT public.v2_media_cleanup_finish('00000000-0000-4000-8000-000000000031',false) THEN RAISE EXCEPTION 'cleanup finish failed'; END IF;
+END$$;
+RESET ROLE;
+-- 64 MiB ready+reserved author bytes; the full boundary permits idempotent retry but not a new byte.
+DELETE FROM private.v2_member_media WHERE id='00000000-0000-4000-8000-000000000032';
+INSERT INTO private.v2_member_media(id,owner_id,digest,size_bytes,width,height,state)
+ SELECT gen_random_uuid(),'00000000-0000-4000-8000-000000000003',repeat('a',64),1048576,10,10,'ready' FROM generate_series(1,63);
+SET ROLE service_role;
+DO $$BEGIN
+ IF public.v2_media_reserve('00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000040',repeat('a',64),1048576,10,10)<>'reserved' THEN RAISE EXCEPTION 'exact user limit failed'; END IF;
+ IF public.v2_media_reserve('00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000040',repeat('a',64),1048576,10,10)<>'reserved' THEN RAISE EXCEPTION 'retry at full quota failed'; END IF;
+ BEGIN PERFORM public.v2_media_reserve('00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000041',repeat('b',64),1,10,10); RAISE EXCEPTION 'user quota bypass'; EXCEPTION WHEN SQLSTATE 'P1001' THEN NULL; END;
+END$$;
+RESET ROLE;
+INSERT INTO storage.objects(bucket_id,name,metadata) VALUES('fixture-other','existing.bin','{"size":734003200}');
+SET ROLE service_role;
+DO $$BEGIN
+ BEGIN PERFORM public.v2_media_reserve('00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000042',repeat('b',64),1,10,10); RAISE EXCEPTION 'global storage quota bypass'; EXCEPTION WHEN SQLSTATE 'P1002' THEN NULL; END;
+END$$;
+RESET ROLE;
+DELETE FROM storage.objects WHERE bucket_id='fixture-other';
+-- Retained account GC is measured in the global quota, and is separately claimed.
 DELETE FROM public.profiles WHERE id='00000000-0000-4000-8000-000000000001';
 SET CONSTRAINTS ALL IMMEDIATE;
-DO $$BEGIN IF EXISTS(SELECT FROM private.v2_member_media WHERE owner_id='00000000-0000-4000-8000-000000000001') THEN RAISE EXCEPTION 'author deletion regression'; END IF; IF (SELECT count(*) FROM private.v2_member_media_gc)<>2 THEN RAISE EXCEPTION 'account media cleanup not queued'; END IF; END$$;
+DO $$BEGIN IF EXISTS(SELECT FROM private.v2_member_media WHERE owner_id='00000000-0000-4000-8000-000000000001') THEN RAISE EXCEPTION 'author deletion regression'; END IF; IF (SELECT count(*) FROM private.v2_member_media_gc WHERE id IN ('00000000-0000-4000-8000-000000000020','00000000-0000-4000-8000-000000000021'))<>2 THEN RAISE EXCEPTION 'account media cleanup not queued'; END IF; END$$;
+SET ROLE service_role;
+DO $$DECLARE c jsonb; i uuid;
+BEGIN
+ c:=public.v2_media_cleanup_claim(10);
+ IF jsonb_array_length(c->'gc')<>3 THEN RAISE EXCEPTION 'account GC claim wrong'; END IF;
+ IF jsonb_array_length(public.v2_media_cleanup_claim(10)->'gc')<>0 THEN RAISE EXCEPTION 'account GC lease duplicate'; END IF;
+ FOR i IN SELECT value::uuid FROM jsonb_array_elements_text(c->'gc') LOOP IF NOT public.v2_media_cleanup_finish(i,true) THEN RAISE EXCEPTION 'GC finish failed'; END IF; END LOOP;
+END$$;
+RESET ROLE;
 ROLLBACK;

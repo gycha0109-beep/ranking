@@ -44,5 +44,20 @@ const post='00000000-0000-4000-8000-000000000010'
 const draft=new Request('https://ranking.example/api/v2/posts/'+post+'/draft',{method:'PUT',headers:{Origin:'https://ranking.example','Content-Type':'application/json','If-Match':'0'},body:JSON.stringify({title:'New',criteria_text:'Test',body:'',locale:'ko-KR',visibility:'private',cover_image_id:id,category_hint:'food',entries:[{item_id:post,label:'A',image_id:id}]})})
 const op=await parseV2Operation(draft,['posts',post,'draft'],env)
 assert.equal(op.name,'v2_save_draft_media');assert.equal(op.args.p_cover_image_id,id);assert.deepEqual(op.args.p_image_ids,[id]);assert.equal(op.args.p_category_hint,'food');assert.equal(op.args.p_entries[0].image_id,undefined)
+const {runMediaCleanupBatch,maybeRunScheduledMediaCleanup}=await import('../src/lib/v2/member-media-cleanup.ts')
+const cleanupCalls=[]
+const cleanRpc=async(name,args)=>{cleanupCalls.push(name);if(name==='v2_media_cleanup_claim'){assert.equal(args.p_limit,1);return {media:[id],gc:[]}}assert.equal(name,'v2_media_cleanup_finish');assert.deepEqual(args,{p_id:id,p_account_gc:false});return true}
+let cleanup=await runMediaCleanupBatch(cleanRpc,async key=>key===id,Date.now()+10000)
+assert.deepEqual(cleanup,{claimed:1,removed:1,failed:0});assert.deepEqual(cleanupCalls,['v2_media_cleanup_claim','v2_media_cleanup_finish'])
+cleanupCalls.length=0;cleanup=await runMediaCleanupBatch(cleanRpc,async()=>false,Date.now()+10000);assert.deepEqual(cleanup,{claimed:1,removed:0,failed:1});assert.deepEqual(cleanupCalls,['v2_media_cleanup_claim'])
+assert.equal(await maybeRunScheduledMediaCleanup({RW_V2_MEMBER_MEDIA:'0'},cleanRpc,3600,Date.now()+10000),undefined)
+assert.equal(await maybeRunScheduledMediaCleanup({RW_V2_MEMBER_MEDIA:'1'},cleanRpc,4201,Date.now()+10000),undefined)
+assert.equal(await maybeRunScheduledMediaCleanup({RW_V2_MEMBER_MEDIA:'1'},cleanRpc,3600,Date.now()+100),undefined)
+const quotaDeps=code=>({...deps,reserve:async()=>({data:null,error:{code}})})
+for(const [code,error] of [['P1001','MEDIA_USER_QUOTA'],['P1002','MEDIA_STORAGE_QUOTA']]){
+ const response=await handleMemberMedia(new Request(url,{method:'POST',body:bytes,headers}),env,quotaDeps(code))
+ assert.equal(response.status,413);assert.deepEqual(await response.json(),{error})
+}
+
 console.log('PASS real RGB/alpha/lossless WebP, wrong MIME/magic/length/dimension, size, auth/origin, no-read-before-authorized, immutable idempotent retry, private proxy headers, guarded cleanup, draft media contract')
 hooks.deregister()

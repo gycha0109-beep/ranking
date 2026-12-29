@@ -75,7 +75,7 @@ export type MemberMediaDeps={
  removeFinish:(owner:string,id:string)=>Promise<RPCResult>
  cookies:(r:Response)=>Response
 }
-function rpcFailure(error:{code?:string}|null):never{if(error?.code==='23505')throw new HttpError(409,'CONFLICT');if(error?.code==='42501')throw new HttpError(403,'FORBIDDEN');if(error?.code==='22023')throw new HttpError(422,'INVALID_INPUT');throw new HttpError(503,'MEDIA_UNAVAILABLE')}
+function rpcFailure(error:{code?:string}|null):never{if(error?.code==='P1001')throw new HttpError(413,'MEDIA_USER_QUOTA');if(error?.code==='P1002')throw new HttpError(413,'MEDIA_STORAGE_QUOTA');if(error?.code==='23505')throw new HttpError(409,'CONFLICT');if(error?.code==='42501')throw new HttpError(403,'FORBIDDEN');if(error?.code==='22023')throw new HttpError(422,'INVALID_INPUT');throw new HttpError(503,'MEDIA_UNAVAILABLE')}
 export async function handleMemberMedia(request:Request,env:PublicApiEnv,deps:MemberMediaDeps):Promise<Response>{
  let response:Response
  try{
