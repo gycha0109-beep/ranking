@@ -31,7 +31,12 @@ export default function RankingEditorImage({id,onChange,onPending,onExpired,labe
  async function send(request:{blob:Blob;key:string}){
   const response=await fetch('/api/v2/media',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'image/webp','Idempotency-Key':request.key},body:request.blob})
   if(response.status===401){onExpired();throw new Error('로그인 만료로 사진을 저장하지 못했습니다.')}
-  if(!response.ok)throw new Error(response.status===413?'사진 용량이 너무 큽니다.':'사진을 저장하지 못했습니다. 다시 시도해 주세요.')
+  if(!response.ok){
+   const failure=await response.json().catch(()=>null) as {error?:string}|null
+   if(failure?.error==='MEDIA_USER_QUOTA')throw new Error('내 사진 보관 공간이 부족합니다. 필요 없는 미첨부 사진을 먼저 정리해 주세요.')
+   if(failure?.error==='MEDIA_STORAGE_QUOTA')throw new Error('현재 서비스 사진 보관 공간이 부족합니다. 나중에 다시 시도해 주세요.')
+   throw new Error(response.status===413?'사진 용량이 너무 큽니다.':'사진을 저장하지 못했습니다. 다시 시도해 주세요.')
+  }
   const result=await response.json() as {data?:{id?:string}}
   if(!result.data?.id)throw new Error('사진 저장 결과를 확인하지 못했습니다.')
   onChange(result.data.id);pending.current=null;setHasRetry(false)
