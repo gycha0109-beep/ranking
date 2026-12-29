@@ -61,6 +61,10 @@ export default {
       const analytics=await serveCloudflareAnalytics(request,env);
       if(analytics)return analytics;
     }
+    if(path==='/api/v2/media'||path.startsWith('/api/v2/media/')){
+      const {serveMemberMedia}=await import('./lib/v2/member-media');
+      return serveMemberMedia(request,env);
+    }
     if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
       const {serveCloudflareMemberApi}=await import('./lib/v2/cloudflare-member-api');
       const member=await serveCloudflareMemberApi(request,env);

@@ -247,7 +247,13 @@ export async function parseV2Operation(request: Request, path: string[], env:Pub
     const post = uuid(path[1])
     if (method === 'PUT' && path[2] === 'draft') {
       const b = await jsonBody(request)
-      return { name: 'v2_save_draft', args: { p_post: post, p_revision: revision(request), p_title: text(b.title, 200), p_criteria: text(b.criteria_text, 2000), p_body: text(b.body ?? '', 12000), p_locale: text(b.locale ?? 'ko-KR', 6, /^[a-z]{2,3}(-[A-Z]{2})?$/), p_visibility: checkVisibility(b.visibility), p_entries: entries(b.entries) } }
+      const base={p_post:post,p_revision:revision(request),p_title:text(b.title,200),p_criteria:text(b.criteria_text,2000),p_body:text(b.body??'',12000),p_locale:text(b.locale??'ko-KR',6,/^[a-z]{2,3}(-[A-Z]{2})?$/),p_visibility:checkVisibility(b.visibility),p_entries:entries(b.entries)}
+      const raw=b.entries as unknown[]
+      if(b.cover_image_id!==undefined||b.category_hint!==undefined||raw.some(e=>record(e).image_id!==undefined)){
+        if(env.RW_V2_MEMBER_MEDIA!=='1')throw new HttpError(404,'MEDIA_DISABLED')
+        return {name:'v2_save_draft_media',args:{...base,p_cover_image_id:b.cover_image_id==null?null:uuid(b.cover_image_id),p_image_ids:raw.map(e=>record(e).image_id==null?null:uuid(record(e).image_id)),p_category_hint:text(b.category_hint??'',80)}}
+      }
+      return {name:'v2_save_draft',args:base}
     }
     if (method === 'POST' && path[2] === 'publish') {
       return { name: 'v2_publish_post', args: { p_post: post, p_revision: revision(request) } }
@@ -261,7 +267,12 @@ export async function parseV2Operation(request: Request, path: string[], env:Pub
   if (method === 'PUT' && path.length === 3 && path[0] === 'moderation' && path[1] === 'publications') {
     const b = await jsonBody(request)
     if (typeof b.approve !== 'boolean') invalid()
-    return { name: 'v2_review_publication', args: { p_version: uuid(path[2]), p_approve: b.approve } }
+    if(b.images_reviewed!==undefined){
+      if(env.RW_V2_MEMBER_MEDIA!=='1')throw new HttpError(404,'MEDIA_DISABLED')
+      if(typeof b.images_reviewed!=='boolean')invalid()
+      return {name:'v2_review_publication_media',args:{p_version:uuid(path[2]),p_approve:b.approve,p_images_reviewed:b.images_reviewed}}
+    }
+    return {name:'v2_review_publication',args:{p_version:uuid(path[2]),p_approve:b.approve}}
   }
   throw new HttpError(404, 'NOT_FOUND')
 }
