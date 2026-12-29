@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {registerHooks} from 'node:module'
 const hooks=registerHooks({resolve(s,c,next){return s.startsWith('.')&&!/\.[cm]?[jt]sx?$/.test(s)&&c.parentURL?.includes('/src/lib/')?next(s+'.ts',c):next(s,c)}})
-const {validateMemberWebP,handleMemberMedia}=await import('../src/lib/v2/member-media.ts')
+const {validateMemberWebP,canonicalizeMemberWebP,handleMemberMedia}=await import('../src/lib/v2/member-media.ts')
 const fixtures=[
  'UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASogABgAPm0ylUekIyIhKAgAgA2JZQB2AACAoKAA/vAb3//V2J8KEE//rUyMfPuAAAA=',
  'UklGRmgAAABXRUJQVlA4WAoAAAAQAAAAHwAAFwAAQUxQSAoAAAABB1C8iAhERP8DVlA4IDgAAAAQAwCdASogABgAPm0ylUekIyIhKAgAgA2JZQB2AACArZgA/vgjb//V2J8KEE//rUIw5kn3mbAAAA==',
@@ -44,6 +45,25 @@ const post='00000000-0000-4000-8000-000000000010'
 const draft=new Request('https://ranking.example/api/v2/posts/'+post+'/draft',{method:'PUT',headers:{Origin:'https://ranking.example','Content-Type':'application/json','If-Match':'0'},body:JSON.stringify({title:'New',criteria_text:'Test',body:'',locale:'ko-KR',visibility:'private',cover_image_id:id,category_hint:'food',entries:[{item_id:post,label:'A',image_id:id}]})})
 const op=await parseV2Operation(draft,['posts',post,'draft'],env)
 assert.equal(op.name,'v2_save_draft_media');assert.equal(op.args.p_cover_image_id,id);assert.deepEqual(op.args.p_image_ids,[id]);assert.equal(op.args.p_category_hint,'food');assert.equal(op.args.p_entries[0].image_id,undefined)
+// Real Chromium Canvas toBlob WebP generated from the synthetic 480x300 QA PNG.
+const chromeImage=new Uint8Array(readFileSync(new URL('../tests/v2/fixtures/chromium-canvas-profile.webp',import.meta.url)))
+assert.throws(()=>validateMemberWebP(chromeImage),/INVALID_IMAGE/)
+const canonical=canonicalizeMemberWebP(chromeImage)
+assert.deepEqual(validateMemberWebP(canonical),{width:480,height:300})
+assert.equal(chromeImage.length-canonical.length,464)
+assert.equal(canonical[20]&0x20,0)
+assert.deepEqual(canonicalizeMemberWebP(canonical),canonical)
+const malformed=chromeImage.slice();malformed[38+36]=0
+assert.throws(()=>canonicalizeMemberWebP(malformed),/INVALID_IMAGE/)
+const forbidden=chromeImage.slice();forbidden[20]|=0x08
+assert.throws(()=>canonicalizeMemberWebP(forbidden),/INVALID_IMAGE/)
+const extra=new Uint8Array(chromeImage.length+10);extra.set(chromeImage);extra.set([69,88,73,70,2,0,0,0,1,1],chromeImage.length)
+new DataView(extra.buffer).setUint32(4,extra.length-8,true)
+assert.throws(()=>validateMemberWebP(canonicalizeMemberWebP(extra)),/INVALID_IMAGE/)
+actor='writer';state='reserved';stored=null;reservedHash=null
+const chromeUpload=await upload(chromeImage)
+assert.equal(chromeUpload.status,201);assert.deepEqual(stored,canonical)
+assert.equal((await upload(chromeImage)).status,201)
 const {runMediaCleanupBatch,maybeRunScheduledMediaCleanup}=await import('../src/lib/v2/member-media-cleanup.ts')
 const cleanupCalls=[]
 const cleanRpc=async(name,args)=>{cleanupCalls.push(name);if(name==='v2_media_cleanup_claim'){assert.equal(args.p_limit,1);return {media:[id],gc:[]}}assert.equal(name,'v2_media_cleanup_finish');assert.deepEqual(args,{p_id:id,p_account_gc:false});return true}

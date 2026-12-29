@@ -39,6 +39,23 @@ export function validateMemberWebP(bytes:Uint8Array){
  if(!frame||width<1||height<1||width>MAX_SIDE||height>MAX_SIDE||extended&&(width!==extWidth||height!==extHeight))bad()
  return {width,height}
 }
+// Chromium's canvas WebP encoder embeds an ICC color profile even after
+// decoding/re-encoding a PNG. Remove that bounded profile from the bytes
+// before hashing or storage; all other metadata remains prohibited.
+export function canonicalizeMemberWebP(input:Uint8Array):Uint8Array{
+ if(input.length<30||input.length>MAX||tag(input,0)!=='RIFF'||tag(input,8)!=='WEBP')return input
+ const d=new DataView(input.buffer,input.byteOffset,input.byteLength)
+ if(tag(input,12)!=='VP8X'||d.getUint32(16,true)!==10||!(input[20]&0x20))return input
+ if(d.getUint32(4,true)!==input.length-8||input[20]&~0x30||input[21]||input[22]||input[23])bad()
+ const pos=30
+ if(pos+8>input.length||tag(input,pos)!=='ICCP')bad()
+ const size=d.getUint32(pos+4,true),start=pos+8,end=start+size,after=end+(size&1)
+ if(size<128||size>65536||after>=input.length||(size&1&&input[end]!==0)||d.getUint32(start,false)!==size||tag(input,start+36)!=='acsp')bad()
+ const bytes=new Uint8Array(input.length-(after-pos))
+ bytes.set(input.subarray(0,pos));bytes.set(input.subarray(after),pos);bytes[20]&=~0x20
+ new DataView(bytes.buffer).setUint32(4,bytes.length-8,true)
+ return bytes
+}
 async function boundedBody(request:Request){
  const contentLength=request.headers.get('content-length')
  if(contentLength!==null&&(!/^\d+$/.test(contentLength)||Number(contentLength)>MAX))throw new HttpError(413,'IMAGE_TOO_LARGE')
@@ -85,7 +102,7 @@ export async function handleMemberMedia(request:Request,env:PublicApiEnv,deps:Me
    sameOrigin(request,env)
    const owner=await deps.actor();if(!owner)throw new HttpError(401,'AUTH_REQUIRED')
    if(request.headers.get('content-type')?.trim().toLowerCase()!=='image/webp')throw new HttpError(415,'WEBP_REQUIRED')
-   const id=uuid(request.headers.get('idempotency-key')).toLowerCase(),bytes=await boundedBody(request)
+   const id=uuid(request.headers.get('idempotency-key')).toLowerCase(),bytes=canonicalizeMemberWebP(await boundedBody(request))
    const {width,height}=validateMemberWebP(bytes),hash=await digest(bytes)
    const reserved=await deps.reserve(owner,id,hash,bytes.length,width,height)
    if(reserved.error)rpcFailure(reserved.error)
