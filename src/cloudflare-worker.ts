@@ -31,7 +31,7 @@ export default {
     if(path==='/api/private/v2-topic-tick'&&request.method==='POST'){
       const {serveCloudflareTopicTick}=await import('./lib/v2/cloudflare-topic-tick');
       return serveCloudflareTopicTick(request,{
-        RW_DEPLOYMENT_ENV:env.RW_DEPLOYMENT_ENV,RANKINGWIKI_V2_ENABLED:env.RANKINGWIKI_V2_ENABLED,
+        RW_DEPLOYMENT_ENV:env.RW_DEPLOYMENT_ENV,RANKINGWIKI_V2_ENABLED:env.RANKINGWIKI_V2_ENABLED,RW_V2_MEMBER_MEDIA:env.RW_V2_MEMBER_MEDIA,
         RW_V2_TOPIC_SCHEDULE_ENABLED:env.RW_V2_TOPIC_SCHEDULE_ENABLED,RW_V2_TOPIC_SCHEDULE_ORIGIN:env.RW_V2_TOPIC_SCHEDULE_ORIGIN,
         RW_V2_TOPIC_SCHEDULE_SECRET:env.RW_V2_TOPIC_SCHEDULE_SECRET,RW_V2_VISUAL_PREVIEW:env.RW_V2_VISUAL_PREVIEW,
         RW_CF_READ_ONLY_PREVIEW:env.RW_CF_READ_ONLY_PREVIEW,NEXT_PUBLIC_SITE_URL:env.NEXT_PUBLIC_SITE_URL,
@@ -60,6 +60,10 @@ export default {
       const {serveCloudflareAnalytics}=await import('./lib/v2/cloudflare-analytics');
       const analytics=await serveCloudflareAnalytics(request,env);
       if(analytics)return analytics;
+    }
+    if(path==='/api/v2/media'||path.startsWith('/api/v2/media/')){
+      const {serveMemberMedia}=await import('./lib/v2/member-media');
+      return serveMemberMedia(request,env);
     }
     if(path.startsWith('/api/v2/')&&env.RW_CF_READ_ONLY_PREVIEW!=='1'){
       const {serveCloudflareMemberApi}=await import('./lib/v2/cloudflare-member-api');

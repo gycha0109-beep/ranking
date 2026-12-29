@@ -25,6 +25,7 @@ export async function serveCloudflareTopicTick(req: Request, env: Record<string,
       if(!RPC_KINDS.has(name)||Date.now()>=deadline)throw Error('job limit')
       return rpc(name,args,Math.min(3500,Math.max(1,deadline-Date.now())))
     },aggregate,4)
-    return Response.json({status:done.failed?'partial':'ok',...done},{status:done.failed?503:200,headers})
+    const mediaCleanup=env.RW_V2_MEMBER_MEDIA==='1'?await (await import('./member-media-cleanup')).maybeRunScheduledMediaCleanup(env,rpc,stamped,deadline,read):undefined
+    return Response.json({status:done.failed?'partial':'ok',...done,...(mediaCleanup?{media_cleanup:mediaCleanup}:{})},{status:done.failed?503:200,headers})
   }catch{return Response.json({status:'unavailable'},{status:503,headers})}
 }

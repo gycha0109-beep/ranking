@@ -86,7 +86,7 @@ try{
    await login(a,authorEmail,'/v2/mine')
    await a.getByText(publicName,{exact:true}).first().waitFor()
    assert.equal(await a.getByLabel('작성자 이름',{exact:true}).count(),0)
-   assert.deepEqual(await json(a,'me/identity'),{handle:null,display_name:publicName})
+   const newIdentity=await json(a,'me/identity');assert.equal(newIdentity.handle,null);assert.equal(newIdentity.display_name,publicName);assert.match(newIdentity.recovery_key,/^[a-f0-9]{64}$/)
    await a.goto(base+'/v2/create')
    await a.getByLabel('제목',{exact:true}).fill('First automatic draft')
    await a.getByRole('button',{name:'초안 저장',exact:true}).click()

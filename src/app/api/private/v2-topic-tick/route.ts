@@ -25,7 +25,13 @@ export async function POST(req:Request){
       if(error)throw Error('job database')
       return data
     },aggregate,4)
-    if(done.failed)return Response.json({status:'partial',...done},{status:503,headers})
-    return Response.json({status:'ok',...done},{headers})
+    const mediaCleanup=process.env.RW_V2_MEMBER_MEDIA==='1'?await (await import('@/lib/v2/member-media-cleanup')).maybeRunScheduledMediaCleanup(process.env,async(name,args,timeout)=>{
+      const {data,error}=await admin.rpc(name,args).abortSignal(AbortSignal.timeout(timeout))
+      if(error)throw Error('cleanup unavailable')
+      return data
+    },stamped,deadline):undefined
+    const media=mediaCleanup?{media_cleanup:mediaCleanup}:{}
+    if(done.failed)return Response.json({status:'partial',...done,...media},{status:503,headers})
+    return Response.json({status:'ok',...done,...media},{headers})
   } catch {return Response.json({status:'unavailable'},{status:503,headers})}
 }

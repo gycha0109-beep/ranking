@@ -12,6 +12,7 @@ const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}
 async function handle(request:Request,context:Context){
  try{
    const {path}=await context.params
+   if(path[0]==='media')return (await import('@/lib/v2/member-media')).serveMemberMedia(request,process.env as PublicApiEnv)
    const result=await dispatchV2(request,path,process.env as PublicApiEnv,{
      createPrivateClient:async()=>(await import('@/lib/supabase/server')).createClient(),
      createPublicClient:createPublicRpcClient,
@@ -25,3 +26,5 @@ async function handle(request:Request,context:Context){
 export const GET=handle
 export const POST=handle
 export const PUT=handle
+
+export const DELETE=handle

@@ -65,7 +65,7 @@ export async function serveCloudflarePublicApi(request:Request,env:CloudflarePub
  const url=new URL(request.url)
  const path=url.pathname
  const privateState=/^\/api\/v2\/starter\/[rR][wW][0-9]{3}\/(recommendation-state|bookmark|my-comments)$/.test(path)
- const publicPath=/^\/api\/v2\/(?:browse|home-visuals|starter)$/.test(path) ||
+ const publicPath=/^\/api\/v2\/(?:browse|home-visuals|media-covers|starter)$/.test(path) ||
    /^\/api\/v2\/starter\/[rR][wW][0-9]{3}(?:\/(?:reference-related|recommendation|comments|citizen-topic|posts))?$/.test(path)
  if(!privateState&&!publicPath)return null
  if(path==='/api/v2/browse'&&env.RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED==='1')return null

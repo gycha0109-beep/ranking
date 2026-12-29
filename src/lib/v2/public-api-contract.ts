@@ -1,5 +1,5 @@
 export type PublicApiEnv = {
- RW_V2_ONLY?:string; RANKINGWIKI_V2_ENABLED?:string; RW_V2_STARTER_PREVIEW?:string; RW_V2_STARTER_DB_READS?:string;
+ RW_V2_MEMBER_MEDIA?:string; RW_V2_ONLY?:string; RANKINGWIKI_V2_ENABLED?:string; RW_V2_STARTER_PREVIEW?:string; RW_V2_STARTER_DB_READS?:string;
  RW_DEPLOYMENT_ENV?:string; VERCEL_ENV?:string; RW_V2_SEARCH_INDEX_ENABLED?:string; RW_V2_VISUAL_PREVIEW?:string;
  RW_FIXTURE_KONG?:string; RW_CF_READ_ONLY_PREVIEW?:string; VERCEL_PROJECT_PRODUCTION_URL?:string;
  NEXT_PUBLIC_SITE_URL?:string; NEXT_PUBLIC_SUPABASE_URL?:string; NEXT_PUBLIC_SUPABASE_ANON_KEY?:string;
@@ -36,6 +36,16 @@ export function requireStarterCatalog(env: PublicApiEnv) {
 
 export function parseFastPublicRead(request: Request, path: string[], env: PublicApiEnv): PublicRead | null {
   if(path.length===1&&path[0]==='browse')return {name:'v2_browse',args:{p_query:text(new URL(request.url).searchParams.get('q')??'',200),p_limit:24},publicRead:true}
+  if(path.length===1&&path[0]==='media-covers'){
+    if(env.RW_V2_MEMBER_MEDIA!=='1'||env.RW_CF_READ_ONLY_PREVIEW==='1')throw new HttpError(404,'NOT_FOUND')
+    const params=new URL(request.url).searchParams
+    if(params.getAll('versions').length>1)invalid()
+    const raw=params.get('versions')??''
+    if(raw.length>37*24)invalid()
+    const list=raw?raw.split(','):[]
+    if(list.length>24)invalid()
+    return {name:'v2_member_public_covers',args:{p_versions:[...new Set(list.map(x=>uuid(x).toLowerCase()))]},publicRead:true}
+  }
   if(path.length===1&&path[0]==='home-visuals'){
     const query=new URL(request.url).searchParams
     const ids=(key:string,max:number)=>{

@@ -21,3 +21,6 @@
 .rwv2 .rw-item-media>.is-sports-photo{aspect-ratio:4/3;min-height:105px;max-width:205px}
 .rwv2 .rw-rank-card:has(.is-sports-photo){grid-template-columns:62px minmax(140px,30%) minmax(0,1fr)}
 @media(max-width:700px){.rwv2 .rw-rank-card:has(.is-sports-photo){grid-template-columns:36px minmax(0,1fr)}.rwv2 .rw-item-media>.is-album-art{max-width:170px}.rwv2 .rw-item-media>.is-sports-photo{max-width:210px}}
+
+.rwv2 .rw-discover-heading h2{font-size:24px;margin:5px 0 8px}
+@media(max-width:700px){.rwv2 .rw-discover-heading h2{font-size:21px}}
