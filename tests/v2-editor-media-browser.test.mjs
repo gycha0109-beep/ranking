@@ -55,7 +55,7 @@ try{
   async function goto(route){await page.goto(base+route);await title().waitFor({timeout:20000})}
   async function quick(name){await query().fill(name);await query().press('Enter')}
   await action('new ranking, direct Enter + multiline paste',async()=>{
-   await goto('/v2/create');await title().fill('새로운 테스트 순위');await page.getByLabel('분야',{exact:false}).selectOption('음식');await page.getByLabel('설명',{exact:false}).fill('직접 작성하는 테스트입니다.')
+   await goto('/v2/create');await title().fill('새로운 테스트 순위');await page.locator('.re-details > summary').click();await page.getByLabel('분야',{exact:false}).selectOption('음식');await page.getByLabel('설명',{exact:false}).fill('직접 작성하는 테스트입니다.')
    await quick('첫 번째 항목')
    await query().evaluate(el=>{const data=new DataTransfer();data.setData('text/plain','두 번째 항목\n세 번째 항목');el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}))})
    assert.equal(await page.locator('.re-row').count(),3);assert.equal(proposals.length,0)
