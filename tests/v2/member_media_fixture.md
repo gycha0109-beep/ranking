@@ -10,7 +10,7 @@ initdb -D $root --auth=trust --encoding=UTF8 --locale=C
 pg_ctl -D $root -l (Join-Path $root 'postgres.log') -o '-p 55461 -h 127.0.0.1' -w start
 $env:PGSSLMODE = 'disable'
 $u = $env:USERNAME
-psql -h 127.0.0.1 -p 55461 -U $u -d postgres -v ON_ERROR_STOP=1 -f tests/v2/member_media_fixture.sql -c 'SET check_function_bodies=off' -f supabase/migrations/20261212143538_v2_personal_ranking_storage.sql -c 'SET check_function_bodies=on' -f supabase/migrations/20261229131738_v2_member_media.sql -f tests/v2/member_media_contract.sql
+psql -h 127.0.0.1 -p 55461 -U $u -d postgres -v ON_ERROR_STOP=1 -f tests/v2/member_media_fixture.sql -c 'SET check_function_bodies=off' -f supabase/migrations/20261212143538_v2_personal_ranking_storage.sql -c 'SET check_function_bodies=on' -f supabase/migrations/20261229131738_v2_member_media.sql -f supabase/migrations/20261229132748_v2_member_public_covers.sql -f tests/v2/member_media_contract.sql
 pg_ctl -D $root -w stop
 node scripts/verify-v2-member-media.mjs
 ```

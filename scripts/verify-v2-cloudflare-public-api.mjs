@@ -64,6 +64,17 @@ for(const suffix of ['recommendation-state','bookmark','my-comments']){
 const id='12345678-1234-1234-1234-123456789abc'
 r=await api('/api/v2/home-visuals?versions='+id+','+id+'&topics='+id);assert.deepEqual(calls.at(-1).body,{p_versions:[id],p_topics:[id]})
 r=await api('/api/v2/home-visuals?versions=invalid');assert.equal(r.status,422)
+const cover='12345678-1234-1234-1234-123456789abd',enabled={RW_V2_MEMBER_MEDIA:'1'}
+let before=calls.length;r=await api('/api/v2/media-covers?versions='+id);assert.equal(r.status,404);assert.equal(calls.length,before)
+nextResult=Response.json({[id]:cover})
+r=await api('/api/v2/media-covers?versions='+id+','+id.toUpperCase(),enabled)
+assert.equal(r.status,200);assert.deepEqual(await r.json(),{data:{[id]:cover}})
+assert.equal(calls.at(-1).name,'v2_member_public_covers');assert.deepEqual(calls.at(-1).body,{p_versions:[id]});assert.equal(calls.at(-1).headers.get('authorization'),'Bearer anon-test');assert.equal(r.headers.get('cache-control'),'no-store')
+for(const query of ['?versions=bad','?versions='+id+'&versions='+id,'?versions='+Array(25).fill(id).join(',')]){
+ before=calls.length;r=await api('/api/v2/media-covers'+query,enabled);assert.equal(r.status,422);assert.equal(calls.length,before)
+}
+before=calls.length;r=await api('/api/v2/media-covers?versions='+id,{...enabled,RW_CF_READ_ONLY_PREVIEW:'1'});assert.equal(r.status,404);assert.equal(calls.length,before)
+
 r=await api('/api/v2/starter/rw001',{}, {method:'HEAD'});assert.equal(r.status,200);assert.equal(await r.text(),'')
 nextResult=Response.json(null);r=await api('/api/v2/starter/rw999');assert.equal(r.status,404)
 for(const [code,status] of [['42501',403],['P0002',404],['23505',409],['22P02',422],['unknown',500]]){

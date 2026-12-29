@@ -34,6 +34,7 @@ async function read(input,init){
    return Response.json({access_token:refreshed,refresh_token:'refresh-fixture-2',expires_in:7200,expires_at:now+7200,token_type:'bearer',user})
  }
  if(url.pathname.startsWith('/rest/v1/rpc/')){
+   if(url.pathname.endsWith('v2_member_public_covers')){assert.equal(auth,'Bearer anon-fixture');assert.equal(r.headers.get('apikey'),'anon-fixture');assert.deepEqual(body,{p_versions:[id]});return Response.json({[id]:'12345678-1234-1234-1234-123456789abd'})}
    assert.ok(auth==='Bearer '+token||auth==='Bearer '+refreshed)
    assert.equal(r.headers.get('apikey'),'anon-fixture')
    if(url.pathname.endsWith('v2_my_author_identity'))return Response.json({handle:publicHandle,display_name:'Fixture author'})
@@ -47,7 +48,8 @@ async function read(input,init){
 }
 const app=(path,init={},override={})=>serveCloudflareMemberApi(new Request(env.NEXT_PUBLIC_SITE_URL+path,init),{...env,...override},read)
 const headers={cookie:cookie(token)}
-let r=await app('/api/v2/posts',{headers})
+let r=await app('/api/v2/media-covers?versions='+id,{headers},{RW_V2_MEMBER_MEDIA:'1'});assert.equal(r.status,200);assert.deepEqual(await r.json(),{data:{[id]:'12345678-1234-1234-1234-123456789abd'}});assert.equal(requests.at(-1).auth,'Bearer anon-fixture')
+r=await app('/api/v2/posts',{headers})
 assert.equal(r.status,200);assert.deepEqual(await r.json(),{data:[]})
 assert.ok(requests.some(r=>r.path==='/auth/v1/user'&&r.auth==='Bearer '+token))
 assert.ok(requests.some(r=>r.path.endsWith('v2_list_my_posts')&&r.auth==='Bearer '+token))

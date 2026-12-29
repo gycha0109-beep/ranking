@@ -40,6 +40,7 @@ SELECT public.v2_get_my_draft(:'post_id')->>'cover_image_id' AS saved_cover \gse
 SELECT public.v2_get_my_draft(:'post_id')->'entries'->1->>'image_id' AS saved_item \gset
 SELECT public.v2_publish_post(:'post_id',:revision)->>'version_id' AS ver \gset
 SELECT set_config('fixture.post',:'post_id',false);SELECT set_config('fixture.version',:'ver',false);
+DO $$BEGIN IF public.v2_member_public_covers(ARRAY[current_setting('fixture.version')::uuid])<>'{}'::jsonb THEN RAISE EXCEPTION 'pending cover projected'; END IF; END$$;
 DO $$BEGIN
  IF public.v2_get_my_draft(current_setting('fixture.post')::uuid)->>'category_hint'<>'food' THEN RAISE EXCEPTION 'draft category lost'; END IF;
  IF public.v2_get_my_draft(current_setting('fixture.post')::uuid)->>'cover_image_id'<>'00000000-0000-4000-8000-000000000020' THEN RAISE EXCEPTION 'cover lost'; END IF;
@@ -59,6 +60,8 @@ SELECT set_config('request.jwt.claim.sub','',false);
 SET ROLE anon;
 DO $$BEGIN
  IF NOT public.v2_media_visible('00000000-0000-4000-8000-000000000020') THEN RAISE EXCEPTION 'approved cover not visible'; END IF;
+ IF public.v2_member_public_covers(ARRAY[current_setting('fixture.version')::uuid])<>jsonb_build_object(current_setting('fixture.version'),'00000000-0000-4000-8000-000000000020') THEN RAISE EXCEPTION 'approved cover mapping wrong'; END IF;
+ BEGIN PERFORM public.v2_member_public_covers(array_fill(current_setting('fixture.version')::uuid,ARRAY[25])); RAISE EXCEPTION 'cover RPC limit bypassed'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
  IF public.v2_get_public_post('media-writer','test-media')->'entries'->1->>'image_id'<>'00000000-0000-4000-8000-000000000021' THEN RAISE EXCEPTION 'approved entry image lost'; END IF;
 END$$;
 RESET ROLE;
@@ -70,11 +73,20 @@ SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001'
 SELECT public.v2_save_draft_media(:'post_id',:revision,'new draft','criteria','body','ko-KR','public','[{"item_id":"00000000-0000-4000-8000-000000000010","label":"A"},{"item_id":"00000000-0000-4000-8000-000000000011","label":"B"}]',NULL,'[null,null]','food') AS rev2 \gset
 -- Updating draft does not alter published immutable image associations.
 DO $$BEGIN IF public.v2_get_public_post('media-writer','test-media')->>'cover_image_id'<>'00000000-0000-4000-8000-000000000020' THEN RAISE EXCEPTION 'published cover mutated'; END IF; END$$;
+-- Separately approved unlisted version must not appear in public browse covers.
+SELECT public.v2_create_post('test-unlisted','media-unlisted',NULL) AS unlisted_post \gset
+SELECT public.v2_save_draft_media(:'unlisted_post',0,'unlisted','criteria','','ko-KR','unlisted','[{"item_id":"00000000-0000-4000-8000-000000000010","label":"A"},{"item_id":"00000000-0000-4000-8000-000000000011","label":"B"}]','00000000-0000-4000-8000-000000000020','[null,null]','') AS unlisted_revision \gset
+SELECT public.v2_publish_post(:'unlisted_post',:unlisted_revision)->>'version_id' AS unlisted_version \gset
+SELECT set_config('fixture.unlisted',:'unlisted_version',false);
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+SELECT public.v2_review_publication_media(:'unlisted_version',true,true);
+DO $$BEGIN IF public.v2_member_public_covers(ARRAY[current_setting('fixture.unlisted')::uuid])<>'{}'::jsonb THEN RAISE EXCEPTION 'unlisted cover projected'; END IF; END$$;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 SELECT public.v2_hide_post(:'post_id');
 RESET ROLE;
 SELECT set_config('request.jwt.claim.sub','',false);
 SET ROLE anon;
-DO $$BEGIN IF public.v2_media_visible('00000000-0000-4000-8000-000000000020') THEN RAISE EXCEPTION 'hidden media exposed'; END IF; END$$;
+DO $$BEGIN IF public.v2_media_visible('00000000-0000-4000-8000-000000000020') THEN RAISE EXCEPTION 'hidden media exposed'; END IF; IF public.v2_member_public_covers(ARRAY[current_setting('fixture.version')::uuid,current_setting('fixture.unlisted')::uuid])<>'{}'::jsonb THEN RAISE EXCEPTION 'hidden/unlisted cover projected'; END IF; END$$;
 RESET ROLE;
 SET ROLE service_role;
 DO $$BEGIN
