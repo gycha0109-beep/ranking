@@ -1,3 +1,4 @@
+import { normalizedEntryLabel } from './entry-label'
 import {HttpError,invalid,text,uuid,integer,mapDatabaseError,parseFastPublicRead,requireStarterCatalog,type PublicApiEnv} from './public-api-contract'
 
 const autoAuthor = new Set(['v2_create_post','v2_starter_create_post','v2_fork_post','v2_propose_item','v2_create_comment','v2_starter_actor_comments'])
@@ -19,12 +20,16 @@ function record(value: unknown): Args {
 }
 function entries(value: unknown) {
   if (!Array.isArray(value) || value.length > 30) invalid()
+  const labels=new Set<string>(), identities=new Set<string>()
   return value.map((raw: unknown) => {
     const e = record(raw)
     const item = e.item_id == null ? null : uuid(e.item_id)
     const proposal = e.proposal_id == null ? null : uuid(e.proposal_id)
     if ((item === null) === (proposal === null)) invalid()
-    return { item_id: item, proposal_id: proposal, label: text(e.label, 200), note: text(e.note ?? '', 2000) }
+    const label=text(e.label,200), normalized=normalizedEntryLabel(label), identity=item?'item:'+item:'proposal:'+proposal
+    if(!normalized||labels.has(normalized)||identities.has(identity))invalid()
+    labels.add(normalized);identities.add(identity)
+    return { item_id: item, proposal_id: proposal, label, note: text(e.note ?? '', 2000) }
   })
 }
 function requestKey(request: Request) {
@@ -264,7 +269,7 @@ export async function parseV2Operation(request: Request, path: string[], env:Pub
 
 type RpcResult={data:any;error:{code:string}|null}
 type RpcClient={rpc(name:string,args?:Record<string,unknown>):PromiseLike<RpcResult>}
-type PrivateRpcClient=RpcClient&{auth:{getUser():PromiseLike<{data:{user:{is_anonymous?:boolean}|null};error:unknown}>}}
+type PrivateRpcClient=RpcClient&{auth:{getUser():PromiseLike<{data:{user:{id?:string;is_anonymous?:boolean}|null};error:unknown}>}}
 export type V2DispatchDependencies={
   createPublicClient():RpcClient|Promise<RpcClient>
   createPrivateClient():PrivateRpcClient|Promise<PrivateRpcClient>
@@ -281,9 +286,11 @@ export async function dispatchV2(request:Request,path:string[],env:PublicApiEnv,
    const op=await parseV2Operation(request,path,env)
    const privateDb=op.publicRead?null:await deps.createPrivateClient()
    const db=privateDb??await deps.createPublicClient()
+   let actorId:string|undefined
    if(privateDb){
      const {data,error}=await privateDb.auth.getUser()
      if(error||!data.user||data.user.is_anonymous)throw new HttpError(401,'AUTH_REQUIRED')
+     actorId=data.user.id
    }
    if(!op.publicRead&&request.method==='POST'&&autoAuthor.has(op.name)){
      const ensured=await db.rpc('v2_ensure_author_identity')
@@ -297,6 +304,14 @@ export async function dispatchV2(request:Request,path:string[],env:PublicApiEnv,
    const {data,error}=await db.rpc(op.name,op.args)
    if(error)throw mapDatabaseError(error.code)
    if(data===null&&['v2_get_public_post','v2_get_topic','v2_get_question_review','v2_get_item','v2_starter_get','v2_starter_reference_related','v2_starter_recommendation_count','v2_starter_list_comments','v2_starter_citizen_topic'].includes(op.name))throw new HttpError(404,'NOT_FOUND')
+   if(op.name==='v2_my_author_identity'&&actorId&&data&&typeof data==='object'){
+     // Account-scoped recovery, including new authors without a public handle.
+     // Return only a purpose-specific hash to the authenticated caller, never
+     // an auth UUID or a public profile lookup.
+     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rankingwiki-editor-recovery-v1:'+actorId))
+     const recovery_key=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('')
+     return reply({data:{...data,recovery_key}})
+   }
    if(op.name==='v2_browse'&&data&&typeof op.args.p_query==='string'&&env.RANKINGWIKI_V2_SEMANTIC_SEARCH_ENABLED==='1')
      return reply({data:await deps.decorate(await deps.semantic(op.args.p_query,data))})
    return reply({data:request.method==='GET'&&authorReads.has(op.name)?await deps.decorate(data):data},op.created?201:200)

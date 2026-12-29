@@ -33,7 +33,7 @@ async function prepare(i){
  await p.goto(base+'/login?next=%2Fv2%2Fmine')
  await p.locator('#email').fill(email);await p.locator('#password').fill(password)
  await p.locator('#password').press('Enter');await p.waitForURL('**/v2/mine',{timeout:45000})
- assert.deepEqual(await request(ctx,'me/identity','GET'),{handle:null,display_name:displayName})
+ const newIdentity=await request(ctx,'me/identity','GET');assert.equal(newIdentity.handle,null);assert.equal(newIdentity.display_name,displayName);assert.match(newIdentity.recovery_key,/^[a-f0-9]{64}$/)
  let handle
  for(let j=0;j<4;j++){
   const slug='load-publish-'+randomUUID()

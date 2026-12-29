@@ -5,6 +5,7 @@ import type { PurchaseLink } from '@/lib/v2/purchase-affiliate'
 import AdSensePlacement from '@/components/ads/AdSensePlacement'
 import type { AdSensePlacementConfig } from '@/lib/v2/adsense-config'
 import { displayAuthorName } from '@/lib/v2/author-display'
+import { normalizedEntryLabel } from '@/lib/v2/entry-label'
 import Image from 'next/image'
 import SafeImage from '@/components/SafeImage'
 import { recordV2Analytics, V2LaunchAnalytics } from '@/components/telemetry/V2LaunchAnalytics'
@@ -19,11 +20,11 @@ const StarterRelated=lazy(()=>import('./StarterContent').then(module=>({default:
 const SavedStarterArticles=lazy(()=>import('./StarterContent').then(module=>({default:module.SavedStarterArticles})))
 import {House,Grid2X2,Layers,Sparkles,Users,Bookmark,Bell,UserRound,Search,Plus,ChevronRight,Flame,ArrowRight,ListOrdered,TrendingUp,Trophy,Hash} from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 type Q={subject:string;intent:string;limits?:Record<string,{kind:string;value?:string}>}
-type Entry={item_id?:string|null;proposal_id?:string|null;label:string;note?:string}
-type AuthorIdentity={handle:string|null;display_name:string}
+type Entry={item_id?:string|null;proposal_id?:string|null;label:string;note?:string;pending_discriminator?:string}
+type AuthorIdentity={handle:string|null;display_name:string;recovery_key?:string}
 type Post={display_name?:string;reason?:string;id:string;handle:string;slug:string;version_id:string;title:string;criteria_text:string;published_at?:string;preview?:string[];topic_id?:string;body?:string;entries?:Entry[];selected?:boolean}
 type Topic={id:string;question:Q;member_count:number;state:string;preview:{label:string;rank:number}[]}
 type TopicDetail={id:string;question:Q;memberCount:number;state:string;posts:Post[];relatedTopicIds:string[];ranking:null|{rankedAuthorCount:number;items:{id:string;rank:number|null;support:number;scoreExact:string|null;status:string}[]}}
@@ -89,7 +90,7 @@ function BrowseView({data,discover,search,starterEnabled=false,starterDbEnabled=
  const featured:VisualItem[]=t?(visuals?.topics[t.id]?.items.length?visuals.topics[t.id].items:t.preview):[]
  return <><div className={'welcome '+(isHome?'home-welcome':'')}><div><h1>{search?'“'+search+'” 검색 결과':discover?'세상의 모든 주제를 탐색':'세상의 취향을 발견하세요.'}</h1>{!isHome&&<p>다른 사람이 만든 랭킹과 다양한 주제를 찾아보세요.</p>}</div>{isHome&&<Link className="textlink" href={path('discover')}>주제 탐색 <ChevronRight size={16}/></Link>}</div>
  {isHome&&(!starterEnabled||!!t)&&<div className="hero-grid">{t?<section className="hero featured-hero">{featured[0]?.image_url&&<SafeImage src={featured[0].image_url} alt="" referrerPolicy="no-referrer" className="hero-backdrop"/>}<div className="hero-content"><div className="hero-kicker"><Trophy size={18}/> 오늘의 랭킹 <span>{stateLabel(t.state)}</span></div><h2>{topicTitle(t.question)}</h2><p>서로 다른 취향이 모여 완성되는 순위</p><div className="hero-covers" style={{gridTemplateColumns:featured.length?"repeat("+Math.min(featured.length,3)+",minmax(0,1fr))":undefined}}>{featured.length?featured.map((item,i)=><Link key={i} href={path('topic/'+t.id)}><Cover item={item} index={i} number/></Link>):<div className="hero-no-rank">아직 통합 순위가 확정되지 않았습니다.</div>}</div><div className="hero-footer"><span><Users size={17}/> 참여 랭킹 {t.member_count}개</span><Link className="btn primary" href={t.state==='live'?path('create-topic/'+t.id):path('topic/'+t.id)}>{t.state==='live'?'내 순위 만들기':'주제에 참여하기'} <ArrowRight size={16}/></Link></div></div></section>:<section className="hero featured-hero"><div className="hero-content"><div className="hero-kicker"><Trophy size={18}/> 오늘의 랭킹</div><h2>세상의 모든 취향, 첫 번째 순위부터.</h2><p>당신만의 기준을 담아 첫 랭킹을 만들어 보세요.</p><Link className="btn primary" href={path('create')}>랭킹 만들기 <ArrowRight size={16}/></Link></div></section>}<Debate topic={debateTopic} visual={debateTopic?visuals?.topics[debateTopic.id]:undefined}/></div>}
- {starterEnabled&&isHome&&<StarterHome/>}{starterEnabled&&!isHome&&<StarterCatalog key={search} initialQuery={search} fromDb={starterDbEnabled}/>}
+ {starterEnabled&&isHome&&<StarterHome/>}{starterEnabled&&!isHome&&<StarterCatalog key={search} initialQuery={search} fromDb={starterDbEnabled} nested/>}
  {feedLoading?<Empty title="시민 랭킹을 불러오는 중"/>:feedError?<Notice>시민 랭킹을 불러오지 못했습니다. {starterEnabled?'편집 콘텐츠는 위에서 찾아볼 수 있습니다.':''}</Notice>:<>
  <div className="sectionhead"><h2><TrendingUp size={23}/>{discover||search?'발견한 주제':'시민 참여 랭킹'}</h2>{isHome&&<Link className="textlink" href={path('discover')}>더 많은 랭킹 보기 <ChevronRight size={16}/></Link>}</div>
  {data.topics.length?<div className="topicgrid">{(isHome&&homeCards.length?homeCards:isHome?data.topics.slice(0,3):data.topics).map(x=><TopicCard key={x.id} t={x} visual={visuals?.topics[x.id]}/>)}</div>:<Empty title="아직 주제가 없습니다" detail="게시글의 평가 기준이 확인되면 새 주제가 만들어집니다."/>}
@@ -145,7 +146,8 @@ function PostView({handle,slug,topics,starterDbEnabled=false}:{handle:string;slu
 }
 function Profile({handle}:{handle:string}){
  const r=useLoad<Post[]>('users/'+encodeURIComponent(handle)+'/posts')
- const name=displayAuthorName(handle,r.value?.[0]?.display_name)
+ const identity=useLoad<AuthorIdentity>('me/identity')
+ const name=displayAuthorName(handle,identity.value?.handle===handle?identity.value.display_name:r.value?.[0]?.display_name)
  return <><div className="topicheader"><div className="profilebanner"/><div className="profileintro"><span className="avatar">{Array.from(name)[0]?.toUpperCase()}</span><h1>{name}</h1><FollowButton handle={handle}/><div className="stats"><span><b>{r.value?.length??0}</b>개 공개 랭킹 (현재 목록)</span></div></div></div><div className="sectionhead"><h2>공개 랭킹 모음</h2></div>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error}</Notice>:<Feed posts={r.value??[]}/>}</>
 }
 function AccountSignOut({cloudflareAuth}:{cloudflareAuth:boolean}){const [busy,setBusy]=useState(false),[error,setError]=useState(false);async function leave(){setBusy(true);setError(false);try{const result=await (cloudflareAuth?submitCloudflareAuth('signout'):signOutV2());if(!result.ok){setError(true);setBusy(false);return}window.location.replace('/v2')}catch{setError(true);setBusy(false)}}return <div><button type="button" className="btn" disabled={busy} onClick={leave}>{busy?'로그아웃 중…':'로그아웃'}</button>{error&&<Notice>로그아웃하지 못했습니다. 다시 시도해 주세요.</Notice>}</div>}
@@ -153,14 +155,65 @@ function Mine({cloudflareAuth}:{cloudflareAuth:boolean}){
  const identity=useLoad<AuthorIdentity>('me/identity'), r=useLoad<MyPost[]>('posts')
  return <><div className="welcome"><div><h1>내 랭킹 블로그</h1><p>초안과 공개 게시글을 관리합니다.</p></div><div className="headeractions"><Link className="btn primary" href={path('create')}>+ 작성</Link>{identity.value&&<AccountSignOut cloudflareAuth={cloudflareAuth}/>}</div></div>{identity.loading?<Empty title="불러오는 중"/>:identity.error?<Notice>{identity.error} <Link className="textlink" href="/login?next=%2Fv2%2Fmine">로그인</Link></Notice>:identity.value?<div className="panel"><Person handle={identity.value.handle??undefined} displayName={identity.value.display_name}/>{identity.value.handle&&<Link className="textlink" href={path('profile/'+identity.value.handle)}>공개 블로그 보기 →</Link>}</div>:null}<div className="sectionhead"><h2>내 게시글</h2><Link className="btn" href={path("taste")}>나의 취향</Link><Link className="btn" href={path("saved")}>☆ 저장한 랭킹</Link></div>{r.error?<Notice>{r.error}</Notice>:<div className="panel">{r.value?.length?r.value.map(p=><div key={p.id} className="draftrow"><div><h3>{p.title||'제목 없는 랭킹'}</h3><small>{stateLabel(p.lifecycle==='hidden'?'hidden':p.decision??'draft')}</small></div><Link className="btn" href={path('edit/'+p.id)}>수정</Link>{identity.value?.handle&&p.published_version_id&&<Link className="textlink" href={postPath({handle:identity.value.handle,slug:p.slug})}>보기</Link>}</div>):<Empty title="작성한 랭킹이 없습니다"/>}</div>}</>}
 
+type EditorSnapshot={title:string;criteria:string;body:string;visibility:string;entries:Entry[]}
+type EditorBackup={account:string;path:string;at:number;revision:number;postId:string;requestKey:string;draft:EditorSnapshot}
+const snapshotText=(v:EditorSnapshot)=>JSON.stringify(v)
+function isEditorBackup(value:unknown):value is EditorBackup{
+  if(!value||typeof value!=='object')return false
+  const v=value as EditorBackup,d=v.draft
+  return typeof v.account==='string'&&typeof v.path==='string'&&typeof v.at==='number'&&Number.isFinite(v.at)&&Number.isSafeInteger(v.revision)&&v.revision>=0&&typeof v.postId==='string'&&typeof v.requestKey==='string'&&!!d&&typeof d.title==='string'&&d.title.length<=200&&typeof d.criteria==='string'&&d.criteria.length<=2000&&typeof d.body==='string'&&d.body.length<=12000&&['public','unlisted','private'].includes(d.visibility)&&Array.isArray(d.entries)&&d.entries.length<=30&&d.entries.every(e=>!!e&&typeof e.label==='string'&&e.label.length<=200&&(e.note===undefined||typeof e.note==='string')&&(e.pending_discriminator===undefined||typeof e.pending_discriminator==='string'))
+}
 function Editor({id,topicSource,starter,linkStarter=false}:{id?:string;topicSource?:string;starter?:StarterEntry;linkStarter?:boolean}){
   const router=useRouter(), identity=useLoad<AuthorIdentity>('me/identity')
-  const [postId,setPostId]=useState(id??''),[revision,setRevision]=useState(0),[title,setTitle]=useState(starter?.title??''),[criteria,setCriteria]=useState(starter?.criteria??''),[body,setBody]=useState(''),[visibility,setVisibility]=useState('public'),[entries,setEntries]=useState<Entry[]>([]),[query,setQuery]=useState(''),[matches,setMatches]=useState<Item[]>([]),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[hidden,setHidden]=useState(false),[loading,setLoading]=useState(!!id||!!topicSource),[prefillFailed,setPrefillFailed]=useState(false)
+  const [postId,setPostId]=useState(id??''),[revision,setRevision]=useState(0),[title,setTitle]=useState(starter?.title??''),[criteria,setCriteria]=useState(starter?.criteria??''),[body,setBody]=useState(''),[visibility,setVisibility]=useState('public'),[entries,setEntries]=useState<Entry[]>([]),[query,setQuery]=useState(''),[matches,setMatches]=useState<Item[]>([]),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[hidden,setHidden]=useState(false),[loading,setLoading]=useState(!!id||!!topicSource),[prefillFailed,setPrefillFailed]=useState(false),[draftFailed,setDraftFailed]=useState(false)
   const [searchState,setSearchState]=useState<'idle'|'searching'|'empty'|'results'|'error'>('idle'),[starterSelection,setStarterSelection]=useState(''),[decision,setDecision]=useState<string|null>(null)
-  const key=useRef(''),drag=useRef<number|null>(null),freshlyCreated=useRef(false),searchGeneration=useRef(0),selecting=useRef(false)
+  const [expired,setExpired]=useState(false),[recovery,setRecovery]=useState<EditorBackup|null>(null),[recoveryReady,setRecoveryReady]=useState(false),[baseline,setBaseline]=useState(()=>snapshotText({title:starter?.title??'',criteria:starter?.criteria??'',body:'',visibility:'public',entries:[]}))
+  const leaveApproved=useRef(false),key=useRef(''),drag=useRef<number|null>(null),freshlyCreated=useRef(false),searchGeneration=useRef(0)
   const returnPath=id?path('edit/'+id):topicSource?path('create-topic/'+topicSource):starter?path('create-starter/'+starter.id.toLowerCase()):path('create')
-  useEffect(()=>{if(!id)return;let live=true;api<Draft>('posts/'+id+'/draft').then(d=>{if(live){setTitle(d.title);setCriteria(d.criteria_text);setBody(d.body);setVisibility(d.requested_visibility);setEntries(d.entries);setRevision(d.revision);setHidden(d.lifecycle==='hidden');setDecision(d.latest_decision??null);setLoading(false)}}).catch(e=>{if(live){setNotice(message(e));setLoading(false)}});return()=>{live=false}},[id])
-  useEffect(()=>{if(!topicSource)return;let live=true;api<{title:string;criteria_text:string;entries:Entry[]}>('topics/'+topicSource+'/prefill').then(d=>{if(live){setTitle(d.title);setCriteria(d.criteria_text);setEntries(d.entries);setLoading(false)}}).catch(e=>{if(live){setNotice(message(e));setPrefillFailed(true);setLoading(false)}});return()=>{live=false}},[topicSource])
+  useEffect(()=>{if(!id)return;let live=true;api<Draft>('posts/'+id+'/draft').then(d=>{if(live){setTitle(d.title);setCriteria(d.criteria_text);setBody(d.body);setVisibility(d.requested_visibility);setEntries(d.entries);setRevision(d.revision);setHidden(d.lifecycle==='hidden');setDecision(d.latest_decision??null);setBaseline(snapshotText({title:d.title,criteria:d.criteria_text,body:d.body,visibility:d.requested_visibility,entries:d.entries}));setLoading(false)}}).catch(e=>{if(live){setNotice(message(e));setDraftFailed(true);if(e instanceof ApiError&&e.status===401)setExpired(true);setLoading(false)}});return()=>{live=false}},[id])
+  useEffect(()=>{if(!topicSource)return;let live=true;api<{title:string;criteria_text:string;entries:Entry[]}>('topics/'+topicSource+'/prefill').then(d=>{if(live){setTitle(d.title);setCriteria(d.criteria_text);setEntries(d.entries);setBaseline(snapshotText({title:d.title,criteria:d.criteria_text,body:'',visibility:'public',entries:d.entries}));setLoading(false)}}).catch(e=>{if(live){setNotice(message(e));setPrefillFailed(true);setLoading(false)}});return()=>{live=false}},[topicSource])
+  const draft:EditorSnapshot={title,criteria,body,visibility,entries}
+  const snapshot=snapshotText(draft), dirty=snapshot!==baseline
+  const handle=identity.value?.recovery_key??identity.value?.handle
+  const recoveryKey=handle?'rw-editor-recovery-v1:'+handle+':'+returnPath:''
+  useEffect(()=>{
+    setRecovery(null);setRecoveryReady(false)
+    if(loading||identity.loading||!identity.value)return
+    if(recoveryKey){try{
+      const raw=sessionStorage.getItem(recoveryKey), saved:unknown=raw?JSON.parse(raw):null
+      if(isEditorBackup(saved)&&saved.account===handle&&saved.path===returnPath&&Date.now()-saved.at<86400000&&snapshotText(saved.draft)!==baseline)setRecovery(saved)
+      else if(raw)sessionStorage.removeItem(recoveryKey)
+    }catch{/* A blocked browser store must not block editing. */}}
+    setRecoveryReady(true)
+  },[recoveryKey,loading,identity.loading,identity.value,returnPath,handle,baseline])
+  const backup=useCallback(()=>{if(!recoveryKey||!handle)return false;try{sessionStorage.setItem(recoveryKey,JSON.stringify({account:handle,path:returnPath,at:Date.now(),revision,postId,requestKey:key.current,draft:JSON.parse(snapshot) as EditorSnapshot} satisfies EditorBackup));return true}catch{return false}},[recoveryKey,handle,returnPath,revision,postId,snapshot])
+  function clearBackup(){if(recoveryKey){try{sessionStorage.removeItem(recoveryKey)}catch{/* optional storage */}}setRecovery(null)}
+  useEffect(()=>{if(!recoveryReady||recovery)return;if(dirty)backup();else if(recoveryKey){try{sessionStorage.removeItem(recoveryKey)}catch{/* optional storage */}}},[dirty,recoveryReady,recovery,backup,recoveryKey])
+  useEffect(()=>{
+    if(!dirty)return
+    const unload=(event:BeforeUnloadEvent)=>{backup();if(!leaveApproved.current){event.preventDefault();event.returnValue=''}}
+    const click=(event:MouseEvent)=>{
+      if(leaveApproved.current||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+      const anchor=(event.target as Element|null)?.closest?.('a[href]') as HTMLAnchorElement|null
+      if(!anchor||anchor.target==='_blank'||anchor.hasAttribute('download'))return
+      const target=new URL(anchor.href,location.href)
+      if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search)return
+      if(anchor.dataset.editorReauth==='true'){backup();leaveApproved.current=true;return}
+      const saved=backup()
+      if(!window.confirm(saved?'저장하지 않은 변경이 있습니다. 이 화면을 나가시겠습니까? 같은 계정의 이 탭에서 복구할 수 있습니다.':'저장하지 않은 변경이 있습니다. 이 화면을 나가면 변경을 잃을 수 있습니다. 계속하시겠습니까?')){event.preventDefault();event.stopPropagation()}else{leaveApproved.current=true;window.setTimeout(()=>{leaveApproved.current=false},1500)}
+    }
+    window.addEventListener('beforeunload',unload);document.addEventListener('click',click,true)
+    return()=>{window.removeEventListener('beforeunload',unload);document.removeEventListener('click',click,true)}
+  },[dirty,backup])
+  function restoreBackup(){
+    if(!recovery)return
+    if(id&&recovery.revision!==revision&&!window.confirm('서버에 저장된 초안의 버전이 달라졌습니다. 복구본을 불러와 내용을 직접 비교하시겠습니까? 자동으로 저장되지는 않습니다.'))return
+    const d=recovery.draft
+    setTitle(d.title);setCriteria(d.criteria);setBody(d.body);setVisibility(d.visibility);setEntries(d.entries)
+    if(!id&&recovery.postId){setPostId(recovery.postId);setRevision(recovery.revision)}
+    if(!id&&recovery.requestKey)key.current=recovery.requestKey
+    setRecovery(null);setNotice('이 탭에 보관된 작성 내용을 복구했습니다. 내용을 확인하고 저장해 주세요.')
+  }
   function move(from:number,to:number){setEntries(old=>{if(to<0||to>=old.length||from===to)return old;const next=[...old];const [item]=next.splice(from,1);next.splice(to,0,item);return next})}
   function clearSearch(){searchGeneration.current++;setMatches([]);setSearchState('idle');setStarterSelection('')}
   function updateQuery(value:string){setQuery(value);clearSearch()}
@@ -176,32 +229,52 @@ function Editor({id,topicSource,starter,linkStarter=false}:{id?:string;topicSour
       if(fromStarter&&!rows.length)await propose(term,true)
     }catch(e){if(generation===searchGeneration.current){setSearchState('error');setNotice(message(e))}}
   }
-  const alreadyAdded=(label:string)=>entries.some(x=>x.label.trim().toLocaleLowerCase()===label.trim().toLocaleLowerCase())
+  const alreadyAdded=(label:string)=>entries.some(x=>normalizedEntryLabel(x.label)===normalizedEntryLabel(label))
   function add(e:Entry){
-    setEntries(old=>old.length>=30||old.some(x=>e.item_id?x.item_id===e.item_id:x.proposal_id===e.proposal_id)?old:[...old,e])
+    setEntries(old=>old.length>=30||old.some(x=>normalizedEntryLabel(x.label)===normalizedEntryLabel(e.label)||!!e.item_id&&x.item_id===e.item_id||!!e.proposal_id&&x.proposal_id===e.proposal_id)?old:[...old,e])
     setQuery('');clearSearch()
   }
   async function chooseStarter(label:string){
-    if(selecting.current||busy||entries.length>=30||alreadyAdded(label))return
+    if(busy||entries.length>=30||alreadyAdded(label))return
     setQuery(label);setStarterSelection(label);await find(label,true)
   }
   async function propose(label=query.trim(),fromStarter=false){
-    if(!label.trim()||selecting.current||entries.length>=30)return
-    if(fromStarter&&alreadyAdded(label))return
-    selecting.current=true;setBusy(true);setNotice('')
-    try{
-      // Editorial candidates are not citizen identities. Preserve article origin
-      // in the existing proposal discriminator; only review can resolve it.
-      const p=await api<string>('items/proposals','POST',{label:label.trim(),type:'user-proposed',discriminator:fromStarter&&starter?'starter:'+starter.id.toUpperCase():''})
-      add({proposal_id:p,label:label.trim(),note:''})
-    }catch(e){setNotice(message(e))}finally{selecting.current=false;setBusy(false)}
+    if(!label.trim()||entries.length>=30)return
+    if(alreadyAdded(label)){setNotice('이미 추가한 항목입니다.');return}
+    add({label:label.trim(),note:'',pending_discriminator:fromStarter&&starter?'starter:'+starter.id.toUpperCase():''})
   }
-  async function persist(publish:boolean){if(busy)return;if(publish&&(!title.trim()||!criteria.trim()||entries.length<2)){setNotice('제목, 평가 기준, 최소 2개 항목이 필요합니다.');return}setBusy(true);setNotice('');try{let p=postId;if(!p){if(!key.current)key.current='rank-'+crypto.randomUUID();p=await api<string>('posts','POST',{slug:key.current,...(linkStarter&&starter?{starter_id:starter.id}:{})},{'Idempotency-Key':key.current});setPostId(p);freshlyCreated.current=true}const rev=await api<number>('posts/'+p+'/draft','PUT',{title,criteria_text:criteria,body,locale:'ko-KR',visibility,entries},{'If-Match':String(revision)});setRevision(rev);if(freshlyCreated.current){freshlyCreated.current=false;recordV2Analytics({event:'ranking_created'})}if(publish){const r=await api<{decision:string}>('posts/'+p+'/publish','POST',undefined,{'If-Match':String(rev)});if(r.decision!=='private')recordV2Analytics({event:'ranking_publish_requested'});setDecision(r.decision);setNotice(r.decision==='private'?'비공개 버전을 저장했습니다.':'발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.')}else setNotice('초안을 저장했습니다.');if(!id)router.replace(path('edit/'+p))}catch(e){setNotice(message(e))}finally{setBusy(false)}}
+  async function persist(publish:boolean){
+    if(busy||!!recovery)return
+    if(publish&&(!title.trim()||!criteria.trim()||entries.length<2)){setNotice('제목, 평가 기준, 최소 2개 항목이 필요합니다.');return}
+    if(new Set(entries.map(e=>normalizedEntryLabel(e.label))).size!==entries.length){setNotice('중복 항목을 제거한 뒤 저장해 주세요.');return}
+    setBusy(true);setNotice('');setExpired(false)
+    try{
+      let p=postId
+      if(!p){if(!key.current)key.current='rank-'+crypto.randomUUID();p=await api<string>('posts','POST',{slug:key.current,...(linkStarter&&starter?{starter_id:starter.id}:{})},{'Idempotency-Key':key.current});setPostId(p);freshlyCreated.current=true}
+      // The database deduplicates the same author/label/type/discriminator. No
+      // request is made for transient entries before the user explicitly saves.
+      const materialized:Entry[]=[]
+      for(const entry of entries){
+        if(entry.pending_discriminator!==undefined&&!entry.item_id&&!entry.proposal_id){
+          const proposal=await api<string>('items/proposals','POST',{label:entry.label.trim(),type:'user-proposed',discriminator:entry.pending_discriminator})
+          materialized.push({proposal_id:proposal,label:entry.label,note:entry.note??''})
+        }else materialized.push(entry)
+      }
+      setEntries(materialized)
+      const rev=await api<number>('posts/'+p+'/draft','PUT',{title,criteria_text:criteria,body,locale:'ko-KR',visibility,entries:materialized},{'If-Match':String(revision)})
+      setRevision(rev);setBaseline(snapshotText({title,criteria,body,visibility,entries:materialized}));clearBackup()
+      if(freshlyCreated.current){freshlyCreated.current=false;recordV2Analytics({event:'ranking_created'})}
+      if(publish){const r=await api<{decision:string}>('posts/'+p+'/publish','POST',undefined,{'If-Match':String(rev)});if(r.decision!=='private')recordV2Analytics({event:'ranking_publish_requested'});setDecision(r.decision);setNotice(r.decision==='private'?'비공개 버전을 저장했습니다.':'발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.')}
+      else setNotice('초안을 저장했습니다.')
+      if(!id)router.replace(path('edit/'+p))
+    }catch(e){if(e instanceof ApiError&&e.status===401)setExpired(true);setNotice(message(e))}finally{setBusy(false)}
+  }
   async function hide(){if(!postId||!confirm('이 글을 공개 목록에서 숨기시겠습니까?'))return;setBusy(true);try{await api('posts/'+postId+'/hide','POST');setHidden(true);setNotice('게시글을 숨겼습니다.')}catch(e){setNotice(message(e))}finally{setBusy(false)}}
   if(loading||identity.loading)return <Empty title="작성 정보를 불러오는 중"/>
   if(identity.error||!identity.value)return <Notice>{identity.error||'로그인이 필요합니다.'} <Link className="textlink" href={"/login?next="+encodeURIComponent(returnPath)}>로그인</Link></Notice>
+  if(draftFailed)return <Notice>{notice} {expired?<Link className="textlink" href={'/login?next='+encodeURIComponent(returnPath)}>다시 로그인</Link>:<Link className="textlink" href={path('mine')}>내 랭킹으로 돌아가기</Link>}</Notice>
   if(prefillFailed)return <Notice>{notice} <Link className="textlink" href={path("topic/"+topicSource)}>주제로 돌아가기</Link></Notice>
-  return <><div className="welcome"><div><div className="eyebrow">MY RANKING</div><h1>나만의 랭킹 만들기</h1><p>카테고리를 선택할 필요 없이 자유롭게 작성하세요.</p></div></div><form className="panel" onSubmit={e=>{e.preventDefault();void persist(true)}}>{decision&&!hidden&&<Notice><span>{decision==='pending'?'발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.':decision==='approved'?'최근 발행 검수가 승인되었습니다.':decision==='private'?'최근 발행은 비공개로 저장되었습니다.':decision==='rejected'?'최근 발행 검수가 반려되었습니다.':'최근 발행 상태: '+stateLabel(decision)}</span> <Link className="textlink" href={path('mine')}>내 랭킹에서 확인</Link></Notice>}{topicSource&&<Notice>현재 통합 순위를 불러왔습니다. 공동 순위의 표시 순서는 수정할 수 있으며, 발행 전 자신의 평가 기준과 순서를 확인하세요.</Notice>}<fieldset disabled={busy||hidden} style={{border:0,padding:0,minWidth:0}}><label className="field">제목<input maxLength={200} value={title} onChange={e=>setTitle(e.target.value)} placeholder="예: 인생 최고의 RPG 게임 TOP 10"/></label><label className="field">평가 기준<input maxLength={2000} value={criteria} onChange={e=>setCriteria(e.target.value)} placeholder="어떤 기준으로 평가했나요?"/></label><label className="field">설명<textarea rows={3} maxLength={12000} value={body} onChange={e=>setBody(e.target.value)} placeholder="순위에 담긴 나의 생각"/></label><div className="panelhead"><h3>순위 항목 {entries.length}개</h3><small>드래그 또는 ↑↓</small></div>{entries.map((e,i)=><div key={e.item_id??e.proposal_id??i} draggable onDragStart={()=>{drag.current=i}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(drag.current!==null)move(drag.current,i);drag.current=null}} className="editorrow"><span>⠿</span><b>{i+1}</b><span className="entryname">{e.label}{e.proposal_id&&<small> · 식별 검수 중</small>}</span><button type="button" aria-label="위로" onClick={()=>move(i,i-1)}>↑</button><button type="button" aria-label="아래로" onClick={()=>move(i,i+1)}>↓</button><button type="button" aria-label="삭제" onClick={()=>setEntries(old=>old.filter((_,j)=>j!==i))}>×</button></div>)}{!entries.length&&<Empty title="최소 두 개의 항목을 추가하세요"/>}{starter&&<div className="panel" style={{marginBottom:12}}><p>후보를 눌러 순위에 추가하세요. 이미 등록된 항목이 있으면 확인할 수 있으며, 미식별 후보는 기존 검수 절차를 거칩니다.</p><div className="suggestions">{starter.items.map(item=><button type="button" key={item.label} disabled={alreadyAdded(item.label)||searchState==='searching'||entries.length>=30} onClick={()=>void chooseStarter(item.label)}>{item.label}{alreadyAdded(item.label)?' · 추가됨':''}</button>)}</div></div>}<div className="addrow"><input aria-label="항목 이름" maxLength={200} placeholder="항목 검색 또는 새 이름 입력" value={query} onChange={e=>updateQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();void find()}}}/><button type="button" className="btn" disabled={searchState==='searching'||!query.trim()} onClick={()=>void find()}>검색</button><button type="button" className="btn secondary" disabled={!query.trim()||entries.length>=30||searchState==='searching'} onClick={()=>void propose(query.trim(),starterSelection===query.trim())}>+ 신규 제안</button></div>{searchState==='searching'&&<p className="muted" role="status">항목을 검색하는 중입니다.</p>}{searchState==='empty'&&<p className="muted" role="status">일치하는 등록 항목이 없습니다. 새 항목을 제안할 수 있습니다.</p>}{searchState==='error'&&<p className="muted" role="status">검색에 실패했습니다. 다시 검색해 주세요.</p>}{searchState==='results'&&<p className="muted" role="status">검색 결과에서 원하는 항목을 선택하세요.</p>}<div className="suggestions">{matches.map(x=><button type="button" key={x.id} disabled={entries.some(e=>e.item_id===x.id)||entries.length>=30} onClick={()=>add({item_id:x.id,label:x.title,note:''})}>{x.title} · {x.item_type}</button>)}{starterSelection&&searchState==='results'&&<button type="button" disabled={entries.length>=30||alreadyAdded(starterSelection)} onClick={()=>void propose(starterSelection,true)}>이 콘텐츠 후보로 추가 · 식별 검수</button>}</div><label className="field">공개 범위<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">공개 (검수 후)</option><option value="unlisted">링크 공개 (검수 후)</option><option value="private">비공개</option></select></label><p className="muted">새 글은 의미 분석과 평가 기준 확인을 거쳐 주제에 연결됩니다. 신규 항목은 식별이 완료되기 전에는 통합 집계에서 제외됩니다.</p><div className="headeractions"><button type="button" className="btn" onClick={()=>persist(false)}>초안 저장</button><button className="btn primary" type="submit">랭킹 발행하기</button></div></fieldset>{postId&&!hidden&&<button className="textlink" type="button" disabled={busy} onClick={hide}>게시글 숨기기</button>}{hidden&&<Notice>숨김 상태입니다.</Notice>}{notice&&!(decision==='pending'&&notice==='발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.')&&<Notice>{notice}</Notice>}</form></>
+  return <><div className="welcome"><div><div className="eyebrow">MY RANKING</div><h1>나만의 랭킹 만들기</h1><p>카테고리를 선택할 필요 없이 자유롭게 작성하세요.</p></div></div><form className="panel" onSubmit={e=>{e.preventDefault();void persist(true)}}>{decision&&!hidden&&<Notice><span>{decision==='pending'?'발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.':decision==='approved'?'최근 발행 검수가 승인되었습니다.':decision==='private'?'최근 발행은 비공개로 저장되었습니다.':decision==='rejected'?'최근 발행 검수가 반려되었습니다.':'최근 발행 상태: '+stateLabel(decision)}</span> <Link className="textlink" href={path('mine')}>내 랭킹에서 확인</Link></Notice>}{recovery&&<Notice>이 탭에서 저장하지 않은 작성 내용이 있습니다. <button type="button" className="btn" onClick={restoreBackup}>작성 내용 복구</button> <button type="button" className="btn" onClick={clearBackup}>저장된 초안으로 계속</button></Notice>}{topicSource&&<Notice>현재 통합 순위를 불러왔습니다. 공동 순위의 표시 순서는 수정할 수 있으며, 발행 전 자신의 평가 기준과 순서를 확인하세요.</Notice>}<fieldset disabled={busy||hidden||!!recovery} style={{border:0,padding:0,minWidth:0}}><label className="field">제목<input maxLength={200} value={title} onChange={e=>setTitle(e.target.value)} placeholder="예: 인생 최고의 RPG 게임 TOP 10"/></label><label className="field">평가 기준<input maxLength={2000} value={criteria} onChange={e=>setCriteria(e.target.value)} placeholder="어떤 기준으로 평가했나요?"/></label><label className="field">설명<textarea rows={3} maxLength={12000} value={body} onChange={e=>setBody(e.target.value)} placeholder="순위에 담긴 나의 생각"/></label><div className="panelhead"><h3>순위 항목 {entries.length}개</h3><small>드래그 또는 ↑↓</small></div>{entries.map((e,i)=><div key={e.item_id??e.proposal_id??i} draggable onDragStart={()=>{drag.current=i}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(drag.current!==null)move(drag.current,i);drag.current=null}} className="editorrow"><span>⠿</span><b>{i+1}</b><span className="entryname">{e.label}{e.proposal_id&&<small> · 식별 검수 중</small>}{e.pending_discriminator!==undefined&&<small> · 저장 후 식별 검수</small>}</span><button type="button" aria-label="위로" disabled={i===0} onClick={()=>move(i,i-1)}>↑</button><button type="button" aria-label="아래로" disabled={i===entries.length-1} onClick={()=>move(i,i+1)}>↓</button><button type="button" aria-label="삭제" onClick={()=>setEntries(old=>old.filter((_,j)=>j!==i))}>×</button></div>)}{!entries.length&&<Empty title="최소 두 개의 항목을 추가하세요"/>}{starter&&<div className="panel" style={{marginBottom:12}}><p>후보를 눌러 순위에 추가하세요. 이미 등록된 항목이 있으면 확인할 수 있으며, 미식별 후보는 기존 검수 절차를 거칩니다.</p><div className="suggestions">{starter.items.map(item=><button type="button" key={item.label} disabled={alreadyAdded(item.label)||searchState==='searching'||entries.length>=30} onClick={()=>void chooseStarter(item.label)}>{item.label}{alreadyAdded(item.label)?' · 추가됨':''}</button>)}</div></div>}<div className="addrow"><input aria-label="항목 이름" maxLength={200} placeholder="항목 검색 또는 새 이름 입력" value={query} onChange={e=>updateQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();void find()}}}/><button type="button" className="btn" disabled={searchState==='searching'||!query.trim()} onClick={()=>void find()}>검색</button><button type="button" className="btn secondary" disabled={!query.trim()||alreadyAdded(query)||entries.length>=30||searchState==='searching'} onClick={()=>void propose(query.trim(),starterSelection===query.trim())}>+ 신규 제안</button></div>{query.trim()&&alreadyAdded(query)&&<p className="muted" role="status">이미 추가한 항목입니다.</p>}{searchState==='searching'&&<p className="muted" role="status">항목을 검색하는 중입니다.</p>}{searchState==='empty'&&<p className="muted" role="status">일치하는 등록 항목이 없습니다. 새 항목을 제안할 수 있습니다.</p>}{searchState==='error'&&<p className="muted" role="status">검색에 실패했습니다. 다시 검색해 주세요.</p>}{searchState==='results'&&<p className="muted" role="status">검색 결과에서 원하는 항목을 선택하세요.</p>}<div className="suggestions">{matches.map(x=><button type="button" key={x.id} disabled={entries.some(e=>e.item_id===x.id)||alreadyAdded(x.title)||entries.length>=30} onClick={()=>add({item_id:x.id,label:x.title,note:''})}>{x.title} · {x.item_type}</button>)}{starterSelection&&searchState==='results'&&<button type="button" disabled={entries.length>=30||alreadyAdded(starterSelection)} onClick={()=>void propose(starterSelection,true)}>이 콘텐츠 후보로 추가 · 식별 검수</button>}</div><label className="field">공개 범위<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">공개 (검수 후)</option><option value="unlisted">링크 공개 (검수 후)</option><option value="private">비공개</option></select></label><p className="muted">새 글은 의미 분석과 평가 기준 확인을 거쳐 주제에 연결됩니다. 신규 항목은 식별이 완료되기 전에는 통합 집계에서 제외됩니다.</p><div className="headeractions"><button type="button" className="btn" onClick={()=>persist(false)}>초안 저장</button><button className="btn primary" type="submit">랭킹 발행하기</button></div></fieldset>{postId&&!hidden&&<button className="textlink" type="button" disabled={busy} onClick={hide}>게시글 숨기기</button>}{hidden&&<Notice>숨김 상태입니다.</Notice>}{notice&&!(decision==='pending'&&notice==='발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.')&&<Notice>{notice}{expired&&<> <Link className="textlink" data-editor-reauth="true" href={'/login?next='+encodeURIComponent(returnPath)} onClick={()=>backup()}>다시 로그인</Link>{!recoveryKey&&' (다른 화면으로 이동하기 전에 작성 내용을 복사해 두세요.)'}</>}</Notice>}</form></>
 }
 function Review(){const r=useLoad<{version_id:string;title:string;handle:string}[]>('moderation/publications');const [notice,setNotice]=useState(''),[version,setVersion]=useState(''),[detail,setDetail]=useState<unknown>(null),[mode,setMode]=useState('publication'),[question,setQuestion]=useState(''),[busy,setBusy]=useState(false);async function load(v:string,m:string){setBusy(true);setVersion(v);setMode(m);setNotice('');try{const d=await api('moderation/'+(m==='publication'?'publications':'questions')+'/'+v);setDetail(d)}catch(e){setDetail(null);setNotice(message(e))}finally{setBusy(false)}}async function approve(yes:boolean){setBusy(true);try{await api('moderation/publications/'+version,'PUT',{approve:yes});setNotice(yes?'공개 승인했습니다. 평가 질문 검수로 이동할 수 있습니다.':'반려했습니다.');setDetail(null)}catch(e){setNotice(message(e))}finally{setBusy(false)}}async function verify(){setBusy(true);try{const t=await api<string>('moderation/questions/'+version,'PUT',{question:JSON.parse(question)});setNotice('평가 기준 확인 완료: '+t)}catch(e){setNotice(message(e))}finally{setBusy(false)}}return <><div className="welcome"><h1>게시글 및 평가 기준 검수</h1></div>{r.error?<Notice>{r.error}</Notice>:<div className="panel">{r.value?.map(v=><div className="draftrow" key={v.version_id}><span>{v.title} · @{v.handle}</span><button className="btn" disabled={busy} onClick={()=>load(v.version_id,'publication')}>검수</button></div>)??null}{!r.value?.length&&<Empty title="대기 글이 없습니다"/>}</div>}<div className="panel" style={{marginTop:15}}><label className="field">발행 버전 ID<input value={version} onChange={e=>setVersion(e.target.value)}/></label><button className="btn" disabled={busy||!version} onClick={()=>load(version,'question')}>평가 기준 검수 조회</button>{detail!==null&&<><pre className="reviewjson">{JSON.stringify(detail,null,2)}</pre>{mode==='publication'?<div className="headeractions"><button className="btn primary" disabled={busy} onClick={()=>approve(true)}>공개 승인</button><button className="btn" disabled={busy} onClick={()=>approve(false)}>반려</button></div>:<><label className="field">확인된 평가 질문 (JSON)<textarea rows={8} value={question} onChange={e=>setQuestion(e.target.value)}/></label><button className="btn primary" disabled={busy||!question} onClick={verify}>평가 기준 확인</button></>}</>}{notice&&<Notice>{notice}</Notice>}</div></>}
 function FollowButton({handle}:{handle:string}){
@@ -270,7 +343,7 @@ function StarterComments({id}:{id:string}){
 function CommunityFeed({mode,starterDbEnabled}:{mode:string;starterDbEnabled:boolean}){
   const r=useLoad<(Post&{reason?:string})[]>('feed/'+mode)
   const title=mode==='following'?'팔로잉 피드':mode==='saved'?'저장한 랭킹':'추천 랭킹'
-  return <><div className="welcome"><div><h1>{title}</h1><p>{mode==='recommended'?'팔로우와 저장·추천한 랭킹의 공통 항목을 바탕으로 구성합니다.':'내가 선택한 관심 콘텐츠를 모았습니다.'}</p></div></div>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error} <Link className="textlink" href={'/login?next='+encodeURIComponent(path(mode))}>로그인</Link></Notice>:<><Feed posts={r.value??[]}/>{mode==='saved'&&starterDbEnabled&&<SavedStarterArticles/>}</>}</>
+  return <><div className="welcome"><div><h1>{title}</h1><p>{mode==='recommended'?'팔로우와 저장·추천한 랭킹의 공통 항목을 바탕으로 구성합니다.':'내가 선택한 관심 콘텐츠를 모았습니다.'}</p></div></div>{r.loading?<Empty title="불러오는 중"/>:r.error?<Notice>{r.error} <Link className="textlink" href={'/login?next='+encodeURIComponent(path(mode))}>로그인</Link></Notice>:<>{r.value?.length?<Feed posts={r.value}/>:mode==='following'?<Empty title="팔로잉 피드가 비어 있습니다" detail="관심 있는 작성자를 팔로우하면 공개 랭킹이 이곳에 표시됩니다."/>:mode==='recommended'?<Empty title="추천할 공개 랭킹이 아직 없습니다" detail="관심 콘텐츠를 저장하고 추천하면 취향에 맞는 랭킹을 발견할 수 있습니다."/>:<Empty title="저장한 개인 랭킹이 없습니다" detail="나중에 보고 싶은 랭킹을 저장해 보세요."/>}{mode==='saved'&&starterDbEnabled&&<SavedStarterArticles/>}</>}</>
 }
 function Notifications(){
   type N={id:string;kind:string;actor_handle:string|null;actor_display_name?:string;post_handle:string|null;slug:string|null;created_at:string;read_at:string|null}

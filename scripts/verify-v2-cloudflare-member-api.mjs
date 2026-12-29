@@ -16,7 +16,7 @@ const user={id,aud:'authenticated',role:'authenticated',email:'fixture@example.i
 const token=jwt(now+3600,id), expired=jwt(now-3600,id), refreshed=jwt(now+7200,id)
 const cookie=(access,exp=now+3600)=>'sb-database-auth-token=base64-'+b64({access_token:access,refresh_token:'refresh-fixture',expires_in:3600,expires_at:exp,token_type:'bearer',user})
 const requests=[]
-let deny=false,anonymous=false
+let deny=false,anonymous=false,publicHandle=null
 async function read(input,init){
  const r=new Request(input,init)
  const url=new URL(r.url), auth=r.headers.get('authorization')
@@ -36,6 +36,7 @@ async function read(input,init){
  if(url.pathname.startsWith('/rest/v1/rpc/')){
    assert.ok(auth==='Bearer '+token||auth==='Bearer '+refreshed)
    assert.equal(r.headers.get('apikey'),'anon-fixture')
+   if(url.pathname.endsWith('v2_my_author_identity'))return Response.json({handle:publicHandle,display_name:'Fixture author'})
    if(url.pathname.endsWith('v2_get_my_draft'))return Response.json({id,body:'owner fixture'})
    if(url.pathname.endsWith('v2_create_post'))return Response.json(id)
    if(url.pathname.endsWith('v2_ensure_author_identity'))return Response.json({handle:'fixture'})
@@ -50,6 +51,13 @@ let r=await app('/api/v2/posts',{headers})
 assert.equal(r.status,200);assert.deepEqual(await r.json(),{data:[]})
 assert.ok(requests.some(r=>r.path==='/auth/v1/user'&&r.auth==='Bearer '+token))
 assert.ok(requests.some(r=>r.path.endsWith('v2_list_my_posts')&&r.auth==='Bearer '+token))
+r=await app('/api/v2/me/identity',{headers});assert.equal(r.status,200)
+const beforeAuthor=await r.json();assert.equal(beforeAuthor.data.handle,null);assert.match(beforeAuthor.data.recovery_key,/^[a-f0-9]{64}$/)
+assert.ok(!JSON.stringify(beforeAuthor).includes(id),'no raw user UUID in recovery response')
+assert.match(r.headers.get('cache-control'),/private.*no-store/)
+publicHandle='fixture'
+r=await app('/api/v2/me/identity',{headers});assert.equal(r.status,200);assert.equal((await r.json()).data.recovery_key,beforeAuthor.data.recovery_key)
+r=await app('/api/v2/me/identity');assert.equal(r.status,401);assert.equal((await r.json()).data,undefined)
 r=await app('/api/v2/posts/'+id+'/draft',{headers});assert.equal(r.status,200);assert.equal((await r.json()).data.body,'owner fixture')
 r=await app('/api/v2/posts',{headers:{cookie:cookie(expired,now-3600)}})
 assert.equal(r.status,200)
@@ -82,6 +90,10 @@ for(const override of [
  const n=requests.length;r=await app('/api/v2/posts',{...mutation,...override})
  assert.ok([403,415,422,413].includes(r.status),String(r.status));assert.equal(requests.length,n)
 }
+const duplicateDraft={title:'Fixture',criteria_text:'Fixture comparison',body:'',locale:'ko-KR',visibility:'private',entries:[{item_id:id,label:'일본 음식'},{proposal_id:'12345678-1234-1234-1234-123456789abd',label:'  일본   음식 '}]}
+const n=requests.length
+r=await app('/api/v2/posts/'+id+'/draft',{method:'PUT',headers:{...mutation.headers,'if-match':'0'},body:JSON.stringify(duplicateDraft)})
+assert.equal(r.status,422);assert.equal(requests.length,n,'reject duplicates before RPC')
 r=await app('/api/v2/moderation/publications/'+id,{method:'PUT',headers:{...mutation.headers},body:JSON.stringify({approve:true})})
 assert.equal(r.status,403);assert.equal((await r.json()).error,'FORBIDDEN')
 assert.equal(await app('/api/v2/posts',{}, {RW_CF_READ_ONLY_PREVIEW:'1'}),null)
