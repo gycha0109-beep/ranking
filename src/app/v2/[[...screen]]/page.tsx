@@ -12,6 +12,7 @@ import { v2AnalyticsConfig } from '@/lib/v2/launch-analytics-server'
 import type {StarterEntry} from './StarterContent'
 import './workspace.css'
 import './starter-editorial.css'
+import './ranking-editor.css'
 
 export const dynamic = 'force-dynamic'
 const noIndex: Metadata = { title: '랭킹위키 · 취향이 모이는 순위', robots: { index: false, follow: false }, alternates: null }
@@ -56,5 +57,5 @@ export default async function Page({params,searchParams}: {params:Promise<{scree
   if(starterEnabled&&!starterDbEnabled&&view==='create-starter') editorEntry=starterEntry
   const query=(await searchParams).q
   const initialQuery=typeof query==="string"?query.slice(0,200):""
-  return <>{article&&seo&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(seo.starterArticleJsonLd(article))}}/>}<Workspace cloudflareAuth={process.env.RW_CF_FAST_AUTH==='1'} previewDetail={previewDetail} purchaseLinks={purchaseLinks} adsenseConfig={adsenseConfig??undefined} analyticsEnabled={!!v2AnalyticsConfig()} starterArticle={article??undefined} key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled} homePath={v2Only()?'/':'/v2'} starterEditorEntry={editorEntry} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/></>
+  return <>{article&&seo&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(seo.starterArticleJsonLd(article))}}/>}<Workspace mediaEnabled={process.env.RW_V2_MEMBER_MEDIA==='1'} cloudflareAuth={process.env.RW_CF_FAST_AUTH==='1'} previewDetail={previewDetail} purchaseLinks={purchaseLinks} adsenseConfig={adsenseConfig??undefined} analyticsEnabled={!!v2AnalyticsConfig()} starterArticle={article??undefined} key={screen.join('/')+"?"+initialQuery} view={view} a={a} b={b} initialQuery={initialQuery} starterEnabled={starterEnabled} starterDbEnabled={starterDbEnabled} homePath={v2Only()?'/':'/v2'} starterEditorEntry={editorEntry} preview={process.env.RW_V2_VISUAL_PREVIEW==="1"}/></>
 }
