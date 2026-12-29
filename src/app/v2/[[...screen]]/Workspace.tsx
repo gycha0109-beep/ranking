@@ -6,7 +6,7 @@ import AdSensePlacement from '@/components/ads/AdSensePlacement'
 import type { AdSensePlacementConfig } from '@/lib/v2/adsense-config'
 import { displayAuthorName } from '@/lib/v2/author-display'
 import { normalizedEntryLabel } from '@/lib/v2/entry-label'
-import RankingEditorImage,{MemberImage,memberImageUrl} from './RankingEditorImage'
+import RankingEditorImage,{MemberImage,memberImageUrl,type BulkPhotoTask} from './RankingEditorImage'
 import Image from 'next/image'
 import SafeImage from '@/components/SafeImage'
 import { recordV2Analytics, V2LaunchAnalytics } from '@/components/telemetry/V2LaunchAnalytics'
@@ -170,6 +170,10 @@ function Editor({id,topicSource,starter,linkStarter=false,mediaEnabled=false}:{i
   const [searchState,setSearchState]=useState<'idle'|'searching'|'empty'|'results'|'error'>('idle'),[starterSelection,setStarterSelection]=useState(''),[decision,setDecision]=useState<string|null>(null)
   const [expired,setExpired]=useState(false),[recovery,setRecovery]=useState<EditorBackup|null>(null),[recoveryReady,setRecoveryReady]=useState(false),[baseline,setBaseline]=useState(()=>snapshotText({title:starter?.title??'',criteria:starter?.criteria??'',body:'',visibility:'public',entries:[],cover_image_id:null,category_hint:starter?.category??''}))
   const [coverImage,setCoverImage]=useState<string|null>(null),[category,setCategory]=useState(starter?.category??''),[photoPending,setPhotoPending]=useState(0),[showPreview,setShowPreview]=useState(false),[expandedNote,setExpandedNote]=useState<string|null>(null)
+  const [bulkQueue,setBulkQueue]=useState<(BulkPhotoTask&{row:string})[]>([]),[bulkProgress,setBulkProgress]=useState<{total:number;done:number}|null>(null),[bulkFailedRows,setBulkFailedRows]=useState<string[]>([])
+  const bulkInput=useRef<HTMLInputElement>(null),listRef=useRef<HTMLDivElement>(null)
+  const bulkActive=bulkQueue.length>0
+  const lockedPhotos=photoPending>0||bulkActive
   const removedMedia=useRef(new Set<string>()),touchDrag=useRef<{key:string;x:number;y:number}|null>(null),[dragging,setDragging]=useState<string|null>(null)
   const leaveApproved=useRef(false),key=useRef(''),drag=useRef<number|null>(null),freshlyCreated=useRef(false),searchGeneration=useRef(0)
   const returnPath=id?path('edit/'+id):topicSource?path('create-topic/'+topicSource):starter?path('create-starter/'+starter.id.toLowerCase()):path('create')
@@ -247,7 +251,7 @@ function Editor({id,topicSource,starter,linkStarter=false,mediaEnabled=false}:{i
     add({label:label.trim(),note:'',local_id:crypto.randomUUID(),pending_discriminator:fromStarter&&starter?'starter:'+starter.id.toUpperCase():''})
   }
   async function persist(publish:boolean){
-    if(busy||!!recovery||photoPending>0)return
+    if(busy||!!recovery||lockedPhotos)return
     if(publish&&(!title.trim()||entries.length<2)){setNotice('제목과 최소 2개 항목을 입력해 주세요.');return}
     if(entries.some(e=>!e.label.trim())){setNotice('이름이 비어 있는 항목을 입력하거나 제거해 주세요.');return}
     if(new Set(entries.map(e=>normalizedEntryLabel(e.label))).size!==entries.length){setNotice('중복 항목을 제거한 뒤 저장해 주세요.');return}
@@ -282,8 +286,8 @@ function Editor({id,topicSource,starter,linkStarter=false,mediaEnabled=false}:{i
   async function hide(){if(!postId||!confirm('이 글을 공개 목록에서 숨기시겠습니까?'))return;setBusy(true);try{await api('posts/'+postId+'/hide','POST');setHidden(true);setNotice('게시글을 숨겼습니다.')}catch(e){setNotice(message(e))}finally{setBusy(false)}}
   const rowKey=(e:Entry,i:number)=>e.item_id??e.proposal_id??e.local_id??'row-'+i
   function changeCover(value:string|null){if(coverImage&&coverImage!==value)removedMedia.current.add(coverImage);setCoverImage(value)}
-  function changeEntryImage(index:number,value:string|null){const old=entries[index]?.image_id;if(old&&old!==value)removedMedia.current.add(old);updateEntry(index,{image_id:value})}
-  function removeEntry(index:number){const old=entries[index]?.image_id;if(old)removedMedia.current.add(old);setEntries(current=>current.filter((_,i)=>i!==index))}
+  function changeEntryImage(index:number,value:string|null){if(value&&entries[index])setBulkFailedRows(prev=>prev.filter(k=>k!==rowKey(entries[index],index)));const old=entries[index]?.image_id;if(old&&old!==value)removedMedia.current.add(old);updateEntry(index,{image_id:value})}
+  function removeEntry(index:number){if(entries[index])setBulkFailedRows(prev=>prev.filter(k=>k!==rowKey(entries[index],index)));const old=entries[index]?.image_id;if(old)removedMedia.current.add(old);setEntries(current=>current.filter((_,i)=>i!==index))}
   const photoBusy=(delta:number)=>setPhotoPending(value=>Math.max(0,value+delta))
   const photoExpired=()=>{setExpired(true);setNotice('로그인이 만료되었습니다. 작성 내용은 이 탭에 보관됩니다.')}
   function quickAdd(text:string){
@@ -291,6 +295,27 @@ function Editor({id,topicSource,starter,linkStarter=false,mediaEnabled=false}:{i
     if(!values.length)return
     setEntries(prev=>{const next=[...prev],seen=new Set(prev.map(e=>normalizedEntryLabel(e.label)));for(const label of values){const norm=normalizedEntryLabel(label);if(!norm||seen.has(norm)||next.length>=30)continue;seen.add(norm);next.push({label,note:'',local_id:crypto.randomUUID(),pending_discriminator:''})}return next})
     setQuery('');clearSearch();setNotice('')
+  }
+  function focusRank(index:number){requestAnimationFrame(()=>listRef.current?.querySelectorAll<HTMLElement>('.re-row')[index]?.querySelector<HTMLElement>('[data-rank-title]')?.focus())}
+  function appendBlank(){if(entries.length>=30||lockedPhotos)return;setEntries(old=>[...old,{label:'',note:'',local_id:crypto.randomUUID(),pending_discriminator:''}]);focusRank(entries.length)}
+  function startBulk(files:File[]){if(lockedPhotos||!files.length)return
+    const sorted=files.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true,sensitivity:'base'}))
+    const next=entries.map(e=>({...e,...(!e.item_id&&!e.proposal_id&&!e.local_id?{local_id:crypto.randomUUID()}: {})})),jobs:(BulkPhotoTask&{row:string})[]=[]
+    const slots=next.map((e,i)=>!e.image_id?i:-1).filter(i=>i>=0)
+    for(const file of sorted){
+      let i=slots.shift()
+      if(i===undefined){if(next.length>=30)break;i=next.length;next.push({label:file.name.replace(/\.[^.]+$/,'').slice(0,200),note:'',local_id:crypto.randomUUID(),pending_discriminator:''})}
+      jobs.push({row:rowKey(next[i],i),key:crypto.randomUUID(),file})
+    }
+    if(!jobs.length){setNotice('빈 사진 칸이 없습니다. 기존 사진은 각 항목에서 바꿀 수 있습니다.');return}
+    setEntries(next);setBulkProgress({total:jobs.length,done:0});setBulkFailedRows(prev=>prev.filter(k=>!jobs.some(j=>j.row===k)));setBulkQueue(jobs)
+    setNotice(jobs.length<files.length?'최대 30개 항목까지 사진을 넣었습니다. 나머지는 추가하지 않았습니다.':'')
+    if(bulkInput.current)bulkInput.current.value=''
+  }
+  function settleBulk(key:string,success:boolean){
+    setBulkQueue(q=>q[0]?.key===key?q.slice(1):q)
+    if(!success&&bulkQueue[0]?.key===key){const row=bulkQueue[0].row;setBulkFailedRows(prev=>prev.includes(row)?prev:[...prev,row])}
+    setBulkProgress(p=>p?{...p,done:p.done+1}:null)
   }
   function updateEntry(index:number,patch:Partial<Entry>){setEntries(prev=>prev.map((entry,i)=>i===index?{...entry,...patch}:entry))}
   const categories=['영화','드라마','예능·연예','음악','스포츠','게임','애니메이션','웹툰·만화','도서·문학','음식','외식·프랜차이즈','식품·간식','전자기기','AI·소프트웨어','자동차','교통','생활용품','패션','뷰티','주거','건강·운동','직업','교육','경제·소비','역사','과학','여행·지리','동물·자연','연애·인간관계','취미·일상·유머','기타']
@@ -308,12 +333,18 @@ function Editor({id,topicSource,starter,linkStarter=false,mediaEnabled=false}:{i
        <fieldset disabled={busy||hidden||!!recovery} className="re-compose">
         <div className={'re-panel re-intro '+(!mediaEnabled?'re-no-media':'')}><div className="re-intro-fields">
           <label className="field">제목<input maxLength={200} value={title} onChange={e=>setTitle(e.target.value)} placeholder="예: 인생 최고의 RPG 게임 TOP 10"/></label>
-          {mediaEnabled&&<label className="field">분야 (선택)<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">자유 주제</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>}
+          <details className="re-details" open={!!starter||!!topicSource||undefined}><summary>분야 · 소개 · 평가 기준 (선택)</summary>{mediaEnabled&&<label className="field">분야 (선택)<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">자유 주제</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>}
           <label className="field">설명 (선택)<textarea rows={2} maxLength={12000} value={body} onChange={e=>setBody(e.target.value)} placeholder="순위에 담긴 나의 생각"/></label>
-          <details className="re-criteria" open={!!starter||!!topicSource||undefined}><summary>평가 기준 {criteria?' · 입력됨':'(선택)'}</summary><label className="field">평가 기준<input maxLength={2000} value={criteria} onChange={e=>setCriteria(e.target.value)} placeholder="어떤 기준으로 평가했나요?"/></label><small>따로 입력하지 않으면 제목을 평가 기준으로 사용합니다.</small></details>
-        </div>{mediaEnabled&&<RankingEditorImage id={coverImage} cover label="대표 사진" onChange={changeCover} onPending={photoBusy} onExpired={photoExpired}/>}</div>
-        <div className="re-panel re-ranks"><div className="re-section-title"><div><h2>내 순위</h2><small>항목을 추가하고 순서를 정하세요.</small></div><span className="re-count">{entries.length} / 30</span></div>
-          <div className="re-quick"><input aria-label="항목 이름" maxLength={200} placeholder="항목 이름을 입력하고 Enter" value={query} onChange={e=>updateQuery(e.target.value)} onPaste={e=>{const text=e.clipboardData.getData('text');if(/\r?\n/.test(text.trim())){e.preventDefault();quickAdd(text)}}} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();quickAdd(query)}}}/><button type="button" className="btn primary" disabled={!query.trim()||alreadyAdded(query)||entries.length>=30} onClick={()=>quickAdd(query)}><Plus size={18}/> 추가</button><button type="button" className="btn" disabled={!query.trim()||searchState==='searching'} onClick={()=>void find()}><Search size={16}/> 기존 항목 검색</button></div>
+          <details className="re-criteria" open={!!starter||!!topicSource||undefined}><summary>평가 기준 {criteria?' · 입력됨':'(선택)'}</summary><label className="field">평가 기준<input maxLength={2000} value={criteria} onChange={e=>setCriteria(e.target.value)} placeholder="어떤 기준으로 평가했나요?"/></label><small>따로 입력하지 않으면 제목을 평가 기준으로 사용합니다.</small></details></details>
+        </div>{mediaEnabled&&<RankingEditorImage id={coverImage} cover locked={bulkActive} label="대표 사진" onChange={changeCover} onPending={photoBusy} onExpired={photoExpired}/>}</div>
+        <div className="re-panel re-ranks"><div className="re-section-title"><div><h2>내 순위</h2><small>이름과 사진을 입력하고 순서를 정하세요.</small></div><div className="re-list-tools">{entries.length<10&&<button type="button" className="re-ten-slots" disabled={lockedPhotos} onClick={()=>{const start=entries.length;setEntries(old=>[...old,...Array.from({length:Math.max(0,10-old.length)},()=>({label:'',note:'',local_id:crypto.randomUUID(),pending_discriminator:''}))]);focusRank(start)}}>10위까지 입력칸</button>}<span className="re-count">{entries.length} / 30</span></div></div>
+          {mediaEnabled&&<div className="re-bulk" onDragOver={e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()}} onDrop={e=>{if(e.dataTransfer.files.length){e.preventDefault();startBulk(Array.from(e.dataTransfer.files))}}}>
+            <input ref={bulkInput} className="re-file-input" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-label="사진 여러 장 선택" disabled={lockedPhotos} onChange={e=>startBulk(Array.from(e.target.files??[]))}/>
+            <button type="button" className="btn re-bulk-button" disabled={lockedPhotos} onClick={()=>bulkInput.current?.click()}>＋ 사진 여러 장 추가</button>
+            <span>파일 이름 순으로 빈 사진 칸부터 채우고, 남은 사진은 새 순위에 추가합니다.</span>
+            {bulkProgress&&<div className="re-bulk-progress" role="status">{bulkActive?'사진 저장 중':'사진 처리 완료'} · {bulkProgress.done}/{bulkProgress.total}{bulkFailedRows.length>0?' · 실패 '+bulkFailedRows.length+'장 (각 항목에서 재시도)':''}<progress max={bulkProgress.total} value={bulkProgress.done}/></div>}
+          </div>}
+          <div className="re-quick"><input aria-label="항목 이름" maxLength={200} placeholder="항목 이름을 입력하고 Enter" value={query} onChange={e=>updateQuery(e.target.value)} onPaste={e=>{const text=e.clipboardData.getData('text');if(/\r?\n/.test(text.trim())){e.preventDefault();quickAdd(text)}}} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();quickAdd(query)}}}/><button type="button" className="btn primary" disabled={!query.trim()||alreadyAdded(query)||entries.length>=30} aria-label="추가" onClick={()=>quickAdd(query)}><Plus size={18}/><span className="re-quick-label">추가</span></button><button type="button" className="btn" disabled={!query.trim()||searchState==='searching'} aria-label="기존 항목 검색" onClick={()=>void find()}><Search size={16}/><span className="re-quick-label">기존 항목 검색</span></button></div>
           <p className="re-hint">여러 항목을 줄바꿈해서 붙여 넣어도 한 번에 추가됩니다. 기존 항목과 연결하고 싶다면 검색하세요.</p>
           {query.trim()&&alreadyAdded(query)&&<p role="status" className="re-hint">이미 추가한 항목입니다.</p>}
           {searchState==='searching'&&<p role="status" className="muted">항목을 검색하는 중입니다.</p>}
@@ -323,19 +354,20 @@ function Editor({id,topicSource,starter,linkStarter=false,mediaEnabled=false}:{i
           <div className="suggestions re-matches">{matches.map(x=><button type="button" key={x.id} disabled={entries.some(e=>e.item_id===x.id)||alreadyAdded(x.title)||entries.length>=30} onClick={()=>add({item_id:x.id,label:x.title,note:''})}>{x.title} · {x.item_type}</button>)}{starterSelection&&searchState==='results'&&<button type="button" disabled={entries.length>=30||alreadyAdded(starterSelection)} onClick={()=>void propose(starterSelection,true)}>이 콘텐츠 후보로 추가 · 식별 검수</button>}</div>
           {starter&&<details className="re-starter" open><summary>원래 콘텐츠의 후보 {starter.items.length}개</summary><div className="suggestions">{starter.items.map(item=><button type="button" key={item.label} disabled={alreadyAdded(item.label)||searchState==='searching'||entries.length>=30} onClick={()=>void chooseStarter(item.label)}>{item.label}{alreadyAdded(item.label)?' · 추가됨':''}</button>)}</div></details>}
           {!entries.length&&<div className="re-empty"><ListOrdered size={30}/><strong>첫 번째 항목을 추가해 보세요</strong><span>최소 2개 항목을 넣으면 랭킹을 발행할 수 있어요.</span></div>}
-          <div className="re-list">{entries.map((entry,i)=>{const k=rowKey(entry,i);return <div key={k} data-re-row={k} className={'editorrow re-row '+(dragging===k?'re-dragging':'')} draggable={photoPending===0} onDragStart={e=>{drag.current=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));setDragging(k)}} onDragEnd={()=>{drag.current=null;setDragging(null)}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(drag.current!==null)move(drag.current,i);drag.current=null;setDragging(null)}}>
-            <button type="button" className="re-grip" disabled={photoPending>0} aria-label={(i+1)+'위 순서 끌기'} onPointerDown={e=>{if(e.pointerType==='mouse')return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);touchDrag.current={key:k,x:e.clientX,y:e.clientY};setDragging(k)}} onPointerMove={e=>{if(!touchDrag.current)return;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>('[data-re-row]');const other=target?.dataset.reRow;if(other&&other!==touchDrag.current.key){const from=entries.findIndex((x,j)=>rowKey(x,j)===touchDrag.current?.key),to=entries.findIndex((x,j)=>rowKey(x,j)===other);if(from>=0&&to>=0)move(from,to)}}} onPointerUp={()=>{touchDrag.current=null;setDragging(null)}} onPointerCancel={()=>{touchDrag.current=null;setDragging(null)}}>⠿</button>
+          <div className="re-list" ref={listRef}>{entries.map((entry,i)=>{const k=rowKey(entry,i);return <div key={k} data-re-row={k} className={'editorrow re-row '+(dragging===k?'re-dragging':'')} draggable={!lockedPhotos} onDragStart={e=>{drag.current=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));setDragging(k)}} onDragEnd={()=>{drag.current=null;setDragging(null)}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(drag.current!==null)move(drag.current,i);drag.current=null;setDragging(null)}}>
+            <button type="button" className="re-grip" disabled={lockedPhotos} aria-label={(i+1)+'위 순서 끌기'} onPointerDown={e=>{if(e.pointerType==='mouse')return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);touchDrag.current={key:k,x:e.clientX,y:e.clientY};setDragging(k)}} onPointerMove={e=>{if(!touchDrag.current)return;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>('[data-re-row]');const other=target?.dataset.reRow;if(other&&other!==touchDrag.current.key){const from=entries.findIndex((x,j)=>rowKey(x,j)===touchDrag.current?.key),to=entries.findIndex((x,j)=>rowKey(x,j)===other);if(from>=0&&to>=0)move(from,to)}}} onPointerUp={()=>{touchDrag.current=null;setDragging(null)}} onPointerCancel={()=>{touchDrag.current=null;setDragging(null)}}>⠿</button>
             <b className="re-rank-number">{i+1}<small>위</small></b>
-            {mediaEnabled?<RankingEditorImage id={entry.image_id} label={(i+1)+'위 사진'} onChange={value=>changeEntryImage(i,value)} onPending={photoBusy} onExpired={photoExpired}/>:<span/>}
-            <div className="re-item-main"><span className="entryname">{entry.pending_discriminator!==undefined?<input aria-label={(i+1)+'위 이름'} maxLength={200} value={entry.label} onChange={e=>updateEntry(i,{label:e.target.value})}/>:entry.label}{entry.proposal_id&&<small> · 식별 검수 중</small>}</span><button type="button" className="re-note-toggle" onClick={()=>setExpandedNote(expandedNote===k?null:k)}>{entry.note?'설명 수정':'+ 설명'}</button>{expandedNote===k&&<textarea aria-label={(i+1)+'위 설명'} maxLength={2000} rows={2} placeholder="이 순위에 놓은 이유" value={entry.note??''} onChange={e=>updateEntry(i,{note:e.target.value})}/>}</div>
-            <div className="re-row-actions"><button type="button" aria-label="위로" disabled={i===0||photoPending>0} onClick={()=>move(i,i-1)}>↑</button><button type="button" aria-label="아래로" disabled={i===entries.length-1||photoPending>0} onClick={()=>move(i,i+1)}>↓</button><button type="button" aria-label="삭제" disabled={photoPending>0} onClick={()=>removeEntry(i)}>×</button></div>
+            {mediaEnabled?<RankingEditorImage id={entry.image_id} label={(i+1)+'위 사진'} onChange={value=>changeEntryImage(i,value)} onPending={photoBusy} onExpired={photoExpired} locked={bulkActive} bulkTask={bulkQueue[0]?.row===k?bulkQueue[0]:undefined} onBulkSettled={settleBulk}/>:<span/>}
+            <div className="re-item-main"><span className="entryname">{entry.pending_discriminator!==undefined?<input data-rank-title aria-label={(i+1)+'위 이름'} placeholder={(i+1)+'위 항목 이름'} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();if(i+1<entries.length)focusRank(i+1);else if(entry.label.trim())appendBlank()}}} maxLength={200} value={entry.label} onChange={e=>updateEntry(i,{label:e.target.value})}/>:entry.label}{entry.proposal_id&&<small> · 식별 검수 중</small>}</span><button type="button" className="re-note-toggle" onClick={()=>setExpandedNote(expandedNote===k?null:k)}>{entry.note?'설명 수정':'+ 설명'}</button>{expandedNote===k&&<textarea aria-label={(i+1)+'위 설명'} maxLength={2000} rows={2} placeholder="이 순위에 놓은 이유" value={entry.note??''} onChange={e=>updateEntry(i,{note:e.target.value})}/>}</div>
+            <div className="re-row-actions"><button type="button" aria-label="위로" disabled={i===0||lockedPhotos} onClick={()=>move(i,i-1)}>↑</button><button type="button" aria-label="아래로" disabled={i===entries.length-1||lockedPhotos} onClick={()=>move(i,i+1)}>↓</button><button type="button" aria-label="삭제" disabled={lockedPhotos} onClick={()=>removeEntry(i)}>×</button></div>
           </div>})}</div>
+          <button type="button" className="re-add-row" disabled={entries.length>=30||lockedPhotos} onClick={appendBlank}><Plus size={17}/> {entries.length+1}위 항목 입력</button>
         </div>
         <div className="re-publish-options"><label className="field">공개 범위<select value={visibility} onChange={e=>setVisibility(e.target.value)}><option value="public">공개 (검수 후)</option><option value="unlisted">링크 공개 (검수 후)</option><option value="private">비공개</option></select></label><p>공개 글과 직접 올린 사진은 검수 후 공개됩니다. 저장한 초안은 언제든 수정할 수 있습니다.</p></div>
        </fieldset>
        <aside className={'re-preview '+(showPreview?'re-preview-open':'')} aria-label="실시간 미리보기"><div className="re-preview-heading"><h2>미리보기</h2><span>실시간</span></div><div className="re-preview-card">{coverImage?<MemberImage key={coverImage} id={coverImage} alt="대표 사진 미리보기" className="re-preview-cover"/>:<div className="re-preview-cover re-preview-placeholder"><Hash size={45}/></div>}<div className="re-preview-copy"><small>{category||'개인 랭킹'}</small><h3>{title||'제목을 입력하세요'}</h3>{body&&<p>{body}</p>}<div className="re-preview-list">{entries.length?entries.map((e,i)=><div key={rowKey(e,i)}><b>{i+1}</b>{e.image_id&&<MemberImage key={e.image_id} id={e.image_id} alt="" className="re-preview-thumb"/>}<span>{e.label||'항목 이름'}</span></div>):<p>추가한 항목이 여기에 표시됩니다.</p>}</div></div></div></aside>
       </div>
-      <div className="re-actionbar"><div className="re-save-status" role="status">{busy?'저장 중…':photoPending?'사진 저장 중…':dirty?(recoveryKey?'작성 내용 임시 보관 중 · 아직 서버 저장 전':'저장하지 않은 변경 있음'):postId?'작성 내용이 저장되어 있습니다.':'작성하면 이 탭에 임시 보관됩니다.'}</div><button type="button" className="btn re-mobile-preview" onClick={()=>{setShowPreview(v=>!v);if(!showPreview)setTimeout(()=>document.querySelector('.re-preview')?.scrollIntoView({behavior:'smooth',block:'start'}),50)}}>{showPreview?'미리보기 닫기':'미리보기'}</button><button type="button" className="btn" disabled={busy||hidden||!!recovery||photoPending>0} onClick={()=>persist(false)}>초안 저장</button><button className="btn primary" type="submit" disabled={busy||hidden||!!recovery||photoPending>0}>랭킹 발행하기</button></div>
+      <div className="re-actionbar"><div className="re-save-status" role="status">{busy?'저장 중…':photoPending?'사진 저장 중…':dirty?(recoveryKey?'작성 내용 임시 보관 중 · 아직 서버 저장 전':'저장하지 않은 변경 있음'):postId?'작성 내용이 저장되어 있습니다.':'작성하면 이 탭에 임시 보관됩니다.'}</div><button type="button" className="btn re-mobile-preview" onClick={()=>{setShowPreview(v=>!v);if(!showPreview)setTimeout(()=>document.querySelector('.re-preview')?.scrollIntoView({behavior:'smooth',block:'start'}),50)}}>{showPreview?'미리보기 닫기':'미리보기'}</button><button type="button" className="btn" disabled={busy||hidden||!!recovery||lockedPhotos} onClick={()=>persist(false)}>초안 저장</button><button className="btn primary" type="submit" disabled={busy||hidden||!!recovery||lockedPhotos}>랭킹 발행하기</button></div>
       {postId&&!hidden&&<button className="textlink" type="button" disabled={busy} onClick={hide}>게시글 숨기기</button>}{hidden&&<Notice>숨김 상태입니다.</Notice>}{notice&&!(decision==='pending'&&notice==='발행 요청을 저장했습니다. 공개 검수 후 노출됩니다.')&&<Notice>{notice}{expired&&<> <Link className="textlink" data-editor-reauth="true" href={'/login?next='+encodeURIComponent(returnPath)} onClick={()=>backup()}>다시 로그인</Link>{!recoveryKey&&' (다른 화면으로 이동하기 전에 작성 내용을 복사해 두세요.)'}</>}</Notice>}
     </form>
   </section>
