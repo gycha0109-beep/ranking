@@ -39,7 +39,7 @@ function Card({entry:x}:{entry:CardEntry}){
 }
 export function StarterRelated({id,verifiedIds}:{id?:string;verifiedIds?:string[]}){
  const x=starterById(id);if(!x)return null
- return <><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{contextualRelated(x,verifiedIds).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} topicId={r.id} label={r.items.find(i=>visualFor(r.category,i.label,r.id))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
+ return <><section className="panel rw-article-toc" aria-label="이 글의 목차"><h3>이 글의 목차</h3><a href="#rw-criteria">01　평가 기준</a><a href="#rw-ranking">02　{ x.type==='참여'?'후보 항목':'전체 랭킹'}</a><a href="#rw-related">03　함께 보면 좋은 랭킹</a></section><section className="panel rw-related-panel"><h3>관련 랭킹</h3>{contextualRelated(x,verifiedIds).slice(0,4).map(r=><Link href={href(r)} key={r.id} className="rw-related-link"><StarterVisual category={r.category} topicId={r.id} label={r.items.find(i=>visualFor(r.category,i.label,r.id))?.label}/><div><small>{label(r.type)}</small><b>{r.title}</b></div><ChevronRight size={15}/></Link>)}</section><section className="rw-join-panel"><div className="eyebrow"><Users size={19}/> MY RANKING</div><h3>당신의 순위는 어떤가요?</h3><p>나만의 기준과 취향을 담아 직접 랭킹을 만들어 보세요.</p><Link href={x.type==='객관'?'/v2/create':createHref(x)} className="btn primary"><Crown size={17}/> 내 랭킹 만들기</Link></section></>
 }
 function editorialPositions(items:ReadonlyArray<{note:string}>,tieByNote:boolean){
  const values:number[]=[]
@@ -48,10 +48,20 @@ function editorialPositions(items:ReadonlyArray<{note:string}>,tieByNote:boolean
  }
  return values
 }
+function comparableNotes(items:ReadonlyArray<{note:string}>){
+ const parsed=items.map(i=>i.note.trim().match(/^([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)\s*([^\d\s].*)?$/))
+ if(parsed.length<2||parsed.some(m=>!m))return null
+ const unit=parsed[0]?.[2]?.trim()??""
+ if(parsed.some(m=>(m?.[2]?.trim()??"")!==unit))return null
+ const values=parsed.map(m=>Number(m![1].replace(/,/g,"")))
+ const max=Math.max(...values)
+ return values.every(v=>Number.isFinite(v)&&v>=0)&&max>0?{values,max,unit}:null
+}
 function Detail({entry:x,fromDb=false,verifiedIds,previewDetail}:{entry:StarterEntry|StarterArticle;fromDb?:boolean;verifiedIds?:string[];previewDetail?:PreviewDetailData}){
  useV2EditorialView(fromDb?x.id:undefined)
  const dbItem=(i:StarterEntry['items'][number])=>fromDb?(i as ApiDetailItem):null
  const ordered=x.type!=='참여'
+ const comparison=x.type==='객관'?comparableNotes(x.items):null
  const ranks=editorialPositions(x.items,x.type==='객관')
  const references=x.items.flatMap(i=>{const ref=fromDb?dbItem(i)?.reference:previewDetail?.references[i.label];return ref?[{...ref,name:i.label}]:[]})
  const sources=x.sources.filter(url=>!references.some(ref=>ref.url===url))
@@ -61,12 +71,13 @@ function Detail({entry:x,fromDb=false,verifiedIds,previewDetail}:{entry:StarterE
   :null
  const coverAsset=fromDb?dbCover?.media:visualFor(x.category,coverLabel,x.id)
  const intro=!fromDb&&x.id==='RW001'?'한국 영화를 처음 접한다면 어디서 시작하면 좋을까요? 익숙한 가족 이야기부터 코미디, 괴수물, 시대극까지 서로 다른 장르의 매력을 만날 수 있는 여섯 편을 골랐습니다. 흥행 순위가 아니라 장르의 다양성과 입문 순서를 기준으로 한 편집 추천입니다.':x.body
- return <article className="rw-content-detail"><div className="rw-detail-top"><Link className="textlink" href="/v2/starter"><ArrowLeft size={15}/> 랭킹 탐색</Link><span>{x.category}</span><Badge entry={x}/></div><h1>{x.title}</h1><div className="rw-editorline"><span className="rw-editor-avatar">#1</span><b>랭킹위키 편집부</b><span>·</span><small>AI 활용 콘텐츠</small></div>
- <div className="rw-cover-hero"><StarterVisual category={x.category} topicId={x.id} label={fromDb?dbCover?.label:coverLabel} cover assetOverride={fromDb?dbCover?.media??null:undefined}/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><strong>{x.title}</strong><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} topicId={x.id} label={i.label} assetOverride={fromDb?dbItem(i)?.media??null:undefined}/>)}</div>}</div>
+ return <article className={'rw-content-detail '+(x.type==='객관'?'rw-detail-fact':x.type==='참여'?'rw-detail-community':'rw-detail-editorial')}><div className="rw-detail-top"><Link className="textlink" href="/v2/starter"><ArrowLeft size={15}/> 랭킹 탐색</Link><span>{x.category}</span><Badge entry={x}/></div><h1>{x.title}</h1><div className="rw-editorline"><span className="rw-editor-avatar">#1</span><b>랭킹위키 편집부</b><span>·</span><small>AI 활용 콘텐츠</small></div>
+ <div className="rw-cover-hero"><StarterVisual category={x.category} topicId={x.id} label={fromDb?dbCover?.label:coverLabel} cover assetOverride={fromDb?dbCover?.media??null:undefined}/><div className="rw-hero-shade"/><div className="rw-hero-copy"><small>RANKINGWIKI / {x.category}</small><span>{x.items.length}개 항목 · {label(x.type)}</span></div>{['영화','드라마','게임','애니메이션','음악','스포츠'].includes(x.category)&&<div className="rw-hero-filmstrip">{x.items.slice(0,3).map(i=><StarterVisual key={i.label} category={x.category} topicId={x.id} label={i.label} assetOverride={fromDb?dbItem(i)?.media??null:undefined}/>)}</div>}</div>
  {coverAsset&&<MediaCredit asset={coverAsset}/>}
- <div className="rw-detail-intro"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
+ <div className="rw-detail-intro" id="rw-criteria"><div><h2>{x.type==='참여'?'당신은 어떤 선택을 하시겠어요?':'어떤 랭킹인가요?'}</h2><p>{intro}</p></div><aside><strong><ClipboardList size={17}/> 평가 기준</strong><p>{x.criteria}</p><small>{x.scope}</small></aside></div>
  <div className="rw-detail-actions">{x.type!=='객관'&&<Link className="btn primary" href={createHref(x)}><Crown size={18}/> 내 순위 만들기 <ChevronRight size={16}/></Link>}{fromDb&&<><StarterRecommend key={x.id+'-recommend'} id={x.id}/><StarterBookmark key={x.id} id={x.id}/></>}<Share id={x.id}/></div>
- <div className="rw-rank-heading"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
+ <div className="rw-rank-heading" id="rw-ranking"><h2>{ordered?'랭킹':'후보 항목 (무순위)'}</h2><span>{x.items.length}개 · {ordered?(x.type==='객관'?'수치 기준':'편집 순서'):'무순위'}</span></div>
+ {comparison&&<section className="rw-fact-comparison" aria-label="수치 비교"><h3>한눈에 보는 비교</h3><p>가장 큰 표시값을 기준으로 길이를 비교합니다.</p>{x.items.map((item,i)=><div className="rw-fact-bar-row" key={item.label}><span>{item.label}</span><div className="rw-fact-track" aria-hidden="true"><i style={{width:(comparison.values[i]/comparison.max*100)+'%'}}/></div><b>{item.note}</b></div>)}</section>}
  <div className="rw-editorial-list">{x.items.map((item,i)=>{
  const rank=ranks[i]
  const info=fromDb?dbItem(item):previewDetail?.details[item.label];const asset=fromDb?dbItem(item)?.media:visualFor(x.category,item.label,x.id)
@@ -78,11 +89,11 @@ function Detail({entry:x,fromDb=false,verifiedIds,previewDetail}:{entry:StarterE
  {info&&item.note&&x.type==='편집'&&<div className="rw-reason"><b>선정 포인트</b> {item.note}</div>}
  {x.type==='참여'&&!info&&<small className="rw-candidate-caption">내 순위의 후보로 선택할 수 있습니다.</small>}
  </div></section>})}</div>
- {!!(sources.length||references.length)&&<section className="panel rw-source-panel"><h3>자료 출처</h3>{sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">원자료 {i+1} · {new URL(url).hostname} <ArrowUpRight size={14}/></a>)}{!!references.length&&<div aria-label="공식 작품 자료">{references.map(({name,url,publisher})=><a key={name} href={url} target="_blank" rel="noreferrer">{name} · {publisher} <ArrowUpRight size={14}/></a>)}</div>}</section>}
+ {!!(sources.length||references.length)&&<section className="panel rw-source-panel" id="rw-sources"><h3>자료 출처</h3>{sources.map((url,i)=><a key={url} href={url} target="_blank" rel="noreferrer">원자료 {i+1} · {new URL(url).hostname} <ArrowUpRight size={14}/></a>)}{!!references.length&&<div aria-label="공식 작품 자료">{references.map(({name,url,publisher})=><a key={name} href={url} target="_blank" rel="noreferrer">{name} · {publisher} <ArrowUpRight size={14}/></a>)}</div>}</section>}
  <p className="rw-ranking-note">{x.type==='참여'?'이 목록은 무순위 후보입니다. 시민 통합 순위와 별개입니다.':x.type==='편집'?'편집부가 제시한 추천 순서입니다. 시민 투표 결과와 별개입니다.':'표시된 자료와 비교 기준에 따른 순위입니다.'}</p>
  {fromDb&&x.type==='참여'&&<StarterCitizenTopic id={x.id}/>}
  {fromDb&&x.type!=='객관'&&<StarterReaderPosts id={x.id}/>}
- <section className="rw-related-bottom"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{contextualRelated(x,verifiedIds).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
+ <section className="rw-related-bottom" id="rw-related"><h2>이런 랭킹도 함께 보세요</h2><div className="rw-discovery-grid">{contextualRelated(x,verifiedIds).slice(0,3).map(r=><Card key={r.id} entry={r}/>)}</div></section></article>
 }
 const PAGE=24
 
