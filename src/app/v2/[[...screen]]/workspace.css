@@ -19,3 +19,35 @@ body:has(.rwv2) > footer,body:has(.rwv2) > .rw-legacy-header,body:has(.rwv2) > .
 @media(max-width:850px){.rwv2 .hero-grid{grid-template-columns:1fr}.rwv2 .debate .duel{max-height:180px}.rwv2 .topicgrid,.rwv2 .feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rwv2 .brand{min-width:0;font-size:22px}.rwv2 .header-icon{display:none}.rwv2 .creatorrow{gap:5px}}
 @media(max-width:700px){.rwv2 .layout{display:block;padding:14px 12px 90px}.rwv2 .topinner{height:auto;min-height:64px;padding:10px 12px;gap:8px;flex-wrap:wrap}.rwv2 .brand{font-size:21px;gap:3px}.rwv2 .brand img{width:30px;height:30px}.rwv2 .search{order:4;flex-basis:100%;max-width:none;height:39px;gap:7px}.rwv2 .search svg{width:19px;flex:none}.rwv2 .search input{font-size:13px}.rwv2 .topinner>.btn{margin-left:auto;padding:8px;font-size:12px;gap:4px}.rwv2 .topinner>.btn svg{width:17px}.rwv2 .header-avatar{width:32px;height:32px}.rwv2 .home-welcome h1{font-size:15px}.rwv2 .featured-hero{min-height:0}.rwv2 .hero-content{padding:15px}.rwv2 .hero-covers .visualcover{min-height:115px}.rwv2 .hero-covers .coverlabel{font-size:12px}.rwv2 .hero-footer{gap:10px}.rwv2 .hero-footer .btn{font-size:12px}.rwv2 .sectionhead h2{font-size:18px;gap:5px}.rwv2 .sectionhead .textlink{font-size:11px}.rwv2 .sectionhead{margin:20px 0 10px;gap:5px}.rwv2 .topic-body h3{font-size:14px}.rwv2 .topicgrid{gap:9px}.rwv2 .topic-art{height:92px}.rwv2 .topic-body{padding:9px}.rwv2 .feed-grid{grid-template-columns:1fr}.rwv2 .postcovers .visualcover{min-height:96px}.rwv2 .feed-heading{flex-wrap:wrap}.rwv2 .mobilebar a{display:grid;justify-items:center;gap:3px;font-size:10px;font-weight:650;min-width:48px}.rwv2 .mobilebar .active{color:#af380b}.rwv2 .mobilebar{background:#fffdfb;padding:9px 5px max(8px,env(safe-area-inset-bottom))}}
 .rwv2 .header-avatar{width:40px;height:40px;background:#eae7e3;color:#605d58}.rwv2 .preview-notice{padding:5px 16px;background:#f4e9dd;color:#744124;font-size:11px;text-align:center;border-bottom:1px solid #e6d6c9}@media(max-width:700px){.rwv2 .header-avatar{width:32px;height:32px}.rwv2 .preview-notice{font-size:10px}}
+
+/* RankingWiki editorial polish: public surfaces only. */
+.rwv2{--accent:#c7400b;--ink:#21201e;--muted:#6d665e;--line:#e8e1d9;--bg:#faf8f5}
+.rwv2 .top{border-bottom:1px solid var(--line);background:#fffdfb}
+.rwv2 .topinner{max-width:1600px}
+.rwv2 .layout{max-width:1600px;gap:22px;padding-top:24px}
+.rwv2 .welcome h1{font-size:clamp(24px,2.6vw,36px);font-weight:850;letter-spacing:-1.4px}
+.rwv2 .sectionhead h2{font-weight:800;letter-spacing:-.65px}
+.rwv2 .sideitem{border-radius:9px;transition:background .15s,color .15s}
+.rwv2 .sideitem:hover{background:#f3ece4}
+.rwv2 .btn{border-radius:8px}
+.rwv2 .right .panel,.rwv2 .invitation{border-radius:12px}
+.rwv2.rw-view-home .right{display:flex;flex-direction:column}
+.rwv2.rw-view-home .right .invitation{order:-1;margin-bottom:14px;background:linear-gradient(135deg,#fff1e5,#fbe6d5)}
+.rwv2.rw-view-home .right .panel:not(:has(.trendrow,.creatorrow)){order:2}
+.rwv2.rw-view-home .right .panel:not(:has(.trendrow,.creatorrow)) .panelhead h3{font-size:14px}
+.rwv2.rw-view-mine .rw-my-identity{position:relative;overflow:hidden;padding:0 18px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.rwv2 .rw-my-banner{flex:0 0 calc(100% + 36px);margin:0 -18px 2px;height:135px;background:radial-gradient(ellipse at 78% 20%,#f4c59e 0,transparent 45%),linear-gradient(135deg,#3c3430,#8b5841 55%,#d79a74)}
+.rwv2 .rw-my-identity .textlink{margin-left:auto}
+.rwv2 .rw-my-tabs{border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.rwv2 .rw-my-tabs h2{margin-right:auto}
+.rwv2 .rw-my-posts{padding:8px 16px}
+.rwv2 .rw-my-posts .draftrow{padding:16px 0;gap:12px}
+.rwv2 .profilebanner{background:linear-gradient(120deg,#342b27,#b77b52 72%,#eed1b7)}
+.rwv2 .rankrow{border-radius:8px}
+.rwv2 .postcard,.rwv2 .topiccard{transition:box-shadow .16s,border-color .16s}
+.rwv2 .postcard:hover,.rwv2 .topiccard:hover{box-shadow:0 4px 16px #36271412;border-color:#d7c5b8}
+@media(max-width:1180px){.rwv2 .layout{gap:16px}}
+@media(max-width:700px){.rwv2 .layout{padding:14px 12px 90px}.rwv2 .welcome h1{font-size:25px}.rwv2 .rw-my-banner{height:95px}.rwv2 .rw-my-tabs .btn{font-size:11px}.rwv2 .rw-my-identity .textlink{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.rwv2 .sideitem,.rwv2 .postcard,.rwv2 .topiccard,.rwv2 .rw-discovery-card{transition:none!important}}
+
+@media(max-width:1180px){.rwv2.rw-view-home .right{display:none}}

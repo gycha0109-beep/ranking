@@ -58,3 +58,27 @@
 .rwv2 .re-bulk-button{font-size:13px;padding:5px!important}
 .rwv2 .re-heading{padding-bottom:8px}.rwv2 .re-heading p{font-size:11px}
 }
+
+/* Keep all existing editor controls, validation, drafts and drag interactions. */
+.rwv2 .rw-editor-guide{display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;border:1px solid var(--line);border-radius:10px;background:#fffdfb}
+.rwv2 .rw-editor-guide span{display:flex;align-items:center;gap:7px;flex:1;font-weight:650;color:#5f544c;font-size:13px}
+.rwv2 .rw-editor-guide b{display:grid;place-items:center;width:25px;height:25px;background:#ffeadb;border-radius:50%;color:#b43a0b;font-size:11px}
+.rwv2 .re-heading h1{font-size:clamp(23px,2.4vw,33px);font-weight:850}
+.rwv2 .re-panel{border-radius:12px;background:#fffdfb}
+.rwv2 .re-intro{padding:16px}
+.rwv2 .re-intro .field{font-size:13px;margin-bottom:8px}
+.rwv2 .re-intro .field>input,.rwv2 .re-intro .field>select,.rwv2 .re-intro .field>textarea{min-height:37px;border-radius:7px}
+.rwv2 .re-ranks .re-row{padding:9px 10px;border-radius:9px;background:#fff}
+.rwv2 .re-ranks .re-row:focus-within{border-color:#d49b7d;box-shadow:0 0 0 2px #f9e8dc}
+.rwv2 .re-grip{color:#a18f82}
+.rwv2 .re-preview-card{border-radius:12px;box-shadow:0 3px 16px #36271409}
+.rwv2 .re-actionbar{border-top:1px solid var(--line);padding:12px 0}
+@media(min-width:1320px){
+.rwv2 .re-grid{grid-template-columns:minmax(0,1fr) 285px}
+.rwv2 .re-compose{display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.45fr);align-items:start;gap:13px}
+.rwv2 .re-compose>.re-intro{display:flex;flex-direction:column}
+.rwv2 .re-compose>.re-intro .re-cover{width:100%;max-width:190px}
+.rwv2 .re-compose>.re-ranks{grid-column:2;grid-row:1/span 2;min-width:0}
+.rwv2 .re-compose>.re-publish-options{grid-column:1/-1}
+}
+@media(max-width:760px){.rwv2 .rw-editor-guide{padding:8px;gap:5px;margin-bottom:8px}.rwv2 .rw-editor-guide span{font-size:10px;gap:4px}.rwv2 .rw-editor-guide b{width:19px;height:19px;font-size:9px}.rwv2 .re-intro{padding:10px}.rwv2 .re-ranks .re-row{padding:6px 5px}.rwv2 .re-actionbar{padding:8px 0}}
