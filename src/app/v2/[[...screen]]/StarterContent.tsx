@@ -52,6 +52,7 @@ function comparableNotes(items:ReadonlyArray<{note:string}>){
  const parsed=items.map(i=>i.note.trim().match(/^([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)\s*([^\d\s].*)?$/))
  if(parsed.length<2||parsed.some(m=>!m))return null
  const unit=parsed[0]?.[2]?.trim()??""
+ if(!/^(?:km|m|cm|mm|kg|g|t|톤|km²|m²|km³|m³|kg\/m³|명|개|건|회|원|달러|%|초|분|시간|일|GB|TB|MB)$/u.test(unit))return null
  if(parsed.some(m=>(m?.[2]?.trim()??"")!==unit))return null
  const values=parsed.map(m=>Number(m![1].replace(/,/g,"")))
  const max=Math.max(...values)

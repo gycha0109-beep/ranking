@@ -49,3 +49,5 @@ body:has(.rwv2) > footer,body:has(.rwv2) > .rw-legacy-header,body:has(.rwv2) > .
 @media(max-width:1180px){.rwv2 .layout{gap:16px}}
 @media(max-width:700px){.rwv2 .layout{padding:14px 12px 90px}.rwv2 .welcome h1{font-size:25px}.rwv2 .rw-my-banner{height:95px}.rwv2 .rw-my-tabs .btn{font-size:11px}.rwv2 .rw-my-identity .textlink{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.rwv2 .sideitem,.rwv2 .postcard,.rwv2 .topiccard,.rwv2 .rw-discovery-card{transition:none!important}}
+
+@media(max-width:1180px){.rwv2.rw-view-home .right{display:none}}
